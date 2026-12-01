@@ -21,6 +21,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   mtt: 1795545900000,         // 2026-11-24 — MTT Tarbiyachilari 3 519 talik «Oliy Toifa+» yangi bazasi
   sport: 1795565000000,       // 2026-11-25 — Jismoniy tarbiya 3 547 talik «Oliy Toifa+» yangi bazasi
   huquq: 1795624000000,       // 2026-11-25 — Davlat va huquq asoslari 3 590 talik «Oliy Toifa+» yangi bazasi
+  info: 1796140000000,        // 2026-12-01 — Informatika va AT 3 709 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**
