@@ -24,7 +24,7 @@ function buildObjectionKey(q) {
 }
 
 export const ObjectionProvider = ({ children }) => {
-  const { user } = useContext(AuthContext);
+  const { user, userDoc } = useContext(AuthContext);
   const { showToast } = useContext(ToastContext);
   const [objections, setObjections] = useState([]);
   const [reportedKeys, setReportedKeys] = useState(() => new Set());
@@ -73,11 +73,17 @@ export const ObjectionProvider = ({ children }) => {
     const cleanNote = String(note || '').trim();
     const finalNote = cleanNote || (reason === 'image' ? "Rasm ko'rinmayapti" : reason);
 
+    const rawEmail = user.email || userDoc?.email || '';
+    const phoneFromEmail = /^(\d{9,15})@iqro\.uz$/i.exec(rawEmail)?.[1] || null;
+    const resolvedPhone = userDoc?.phone || userDoc?.phoneNumber || phoneFromEmail || null;
+
     const newObjection = {
       id: Date.now(),
       uid: user.uid,
-      userEmail: user.email || '',
-      userName: user.displayName || '',
+      userEmail: rawEmail,
+      userName: user.displayName || userDoc?.displayName || '',
+      userShortId: user.shortId || userDoc?.shortId || null,
+      userPhone: resolvedPhone,
       topic: topicName,
       topicId: rawTopicId,
       category: category || questionObj?.category || '',

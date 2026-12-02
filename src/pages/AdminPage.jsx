@@ -1550,12 +1550,14 @@ const AdminPage = () => {
   // navbatda to'ldirilishi kerak.
   //
   // Yuklash naqshi errorLogs dagidek: FAQAT noyob va hali olinmagan uid'lar,
-  // 30 talik bo'laklarda (`in` filtri chegarasi) va faqat «So'rovlar» tabi
-  // ochilganda — o'qish kvotasi behuda sarflanmasin.
+  // 30 talik bo'laklarda (`in` filtri chegarasi) va faqat «E'tirozlar» yoki
+  // «So'rovlar» tabi ochilganda — o'qish kvotasi behuda sarflanmasin.
   useEffect(() => {
-    if (!isAdmin || tab !== 'requests') return undefined;
-    const missing = [...new Set(questionRequests.map(r => r.uid).filter(Boolean))]
-      .filter(uid => !(uid in reqUsers));
+    if (!isAdmin || (tab !== 'requests' && tab !== 'objections')) return undefined;
+    const sourceList = tab === 'requests' ? questionRequests : objections;
+    const loadedById = new Set(users.map(u => u.id));
+    const missing = [...new Set(sourceList.map(r => r.uid).filter(Boolean))]
+      .filter(uid => !(uid in reqUsers) && !loadedById.has(uid));
     if (!missing.length) return undefined;
     let alive = true;
     (async () => {
@@ -1563,15 +1565,15 @@ const AdminPage = () => {
       for (let i = 0; i < missing.length; i += 30) {
         const chunk = missing.slice(i, i + 30);
         const us = await getDocs(query(collection(db, 'users'), where(documentId(), 'in', chunk)));
-        us.docs.forEach(d => { map[d.id] = d.data(); });
+        us.docs.forEach(d => { map[d.id] = { id: d.id, ...d.data() }; });
       }
       // Topilmagan uid ham `null` bilan belgilanadi — aks holda o'chirilgan
       // hisoblar har snapshot'da qayta-qayta so'ralaverardi.
       missing.forEach(uid => { if (!(uid in map)) map[uid] = null; });
       if (alive) setReqUsers(prev => ({ ...prev, ...map }));
-    })().catch(e => console.error("so'rov egalari yuklanmadi:", e));
+    })().catch(e => console.error("foydalanuvchi profillari yuklanmadi:", e));
     return () => { alive = false; };
-  }, [isAdmin, tab, questionRequests, reqUsers]);
+  }, [isAdmin, tab, questionRequests, objections, reqUsers, users]);
 
   // ── Kontent bo'shliqlari va inventar (2026-08-31) ──
   // So'rovlar tabining IKKINCHI qatlami. «Ko'proq savol kerak» tugmasini
@@ -3674,8 +3676,32 @@ try {
     });
   };
 
+  // E'tiroz egasining to'liq ma'lumotini yig'ish (hujjatdagi + keshdagi profil)
+  const resolveObjectionUser = (o) => {
+    const u = (o?.uid && (reqUsers[o.uid] || users.find(x => x.id === o.uid))) || null;
+    const name = (o?.userName || u?.displayName || '').trim();
+    const shortId = o?.userShortId || u?.shortId || '';
+    const rawEmail = (o?.userEmail || u?.email || '').trim();
+    const iqroPhoneMatch = /^(\d{9,15})@iqro\.uz$/i.exec(rawEmail);
+    const rawPhone = String(o?.userPhone || u?.phone || u?.phoneNumber || iqroPhoneMatch?.[1] || '').replace(/\D/g, '');
+    const formattedPhone = /^998\d{9}$/.test(rawPhone)
+      ? `+998 ${rawPhone.slice(3, 5)} ${rawPhone.slice(5, 8)} ${rawPhone.slice(8, 10)} ${rawPhone.slice(10, 12)}`
+      : (rawPhone ? `+${rawPhone}` : '');
+    const realEmail = rawEmail && !iqroPhoneMatch ? rawEmail : '';
+    return { profile: u ? { id: o.uid, ...u } : null, name, shortId, rawPhone, formattedPhone, realEmail, rawEmail };
+  };
+
   const filtered = objections.filter(o => {
-    const matchSearch = !search || o.question?.toLowerCase().includes(search.toLowerCase()) || o.topic?.toLowerCase().includes(search.toLowerCase()) || o.note?.toLowerCase().includes(search.toLowerCase());
+    const qTerm = search.trim().toLowerCase();
+    let matchSearch = !qTerm
+      || o.question?.toLowerCase().includes(qTerm)
+      || o.topic?.toLowerCase().includes(qTerm)
+      || o.note?.toLowerCase().includes(qTerm);
+    if (!matchSearch && qTerm) {
+      const info = resolveObjectionUser(o);
+      matchSearch = [info.name, info.shortId, info.rawPhone, info.formattedPhone, info.realEmail, info.rawEmail]
+        .some(v => String(v || '').toLowerCase().includes(qTerm));
+    }
     const matchFilter = filterSolved === 'all' || (filterSolved === 'solved' ? o.solved : !o.solved);
     return matchSearch && matchFilter;
   });
@@ -4665,7 +4691,9 @@ try {
           ) : (
             <div className="admin-stack">
               <AnimatePresence>
-                {filteredSorted.map((obj) => (
+                {filteredSorted.map((obj) => {
+                  const uInfo = resolveObjectionUser(obj);
+                  return (
                   <motion.div
                     key={obj.fbId}
                     layout
@@ -4675,10 +4703,10 @@ try {
                     className={`admin-objection-card glass-panel ${obj.solved ? 'is-solved' : 'is-open'}`}
                   >
                     <div
-                      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, cursor: 'pointer' }}
                       onClick={() => setExpandedId(expandedId === obj.fbId ? null : obj.fbId)}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, flexWrap: 'wrap' }}>
                         <span className={`status-badge-neon ${obj.solved ? 'paid' : 'pending'}`} style={{ fontSize: 'var(--fs-2xs)', padding: '2px 8px', borderRadius: '6px' }}>
                           {obj.solved ? '✅ HAL QILINDI' : '⏳ YANGI'}
                         </span>
@@ -4696,9 +4724,49 @@ try {
                         )}
                         <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600' }}>{obj.category === 'art' ? '🎨' : '🎖️'} {obj.topic}</span>
                         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)' }}>{obj.date}</span>
-                        {obj.userEmail && <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)' }}>📧 {obj.userEmail}</span>}
+
+                        {/* Foydalanuvchi: ID + Ism-familiya + Telefon / Email */}
+                        {(uInfo.shortId || uInfo.name || uInfo.formattedPhone || uInfo.realEmail) && (
+                          <span
+                            onClick={uInfo.profile ? (e) => { e.stopPropagation(); setUserCard(uInfo.profile); } : undefined}
+                            title={uInfo.profile ? "Foydalanuvchi kartasini ochish" : undefined}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              flexWrap: 'wrap',
+                              gap: 6,
+                              padding: '3px 9px',
+                              borderRadius: 8,
+                              background: 'var(--bg3)',
+                              border: '1px solid var(--border)',
+                              fontSize: 'var(--fs-xs)',
+                              cursor: uInfo.profile ? 'pointer' : 'default',
+                            }}
+                          >
+                            {uInfo.shortId && (
+                              <span style={{ fontWeight: 800, color: 'var(--accent)', fontFamily: 'monospace' }}>
+                                #{uInfo.shortId}
+                              </span>
+                            )}
+                            {uInfo.name && (
+                              <span style={{ fontWeight: 700, color: 'var(--text)' }}>
+                                👤 {uInfo.name}
+                              </span>
+                            )}
+                            {uInfo.formattedPhone && (
+                              <span style={{ color: 'var(--text2)', fontWeight: 600 }}>
+                                📞 {uInfo.formattedPhone}
+                              </span>
+                            )}
+                            {uInfo.realEmail && (
+                              <span style={{ color: 'var(--text3)' }}>
+                                ✉️ {uInfo.realEmail}
+                              </span>
+                            )}
+                          </span>
+                        )}
                       </div>
-                      {expandedId === obj.fbId ? <ChevronUp size={16} style={{ color: 'var(--text3)', flexShrink: 0 }} /> : <ChevronDown size={16} style={{ color: 'var(--text3)', flexShrink: 0 }} />}
+                      {expandedId === obj.fbId ? <ChevronUp size={16} style={{ color: 'var(--text3)', flexShrink: 0, marginTop: 4 }} /> : <ChevronDown size={16} style={{ color: 'var(--text3)', flexShrink: 0, marginTop: 4 }} />}
                     </div>
                     <div style={{ marginTop: '10px', fontSize: 'var(--fs-base)', color: 'var(--text)', fontWeight: '500', lineHeight: '1.4' }}>
                       📝 {obj.question?.slice(0, 120)}{obj.question?.length > 120 ? '...' : ''}
@@ -4715,6 +4783,11 @@ try {
                             <div style={{ background: 'var(--bg3)', padding: '12px', borderRadius: '10px', fontSize: 'var(--fs-base)', color: 'var(--text)', lineHeight: '1.5' }}>
                               <strong>Savol:</strong> {obj.question}
                             </div>
+                            {obj.selectedAnswer && (
+                              <div style={{ background: 'var(--red-bg)', padding: '10px 12px', borderRadius: '10px', fontSize: 'var(--fs-md)', color: 'var(--red)', fontWeight: '600', border: '1px solid rgba(239,68,68,0.2)' }}>
+                                🔘 Foydalanuvchi belgilagan javob: {String(obj.selectedAnswer).replace(/^[A-D]\)\s*/, '')}
+                              </div>
+                            )}
                             {obj.correct && (
                               <div style={{ background: 'var(--green-bg)', padding: '10px 12px', borderRadius: '10px', fontSize: 'var(--fs-md)', color: 'var(--green)', fontWeight: '600', border: '1px solid rgba(16,185,129,0.2)' }}>
                                 ✅ To'g'ri javob: {obj.correct.replace(/^[A-D]\)\s*/, '')}
@@ -4754,7 +4827,8 @@ try {
                       )}
                     </AnimatePresence>
                   </motion.div>
-                ))}
+                  );
+                })}
               </AnimatePresence>
             </div>
           )}
