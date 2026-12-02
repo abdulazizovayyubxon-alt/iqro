@@ -680,7 +680,7 @@
     "passportCellSolved": "Questions Solved",
     "passportCellAvgTime": "Average Time",
     "passportToifaLabel": "C A T E G O R Y   F O R E C A S T",
-    "shareTgText": "Received my qualification preparation passport on Zehin!\n\nSubject: {{subject}}\nAccuracy: {{acc}}%\nAvg Speed: {{avg}}s ({{speed}})\nCategory Forecast: {{toifa}}\n\nTry yours too: zehin-t41p.vercel.app",
+    "shareTgText": "Received my qualification preparation passport on Zehin!\n\nSubject: {{subject}}\nAccuracy: {{acc}}%\nAvg Speed: {{avg}}s ({{speed}})\nCategory Forecast: {{toifa}}\n\nTry yours too: zehin.uz",
     "questions": "Questions",
     "accuracy": "Accuracy",
     "points": "Points",

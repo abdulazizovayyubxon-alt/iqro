@@ -48,7 +48,7 @@ const EXAM_TOTAL_BY_CATEGORY = { pedmahorat: 15 };
 /** Fan uchun imtihondagi savollar soni. Imtihon ekrani va tayyorlik bahosi shundan oladi. */
 export const examTotal = (category, toifa = null) => isMilliyToifa(toifa, category) ? MILLIY_CERT_TOTAL : (EXAM_TOTAL_BY_CATEGORY[category] ?? EXAM_TOTAL);
 
-export const APP_URL = 'https://zehin-t41p.vercel.app'; // Haqiqiy domen (Vercel loyiha nomi: zehin, alias suffiksi -t41p saqlangan)
+export const APP_URL = 'https://zehin.uz'; // Asosiy rasmiy domen
 
 // ─── Platforma ko'rsatkichlari — ulashish matnlari uchun YAGONA MANBA ───
 // Bu raqamlar foydalanuvchiga beriladigan VA'DA: «Ilovani ulashish» matnida,

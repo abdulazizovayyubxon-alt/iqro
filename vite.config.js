@@ -104,7 +104,7 @@ export default defineConfig({
 
         // Offline fallback
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api/, /^\/\.well-known/],
+        navigateFallbackDenylist: [/^\/api/, /^\/\.well-known/, /^\/robots\.txt$/, /^\/sitemap\.xml$/],
 
         // ── Yangilanish oqimi: PROMPT rejimi ──
         skipWaiting: false,

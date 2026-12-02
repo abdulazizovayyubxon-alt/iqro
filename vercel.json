@@ -17,7 +17,7 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/((?!assets|images|partner_img|art_img|videos|fonts|\\.well-known|sw|workbox|manifest|registerSW|firebase-messaging-sw|api).*)", "destination": "/index.html" }
+    { "source": "/((?!assets|images|partner_img|art_img|videos|fonts|\\.well-known|robots\\.txt|sitemap\\.xml|sw|workbox|manifest|registerSW|firebase-messaging-sw|api).*)", "destination": "/index.html" }
   ],
   "functions": {
     "api/cron-daily.js": { "maxDuration": 60 },

@@ -680,7 +680,7 @@
     "passportCellSolved": "Yechilgan savol",
     "passportCellAvgTime": "O'rtacha vaqt",
     "passportToifaLabel": "T O I F A   P R O G N O Z I",
-    "shareTgText": "Zehin platformasida attestatsiyaga tayyorgarlik darajasi pasportimni oldim!\n\nFan: {{subject}}\nAniqlik ko'rsatkichi: {{acc}}%\nO'rtacha tezlik: {{avg}}s ({{speed}})\nToifa prognozi: {{toifa}}\n\nSiz ham o'z toifangizni sinab ko'ring: zehin-t41p.vercel.app",
+    "shareTgText": "Zehin platformasida attestatsiyaga tayyorgarlik darajasi pasportimni oldim!\n\nFan: {{subject}}\nAniqlik ko'rsatkichi: {{acc}}%\nO'rtacha tezlik: {{avg}}s ({{speed}})\nToifa prognozi: {{toifa}}\n\nSiz ham o'z toifangizni sinab ko'ring: zehin.uz",
     "questions": "Savollar",
     "accuracy": "Aniqlik",
     "points": "Balllar",
