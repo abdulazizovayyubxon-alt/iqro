@@ -4725,8 +4725,8 @@ try {
                         <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600' }}>{obj.category === 'art' ? '🎨' : '🎖️'} {obj.topic}</span>
                         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)' }}>{obj.date}</span>
 
-                        {/* Foydalanuvchi: ID + Ism-familiya + Telefon / Email */}
-                        {(uInfo.shortId || uInfo.name || uInfo.formattedPhone || uInfo.realEmail) && (
+                        {/* Foydalanuvchi: faqat ID va Ism-familiya */}
+                        {(uInfo.shortId || uInfo.name) && (
                           <span
                             onClick={uInfo.profile ? (e) => { e.stopPropagation(); setUserCard(uInfo.profile); } : undefined}
                             title={uInfo.profile ? "Foydalanuvchi kartasini ochish" : undefined}
@@ -4751,16 +4751,6 @@ try {
                             {uInfo.name && (
                               <span style={{ fontWeight: 700, color: 'var(--text)' }}>
                                 👤 {uInfo.name}
-                              </span>
-                            )}
-                            {uInfo.formattedPhone && (
-                              <span style={{ color: 'var(--text2)', fontWeight: 600 }}>
-                                📞 {uInfo.formattedPhone}
-                              </span>
-                            )}
-                            {uInfo.realEmail && (
-                              <span style={{ color: 'var(--text3)' }}>
-                                ✉️ {uInfo.realEmail}
                               </span>
                             )}
                           </span>
