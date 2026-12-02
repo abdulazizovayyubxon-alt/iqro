@@ -1,357 +1,346 @@
 {
   "114": {
-    "summary": "Umumiy kimyo bo'yicha attestatsiya imtihoniga tayyorlov, jumladan, kimyoviy kinetika tenglamalari, eritmalar konsentratsiyasi, elektroliz qonunlari va Mendeleyev davriy qonuni bo'yicha hisoblash masalalari tahlili.",
+    "summary": "Umumiy kimyo (2026 MMTV spetsifikatsiyasi — 13/50 savol, 26%): atom tuzilishi, kvant sonlari, elektron konfiguratsiya va sakrashi, davriy qonun, kimyoviy bogʻlanish va VSEPR, stexiometriya, eritmalar va pH, kinetika, kimyoviy muvozanat, Gess qonuni, elektrolitik dissotsiatsiya, gidroliz, oksidlanish-qaytarilish reaksiyalari va elektroliz.",
     "keyPoints": [
       {
-        "t": "Arrhenius tenglamasi va kataliz",
-        "d": "Reaksiya tezligi aktivatsiya energiyasiga bog'liq: $k \\propto e^{-E_a/RT}$. Katalizator $E_a$ni 30% kamaytirganda (80 kJ dan 56 kJ ga), tezlik oshishi hisoblanadi."
+        "t": "Atom tuzilishi va elektron sakrashi",
+        "d": "Bosh kvant soni n pogʻona raqamini (maksimal 2n² elektron), l orbital shaklini (s, p, d, f) belgilaydi. Cr (Z=24): [Ar] 3d⁵ 4s¹ va Cu (Z=29): [Ar] 3d¹⁰ 4s¹ da barqaror yarim/toʻliq d-pogʻonacha uchun elektron sakrashi kuzatiladi."
       },
       {
-        "t": "Birlamchi tartibli reaksiya",
-        "d": "Yarim yemirilish vaqti $t_{1/2} = \\ln2/k$ formula orqali topiladi. $k=2.5\\cdot10^{-3}$ s$^{-1}$ bo'lganda, $t_{1/2}$ taxminan 277 soniyani tashkil qiladi."
+        "t": "Kimyoviy bogʻlanish va gibridlanish (VSEPR)",
+        "d": "sp gibridlanish — chiziqli (180°, CO₂, BeCl₂, C₂H₂); sp² — yassi uchburchak (120°, BF₃, C₂H₄); sp³ — tetraedr (109°28′, CH₄, NH₄⁺), piramida (NH₃, 107°), burchakli (H₂O, 104,5°)."
       },
       {
-        "t": "Elektrolitik dissotsiatsiya",
-        "d": "Dissotsiatsiya darajasini foizdan kasrga o'tkazib (0,30% = 0,0030), asl konsentratsiyaga ko'paytirish orqali ion konsentratsiyasi aniqlanadi ($6\\cdot10^{-5}$ mol/L)."
+        "t": "Stexiometriya, gaz qonunlari va eritmalar",
+        "d": "n = m/M = V/22,4 = N/(6,02·10²³); Mendeleyev–Klapeyron: pV = nRT. Massa ulushi ω = m(modda)/m(eritma) · 100%; molyar konsentratsiya C = n/V; suyultirish qoidasi: C₁V₁ = C₂V₂."
       },
       {
-        "t": "Massa ulushi hisobi",
-        "d": "Eritma massasi modda va suv massalari yig'indisiga teng. 250 g modda va 500 g suv uchun massa ulushi $(250/750)\\cdot100$ orqali 33,3% ni tashkil qiladi."
+        "t": "Kimyoviy kinetika va Le Shatelye prinsipi",
+        "d": "Vant-Goff qoidasi: v₂ = v₁ · γ^((T₂−T₁)/10). 1-tartibli reaksiya yarim yemirilish davri t₁/₂ = ln 2 / k ≈ 0,693 / k. Harorat oshsa muvozanat endotermik (ΔH > 0) tomonga, bosim oshsa gaz mollari kam tomonga siljiydi; katalizator muvozanatni siljitmaydi."
+      },
+      {
+        "t": "Elektrolitlar, pH va tuzlar gidrolizi",
+        "d": "pH = −lg[H⁺], pH + pOH = 14 (25 °C). Kuchli asos + kuchsiz kislota tuzi (Na₂CO₃, CH₃COONa) ishqoriy (pH > 7); kuchsiz asos + kuchli kislota tuzi (AlCl₃, FeCl₃, NH₄Cl) kislotali (pH < 7); kuchli + kuchli (NaCl, K₂SO₄) neytral (pH = 7)."
       },
       {
         "t": "Elektroliz va Faradey qonunlari",
-        "d": "Ajralgan modda miqdori oqim va vaqt ko'paytmasiga ($Q=I\\cdot t$) bog'liq. 1 F = 96485 C. Vodorod uchun $n = Q/(2F)$ formulasi qo'llanadi."
-      },
-      {
-        "t": "Konsentratsiyani suyultirish",
-        "d": "Aralashma yangi hajmi ($V_1+V_2$) bo'yicha hisoblanadi. 0,025 L 0,10 M eritma 0,150 L suv bilan aralashtirilganda, yangi konsentratsiya 0,0143 M ga yaqinlashadi."
+        "d": "Q = I·t; Faradey doimiysi F = 96 500 C/mol; m = (M·I·t)/(z·F). Suvli eritmada faol metallar (Li..Al) oʻrniga katodda H₂, kislorodli anionlar (SO₄²⁻, NO₃⁻) oʻrniga anodda O₂ ajraladi."
       }
     ],
     "mustKnow": [
-      "Arrhenius tenglamasi: $k \\propto e^{-E_a/RT}$",
-      "Birlamchi tartibli reaksiya uchun yarim yemirilish vaqti: $t_{1/2} = \\ln2/k$",
-      "D. I. Mendeleyev davriy qonunni 1869-yilda muvaffaqiyatli hal qildi",
-      "Faradey doimiysi: 1 F = 96485 C",
-      "Dissotsiatsiya darajasi: 0,30% = 0,0030",
-      "Elektrolizda modda miqdori: $n = Q/(n \\cdot F)$",
-      "Massa ulushi: 250 g modda va 500 g suv uchun 33,3%"
+      "Avogadro soni: Nₐ = 6,02·10²³ mol⁻¹; gazning molyar hajmi (n.sh.): Vₘ = 22,4 L/mol",
+      "Elektron sakrashi: Cr = [Ar] 3d⁵ 4s¹; Cu = [Ar] 3d¹⁰ 4s¹; Ag = [Kr] 4d¹⁰ 5s¹",
+      "Katalizator Eₐ faollanish energiyasini ikki tomonga teng pasaytiradi, ΔH va Kₘ ni oʻzgartirmaydi",
+      "Faradey doimiysi: 1 F = 96 500 C/mol; 1 mol H₂ uchun 2 F, 1 mol O₂ uchun 4 F elektr toki kerak",
+      "Gess qonuni: ΔH°(reaksiya) = ΣΔH°f(mahsulot) − ΣΔH°f(boshlangʻich)",
+      "Birinchi tartibli reaksiya: t₁/₂ = 0,693 / k (boshlangʻich konsentratsiyaga bogʻliq emas)"
     ],
     "mistakes": [
-      "Yarim yemirilish vaqtini hisoblashda $k$ o'rniga $2k$ ni qo'llash xatosi: $0,693 / (2 \\cdot 2.5 \\cdot 10^{-3})$ hisoblanib, 138 s deb topiladi, aslida $k$ ga bo'lish kerak (277 s).",
-      "Elektroliz hisoblarida elektronlar soni ($n$) yoki $F$ ni noto'g'ri qo'llash (masalan, vodorod uchun $F$ o'rniga $2F$ ni ishlatmaslik).",
-      "Massa ulushida suv massasini (500 g) hisobga olmaslik va faqat modda massasidan foydalanish.",
-      "Dissotsiatsiyani foizdan kasrga o'tkazishda vergulni noto'g'ri joyga siljitish (0,30% = 0,0030)."
+      "Ekzotermik reaksiyada (masalan, N₂ + 3H₂ ⇄ 2NH₃ + Q) harorat oshganda muvozanat oʻngga siljiydi deyish xato — harorat oshishi doimo endotermik (chap) tomonga siljitadi.",
+      "Katalizator mahsulot unumini oshiradi deb oʻylash xato — u faqat muvozanatga yetish vaqtini qisqartiradi.",
+      "Massa ulushida eritma massasi oʻrniga faqat suv massasiga boʻlish xato: m(eritma) = m(modda) + m(suv).",
+      "Tuzlar eritmasi doimo neytral (pH = 7) deb hisoblash xato — Na₂CO₃ ishqoriy, AlCl₃ va CuSO₄ kislotali muhit beradi."
     ],
     "mnemonics": [
-      "Foizdan kasrga o'tkazish: vergulni ikki chapga siljit (0,30% -> 0,0030).",
-      "Zaryaj topish uchun Amperni sekundga ko'paytir ($Q = I \\cdot t$).",
-      "Yarim vaqt: 0,693 ni tezlik konstantasiga ($k$) bo'ling."
+      "Gidrolizda «kuchli gʻolib»: kuchli asos tuzi (Na₂CO₃) → ishqoriy; kuchli kislota tuzi (FeCl₃) → kislotali!",
+      "OIL RIG: Oksidlanish — elektron berish (+), Qaytarilish — elektron olish (−).",
+      "Katodda Qaytarilish (K–Q), Anodda Oksidlanish (A–O)!"
     ],
-    "source": "Attestatsiya test izohlari va kimyoviy kinetika asoslari",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo spetsifikatsiyasi, 8–11-sinf Umumiy kimyo darsliklari",
+    "updatedAt": "2026-12-02"
   },
   "115": {
-    "summary": "Anorganik kimyo bo'yicha imtihon oksidlar, asoslar, kislotalar, tuzlar va metallar xossalarini o'z ichiga oladi. E'tibor sonli qiymatlar (erish harorati, zichlik), stexiometrik hisoblar va elementlarning solishtirma xususiyatlariga qaratilgan.",
+    "summary": "Anorganik kimyo (2026 MMTV spetsifikatsiyasi — 7/50 savol, 14%): oksid, asos, kislota va tuzlarning genetik bogʻlanishi, amfoter birikmalar, galogenlar, xalkogenlar, azot va fosfor guruhi, uglerod va kremniy, ishqoriy va d-elementlar (Fe, Cu, Al, Zn, Cr, Mn) kimyosi hamda mineral oʻgʻitlar.",
     "keyPoints": [
       {
-        "t": "Temir va kremniy xossalari",
-        "d": "Temirning zichligi 7850 kg/m³, erish harorati 1538°C bo'lib, kremniy (1414°C) dan yuqori."
+        "t": "Oksidlar va amfoter birikmalar",
+        "d": "BeO, ZnO, Al₂O₃, Cr₂O₃, PbO, SnO va ularning gidroksidlari amfoter boʻlib, ham kislotalar, ham ishqorlar bilan (eritmada gidroksokompleks, suyuqlantirishda tuz) reaksiyaga kirishadi. CO, NO, N₂O, SiO — tuz hosil qilmaydigan oksidlar."
       },
       {
-        "t": "Uglerod va kremniy taqqosi",
-        "d": "Kremniy atom radiusi uglerodnikidan katta. Uglerod metallmas, kremniy esa metallik xususiyatga ega."
+        "t": "Galogenlar (VIIA) va xalkogenlar (VIA)",
+        "d": "Oksidlovchilik kuchi F₂ > Cl₂ > Br₂ > I₂; vodorod galogenidlar kislota kuchi HF < HCl < HBr < HI. Konsentrlangan H₂SO₄ sovuqda Fe, Al, Cr ni passivlashtiradi; Cu bilan qizdirilganda SO₂ ajraladi."
       },
       {
-        "t": "II-A guruh metallari",
-        "d": "Berylliy 1278°C da eriydi. Kalsiy (839°C), magnezyum (650°C) va stronsiy (777°C) berylliyga nisbatan past haroratda eriydi."
+        "t": "Azot va fosfor birikmalari",
+        "d": "Gaber–Bosh sintezi: N₂ + 3H₂ ⇄ 2NH₃ (Fe katalizator, 450–500 °C, 20–30 MPa). Konsentrlangan HNO₃ metallar (Cu) bilan NO₂, suyultirilgan HNO₃ esa NO gazini hosil qiladi; Au va Pt faqat «shoh arogʻi» (3HCl + HNO₃) da eriydi."
       },
       {
-        "t": "Elektroliz hisobi",
-        "d": "5 A tok va 1800 s vaqtda 9000 C zaryaj o'tadi. 2 elektron ishtirokida 0,0466 mol modda ajralib chiqadi."
+        "t": "Uglerod, kremniy va silikat sanoati",
+        "d": "SiO₂ (kvars) kislotali oksid boʻlib, suvda erimaydi, faqat HF (SiF₄ + H₂O) va ishqorlar bilan reaksiyaga kirishadi. Oddiy oyna formulasi: Na₂O·CaO·6SiO₂."
       },
       {
-        "t": "Valentlik va bog'lanish",
-        "d": "Temir, xrom va marganets har doim +2 valentlikda bo'lmaydi (masalan, Cr³⁺, Mn⁴⁺). Metallmaslar asosan kovalent bog'lanish hosil qiladi."
+        "t": "Temir, alyuminiy, xrom va marganets",
+        "d": "Fe + Cl₂ → FeCl₃, lekin Fe + HCl → FeCl₂ + H₂↑. Alyuminiy kriolit (Na₃AlF₆) eritmasida Al₂O₃ ni elektroliz qilib olinadi. KMnO₄ kislotali muhitda Mn²⁺ (rangsiz), neytralda MnO₂↓ (qoʻngʻir), ishqoriyda MnO₄²⁻ (yashil) ga qaytadi."
       },
       {
-        "t": "Mol massalar",
-        "d": "Na₂SO₃ (126 g/mol), Na₂CO₃ (106 g/mol) va CO₂ (44 g/mol) mol massalari hisob-kitoblarda asosiy qilib olinadi."
+        "t": "Mineral oʻgʻitlar va metallurgiya",
+        "d": "Karbamid CO(NH₂)₂ (46,7% N), ammofos NH₄H₂PO₄ + (NH₄)₂HPO₄ (N+P kompleks), qoʻsh superfosfat Ca(H₂PO₄)₂, silvin KCl. Domna pechida Fe₂O₃ ni asosiy qaytaruvchi — CO gazidir."
       }
     ],
     "mustKnow": [
-      "Temir zichligi 7850 kg/m³",
-      "Temir erish harorati 1538°C",
-      "Kremniy erish harorati 1420°C",
-      "Kremniy zichligi 2329 kg/m³",
-      "Uglerod erish harorati 3550°C",
-      "Berylliy erish harorati 1278°C",
-      "Kalsiy erish harorati 839°C",
-      "Magnezyum erish harorati 650°C"
+      "Tuz hosil qilmaydigan oksidlar: CO, NO, N₂O, SiO",
+      "Amfoter metallar va oksidlar: Be, Zn, Al, Cr(III), Sn(II), Pb(II)",
+      "KMnO₄ mahsulotlari: kislotali → Mn²⁺; neytral → MnO₂↓; ishqoriy → K₂MnO₄ (yashil)",
+      "Kons. H₂SO₄ va kons. HNO₃ sovuqda Fe, Al, Cr ni passivlashtiradi (poʻlat sisternada tashiladi)",
+      "Kislota kuchi oshish tartibi: HF < HCl < HBr < HI (eng kuchsizi — HF)",
+      "Eng koʻp azotli qattiq oʻgʻit — karbamid CO(NH₂)₂ (46,7% N)"
     ],
     "mistakes": [
-      "Temir, xrom va marganets faqat +2 valentlikda bo'ladi deb hisoblash — noto'g'ri, chunki Cr³⁺ va Mn⁴⁺ ham mavjud",
-      "Kremniyning erish harorati temirnikidan yuqori deb hisoblash — noto'g'ri (Si 1414°C, Fe 1538°C)",
-      "Uglerodni metallik xususiyatga ega deb hisoblash — noto'g'ri, u metallmas, kremniy esa metallik"
+      "Fe + 2HCl reaksiyasida FeCl₃ hosil boʻladi deyish xato — kislota kuchsiz oksidlovchi (H⁺), shuning uchun FeCl₂ hosil boʻladi; FeCl₃ faqat Cl₂ bilan olinadi.",
+      "Cu + HCl(suy.) → CuCl₂ + H₂ deb yozish xato — mis elektrokimyoviy qatorda vodoroddan keyin turadi va suyultirilgan HCl/H₂SO₄ bilan reaksiyaga kirishmaydi.",
+      "SiO₂ suv bilan H₂SiO₃ hosil qiladi deyish xato — SiO₂ suvda erimaydi, H₂SiO₃ silikatlarga kislota taʼsir ettirib olinadi."
     ],
     "mnemonics": [
-      "0,5 M eritma tayyorlash uchun 1 L suvga 0,5 mol modda kerak",
-      "Temir zich (7850), kremniy unga nisbatan yengil (2329)"
+      "Passiv uchlik (kons. H₂SO₄/HNO₃ sovuqda): Fe–Al–Cr!",
+      "KMnO₄ «K–N–I»: Kislota → Mn²⁺ (tiniq), Neytral → MnO₂ (qoʻngʻir), Ishqor → MnO₄²⁻ (yashil)!",
+      "Tuz bermas oksidlar: CO, NO, N₂O, SiO!"
     ],
-    "source": "Tasdiqlangan test izohlari asosida",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo spetsifikatsiyasi, 8–9-sinf Anorganik kimyo darsliklari",
+    "updatedAt": "2026-12-02"
   },
   "116": {
-    "summary": "Organik kimyoning rivojlanish tarixi, uglevodorodlarning tuzilishi, izomeriyasi va olinishiga oid hisoblash masalalari. Imtihonda nazariy asoslar, tarixiy sanalar va moddalar miqdorini hisoblashga e'tibor beriladi.",
+    "summary": "Organik kimyo: uglevodorodlar (2026 MMTV spetsifikatsiyasi — 6/50 savol, 12%): A. M. Butlerov tuzilish nazariyasi, izomeriya va IUPAC nomenklaturasi, alkanlar, sikloalkanlar, alkenlar, alkadiyenlar, alkinlar, arenlar (benzol, toluol), asosiy nomli reaksiyalar, polimerlar va neftni qayta ishlash.",
     "keyPoints": [
       {
-        "t": "Tarixiy sanalar va kashfiyotlar",
-        "d": "Vyoler 1824-yilda oksalat kislotani, Zinin 1842-yilda anilinni, Butlerov 1861-yilda shakarsimon moddani sintez qilgan."
+        "t": "Gomologik qatorlar va gibridlanish",
+        "d": "Alkanlar CₙH₂ₙ₊₂ (sp³, faqat σ-bogʻlar, oʻrin olish); sikloalkanlar va alkenlar CₙH₂ₙ (alkenda sp², 1 ta π-bogʻ, cis–trans izomeriya); alkadiyen va alkinlar CₙH₂ₙ₋₂ (alkinda sp, 2 ta π-bogʻ); arenlar CₙH₂ₙ₋₆ (benzol C₆H₆, 6π-elektronli aromatik tizim)."
       },
       {
-        "t": "Mol massasi va hisoblash",
-        "d": "Etanolning mol massasi 46 g/mol, qandniki 180 g/mol. Etanning mol massasi 30,07 g/mol ekanligini bilish kerak."
+        "t": "Markovnikov va Zaysev qoidalari",
+        "d": "Nosimmetrik alkenlarga HX yoki H₂O birikkanda H atomi vodorodi koʻproq uglerodga birikadi (Markovnikov; peroksid ishtirokida HBr teskari — Xarash effekti). Degidratatsiya va degidrogalogenlashda H vodorodi kamroq qoʻshni ugleroddan ajraladi (Zaysev)."
       },
       {
-        "t": "Alkanlar va sikloalkanlar",
-        "d": "Alkanlar faqat sigma bog'larga ega. Sikloalkanlar ham faqat sigma bog'larga ega, pi bog'lari yo'q."
+        "t": "Asosiy nomli reaksiyalar",
+        "d": "Vyurs (2R–Hal + 2Na → R–R + 2NaHal), Konovalov (alkanlarni suy. HNO₃ bilan nitrolash), Kucherov (C₂H₂ + H₂O, Hg²⁺/H⁺ → CH₃CHO), Zelinskiy (3C₂H₂ → C₆H₆, C_faol, 600 °C), Lebedev (etanol → 1,3-butadiyen), Vagner (alken + KMnO₄/H₂O → diol + MnO₂↓)."
       },
       {
-        "t": "Izomerlik turlari",
-        "d": "C4H8 uchun strukturaviy va geometrik izomerlar mavjud. Geometrik izomerlik alkenlarda bor, sikloalkenlarda yo'q."
+        "t": "Aromatik uglevodorodlar (benzol va toluol)",
+        "d": "Benzol KMnO₄ va bromli suvni rangsizlantirmaydi (oʻrin olish xos: FeBr₃ katalizatorida Br₂ bilan brombenzol). Toluol (C₆H₅–CH₃) dagi –CH₃ I-tur (orto-/para-) yoʻnaltiruvchi boʻlib, KMnO₄ bilan oksidlanganda benzoy kislota (C₆H₅COOH) beradi."
       },
       {
-        "t": "Dehidratatsiya reaksiyasi",
-        "d": "Etanolni 70% H2SO4 ishtirokida dehidratatsiya qilganda suv ajralib chiqib, etilen (C2H4) hosil bo'ladi."
+        "t": "Sifat reaksiyalari va kauchuklar",
+        "d": "Alken va alkinlar bromli suvni va KMnO₄ eritmasini rangsizlantiradi. Terminal alkinlar (R–C≡CH) [Ag(NH₃)₂]OH bilan oq choʻkma beradi. Tabiiy kauchuk monomeri — izopren (2-metil-1,3-butadiyen); vulkanizatsiya oltingugurt (S) bilan amalga oshiriladi."
       },
       {
-        "t": "Oksidlanish darajasi",
-        "d": "Alkadiyenlarda valensiya elektronlari teng taqsimlangani uchun standart oksidlanish darajasi 0 ga teng."
+        "t": "Neft, oktan soni va kreking",
+        "d": "Neftni fraksiyalab haydash fizik jarayon (benzin, ligroin, kerosin, gazoyl, mazut); termik/katalitik kreking va riforming (aromatizatsiya) kimyoviy jarayonlar. Oktan shkalasi: n-geptan = 0, izooktan (2,2,4-trimetilpentan) = 100."
       }
     ],
     "mustKnow": [
-      "1824-yilda F. Vyoler o'simlik a'zosida oksalat kislotani sintez qilgan.",
-      "1842-yilda Zinin benzoldan anilinni sintez qilgan.",
-      "1861-yilda Butlerov chumoli aldegididan shakarsimon moddani olishga erishgan.",
-      "Etanolning mol massasi 46 g/mol, qandning 180 g/mol.",
-      "Etanning mol massasi C2H6 = 30,07 g/mol.",
-      "Etanolni 70% H2SO4 katalizatori bilan dehidratatsiya qilishda etilen (C2H4) hosil bo'ladi.",
-      "Alkadiyenlarda uglerod atomining standart oksidlanish darajasi 0 ga teng.",
-      "Propion kislotasi A.V.Kolben va E.Franklendga tegishli."
+      "Alkan CₙH₂ₙ₊₂; alken/sikloalkan CₙH₂ₙ; alkin/alkadiyen CₙH₂ₙ₋₂; aren CₙH₂ₙ₋₆",
+      "2-metilpropan (izobutan) formulasi C₄H₁₀; 2-metilbutan (izopentan) — C₅H₁₂",
+      "Kucherov reaksiyasi: atsetilen + H₂O (HgSO₄/H₂SO₄) → atsetaldegid (CH₃CHO); gomologlari → keton",
+      "Zelinskiy trimerizatsiyasi: 3C₂H₂ → C₆H₆ (faollashtirilgan koʻmir, 600 °C)",
+      "I-tur yoʻnaltiruvchilar (o,p): –CH₃, –OH, –NH₂, –Hal; II-tur (m): –NO₂, –COOH, –CHO, –SO₃H",
+      "Sigma bogʻlar soni: atsiklik CₓHᵧ da x + y − 1; siklik (1 halqa) da x + y"
     ],
     "mistakes": [
-      "Xato: 0,92 g etanolni 5,0 g qandga nisbatan hisoblashda 71,9% deb topish. To'g'ri: 0,92 g / 5,0 g ×100 = 18,4% bo'ladi.",
-      "Xato: Geometrik izomerlik sikloalkenlarda ham mavjud deb hisoblash. To'g'ri: Geometrik izomerlik alkenlarda mavjud, sikloalkenlarda yo'q.",
-      "Xato: 2-metil-propan C4H8 formulali deb hisoblash. To'g'ri: 2-metil-propan C5H12 formulaga ega."
+      "2-etilbutan deb nomlash xato — eng uzun uglerod zanjiri 5 ta boʻlgani uchun toʻgʻri IUPAC nomi 3-metilpentan!",
+      "Benzol bromli suvni rangsizlantiradi deyish xato — benzol oddiy sharoitda bromli suv va KMnO₄ bilan reaksiyaga kirishmaydi.",
+      "But-1-en da cis–trans izomeriya bor deyish xato — qoʻshbogʻli uglerodda ikki bir xil H (=CH₂) bor; geometrik izomeriya but-2-en da mavjud."
     ],
     "mnemonics": [
-      "Tarixiy ketma-ketlik: 1824 (Vyoler) -> 1842 (Zinin) -> 1861 (Butlerov).",
-      "Alkanlar bog'lanishi: Alkanlar faqat Sigma (S) bog'langan. S - Sodda.",
-      "C4H8 formulasi: 4 ta uglerod, 8 ta vodorod - siklobutan yoki buten."
+      "Markovnikov: «Boy yana boyiydi» (H vodorodi koʻproq uglerodga birikadi)!",
+      "Zaysev: «Kambagʻaldan olinadi» (H vodorodi kamroq ugleroddan ajraladi)!",
+      "Zelinskiy: 3 ta atsetilen → 1 ta benzol halqasi (3 × C₂H₂ = C₆H₆)!"
     ],
-    "source": "Tasdiqlangan test izohlari asosida",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo spetsifikatsiyasi, 10-sinf Organik kimyo darsligi",
+    "updatedAt": "2026-12-02"
   },
   "117": {
-    "summary": "Organik kimyodagi kislorodli va azotli birikmalarning tuzilishi, xossalari va sinteziga oid hisoblash masalalari, shuningdek eritmalarning pH va pKb qiymatlari tahlil qilinadi.",
+    "summary": "Organik kimyo: kislorodli va azotli birikmalar (2026 MMTV spetsifikatsiyasi — 6/50 savol, 12%): bir va koʻp atomli spirtlar, fenol, aldegid va ketonlar, karbon kislotalar, murakkab efirlar, yogʻlar va sovun, uglevodlar, aminlar, anilin, aminokislotalar, oqsillar hamda sintetik tolalar.",
     "keyPoints": [
       {
-        "t": "Eritma massasi va zichligi",
-        "d": "Eritma massasi zichlik va hajm ko'paytmasi orqali hisoblanadi, masalan, 1 L etanol eritmasi massasi 0,789 g/sm³ zichlik asosida 789 g ni tashkil qiladi."
+        "t": "Spirtlar va fenol (C₆H₅OH)",
+        "d": "Bir atomli spirtlar (CₙH₂ₙ₊₁OH) Na bilan H₂ chiqaradi, ammo NaOH bilan reaksiyaga kirishmaydi. Etanol degidratatsiyasi: >140 °C da etilen (ichki), <140 °C da dietil efir (molekulalararo). Fenol kuchsiz kislota (NaOH bilan fenolyat), FeCl₃ bilan binafsha rang va bromli suv bilan oq choʻkma (2,4,6-tribromfenol) beradi."
       },
       {
-        "t": "Metolning qaynash nuqtasi",
-        "d": "Metolning qaynash nuqtasi 64°C bo'lib, 80°C haroratda u bug'lanadi, ammo standart bosimda to'liq gaz holatiga o'tishi uchun harorat yuqori bo'lishi kerak."
+        "t": "Koʻp atomli spirtlar, aldegid va ketonlar",
+        "d": "Glitserin va etilenglikol yangi tayyorlangan Cu(OH)₂ bilan toʻq koʻk tiniq eritma beradi. Aldegidlar (–CHO) «kumush koʻzgu» ([Ag(NH₃)₂]OH) va Cu(OH)₂ (qizdirilganda gʻisht-qizil Cu₂O↓) reaksiyasini beradi; ketonlar bermaydi."
       },
       {
-        "t": "Cheklovchi reagent hisobi",
-        "d": "Nitrobenzol olishda brombenzin (15 g) va kislota (20 g) miqdori solishtiriladi, bunda brombenzin cheklovchi reagent bo'lib, 0,095 molga teng ekanligi aniqlanadi."
+        "t": "Karbon kislotalar, efirlar va yogʻlar",
+        "d": "Chumoli kislota (HCOOH) tarkibida ham –COOH, ham –CHO borligi sababli «kumush koʻzgu» reaksiyasini beradi! Eterifikatsiya: RCOOH + R′OH ⇄ RCOOR′ + H₂O (qaytar). Yogʻlar — glitserin va yuqori yogʻ kislotalar triglitseridlari; NaOH bilan qattiq, KOH bilan suyuq sovun olinadi."
       },
       {
-        "t": "Samaradorlik va mahsulot",
-        "d": "Nazariy hisoblangan mahsulot massasi (11,7 g) reaksiya samaradorligi (78%) ga ko'paytirilib, amaliy hosil bo'lgan modda miqdori (9,1 g) topiladi."
+        "t": "Uglevodlar (mono-, di- va polisaxaridlar)",
+        "d": "Glyukoza (aldegidospirt, C₆H₁₂O₆) ham Cu(OH)₂ bilan koʻk eritma (sovuqda), ham qizil Cu₂O↓ (qizdirilganda) va «kumush koʻzgu» beradi. Saxaroza (C₁₂H₂₂O₁₁) «kumush koʻzgu» BERMAYDI! Kraxmal (α-glyukoza) yod bilan koʻk rang beradi; sellyuloza (β-glyukoza) bermaydi."
       },
       {
-        "t": "Molyar massa va mol",
-        "d": "Moddaning miqdori uning massasi (5,0 g) va molyar massasi (123 g/mol) nisbati orqali aniqlanadi, bu holatda 0,040 mol ga teng."
+        "t": "Aminlar, anilin va aminokislotalar",
+        "d": "Asoslik kuchi: (CH₃)₂NH > CH₃NH₂ > NH₃ > C₆H₅NH₂ (benzol halqasi anilin asosligini pasaytiradi). Anilin bromli suv bilan oq choʻkma (2,4,6-tribromanilin) beradi. Aminokislotalar amfoter (bipolyar svitter-ion ⁺H₃N–R–COO⁻) boʻlib, peptid (–CO–NH–) bogʻi bilan oqsil tuzadi."
       },
       {
-        "t": "Aminlar va pKb qiymati",
-        "d": "Amin eritmasining asoslilik darajasi titratsiya natijalari asosida hisoblanib, pKb qiymati 7,5 atrofida bo'lishi mumkinligi ko'rsatilgan."
+        "t": "Oqsillar sifat reaksiyalari va sintetik tolalar",
+        "d": "Biuret reaksiyasi (CuSO₄ + NaOH → binafsha rang — barcha peptid bogʻlariga); ksantoprotein reaksiyasi (kons. HNO₃ → sariq rang — aromatik halqali oqsillarga). Kapron — poliamid (ε-kaprolaktam), lavsan — poliefir (tereftal kislota + etilenglikol)."
       }
     ],
     "mustKnow": [
-      "Etanolning molyar massasi 46 g/mol ga teng.",
-      "Metolning qaynash nuqtasi 64°C ga teng.",
-      "Ammiakning (NH3) molyar massasi 17 g/mol ga teng.",
-      "Nitrobenzolning molyar massasi 123 g/mol ga teng.",
-      "Brombenzinning molyar massasi 157 g/mol ga teng.",
-      "pKa ≈ 4,8 bo'lgan kislota suvda taxminan 90% ionlashgan holda bo'ladi.",
-      "Etilamin sintezida etilen va ammiak 1:1 nisbatda ishtirok etadi."
+      "Metanol (CH₃OH) qaynash harorati 64,7 °C (kuchli zahar); etanol (C₂H₅OH) — 78,4 °C (M = 46 g/mol)",
+      "Sinfaro izomerlar: spirt ↔ oddiy efir; aldegid ↔ keton; karbon kislota ↔ murakkab efir; glyukoza ↔ fruktoza",
+      "Asoslik ortishi: C₆H₅NH₂ < NH₃ < CH₃NH₂ < (CH₃)₂NH",
+      "Sirka kislota (CH₃COOH) kuchsiz elektrolit (pKₐ ≈ 4,76; 0,1 M eritmada α ≈ 1,3%)",
+      "Saxaroza «kumush koʻzgu» bermaydi; maltoza, glyukoza va chumoli kislota beradi",
+      "Biuret = binafsha (peptid bogʻi); Ksantoprotein = sariq (aromatik aminokislota)"
     ],
     "mistakes": [
-      "Xato: Metol 80°C da suyuq holatda qoladi deb hisoblash. To'g'ri: Metol 64°C da qaynaydi, 80°C da u bug'lanadi.",
-      "Xato: Reaksiyada barcha moddalar teng miqdorda ishtirok etadi deb faraz qilish. To'g'ri: Cheklovchi reagentni aniqlash uchun massalarni molga aylantirib solishtirish kerak.",
-      "Xato: pKa ≈ 4,8 bo'lgan kislota kuchli kislota deb hisoblash. To'g'ri: Bu qiymat o'rtacha kislotalilikni bildiradi, u qisman ionlanadi."
+      "Etanol NaOH bilan reaksiyaga kirishib etilat beradi deyish xato — faqat fenol NaOH bilan, etanol esa faqat metall Na bilan reaksiyaga kirishadi.",
+      "Saxaroza «kumush koʻzgu» reaksiyasini beradi deyish xato — saxaroza qaytaruvchi boʻlmagan disaxarid.",
+      "Kislota kuchi HCOOH < CH₃COOH deb oʻylash xato — chumoli kislota sirka kislotadan ~10 marta kuchliroq (CH₃ elektron-donor taʼsiri sababli)."
     ],
     "mnemonics": [
-      "Etanol 46, Ammiak 17, Nitrobenzol 123 — asosiy molyar massalarni eslash.",
-      "64 daraja — metol bug'lanadi, yuqorida tezroq uchadi.",
-      "pH = pKa + log nisbat — kuchsiz kislota holatini hisoblash formulasi."
+      "Fenol + FeCl₃ = Binafsha; Kraxmal + I₂ = Koʻk; Glitserin + Cu(OH)₂ = Koʻk tiniq!",
+      "Biuret → Binafsha (B–B); Ksantoprotein → Sariq (K–S, xantos = sariq)!",
+      "Chumoli kislota (HCOOH) — «ikki yuzli»: ham kislota, ham aldegid!"
     ],
-    "source": "O'zbekiston Respublikasi Xalq ta'limi vazirligi tomonidan tasdiqlangan attestatsiya testlari izohlari",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo spetsifikatsiyasi, 10–11-sinf Organik kimyo darsliklari",
+    "updatedAt": "2026-12-02"
   },
   "118": {
-    "summary": "Mavzu kimyo laboratoriyasidagi jihozlar, xavfsizlik qoidalari, organik va anorganik birikmalarning sintezi hamda sifat reaksiyalariga bag'ishlangan. Imtihonda tarixiy tajribalar, protsedura tartibi va massa saqlash qonuni kabi nazariy va amaliy jihatlar o'rganiladi.",
+    "summary": "Laboratoriya mashgʻulotlari (2026 MMTV spetsifikatsiyasi — 3/50 savol, 6%): kimyoviy idish-jihozlar, laboratoriya xavfsizligi va birinchi yordam, aralashmalarni ajratish usullari, gazlarni olish va yigʻish, kation/anion va organik moddalarning sifat reaksiyalari, indikatorlar, alanga ranglari hamda kislota-asosli titrlash.",
     "keyPoints": [
       {
-        "t": "Organik sintez tarixi",
-        "d": "1824-yilda Vyoler o'simlik a'zosida CO₂ dan oksalat kislota, 1842-yilda Zinin esa benzoldan anilinni sintez qilgan."
+        "t": "Xavfsizlik va birinchi yordam qoidalari",
+        "d": "Konsentrlangan H₂SO₄ ni suyultirishda DOIMO kislota suvga ingichka oqimda aralashtirib quyiladi! Teriga kislota tushsa: moʻl oqar suv + 2% NaHCO₃; ishqor tushsa: moʻl suv + 1–2% borat/sirka kislota. Yonayotgan natriy yoki benzinni SUV bilan oʻchirish TAQIQLANADI (quruq qum yoki CO₂)."
       },
       {
-        "t": "Reaksiya belgilari va turlari",
-        "d": "Precipitatsiya qattiq modda hosil bo'lishidir. Katalizator tezlikni oshiradi, mahsulotni o'zgartirmaydi. Rang o'zgarishi yoki gaz ajralishi har doim oksidlanish-qaytarish bo'lmaydi."
+        "t": "Aralashmalarni ajratish usullari",
+        "d": "Erimaydigan qattiq modda — filtrlash/tindirish; ikki aralashmaydigan suyuqlik (moy + suv) — ajratish voronkasi; turli qaynash haroratli aralashuvchi suyuqliklar (spirt + suv) — haydash (distillash/rektifikatsiya); erigan qattiq tuz — bugʻlatish va qayta kristallash."
       },
       {
-        "t": "Laboratoriya xavfsizligi",
-        "d": "Asosiy majburiy himoya vositasi laboratoriya ko'ylagidir. Reaktivlarni ochiq havoda saqlash havoning kirishini oldini oladi."
+        "t": "Gazlarni yigʻish va aniqlash",
+        "d": "Havodan yengil (M < 29: H₂, NH₃, CH₄) gazlar idish tubi yuqoriga qaratib, ogʻir (M > 29: CO₂, Cl₂, SO₂, HCl, O₂) gazlar tubi pastga qaratib yigʻiladi. O₂ — choʻgʻlangan choʻpni alangalatadi; H₂ — «poʻq» tovush; CO₂ — ohakli suvni Ca(OH)₂ loyqalatadi; NH₃ — nam qizil lakmusni koʻkartiradi."
       },
       {
-        "t": "Kristallanish tartibi",
-        "d": "Erigan modda eritmaga qo'shiladi, eritma qizdiriladi, so'ngra sovutilib kristallar hosil qilinadi va oxirida filtrlanib quritiladi."
+        "t": "Anionlar va kationlarning sifat reaksiyalari",
+        "d": "Cl⁻ + Ag⁺ → AgCl↓ (oq, HNO₃ da erimaydi); Br⁻ → AgBr↓ (och sariq); I⁻ → AgI↓ (sariq); SO₄²⁻ + Ba²⁺ → BaSO₄↓ (oq, kislotada erimaydi); CO₃²⁻ + H⁺ → CO₂↑; Fe³⁺ + CNS⁻ → qon-qizil, + OH⁻ → qoʻngʻir Fe(OH)₃↓; Cu²⁺ + OH⁻ → havorang Cu(OH)₂↓; NH₄⁺ + OH⁻ (t°) → NH₃↑."
       },
       {
-        "t": "Sifat reaksiyalari",
-        "d": "AgNO₃ reaksiyasi natijasida NaBr dan AgBr, KI dan AgI qattiq moddalari tushadi. Aktiv ko'mir suvdagi moddalarni adsorpsiyalash uchun ishlatiladi."
+        "t": "Alanga ranglari va indikatorlar",
+        "d": "Na⁺ — sariq, K⁺ — binafsha, Ca²⁺ — gʻisht-qizil, Ba²⁺ — sariq-yashil, Cu²⁺ — yashil-koʻk, Li⁺/Sr²⁺ — qirmizi. Fenolftalein: ishqorda toʻq qizil (malina), neytral/kislotada rangsiz; metiloranj: kislotada qizil, neytralda toʻq sariq, ishqorda sariq."
       },
       {
-        "t": "Amaliy ish protokoli",
-        "d": "Reagentlar avval o'lchanadi, idishga solinadi, aralashma isitiladi va natija tahlil qilinadi. Ish tugagach idishlar yuviladi."
+        "t": "Titrlash va oʻlchov aniqligi",
+        "d": "Aniq hajm oʻlchash uchun byuretka, pipetka va oʻlchov kolbasi ishlatiladi (stakan va konussimon kolba taxminiy). Rangsiz suyuqlik hajmi pastki menisk boʻyicha koʻz darajasida oʻqiladi; kuchli kislota + kuchli asos titrlashida ekvivalentlik nuqtasi pH = 7."
       }
     ],
     "mustKnow": [
-      "Vyolerning oksalat kislota sintezi 1824-yilga to'g'ri keladi.",
-      "N.N. Zinin benzoldan anilinni 1842-yilda sintez qilgan.",
-      "Massani saqlash qonuniga ko'ra, 150 g boshlang'ich massadan 120 g qolganda, 30 g gaz chiqarilgan.",
-      "Maktab laboratoriyasidagi asosiy majburiy himoya vositasi laboratoriya ko'ylagidir.",
-      "Kristallanish jarayonining to'g'ri tartibi: moddani qo'shish - qizdirish - sovutish - filtrlash.",
-      "AgNO₃ bilan NaBr va KI reaksiyalaridan mos ravishda AgBr va AgI cho'kmalari hosil bo'ladi."
+      "«Avval SUV, keyin KISLOTA!» (H₂SO₄ ni suvga quyish oltin qoidasi)",
+      "BaSO₄↓ va AgCl↓ kuchli HNO₃ kislotasida ham erimaydigan oq choʻkmalardir",
+      "Simob (termometr singanda) demerkurizatsiyasi: yirik tomchini yigʻib oltingugurt (S) kukuni yoki FeCl₃ eritmasi sepish",
+      "Spirtovka alangasi puflab EMAS, maxsus qopqogʻini yopib oʻchiriladi",
+      "Nam havo/gazni quritish: NH₃ uchun CaO/NaOH (kislota bilan quritilmaydi!); CO₂/HCl uchun kons. H₂SO₄",
+      "Menisk qoidasi: rangsiz suyuqlik — pastki botiq chegara boʻyicha, koʻz bilan bir gorizontalda"
     ],
     "mistakes": [
-      "Rang o'zgarishi har doim oksidlanish-qaytarish reaksiyasidir — Rang o'zgarishi har doim oksidlanish-qaytarish reaksiyasiga bog'liq emas.",
-      "Katalizator reaksiya mahsulotini o'zgartiradi — Katalizator mahsulotni o'zgartirmaydi, faqat reaksiya tezligini oshiradi.",
-      "Gaz hosil bo'lishi faqat oksidlanish yoki qaytarish natijasida sodir bo'ladi — Gaz hosil bo'lishi oksidlanish yoki qaytarish bilan bog'liq bo'lishi shart emas."
+      "Konsentrlangan H₂SO₄ ustiga suv quyish — oʻta xavfli, qaynab yuzga sachraydi!",
+      "Yonayotgan metall natriy yoki spirtga suv sepish — portlash va olov tarqalishiga olib keladi.",
+      "BaCO₃↓ va BaSO₄↓ ni farqlamaslik — BaCO₃ HNO₃ da gaz (CO₂↑) chiqarib eriydi, BaSO₄ erimaydi!"
     ],
     "mnemonics": [
-      "Kristallanish: Qo'sh - Qizdir - Sovut - Filtrlash.",
-      "Laboratoriya tartibi: O'lch - Qo'sh - Isit - Tahlil.",
-      "Sintez sanalari: 24 - Vyoler (oks), 42 - Zinin (anilin)."
+      "«Suvga kislota — xavfsiz qoida; kislotaga suv — halokatli xavf!»",
+      "Alanga: Na-Sariq, K-Binafsha, Ba-Yashil, Ca-Gʻisht-qizil, Li-Qirmizi!",
+      "Galogenid + Ag⁺: Cl (oq) → Br (och sariq) → I (toʻq sariq)!"
     ],
-    "source": "Tasdiqlangan imtihon izohlari asosida",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo spetsifikatsiyasi, Maktab kimyo laboratoriyasi xavfsizlik nizomi",
+    "updatedAt": "2026-12-02"
   },
   "119": {
-    "summary": "Kimyo o'qituvchisi kasb standarti talablari, o'quv jarayonini rejalashtirish, kimyoviy hisoblashlar, pedagogik usullar va baholash mezonlarini o'z ichiga oladi. Imtihonda samaradorlikni hisoblash, xavfsizlik qoidalari va formativ baholashga oid bilimlar tekshiriladi.",
+    "summary": "Kasb standarti va 2024–2026 Taʼlim qonunchiligi (2026 MMTV spetsifikatsiyasi — 5/50 savol, 10%): «Pedagogning maqomi toʻgʻrisida»gi OʻRQ-901 (2024), «Taʼlim toʻgʻrisida»gi OʻRQ-637, «Bolalarni zoʻravonlikning barcha shakllaridan himoya qilish» OʻRQ-996 (2024), «Manfaatlar toʻqnashuvi» OʻRQ-931 (2024), VMQ-572 attestatsiya va 70% ustama tartibi, Kasb standarti hamda kimyo kabineti xavfsizligi huquqiy meʼyorlari.",
     "keyPoints": [
       {
-        "t": "Samaradorlikni hisoblash",
-        "d": "Chiqarilgan va sarflangan resurslar nisbati orqali aniqlanadi. Masalan, 640/5800 koeffitsiyenti 11,03% ni beradi, ammo testda eng yaqin 10% variantini tanlash kerak."
+        "t": "«Pedagogning maqomi toʻgʻrisida»gi OʻRQ-901 (01.02.2024)",
+        "d": "Pedagogni kasbiy faoliyati bilan bogʻliq boʻlmagan ishlarga (hudud tozalash, qishloq xoʻjaligi, ortiqcha hisobot) jalb etish qatʼiyan taqiqlanadi va maʼmuriy/jinoiy javobgarlikka sabab boʻladi. Har yili 56 kalendar kunlik haq toʻlanadigan uzaytirilgan mehnat taʼtili, bepul tibbiy koʻrik va sudga murojaatda davlat bojidan ozodlik kafolatlanadi."
       },
       {
-        "t": "Elektroliz va massa hisobi",
-        "d": "Tok kuchi (0,5 A) va vaqt (1800 s) orqali zaryad (900 C) topiladi. Mis ionlaridan 0,30 g massa ajratib chiqarish uchun ma'lum miqdorda elektron sarflanadi."
+        "t": "Attestatsiya va ragʻbatlantirish (VMQ-572 va 2024–2026 tartibi)",
+        "d": "Majburiy attestatsiya 5 yilda 1 marta, navbatdan tashqari (ixtiyoriy) har yili (unda past ball olinsa amaldagi toifa TUSHIRILMAYDI). Toifa chegaralari: 2-toifa — 60+, 1-toifa — 70+, Oliy toifa — 80+ ball. 86 va undan yuqori ball toʻplagan pedagoglarga 2 yil muddatga 70% ustama toʻlanadi; BMBA A+/A milliy sertifikatiga 50% ustama."
       },
       {
-        "t": "Eritma konsentratsiyasi",
-        "d": "C1V1 = C2V2 formulasi asosida suyultiriladi. 25 ml 0,10 M eritma 150 ml suvga qo'shilganda, yangi konsentratsiya 0,0143 M ga teng bo'ladi."
+        "t": "Oʻqituvchi kasb standarti (5 ta asosiy funksiya)",
+        "d": "1) Oʻquv jarayonini rejalashtirish; 2) Oʻqitishni samarali tashkil etish; 3) Oʻquvchilar yutuqlarini xolis baholash va qayta aloqa; 4) Xavfsiz va qoʻllab-quvvatlovchi (jismoniy + psixologik) taʼlim muhitini yaratish; 5) Uzluksiz kasbiy rivojlanish va jamoa/ota-onalar bilan hamkorlik."
       },
       {
-        "t": "Massa fraksiyasi",
-        "d": "Modda massasini eritma umumiy massasiga bo'lish orqali hisoblanadi. 5 g modda 250 g suvda eritilsa, massa ulushi 0,020 ga tenglashadi."
+        "t": "Bolalar huquqlari va zoʻravonlikdan himoya (OʻRQ-996, 2024)",
+        "d": "Har qanday jismoniy, ruhiy, kiberbulling yoki beparvolik holati taqiqlanadi. Oʻqituvchi bolaga nisbatan zoʻravonlik belgisini aniqlaganda maxfiylikni saqlagan holda zudlik bilan maktab psixologi, rahbariyat va vakolatli organlarga («Inson» markazi / IIO) xabar berishga majbur."
       },
       {
-        "t": "Xavfsizlik choralari",
-        "d": "Ish joyini tozalash, himoya vositalarini ta'minlash, ventilyatsiyani yoqish va moddalarni yorug'likda saqlash tartibida amalga oshiriladi."
+        "t": "Manfaatlar toʻqnashuvi (OʻRQ-931) va pedagogik etika",
+        "d": "Oʻqituvchi oʻzining pullik repetitorlik oʻquvchisi yoki yaqin qarindoshining imtihon/nazorat ishini xolis baholashda manfaatlar toʻqnashuvini oldindan maʼlum qilib chetlashishi shart. Akademik erkinlik DTS doirasida zamonaviy metodlarni tanlash huquqini beradi."
       },
       {
-        "t": "Induksiya va deduksiya",
-        "d": "Induksiya konkret tajribalar asosida umumiy qonun chiqarish, deduksiya esa umumiy qoidani misollar bilan tasdiqlashdir."
-      },
-      {
-        "t": "Baholash turlari",
-        "d": "Formativ baholash dars davomida, summativ dars oxirida, diagnostik esa dars boshlanishida o'tkazilib, natijalar keyinchalik ishlatiladi."
+        "t": "Kimyo kabineti va laboratoriya meʼyoriy javobgarligi",
+        "d": "Kimyo kabinetida prekursolar va kuchli zaharli moddalar saqlash qatʼiyan taqiqlanadi; reaktivlar qulflanadigan shkafda, aniq yorliq va kirim-chiqim jurnali bilan yuritiladi; moʻrili shkaf nosoz boʻlsa zaharli gazli tajriba bekor qilinib virtual simulyatsiya bilan almashtiriladi."
       }
     ],
     "mustKnow": [
-      "Samaradorlik formulasi: (chiqarilgan / sarflangan) × 100",
-      "Avogadro qonuni bo'yicha nisbat: V₁/H₁ = V₂/H₂",
-      "Molaritetni saqlash qoidasi: C1V1 = C2V2",
-      "Massa fraksiyasi: massa tarkibiy qism / umumiy massa",
-      "Formativ baholash dars davomida joriy o'zlashtirishni kuzatish uchun qo'llaniladi",
-      "Diagnostik baholash dars boshlanishida o'tkaziladigan nazorat turi hisoblanadi",
-      "Induksiya konkret misollardan umumiy qoidani chiqarish jarayonidir",
-      "Deduksiya umumiy qoidani misollar bilan tasdiqlash jarayonidir"
+      "OʻRQ-901 (2024): 56 kalendar kun yillik taʼtil, boshqa ishga jalb qilmaslik, bepul tibbiy koʻrik, sud bojidan ozod",
+      "Attestatsiya ballari: 60+ (2-toifa), 70+ (1-toifa), 80+ (Oliy toifa), 86+ ball → 70% ustama (2 yil)",
+      "Navbatdan tashqari attestatsiyada past ball olinsa amaldagi malaka toifasi TUSHIRILMAYDI",
+      "Mehnat kodeksi intizomiy jazo turlari: 1) hayfsan; 2) oʻrtacha oylikning 30% igacha jarima; 3) mehnat shartnomasini bekor qilish",
+      "BSB/ChSB mezonli baholash nisbati: FB 10% + BSB 50% + ChSB 40% = 100 ball",
+      "OʻRQ-996 (2024): bolaga zoʻravonlik belgisini sezsa maxfiy tarzda psixolog va vakolatli organga xabar berish majburiy"
     ],
     "mistakes": [
-      "Induksiya umumiy qonundan boshlanadi deb hisoblash xato, chunki u konkret tajribalardan umumiy qonunga o'tadi",
-      "Massa ulushini hisoblashda faqat erituvchi massasini ishlatish xato, to'g'ri usul modda massasini eritma umumiy massasiga bo'lishdir",
-      "Formativ baholashni faqat yil oxirida o'tkazish xato, u dars jarayonida darhol qayta aloqa berish uchun mo'ljallangan"
+      "Navbatdan tashqari attestatsiyadan oʻta olmasa amaldagi toifa tushiriladi deb oʻylash xato — faqat majburiy attestatsiyada tushirilishi mumkin.",
+      "Pedagogning yillik taʼtilini 21 yoki 28 kun deb belgilash xato — qonun bilan 56 kalendar kun kafolatlangan.",
+      "Moʻrili shkaf ishlamasa ham derazani ochib zaharli gazli (Cl₂, H₂S) tajriba oʻtkazish xato — bu xavfsizlik qonunchiligining qoʻpol buzilishidir."
     ],
     "mnemonics": [
-      "Xavfsizlik tartibi: Tozalash (1) -> Himoya (2) -> Ventilyatsiya (4) -> Saqlash (3)",
-      "Induksiya: Ixtiyoriy (konkret) misoldan Umumiy qoidaga",
-      "Baholash: Boshida Diagnostik, Davomida Formativ, Oxirida Summativ"
+      "Attestatsiya zinapoyasi: 60 (2-toifa) → 70 (1-toifa) → 80 (Oliy) → 86+ (70% ustama)!",
+      "OʻRQ-901 «3 oltin kafolat»: 56 kun taʼtil + begona ishga yoʻq + sud bojidan ozod!",
+      "Mezonli baholash: 10 (FB) + 50 (BSB) + 40 (ChSB) = 100!"
     ],
-    "source": "Kasb standarti va pedagogik talablar",
-    "updatedAt": "2026-07-28"
+    "source": "OʻRQ-901 (2024), OʻRQ-996 (2024), OʻRQ-931 (2024), VMQ-572, Oʻqituvchi kasb standarti",
+    "updatedAt": "2026-12-02"
   },
   "120": {
-    "summary": "Pedagogik mahorat mavzusi pedagogika, didaktika, psixologiya asoslari, kimyo o'qitish metodikasi, dars turlari, rejalashtirish, sinfni boshqarish va pedagogik etikani qamrab oladi. Imtihonda individualizatsiya, differensial yondashuv, o'qitish usullari (induksiya, deduksiya, analogiya), laboratoriya xavfsizligi va baholash tizimlaridagi (formativ va summativ) asosiy farqlarga e'tibor beriladi.",
+    "summary": "Pedagogik mahorat va Kimyo oʻqitish metodikasi (2026 MMTV spetsifikatsiyasi — 10/50 savol, 20%): Jonstonning «Kimyo uchburchagi», kimyoviy xato tasavvurlarni (misconceptions) tuzatish, 5E tadqiqot modeli, POE, POGIL, CER, Two-Tier diagnostika, kognitiv psixologiya (Worked Example, Interleaving, Dual Coding, Retrieval), TPACK (PhET, MolView), PISA/TIMSS, formativ/summativ baholash hamda inklyuziv/differensial taʼlim.",
     "keyPoints": [
       {
-        "t": "Individualizatsiya va standartlashtirish",
-        "d": "Individualizatsiya har bir o'quvchining qiziqishlari, ehtiyojlari va imkoniyatlariga mos dars mazmuni va usulini tanlashni anglatadi. Standartlashtirish bir xil darsni barcha uchun qo'llashni, autoritar yondashuv qat'iy boshqaruvni, kollektivlashtirish esa umumiy guruhga yo'naltirishni bildiradi."
+        "t": "Jonstonning «Kimyo uchburchagi» (Johnstone, 1991)",
+        "d": "Kimyoviy bilim 3 darajada uygʻunlashadi: Makroskopik (koʻzga koʻrinuvchi choʻkma, rang, gaz), Submikroskopik (atom, ion, molekula 3D modeli) va Simvolik (formula, tenglama, grafik). Kognitiv yuklamani oshirmaslik uchun 3 daraja bosqichma-bosqich bogʻlanadi."
       },
       {
-        "t": "Differensial yondashuv mazmuni",
-        "d": "Differensial yondashuv o'quvchining shaxsiy ehtiyojiga mos ravishda qo'shimcha yordam va material berishni nazarda tutadi. Frontal ta'lim hamma uchun bir xil ma'lumot beradi, bir xil standart va kollektiv baholash individual yondashuvni inkor etadi."
+        "t": "Kimyoviy xato tasavvurlar (Misconceptions) va kognitiv ziddiyat",
+        "d": "Tipik xatolar: «qaynash pufakchasi = H₂ + O₂» (tuzatish: bugʻni sovuq shishada kondensatsiyalash), «tuzlar doimo pH=7» (POE: NaCl, Na₂CO₃, AlCl₃), «zanglaganda massa kamayadi» (yopiq idishda Fe + O₂ tortish), «kuchli = konsentrlangan» (0,01 M HCl vs 80% CH₃COOH)."
       },
       {
-        "t": "O'qitish usullari: analogiya",
-        "d": "Boshqa, yaqinroq jarayonni (masalan, suvning qaynashida bug'ini) misol qilib, yangi qonunni tushuntirish analogiya metodiga asoslanadi. Induksiya umumiy qonun yaratish, deduksiya umumiydan maxsusga o'tish, klassifikatsiya tasniflashga qaratilgan."
+        "t": "5E, POE, POGIL va CER tadqiqot texnologiyalari",
+        "d": "Baybining 5E modeli: Engage → Explore → Explain → Elaborate → Evaluate. POE: tajribadan oldin yozma Bashorat → Kuzatuv → Tushuntirish. POGIL: kimyo uchun 4 rolli kichik guruh modeli. CER: Claim (daʼvo) + Evidence (tajriba dalili) + Reasoning (kimyoviy qonun)."
       },
       {
-        "t": "Eksperimental metod va xavfsizlik",
-        "d": "Laboratoriyaviy tajriba orqali nazariy qonunlarni ko'rsatish eksperimental metodning asosiy belgisidir. Aniq o'lchash va xavfli modda bo'lganda havalandirish laboratoriya xavfsizligining asosiy tamoyillari hisoblanadi, yonayotgan holatda tashish xavfsizlikka ziddir."
+        "t": "Kognitiv psixologiya va Blum taksonomiyasi",
+        "d": "Worked Example → Fading (stexiometriyada), Interleaving (turli masalalarni aralashtirish), Dual Coding (izoh + sxema), Retrieval Practice (bahosiz 3 daqiqalik mini-sinov), Wait Time (3–5 s sukut). Blum yuqori darajalari: Tahlil (grafik trendi), Baholash, Yaratish (reaktivsiz aniqlash matritsasi)."
       },
       {
-        "t": "Formativ va summativ baholash",
-        "d": "Formativ baholash davomida joriy o'zlashtirish kuzatiladi va qaytma aloqa beriladi. Yakuniy ball qo'yish va standart test ishlatish summativ baholashga tegishlidir."
+        "t": "Raqamli kimyo (TPACK) va PISA/TIMSS",
+        "d": "TPACK = Fan + Metodika + Texnologiya kesishmasi. PhET — submikro simulyatsiya; MolView/Avogadro — 3D organik geometriya; virtual lab — xavfli tajribalar uchun (xavfsiz real tajribani almashtirmaydi!). Fair Test: 1 mustaqil oʻzgaruvchi (X oʻqi), 1 bogʻliq (Y oʻqi), qolganlari nazorat."
       },
       {
-        "t": "Induksiya va deduksiya farqi",
-        "d": "Induksiya maxsus tajribalar asosida umumiy qonuniyatni chiqaradi, masalan, misollar orqali umumiylikni topish. Deduksiya umumiy qoidadan maxsus holatga o'tadi, ya'ni ma'lum qonunni misollarga tatbiq etishni anglatadi."
+        "t": "Baholash, differensiatsiya va inklyuziv muhit",
+        "d": "Diagnostik (bob boshida), Formativ (Exit Ticket, Plickers, Svetofor — tezkor qayta aloqa va reteaching), Summativ (BSB/ChSB analitik rubrika), Performance Assessment (lab cheklisti). Differensial taʼlim va UDL (koʻp xil taqdimot, daltonizmda raqamli pH-metr) har bir oʻquvchini ZPD sida rivojlantiradi."
       }
     ],
     "mustKnow": [
-      "NaCl massasi 5,0 g, molyar massasi 58,44 g·mol⁻¹ bo'lganda miqdori 0,0855 mol, 100 ml eritmadagi suv hajmi 92,1 ml ni tashkil qiladi.",
-      "Individualizatsiya har bir o'quvchining qiziqishlari, ehtiyojlari va imkoniyatlariga mos dars mazmuni va usulini tanlashni anglatadi.",
-      "Differensial yondashuv o'quvchining shaxsiy ehtiyojiga mos ravishda qo'shimcha yordam va material berishni nazarda tutadi.",
-      "Laboratoriya xavfsizligining asosiy tamoyillari aniq o'lchash va xavfli modda bo'lganda havalandirishdan iborat.",
-      "Formativ baholash davomida joriy o'zlashtirish kuzatiladi va qaytma aloqa beriladi.",
-      "Analogiya metodi mavjud kontseptsiya (masalan, oynada suzuvchi sharlar) yordamida yangi kimyoviy tushunchani tushuntirishdir."
+      "Jonston uchburchagi: Makro (kuzatuv) ↔ Submikro (zarracha) ↔ Simvolik (tenglama)",
+      "5E bosqichlari: Engage → Explore → Explain → Elaborate → Evaluate (R. Baybi)",
+      "Two-Tier test (Treagust): 1-qavat javob + 2-qavat sabab → yashirin xato tasavvurni fosh etadi",
+      "Ilmiy grafik standarti (PISA/TIMSS): X oʻqi = mustaqil oʻzgaruvchi; Y oʻqi = bogʻliq oʻzgaruvchi",
+      "Backward Design (Uiggins va Maktay): 1. SMART maqsad → 2. Baholash dalili → 3. Dars faoliyatlari",
+      "Kuchli qayta aloqa (Hattie): nima toʻgʻri + aynan qaysi qadamda xato + keyingi aniq qadam"
     ],
     "mistakes": [
-      "Frontal ta'limni individual yondashuv deb hisoblash – xato. To'g'ri: Frontal ta'lim hamma uchun bir xil ma'lumot beradi, differensial yondashuv esa shaxsiy ehtiyojga mos yordamni nazarda tutadi.",
-      "Yakuniy ball qo'yishni formativ baholash turi deb qabul qilish – xato. To'g'ri: Yakuniy ball qo'yish summativ baholashga tegishli, formativ baholash joriy o'zlashtirish va qaytma aloqaga qaratilgan.",
-      "Laboratoriyada yonayotgan moddalarni tashirishni xavfsizlik qoidasi deb bilish – xato. To'g'ri: Xavfli modda bo'lganda havalandirish va aniq o'lchash asosiy tamoyildir."
+      "Formativ baholashda yakuniy jazo bahosi qoʻyish xato — formativ baholash jarayon davomida tezkor qayta aloqa va qayta oʻqitish (reteaching) uchundir.",
+      "Virtual laboratoriya barcha real maktab tajribalarini toʻliq almashtiradi deyish xato — xavfsiz amaliy koʻnikmalar real jihozda shakllantiriladi.",
+      "Iqtidorli oʻquvchiga bir xil oson masaladan 20 ta koʻproq berish xato — differensiatsiya miqdor emas, chuqurroq tahliliy/tadqiqot topshirigʻi (enrichment) berishdir."
     ],
     "mnemonics": [
-      "Induksiya – 'Indan Umumiyga' (maxsusdan umumiy), Deduksiya – 'Davomiy Umumiydan Xususiyga'.",
-      "Formativ baholash – Feedback (Qaytma aloqa), Summativ baholash – Score (Ball).",
-      "Xavfsizlik kodeksi: 'O'lchash' va 'Havo' (havalandirish)."
+      "Jonston 3 burchagi: Koʻz (Makro) + Zarracha (Submikro) + Formula (Simvolik)!",
+      "5E zanjiri: Qiziqtir → Tadqiq → Tushuntir → Qoʻlla → Bahola!",
+      "CER: Daʼvo + Dalil + Kimyo qonuni!"
     ],
-    "source": "Tasdiqlangan test izohlari asosida",
-    "updatedAt": "2026-07-28"
+    "source": "2026 MMTV Kimyo metodikasi, Johnstone (1991), Bybee 5E, PISA/TIMSS Science Framework",
+    "updatedAt": "2026-12-02"
   }
 }
