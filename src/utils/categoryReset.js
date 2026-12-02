@@ -23,6 +23,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   huquq: 1795624000000,       // 2026-11-25 — Davlat va huquq asoslari 3 590 talik «Oliy Toifa+» yangi bazasi
   info: 1796140000000,        // 2026-12-01 — Informatika va AT 3 709 talik «Oliy Toifa+» yangi bazasi
   rus_tili: 1796210000000,    // 2026-12-02 — Rus tili 3 851 talik «Oliy Toifa+» yangi bazasi
+  matematika: 1796223000000,  // 2026-12-02 — Matematika 3 521 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**
