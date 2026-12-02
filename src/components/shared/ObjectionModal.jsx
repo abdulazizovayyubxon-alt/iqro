@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
   X, CheckCircle2, HelpCircle, ChevronDown, ChevronUp,
@@ -136,7 +137,7 @@ const ObjectionModal = ({
     defaultValue: t('objection.placeholder'),
   });
 
-  return (
+  const modalNode = (
     <div className="obj-overlay" onClick={safeClose}>
       <div
         ref={dialogRef}
@@ -340,6 +341,8 @@ const ObjectionModal = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode;
 };
 
 export default ObjectionModal;

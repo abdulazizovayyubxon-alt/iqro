@@ -2081,7 +2081,7 @@ select[aria-invalid="true"]:focus {
   inset: 0;
   background: rgba(8, 18, 32, 0.55);
   backdrop-filter: blur(4px);
-  z-index: 1100;
+  z-index: 2500;
   display: flex;
   align-items: center;
   justify-content: center;
