@@ -5,7 +5,7 @@ import { AppContext } from '../context/AppContext';
 import { ObjectionContext } from '../context/ObjectionContext';
 import { ToastContext } from '../context/ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, XCircle, Clock, ChevronRight, ArrowLeft, Zap, MessageCircle, Brain, Play } from 'lucide-react';
+import { CheckCircle, XCircle, Clock, ChevronRight, ArrowLeft, Zap, MessageCircle, Brain, Play, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { prefersReducedMotion } from '../utils/motion';
 import { updateSpacedCard, isHeavyCard, questionKey } from '../engine/SmartQuestionEngine';
@@ -43,7 +43,7 @@ const SmartReviewPage = () => {
   const { t } = useTranslation();
   const goBack = () => navigate('/test');
   const { state, updateState, cloudSynced, saveCustomMnemonic, recordMistakeOutcome, recordReviewAnswer } = useContext(AppContext);
-  const { addObjection } = useContext(ObjectionContext);
+  const { addObjection, hasReported } = useContext(ObjectionContext);
   const { showToast } = useContext(ToastContext);
   const [cards, setCards] = useState([]);
   const [reviewSyncing, setReviewSyncing] = useState(true);
@@ -232,11 +232,16 @@ const SmartReviewPage = () => {
     setAnswered(null);
   };
 
-  const handleObjection = (text, reason) => {
+  const handleObjection = async (text, reason) => {
     const card = cards[currentIdx];
-    addObjection(card.topicId, state.activeCategory, card, text, reason);
+    const ok = await addObjection(card?.topicId, state.activeCategory, card, text, reason, {
+      userAnswer: answered,
+      source: 'review',
+    });
+    if (!ok) return false;
     setShowObjectionModal(false);
     showToast(t('exam.toastObjectionSent'), 'success');
+    return true;
   };
 
   // Takror navbati kartalarini flashcard sifatida o'rganish — "Bilaman/Bilmayman"
@@ -393,12 +398,18 @@ const SmartReviewPage = () => {
         <ObjectionModal
           isOpen={showObjectionModal}
           onClose={() => setShowObjectionModal(false)}
+          question={subjectQuestions[sfIdx]}
           questionText={subjectQuestions[sfIdx]?.q}
-          onSubmit={(text, reason) => {
+          showCorrectAnswer={sfFlipped}
+          alreadyReported={Boolean(hasReported?.(subjectQuestions[sfIdx]))}
+          onSubmit={async (text, reason) => {
             const q = subjectQuestions[sfIdx];
-            if (q) addObjection(q.topicId, state.activeCategory, q, text, reason);
+            if (!q) return false;
+            const ok = await addObjection(q.topicId, state.activeCategory, q, text, reason, { source: 'subject-flashcard' });
+            if (!ok) return false;
             setShowObjectionModal(false);
             showToast(t('exam.toastObjectionSent'), 'success');
+            return true;
           }}
         />
       </motion.div>
@@ -671,9 +682,20 @@ const SmartReviewPage = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: '#16A34A' }}>✅ {sessionStats.correct}</span>
                 <span style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: '#DC2626' }}>❌ {sessionStats.wrong}</span>
-                <button onClick={() => setShowObjectionModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '5px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg3)', fontSize: 'var(--fs-xs)', fontWeight: 600, color: 'var(--text3)', cursor: 'pointer', fontFamily: 'inherit' }}>
-                  <MessageCircle size={13} /> {t('test.objection')}
-                </button>
+                {(() => {
+                  const objSent = Boolean(hasReported?.(card));
+                  return (
+                    <button
+                      type="button"
+                      className={'objection-btn' + (objSent ? ' is-sent' : '')}
+                      style={{ position: 'static', margin: 0 }}
+                      onClick={() => setShowObjectionModal(true)}
+                    >
+                      {objSent ? <Check size={13} /> : <MessageCircle size={13} />}
+                      {objSent ? t('objection.sentShort') : t('test.objection')}
+                    </button>
+                  );
+                })()}
               </div>
             </div>
 
@@ -756,7 +778,16 @@ const SmartReviewPage = () => {
       </AnimatePresence>
       )}
 
-      <ObjectionModal isOpen={showObjectionModal} onClose={() => setShowObjectionModal(false)} questionText={cards[currentIdx]?.q} onSubmit={handleObjection} />
+      <ObjectionModal
+        isOpen={showObjectionModal}
+        onClose={() => setShowObjectionModal(false)}
+        question={cards[currentIdx]}
+        questionText={cards[currentIdx]?.q}
+        userAnswer={answered}
+        showCorrectAnswer={studyMode === 'flashcard' ? fcFlipped : answered !== null}
+        alreadyReported={Boolean(hasReported?.(cards[currentIdx]))}
+        onSubmit={handleObjection}
+      />
     </motion.div>
   );
 };

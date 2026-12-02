@@ -2,15 +2,17 @@ import React, { useContext, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
+import { ObjectionContext } from '../context/ObjectionContext';
 import { ToastContext } from '../context/ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, Search, Trash2, CheckCircle2, Play,
-  HelpCircle, Trash, BookOpen, Lightbulb, AlertTriangle, BadgeCheck
+  HelpCircle, Trash, BookOpen, Lightbulb, AlertTriangle, BadgeCheck, MessageCircle, Check
 } from 'lucide-react';
 import { SUBJECTS, TOPICS } from '../data/mockData';
 import TheoryModal from '../components/theory/TheoryModal';
 import ConfirmDialog from '../components/shared/ConfirmDialog';
+import ObjectionModal from '../components/shared/ObjectionModal';
 import SafeHtml from '../components/shared/SafeHtml';
 import QuestionWatermark from '../components/shared/QuestionWatermark';
 import QuestionMedia from '../components/QuestionMedia';
@@ -21,6 +23,7 @@ const ErrorNotebookPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { state, cloudSynced, deleteMistake, clearMistakes, updateState } = useContext(AppContext);
+  const { addObjection, hasReported } = useContext(ObjectionContext);
   const { showToast } = useContext(ToastContext);
 
   const cat = state.activeCategory;
@@ -77,6 +80,7 @@ const ErrorNotebookPage = () => {
   const [expandedQuestion, setExpandedQuestion] = useState(null); // qIndex
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [theoryTopic, setTheoryTopic] = useState(null); // { id, name } | null
+  const [objectionTarget, setObjectionTarget] = useState(null);
 
   const handleBack = () => navigate('/test');
 
@@ -502,6 +506,23 @@ const ErrorNotebookPage = () => {
                             {m.source && <div className="q-source">{t('test.source', { source: m.source })}</div>}
                           </div>
                         )}
+
+                        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 10 }}>
+                          {(() => {
+                            const objSent = Boolean(hasReported?.(m));
+                            return (
+                              <button
+                                type="button"
+                                className={'objection-btn' + (objSent ? ' is-sent' : '')}
+                                style={{ position: 'static', margin: 0 }}
+                                onClick={() => setObjectionTarget(m)}
+                              >
+                                {objSent ? <Check size={14} /> : <MessageCircle size={14} />}
+                                {objSent ? t('objection.sentShort') : t('test.objection')}
+                              </button>
+                            );
+                          })()}
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -577,6 +598,25 @@ const ErrorNotebookPage = () => {
         onClose={() => setTheoryTopic(null)}
         topicId={theoryTopic?.id}
         topicName={theoryTopic?.name}
+      />
+
+      <ObjectionModal
+        isOpen={Boolean(objectionTarget)}
+        onClose={() => setObjectionTarget(null)}
+        question={objectionTarget}
+        questionText={objectionTarget?.question || objectionTarget?.q}
+        showCorrectAnswer
+        alreadyReported={Boolean(hasReported?.(objectionTarget))}
+        onSubmit={async (text, reason) => {
+          if (!objectionTarget) return false;
+          const ok = await addObjection(objectionTarget.topicId, cat, objectionTarget, text, reason, {
+            source: 'error-notebook',
+          });
+          if (!ok) return false;
+          setObjectionTarget(null);
+          showToast(t('test.toastObjectionThanks'), 'success');
+          return true;
+        }}
       />
 
       <ConfirmDialog

@@ -123,7 +123,7 @@ const TestPage = () => {
     clearSavedSession();
     navigate('/dashboard');
   };
-  const { addObjection } = useContext(ObjectionContext);
+  const { addObjection, hasReported } = useContext(ObjectionContext);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
   const [reqJustSent, setReqJustSent] = useState(false);
   // Yozuv ketayotganda tugma bloklanadi. Ilgari bu yo'q edi va `addDoc`
@@ -942,11 +942,16 @@ const TestPage = () => {
     }
   };
 
-  const handleObjection = (text, reason) => {
+  const handleObjection = async (text, reason) => {
     const qObj = questions[currentQ];
-    addObjection(topicId, state.activeCategory, qObj, text, reason);
+    const ok = await addObjection(topicId, state.activeCategory, qObj, text, reason, {
+      userAnswer: answers[currentQ],
+      source: 'test',
+    });
+    if (!ok) return false;
     setShowObjectionModal(false);
     showToast(t('test.toastObjectionThanks'), 'success');
+    return true;
   };
 
   const handleFlashcardKnown = (known) => {
@@ -1534,7 +1539,11 @@ const TestPage = () => {
       <ObjectionModal
         isOpen={showObjectionModal}
         onClose={() => setShowObjectionModal(false)}
+        question={questions[currentQ]}
         questionText={questions[currentQ]?.q}
+        userAnswer={answers[currentQ]}
+        showCorrectAnswer={mode === 'flashcard' ? fcFlipped : answers[currentQ] !== undefined}
+        alreadyReported={Boolean(hasReported?.(questions[currentQ]))}
         onSubmit={handleObjection}
       />
 

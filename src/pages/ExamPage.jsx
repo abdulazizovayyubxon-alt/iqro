@@ -11,7 +11,7 @@ import { useAdmin } from '../hooks/useAdmin';
 import { TOPICS, SUBJECTS, isComingSoon } from '../data/mockData';
 import { topicsOfCategory } from '../data/pedAudience';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, ChevronLeft, ChevronRight, Flag, AlertCircle, Eye, EyeOff, Share2, GraduationCap, FileText, BookOpen, ClipboardList, Crosshair, Check, BadgeCheck, CalendarDays, Lock, Award } from 'lucide-react';
+import { Clock, ChevronLeft, ChevronRight, Flag, MessageCircle, Eye, EyeOff, Share2, GraduationCap, FileText, BookOpen, ClipboardList, Crosshair, Check, BadgeCheck, CalendarDays, Lock, Award } from 'lucide-react';
 import { reconcileAchievements, nextMilestones } from '../data/tracks';
 import NextMilestoneLine from '../components/achievements/NextMilestoneLine';
 import { useMilestoneAction } from '../hooks/useMilestoneAction';
@@ -103,7 +103,7 @@ const ExamPage = () => {
   const { user } = useAuth();
   const { isAdmin } = useAdmin();
   const { state, batchCommitResults, updateState } = useContext(AppContext);
-  const { addObjection } = useContext(ObjectionContext);
+  const { addObjection, hasReported } = useContext(ObjectionContext);
   const { showToast } = useContext(ToastContext);
   const cat = state.activeCategory;
   const [showPremiumModal, setShowPremiumModal] = useState(false);
@@ -1110,11 +1110,16 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
   // imtihoni emas, balki tayyorgarlik platformasi bo'lgani uchun bu cheklov
   // foydadan ko'ra ko'proq zarar keltirardi (Play Market past sharhlar manbai).
 
-  const handleObjectionSubmit = (text, reason) => {
+  const handleObjectionSubmit = async (text, reason) => {
     const q = questions[currentQ];
-    addObjection(q.topicId, cat, q, text, reason);
+    const ok = await addObjection(q?.topicId, cat, q, text, reason, {
+      userAnswer: answers[currentQ],
+      source: 'exam',
+    });
+    if (!ok) return false;
     setShowObjectionModal(false);
     showToast(t('exam.toastObjectionSent'), 'success');
+    return true;
   };
 
   // Navigator bo'limlari: 1–35 mutaxassislik, oxirgi 15 — kasb standarti va
@@ -2272,13 +2277,20 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
                   >
                     Aa{fontScale > 1 ? ` ${Math.round(fontScale * 100)}%` : ''}
                   </button>
-                  <button
-                    className="objection-btn"
-                    style={{ position: 'static', display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 8, fontSize: 'var(--fs-md)', fontWeight: 600, border: '1px solid var(--border)' }}
-                    onClick={() => setShowObjectionModal(true)}
-                  >
-                    <AlertCircle size={13} /> {t('test.objection')}
-                  </button>
+                  {(() => {
+                    const objSent = Boolean(hasReported?.(questions[currentQ]));
+                    return (
+                      <button
+                        type="button"
+                        className={'objection-btn' + (objSent ? ' is-sent' : '')}
+                        style={{ position: 'static', margin: 0 }}
+                        onClick={() => setShowObjectionModal(true)}
+                      >
+                        {objSent ? <Check size={14} /> : <MessageCircle size={14} />}
+                        {objSent ? t('objection.sentShort') : t('test.objection')}
+                      </button>
+                    );
+                  })()}
                   {!reviewMode && (
                     <button
                       onClick={() => setFlagged(prev => ({ ...prev, [currentQ]: !prev[currentQ] }))}
@@ -2709,7 +2721,11 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
       <ObjectionModal
         isOpen={showObjectionModal}
         onClose={() => setShowObjectionModal(false)}
+        question={questions[currentQ]}
         questionText={questions[currentQ]?.q}
+        userAnswer={answers[currentQ]}
+        showCorrectAnswer={Boolean(reviewMode)}
+        alreadyReported={Boolean(hasReported?.(questions[currentQ]))}
         onSubmit={handleObjectionSubmit}
       />
     </div>

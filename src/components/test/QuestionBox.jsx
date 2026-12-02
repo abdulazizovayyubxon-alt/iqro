@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Crown, BookOpen } from 'lucide-react';
+import { MessageCircle, Crown, BookOpen, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SafeHtml from '../shared/SafeHtml';
 import QuestionWatermark from '../shared/QuestionWatermark';
@@ -10,6 +10,7 @@ import { questionKey, TIMED_OUT } from '../../engine/SmartQuestionEngine';
 import { mistakeKey } from '../../engine/mistakeQueue';
 import { normalizeDifficulty } from '../../utils/milliySertifikat';
 import { useAuth } from '../../context/AuthContext';
+import { useObjections } from '../../context/ObjectionContext';
 
 const FONT_SCALES = [1, 1.15, 1.3, 1.45];
 // Settings (--fs-scale) va savol ichidagi Aa shkalasi birga ko'payib ekrandan chiqmasligi uchun yuqori chegara
@@ -116,6 +117,7 @@ const QuestionBox = ({
   onOpenTheory = null
 }) => {
   const { user } = useAuth();
+  const { hasReported } = useObjections() || {};
   const { t } = useTranslation();
   const isPremium = user?.isPremium || false;
   const isUsefulMnemonic = (text) => text && !["Kalit so'zga e'tibor bering va javobni vizuallashtiring.", "Kalit so'zga e'tibor bering va javobni vizuallashtiring"].includes(text.trim());
@@ -196,7 +198,20 @@ const QuestionBox = ({
             >
               Aa{fontScale > 1 ? ` ${Math.round(fontScale * 100)}%` : ''}
             </button>
-            <button className="objection-btn" style={{ position: 'relative', top: 'auto', right: 'auto', margin: 0 }} onClick={() => setShowObjectionModal(true)}><MessageCircle size={14} /> {t('test.objection')}</button>
+            {(() => {
+              const objSent = Boolean(hasReported?.(currentQuestion));
+              return (
+                <button
+                  type="button"
+                  className={'objection-btn' + (objSent ? ' is-sent' : '')}
+                  style={{ position: 'relative', top: 'auto', right: 'auto', margin: 0 }}
+                  onClick={() => setShowObjectionModal(true)}
+                >
+                  {objSent ? <Check size={14} /> : <MessageCircle size={14} />}
+                  {objSent ? t('objection.sentShort') : t('test.objection')}
+                </button>
+              );
+            })()}
           </div>
         </div>
 

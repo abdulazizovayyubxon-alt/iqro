@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, ThumbsUp, ThumbsDown } from 'lucide-react';
+import { MessageCircle, ThumbsUp, ThumbsDown, Check } from 'lucide-react';
 import QuestionMedia from '../QuestionMedia';
 import QuestionWatermark from '../shared/QuestionWatermark';
 import SafeHtml from '../shared/SafeHtml';
+import { useObjections } from '../../context/ObjectionContext';
 
 const FlashcardView = ({
   questions,
@@ -17,10 +18,25 @@ const FlashcardView = ({
   setShowObjectionModal
 }) => {
   const { t } = useTranslation();
+  const { hasReported } = useObjections() || {};
   const q = questions[currentQ];
   if (!q) return null;
   const isHtmlQ = q.isHtml || (typeof q.q === 'string' && q.q.trim().startsWith('<'));
   const isHtmlExp = typeof q.explanation === 'string' && q.explanation.trim().startsWith('<');
+  const objSent = Boolean(hasReported?.(q));
+
+  const renderObjectionBtn = () => (
+    <button
+      type="button"
+      className={'objection-btn' + (objSent ? ' is-sent' : '')}
+      style={{ position: 'static', flexShrink: 0 }}
+      onClick={(e) => { e.stopPropagation(); setShowObjectionModal(true); }}
+    >
+      {objSent ? <Check size={14} /> : <MessageCircle size={14} />}
+      {objSent ? t('objection.sentShort') : t('flashcard.objection')}
+    </button>
+  );
+
   return (
     <div className="flash-mode-container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -39,14 +55,7 @@ const FlashcardView = ({
             <QuestionWatermark />
             <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 12, flexShrink: 0 }}>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '0.8px' }}>{t('flashcard.frontHint')}</div>
-              <button
-                type="button"
-                className="objection-btn"
-                style={{ position: 'static', flexShrink: 0 }}
-                onClick={(e) => { e.stopPropagation(); setShowObjectionModal(true); }}
-              >
-                <MessageCircle size={14} /> {t('flashcard.objection')}
-              </button>
+              {renderObjectionBtn()}
             </div>
             <div style={{ margin: 'auto 0', width: '100%' }}>
               <QuestionMedia question={q} />
@@ -57,8 +66,11 @@ const FlashcardView = ({
           </div>
           <div className="flashcard-face flashcard-back">
             <QuestionWatermark />
+            <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 12, flexShrink: 0 }}>
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('flashcard.correctAnswer')}</div>
+              {renderObjectionBtn()}
+            </div>
             <div className="flashcard-back-text" style={{ margin: 'auto 0', width: '100%' }}>
-              <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text3)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('flashcard.correctAnswer')}</div>
               <div style={{ fontSize: 'var(--fs-3xl)', fontWeight: '700', color: 'var(--green)', marginBottom: '12px', whiteSpace: 'pre-line' }}>{q.opts?.[q.correct]?.replace(/^[A-D]\)\s*/, '')}</div>
               {q.explanation && (
                 <div style={{ color: 'var(--text2)', fontSize: 'var(--fs-explain)', lineHeight: 'var(--lh-relaxed)', whiteSpace: 'pre-line' }}>
