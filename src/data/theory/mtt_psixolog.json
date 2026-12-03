@@ -1,382 +1,394 @@
 {
   "107": {
-    "summary": "Yosh psixologiyasining predmeti, maqsadi, vazifalari va psixik rivojlanish qonuniyatlari bo'yicha konspekt. Imtihonda rivojlanish mexanizmlari, ta'sir etuvchi omillar va tadqiqot metodlariga e'tibor beriladi.",
+    "summary": "Psixologiya fanining predmeti, maqsadi, vazifalari, psixik rivojlanish qonuniyatlari hamda MTT psixologi qo'llaydigan ilmiy tadqiqot metodlari (kuzatuv, eksperiment, suhbat, proyektiv va sotsiometriya) bo'yicha asosiy konspekt.",
     "keyPoints": [
       {
-        "t": "Fan predmeti",
-        "d": "Yosh psixologiyasining fanning predmeti inson psixikasining ontogenez davomida rivojlanish qonuniyatlaridir. Bu ijtimoiy-iqtisodiy munosabatlar yoki biologiya fani emas."
+        "t": "Psixologiya predmeti va maqsadi",
+        "d": "Psixologiya inson psixikasi, psixik jarayonlar (bilish, his-tuyg'u, iroda), holatlar va shaxs xususiyatlarining ontogenezda rivojlanish hamda namoyon bo'lish qonuniyatlarini o'rganadi."
       },
       {
-        "t": "Asosiy maqsad",
-        "d": "Fan maqsadi inson psixikasining ontogenez davomida rivojlanish qonuniyatlarini, yosh davrlariga xos xususiyatlarni va o'zgarishlarini o'rganishdan iborat."
+        "t": "Psixik rivojlanish qonuniyatlari",
+        "d": "Rivojlanish notekislik (geteroxronlik), sezgir (senzitiv) davrlar, miqdoriy o'zgarishlarning sifat bosqichiga o'tishi, integratsiya va kompensatsiya qonuniyatlari asosida kechadi."
       },
       {
-        "t": "Asosiy vazifalar",
-        "d": "Asosiy vazifa — rivojlanish qonuniyatlarini, unga ta'sir etuvchi ichki va tashqi omillarni tahlil qilish hamda rivojlanishni harakatga keltiruvchi mexanizmlarni anglash."
+        "t": "Biologik va ijtimoiy omillar",
+        "d": "Irsiyat va asab tizimining yetilishi rivojlanishning biologik sharti (zamin) hisoblanadi; ijtimoiy muhit, kattalar bilan muloqot va yetakchi faoliyat esa asosiy harakatlantiruvchi kuchdir."
       },
       {
-        "t": "Miqdor-sifat qonuniyati",
-        "d": "Mayda miqdoriy o'zgarishlar ma'lum bir bosqichda sifatni o'zgartirib, yangi rivojlanish darajasiga o'tishiga olib keladi (masalan, mashq qilish orqali mahorat shakllanishi)."
+        "t": "Rivojlanishning yaqin zonasi (L. Vigotskiy)",
+        "d": "Bolaning bugun katta odam hamkorligida uddalay oladigan, ertaga esa mustaqil bajaradigan imkoniyatlari sohasi. Ta'lim rivojlanishning ortidan emas, oldidan borishi kerak."
       },
       {
-        "t": "Ta'sir etuvchi omillar",
-        "d": "Biologik omillar shart (materiya), ijtimoiy omillar esa rivojlanishni harakatga keltiruvchi kuch (sabab) hisoblanadi. Rivojlanish muhit ta'sirida bo'ladi."
+        "t": "Kuzatuv va suhbat metodlari",
+        "d": "MTTda asosiy metod tabiiy va tizimli kuzatuv bo'lib, u bolaning o'yin, muloqot va rejim paytidagi real xulqini sun'iy stresssiz qayd etadi. Suhbat esa yoshga mos, qisqa va ishonchli ohangda olib boriladi."
       },
       {
-        "t": "Ta'lim va rivojlanish",
-        "d": "Ta'lim kuchli omil bo'lsa-da, rivojlanishning ichki qonuniyatlariga (yosh xususiyatlari, pishib yetish darajasi) zid bo'lmasligi kerak."
+        "t": "Eksperiment va faoliyat mahsullarini tahlil qilish",
+        "d": "Tabiiy (A. Lazurskiy) va shakllantiruvchi eksperiment rivojlanish sabablarini aniqlaydi; bolaning rasmlari, loy ishlari va konstruksiyalari uning bilish hamda hissiy olamini aks ettiradi."
       },
       {
-        "t": "Notekislik qonuniyati",
-        "d": "Turli psixik funksiyalar (nutq, his-tuyg'ular, iroda) bir vaqtning o'zida bir xil darajada rivojlanmaydi; ba'zilari oldinda, boshqalari orqada qolishi mumkin."
+        "t": "Test va proyektiv metodikalar talabi",
+        "d": "MTTda qo'llaniladigan har bir metodika valid (aynan mo'ljallangan xususiyatni o'lchovchi), ishonchli (barqaror natija beruvchi) va 3–7 yosh me'yorlariga standartlashtirilgan bo'lishi shart."
       },
       {
-        "t": "Tadqiqot metodlari",
-        "d": "Kuzatuv tabiiy sharoitda o'tkaziladi, suhbat subyektiv ta'sirga bog'liq, eksperiment maxsus shartlarni talab qiladi, statistika esa ko'plik holatlarni o'rganadi."
+        "t": "MTT psixologik tadqiqot etikasi",
+        "d": "Tekshiruv bolaga zarar yetkazmaslik, ota-onaning xabardor yozma roziligi, maxfiylik (konfidensiallik) va bolani tamg'alamaslik tamoyillariga qat'iy bo'ysunadi."
       }
     ],
     "mustKnow": [
-      "Yosh psixologiyasining fanning predmeti inson psixikasining ontogenez davomida rivojlanish qonuniyatlaridir.",
-      "Yosh psixologiyasining asosiy maqsadi inson psixikasining ontogenez davomida rivojlanish qonuniyatlarini, yosh davrlariga xos xususiyatlarni va o'zgarishlarini o'rganishdan iborat.",
-      "Psixik rivojlanish dialektik qonuniyatiga ko'ra, mayda miqdoriy o'zgarishlar ma'lum bir bosqichda sifatni o'zgartirib, yangi rivojlanish darajasiga o'tishiga olib keladi.",
-      "Rivojlanish qonuniyatlariga ko'ra, biologik omillar shart (materiya), ijtimoiy omillar esa rivojlanishni harakatga keltiruvchi kuch (sabab) hisoblanadi.",
-      "Rivojlanishning notekisligi qonuniyatiga ko'ra, turli psixik funksiyalar bir vaqtning o'zida bir xil darajada rivojlanmaydi.",
-      "Maktabgacha yoshda, ayniqsa 5-6 yoshda, o'yin faoliyatining asosiy xususiyati ro'l va qoidalarga bo'ysunish bo'ladi."
+      "Biologik omillar — rivojlanish sharti (zamin), ijtimoiy muhit va ta'lim-tarbiya — harakatlantiruvchi kuchdir.",
+      "Senzitiv davr — muayyan psixik funksiyaning (masalan, nutqning 1,5–5 yoshda) rivojlanishi uchun eng qulay va sezgir davr.",
+      "Geteroxronlik — turli psixik funksiyalarning bir xil tezlikda emas, navbatma-navbat va notekis yetilishi qonuniyati.",
+      "Validlik — metodikaning aynan o'lchash rejalashtirilgan psixik xususiyatni to'g'ri o'lchash darajasi.",
+      "MTTda asosiy tadqiqot usullari: tizimli kuzatuv, faoliyat mahsullari tahlili, o'yinli diagnostika, suhbat va sotsiometriya («Ikki uycha»)."
     ],
     "mistakes": [
-      "Fan predmeti ijtimoiy-iqtisodiy munosabatlar deb hisoblash — Xato. To'g'risi: Inson psixikasining ontogenez davomida rivojlanish qonuniyatlari.",
-      "Maqsad patologik holatlarni tashxislash deb hisoblash — Xato. To'g'risi: Rivojlanish qonuniyatlarini va yosh xususiyatlarini o'rganish.",
-      "Biologik omillarni rivojlanishni harakatga keltiruvchi kuch deb hisoblash — Xato. To'g'risi: Biologik omillar shart, ijtimoiy omillar kuch (sabab)."
+      "Biologik omillarni rivojlanishning yagona harakatlantiruvchi kuchi deb hisoblash — xato. To'g'risi: biologiya zamin, ijtimoiy muloqot va faoliyat harakatlantiruvchi kuchdir.",
+      "Bitta proyektiv rasmga qarab yakuniy hukm chiqarish — xato. To'g'risi: kuzatuv, ota-ona suhbati va bir nechta metodika natijalari yaxlit qiyoslanadi.",
+      "MTT psixologi eksperimentni ota-ona ruxsatisiz va bolani charchatib o'tkazishi mumkin deb o'ylash — xato. Xabardor rozilik va yosh davomiyligi (15–25 daqiqa) majburiydir."
     ],
     "mnemonics": [
-      "Miqdor-Sifat: Ko'p mashq qilish (miqdor) -> ravon o'qish mahorati (sifat).",
-      "Bio-Shart, Ijtimoiy-Kuch: Biologiya asos bo'lsa, ijtimoiylik uni rivojlantiruvchi sababdir."
+      "Bio-Zamin, Ijtimoiy-Kuch: irsiyat imkoniyat beradi, muhit va o'yin uni ro'yobga chiqaradi.",
+      "Validlik = «Aynan shuni o'lchaydimi?», Ishonchlilik = «Qayta o'lchasa bir xil chiqadimi?»."
     ],
-    "source": "Yosh psixologiyasi fanining umumiy qonuniyatlari",
-    "updatedAt": "2026-07-28"
+    "source": "L. Vigotskiy, S. Rubinshteyn, G. G'oziyev, MTT psixologik tadqiqot metodikasi",
+    "updatedAt": "2026-12-03"
   },
   "108": {
-    "summary": "Oila psixologiyasi oilaviy munosabatlar ta'sirida shaxsning rivojlanish qonuniyatlarini, konsultatsiya bosqichlarini va oila turlarini o'rganadi. Imtihonda biologik va iqtisodiy jihatlar emas, balki psixologik munosabatlar va ularning dinamikasi urg'u beriladi.",
+    "summary": "Oila psixologiyasi, oilaviy tarbiya uslublari (D. Baumrind, E. Eydemiller), oilaviy tizimlar nazariyasi, bog'lanish (J. Boulbi, M. Eynsvort) hamda ajralish va aka-uka munosabatlarining maktabgacha bolaga ta'siri.",
     "keyPoints": [
       {
-        "t": "Oila psixologiyasi predmeti",
-        "d": "Fan oila muhitida va oilaviy munosabatlar ta'sirida shaxsning rivojlanish qonuniyatlarini o'rganadi. Biologik, ijtimoiy-iqtisodiy va huquqiy jihatlar boshqa fanlar (biologiya, iqtisodiyot, huquqshunoslik) predmetidir."
+        "t": "Oila tizim sifatida (M. Bouen, S. Minuxin)",
+        "d": "Oila o'zaro bog'liq a'zolar tizimidir: oiladagi ichki nizolar, chegaralar buzilishi yoki rollar almashinuvi darhol maktabgacha bolaning xulqi va psixosomatik holatida aks etadi."
       },
       {
-        "t": "Konsultatsiya bosqichlari",
-        "d": "Jarayon mijoza bilan aloqa o'rnatishdan, muammoni bilish va diagnostika qilishdan, keyin aralashuv va yechim topishdan iborat. Yakuniy bosqich natijalarni tahlil qilishdir. Boshqa tartib standartlarga zid."
+        "t": "Oila turlari va funksiyalari",
+        "d": "Tuzilishiga ko'ra nuklear (ota-ona va bolalar) va kengaytirilgan (bobo-buvili), boshqaruviga ko'ra patriarxal, matriarxal va egalitar (teng huquqli) oilalar farqlanadi. Asosiy funksiyalar: tarbiyaviy, emotsional-himoya, ijtimoiylashtiruvchi."
       },
       {
-        "t": "Miqdorning sifatga aylanishi",
-        "d": "Kichik ziddiyatlarning to'lanib keskinlashishi natijasida oilaviy munosabatlar butunlay o'zgarishi dialektik qonundir. Bu jarayonda ichki omillar, ya'ni o'zaro munosabatlar asosiy rol o'ynaydi."
+        "t": "D. Baumrindning 4 tarbiya uslubi",
+        "d": "Avtoritetli-demokratik (iliq mehr + aniq qoidalar — eng sog'lom), avtoritar (qattiq nazorat, past iliqlik), liberal-ruxsat etuvchi (chegarasiz erkalash) va befarq-g'amxo'rliksiz uslub."
       },
       {
-        "t": "Oilaviy munosabat turlari",
-        "d": "Patriarxal oilada ota boshliq, so'zi qonun; matrilineal oilada asosiy rol onaga tegishli. Egalitar oilada esa er-xotin huquqlari teng bo'ladi va qarorlar birgalikda qabul qilinadi."
+        "t": "Notog'ri oilaviy tarbiya turlari (E. Eydemiller)",
+        "d": "Gipervasiylik (haddan tashqari himoya va mustaqillikni bo'g'ish), «oilaning erkatoyi», gipovasiylik (nazoratsizlik), emotsional rad etish va ota-onaning qarama-qarshi talablari."
       },
       {
-        "t": "Oila psixologiyasi uslublari",
-        "d": "Genealogik uslub tarix va irsiyatni, kuzatuv xulq-atvorni to'g'ridan-to'g'ri, suhbat muloqot orqali, testlar esa standart vazifalar yordamida ma'lumot beradi. Har bir uslubning o'ziga xos vazifasi bor."
+        "t": "Bog'lanish nazariyasi (J. Boulbi va M. Eynsvort)",
+        "d": "Ilk yoshda ishonchli bog'lanish shakllangan bola MTTga yengilroq moslashadi; xavotirli-ambivalent, qochuvchi yoki dezorganizatsiyalashgan bog'lanishda adaptatsiya og'ir kechadi."
       },
       {
-        "t": "Ajralishning bolaga ta'siri",
-        "d": "Ajralish bolada o'zini aybdor his qilish, o'zini past baholash, o'qishdagi pasayish va tajovuzkorlik kabi salbiy his-tuyg'ularni keltirib chiqarishi mumkin. Ijtimoiy faollikning ortishi ijobiy moslashuv belgisidir."
+        "t": "Ajralishning maktabgacha bolaga ta'siri",
+        "d": "3–7 yoshli bolalar egotsentrik fikrlagani uchun ota-ona ajrashishida o'zini aybdor sanaydi. Psixolog ota-onaga bolaning aybi yo'qligini birgalikda aytish va bolani nizoda vositachi qilmaslikni o'rgatadi."
       },
       {
-        "t": "Tizimli oilaviy terapiya",
-        "d": "Bu yondashuv oilani bir butun tizim sifatida qaraydi, unda har bir a'zoning xulq-atvori boshqalariga ta'sir ko'rsatadi. Individual terapiyadan farqli o'laroq, u oila ichidagi dinamikaga ixtisoslashadi."
+        "t": "Yangi farzand tug'ilishi va hasad",
+        "d": "Kichik uka tug'ilganda katta bolada vaqtinchalik regressiya (barmoq so'rish, injiqlik) kuzatilishi tabiiy. Kunlik 15 daqiqa yakka o'yin va kichik faxriy rol hasadni tez yumshatadi."
+      },
+      {
+        "t": "Oila diagnostikasi va MTT hamkorligi",
+        "d": "«Oilam rasmi» (G. Xomentauskas), «Kinetik oila rasmi» (R. Berns, S. Kaufman) va A. Varga – V. Stolin ota-ona munosabati so'rovnomasi oilaviy iqlimni o'rganishda keng qo'llanadi."
       }
     ],
     "mustKnow": [
-      "Konsultatsiya jarayonining 4 bosqichi: 1) aloqa o'rnatish, 2) diagnostika, 3) aralashuv, 4) natijalarni tahlil qilish.",
-      "Patriarxal oilada ota oila boshlig'i hisoblanadi, uning so'zi qonun bo'ladi va bolalar ustidan nazorat unga tegishli.",
-      "Egalitar oila — er-xotin huquqlari teng bo'lgan oila turi.",
-      "Genealogik uslub — oila tarixi va irsiyatni o'rganishga qaratilgan uslub.",
-      "Kuzatuv usuli — xulq-atvorni bevosita ko'rish va tabiiy sharoitda tahlil qilish.",
-      "Tizimli oilaviy terapiya — oilani bir butun tizim sifatida qaraydigan va a'zolar o'zaro ta'sirini o'rganadigan yondashuv.",
-      "Ajralish oqibatlari — bolada o'zini aybdor his qilish, o'zini past baholash, o'qishdagi pasayish va tajovuzkor xulq-atvor."
+      "Avtoritetli (demokratik) tarbiya uslubi — yuqori iliqlik va tushunarli chegaralar uyg'unligi bo'lib, bolada mustaqillik hamda sog'lom o'z-o'zini baholashni shakllantiradi.",
+      "Gipervasiylik bolada tashabbussizlik, xavotir va o'z kuchiga ishonchsizlikni kuchaytiradi.",
+      "J. Boulbi va M. Eynsvortning ishonchli bog'lanishi bolaning MTTga muvaffaqiyatli moslashuvining bosh poydevoridir.",
+      "Ajrashishda bolani bir ota-onaga qarshi gijgijlash (triangulyatsiya) uning ruhiyatiga eng og'ir shikast yetkazadi.",
+      "«Oilam rasmi» metodikasida figuralar o'lchami, masofasi, ketma-ketligi va bolaning og'zaki hikoyasi birgalikda tahlil qilinadi."
     ],
     "mistakes": [
-      "Xato: Oila psixologiyasi iqtisodiy va biologik asoslarni ham o'rganadi. To'g'ri: Iqtisodiy asoslar iqtisodiyot, biologik omillar esa biologiya fanlari doirasidadir.",
-      "Xato: Konsultatsiya darhol aralashuv bosqichidan boshlanishi kerak. To'g'ri: Jarayon avval aloqa o'rnatish va diagnostikadan boshlanadi, keyin aralashuv keladi.",
-      "Xato: Tizimli terapiya individual terapiya bilan bir xil, faqat bitta shaxsga qaratilgan. To'g'ri: Tizimli terapiya oilani butun tizim sifatida qaraydi, individual terapiya esa faqat bir shaxsga qaratilgan."
+      "«Avtoritetli» (demokratik) uslubni «avtoritar» (qattiqqo'l buyruqboz) uslub bilan adashtirish — eng ko'p uchraydigan imtihon xatosi.",
+      "Bitta «Oilam rasmi» chizmasiga qarab oilaviy zo'ravonlik haqida uzil-kesil xulosa chiqarish — xato. Proyektiv rasm faqat faraz beradi, suhbat va kuzatuv bilan tekshiriladi.",
+      "Kichik uka tug'ilgach katta boladan birdan «endi kattasan, yig'lama» deb talab qilish — xato, bu hasad va regressiyani kuchaytiradi."
     ],
     "mnemonics": [
-      "Konsultatsiya bosqichlari: 'ADAN' — Aloqa, Diagnostika, Aralashuv, Natijalar.",
-      "Oila turlari: 'PEM' — Patriarxal, Egalitar, Matrilineal.",
-      "Usullar: 'GOST' — Genealogik, Observation (kuzatuv), Suhbat, Testlar."
+      "Baumrind 4 uslubi: Demokratik (Mehr + Qoida), Avtoritar (Qoida, mehr kam), Liberal (Mehr, qoida yo'q), Befarq (Ikkalasi ham yo'q).",
+      "Boulbi-Eynsvort = Bog'lanish (Ishonchli bog'lanish → yengil MTT adaptatsiyasi)."
     ],
-    "source": "Professional standartlar",
-    "updatedAt": "2026-07-28"
+    "source": "D. Baumrind, J. Boulbi, M. Eynsvort, E. Eydemiller, G. Xomentauskas",
+    "updatedAt": "2026-12-03"
   },
   "109": {
-    "summary": "Inson hayotining yosh davrlari, har bir bosqichdagi psixik rivojlanish qonuniyatlari va yetakchi faoliyat turlari. Imtihonda inqiroz davrlari, Piaje nazariyasi va miqdor-sifat o'tish qonuniyatiga urg'u beriladi.",
+    "summary": "Inson hayotiy davrlari, psixik rivojlanishni davrlashtirish nazariyalari (D. Elkonin, E. Erikson, J. Piaje, Z. Freyd, L. Kolberg), yosh inqirozlari hamda yetakchi faoliyat almashinuvi qonuniyatlari.",
     "keyPoints": [
       {
-        "t": "3 yosh inqirozi xususiyatlari",
-        "d": "Bola o'zini mustaqil shaxs sifatida anglay boshlaydi, 'Men' tushunchasi shakllanadi va o'z xohish-istaklarini himoya qilishga intiladi."
+        "t": "D. Elkoninning yosh davrlari va yetakchi faoliyatlari",
+        "d": "Chaqaloqlik (0–1): bevosita hissiy muloqot; ilk bolalik (1–3): predmet-manipulyativ faoliyat; maktabgacha yosh (3–7): syujetli-rolli o'yin; kichik maktab (7–11): o'quv faoliyati; o'smirlik (11–15): tengdoshlar bilan intim-shaxsiy muloqot."
       },
       {
-        "t": "7 yosh inqirozi va o'zgarishlar",
-        "d": "Bola o'yin faoliyatidan o'qish faoliyatiga o'tadi, psixikada qarama-qarshiliklar paydo bo'ladi va 'kattalashib qolish' hissi shakllanadi."
+        "t": "E. Eriksonning psixosotsial bosqichlari (0–7 yosh)",
+        "d": "0–1 yosh: asosiy ishonch — ishonchsizlik; 1–3 yosh: mustaqillik — uyat va shubha; 3–6 yosh: tashabbuskorlik — aybdorlik; 6–12 yosh: mehnatsevarlik — to'liqsizlik hissi."
       },
       {
-        "t": "Operatsiyagacha tafakkur davri",
-        "d": "Piaje nazariyasiga ko'ra, 2-7 yoshdagi davr bo'lib, bolalar ob'ektlarning tashqi ko'rinishiga ishonib, mantiqiy saqlanish qonunlarini tushunmaydilar."
+        "t": "J. Piajening kognitiv rivojlanish bosqichlari",
+        "d": "Sensomotor (0–2 yosh, predmet doimiyligi), operatsiyagacha (2–7 yosh, egotsentrizm, animizm, saqlanish qonunini tushunmaslik), konkret operatsiyalar (7–11 yosh) va formal operatsiyalar (11+ yosh)."
       },
       {
-        "t": "Saqlanish qonuniyati va egotsentrizm",
-        "d": "Bola suv miqdorini idish shakliga qarab noto'g'ri baholaydi, chunki u ob'ektlarning shakli o'zgarganda miqdorining saqlanib qolishini tushunmaydi."
+        "t": "L. Vigotskiyning yosh inqirozlari tizimi",
+        "d": "Tug'ilish, 1 yosh (yurish va ilk so'zlar), 3 yosh («Men o'zim!» — yetti belgi), 7 yosh (bevositalikning yo'qolishi va ichki hayot), 13 yosh (o'smirlik) va 17 yosh inqirozlari rivojlanishni yangi sifatga olib chiqadi."
       },
       {
-        "t": "Miqdor-sifat o'tish qonuni",
-        "d": "Oddiy harakatlarning takrorlanishi o'yin mazmunining o'zgarishi va yangi psixik sifatlarning shakllanishiga olib keladi, bu dialektik qonunning ko'rinishidir."
+        "t": "3 yosh inqirozining «yetti yulduzi»",
+        "d": "Negativizm, qaysarlik, o'jarlik, o'zboshimchalik, norozilik-isyon, qadrsizlantirish va oilada despotizmga intilish — bolaning mustaqil «Men»i tug'ilishining tabiiy belgilaridir."
       },
       {
-        "t": "13 yosh inqirozi xarakteri",
-        "d": "O'smirlik davridagi inqiroz o'z mustaqilligini e'lon qilish va balog'atga yetish bilan xarakterlanadi."
+        "t": "7 yosh inqirozi va ichki pozitsiya",
+        "d": "Bolaning bevosita bolalarcha soddaligi yo'qolib, kechinmalarini anglash (umumlashtirish) va «o'quvchining ichki pozitsiyasi» (L. Bojovich) shakllanadi."
+      },
+      {
+        "t": "L. Kolbergning axloqiy rivojlanish bosqichlari",
+        "d": "Maktabgacha bolalar asosan prekonvensional darajada bo'ladi: avval jazodan qochish va itoatkorlik, so'ngra o'zaro foyda va maqtov olish tamoyili yetakchilik qiladi."
+      },
+      {
+        "t": "Maktabgacha davrdagi asosiy yangi tuzilmalar",
+        "d": "Motivlar iyerarxiyasi, ixtiyoriy xulq elementlari, birinchi axloqiy me'yorlar, o'z-o'zini baholash va maktab ta'limiga psixologik tayyorgarlik shakllanadi."
       }
     ],
     "mustKnow": [
-      "3 yosh inqirozi: Bola o'zini mustaqil shaxs sifatida anglay boshlashi, 'Men' tushunchasining shakllanishi va o'z xohish-istaklarini himoya qilishga intilishi.",
-      "Operatsiyagacha tafakkur: Piaje nazariyasiga ko'ra 2 yoshdan 7 yoshgacha bo'lgan davr bo'lib, ob'ektlarning tashqi ko'rinishiga ishonish va mantiqiy saqlanish qonunlarini tushunmaslik.",
-      "7 yosh inqirozi: Bola o'yin faoliyatidan o'qish faoliyatiga o'tishi, psixikada qarama-qarshiliklar paydo bo'lishi va 'kattalashib qolish' hissining shakllanishi.",
-      "Saqlanish qonuniyati: 2-7 yoshdagi bola ob'ektlarning shakli o'zgarganda miqdorining saqlanib qolishini tushunmaydi (masalan, suv miqdorini idish shakliga qarab baholash).",
-      "Miqdor-sifat o'tishi: Oddiy harakatlarning takrorlanishi (miqdor) o'yin mazmunining o'zgarishi va yangi psixik sifatlarning (syujetli o'yin) shakllanishiga olib keladi."
+      "D. Elkonin bo'yicha 3–7 yoshning yetakchi faoliyati — syujetli-rolli o'yin; 1–3 yoshniki — predmet-manipulyativ faoliyat.",
+      "E. Erikson bo'yicha 3–6 yoshning bosh ziddiyati: «Tashabbuskorlik — Aybdorlik».",
+      "J. Piaje bo'yicha 2–7 yosh (operatsiyagacha davr) bolalari egotsentrik fikrlaydi va miqdor saqlanish qonunini (suv idishi tajribasi) tushunmaydi.",
+      "3 yosh inqirozining shiori: «Men o'zim!» — bu kasallik emas, mustaqillik tug'ilishining tabiiy bosqichidir.",
+      "7 yosh inqirozida L. Vigotskiy ta'kidlagan asosiy belgi — bevositalikning yo'qolishi va kechinmalarning anglangan ichki hayotga o'tishi."
     ],
     "mistakes": [
-      "Xato: 3 yosh inqirozining asosiy sababi biologik pish yetishdir. To'g'ri: Asosiy sabab rivojlanish qonuniyatidir, biologik pish yetish shunchaki shart.",
-      "Xato: 2-7 yoshdagi bola suv miqdorining saqlanib qolishini tushunadi. To'g'ri: Bu davr bolasi idish shakliga qarab miqdorni noto'g'ri baholaydi, chunki u egotsentrizm va saqlanish qonunini tushunmaydi.",
-      "Xato: 7 yosh inqirozi faqat yangi muhitga moslashish muammosi. To'g'ri: Bu o'yin faoliyatidan o'qish faoliyatiga o'tish va ijtimoiy vaziyatning tubdan o'zgarishi bilan bog'liq."
+      "3 yosh inqirozini tarbiya buzilishi yoki nevroz deb baholash — xato. To'g'ri yondashuv: bahslashmay ikkita maqbul tanlov berish va mustaqillikni qo'llash.",
+      "Piaje bo'yicha 4–5 yoshli bola miqdor saqlanish qonunini tushunadi deb o'ylash — xato. Saqlanish qonuni 7 yoshdan (konkret operatsiyalar davrida) o'zlashtiriladi.",
+      "1–3 yoshning yetakchi faoliyatini rolli o'yin deb belgilash — xato. 1–3 yoshda predmet-manipulyativ faoliyat, 3–7 yoshda esa syujetli-rolli o'yin yetakchidir."
     ],
     "mnemonics": [
-      "3 yosh — Men, 7 yosh — O'qish, 13 yosh — Mustaqillik.",
-      "Piaje 2-7: shakl ko'rinishiga ishonch, miqdor saqlanishi yo'q."
+      "Elkonin 0–7: Chaqaloq (Muloqot) → 1–3 (Predmet) → 3–7 (Syujetli-rolli o'yin).",
+      "Erikson 0–6: 0–1 Ishonch → 1–3 Mustaqillik → 3–6 Tashabbuskorlik (IMT).",
+      "Piaje 2–7: Egotsentrizm + Animizm + Saqlanish yo'q."
     ],
-    "source": "Psixik rivojlanish dialektik qonuniyatlari va J. Piaje nazariyasi",
-    "updatedAt": "2026-07-28"
+    "source": "D. Elkonin, L. Vigotskiy, E. Erikson, J. Piaje, L. Bojovich",
+    "updatedAt": "2026-12-03"
   },
   "110": {
-    "summary": "Inklyuziv ta'lim tamoyillari, alohida ehtiyojli bolalar bilan ishlash usullari va korreksion-rivojlantiruvchi mashg'ulotlarga oid huquqiy asoslar hamda pedagogik yondashuvlar.",
+    "summary": "MTTda inklyuziv ta'limning huquqiy asoslari (OʻRQ-637, OʻRQ-595, VMQ-802), alohida ta'lim ehtiyojlari bo'lgan tarbiyalanuvchilarni (RAS/autizm, SDVG, nutq va sensor buzilishlar) qo'llab-quvvatlash, IRD va multidissiplinar jamoa ishi.",
     "keyPoints": [
       {
-        "t": "Individual farqlar qonuniyati",
-        "d": "O'quvchilar yoshi bir xil bo'lsa-da, ularning individual psixologik xususiyatlari va idrok darajasi har xil bo'ladi, bu tabiiy hodisadir."
+        "t": "Inklyuziv ta'lim mohiyati va huquqiy kafolati",
+        "d": "Inklyuziv ta'lim — alohida ta'lim ehtiyojlari bo'lgan bolalarning umumiy tipdagi MTT guruhlarida tengdoshlari bilan yonma-yon, kamsitishsiz va to'siqsiz rivojlanish huquqidir (OʻRQ-637, BMT Konvensiyasi)."
       },
       {
-        "t": "Jarayonning murakkabligi",
-        "d": "Inklyuziv jarayon o'quvchilarning zehni darajasi va individual xususiyatlarining turlichaligi sababli murakkablashadi."
+        "t": "Integratsiya va inklyuziya farqi",
+        "d": "Integratsiyada bola mavjud tizimga moslashishga majbur bo'ladi; inklyuziyada esa MTT muhiti, o'yin vositalari va metodlar har bir tarbiyalanuvchining ehtiyojiga moslashtiriladi."
       },
       {
-        "t": "Huquqiy asoslar",
-        "d": "Har bir bolaning teng ta'lim olish huquqi ta'minlanadi va diskriminatsiya taqiqlanadi, majburiy ta'lim konstitutsiyaviy huquqdir."
+        "t": "Individual rivojlantirish dasturi (IRD)",
+        "d": "Alohida ehtiyojli bola uchun multidissiplinar jamoa (psixolog, tarbiyachi, defektolog, logoped, hamshira va ota-ona) tomonidan tuziladigan, bolaning kuchli tomonlariga tayangan shaxsiy rivojlanish rejasi."
       },
       {
-        "t": "Tashkil etish omillari",
-        "d": "Bola nuqsonining turi, darajasi va sinfdagi bolalar soni asosiy hisoblanadi, tashqi ko'rinish yoki standart darslik emas."
+        "t": "Autizm spektri buzilishi (RAS) bo'lgan bolaga yordam",
+        "d": "Aniq vizual kun tartibi (PECS kartochkalari), oldindan ogohlantirish, sensor yuklamani kamaytiruvchi tinch burchak va bolaning qiziqishiga tayangan bosqichli muloqot muhim."
       },
       {
-        "t": "Ta'lim maqsadi",
-        "d": "Nogiron bolalarning tengdoshlari bilan o'qish huquqini ta'minlash va ularning tengdoshlarida mehribonlikni shakllantirish."
+        "t": "Diqqat yetishmasligi va giperfaollik (SDVG) holati",
+        "d": "Qisqa 5–7 daqiqalik topshiriqlar, ko'rgazmali qum soati, harakatli tanaffuslar, ijobiy mustahkamlash va bolani uzoq qimirlamay o'tirishga majburlamaslik samarali natija beradi."
       },
       {
-        "t": "Autistik spektr bolalar",
-        "d": "Ularning muammolarini tushunish va pedagogik takliflar berish mutaxassisning asosiy vazifasi, qattiq standartlar yordam bermaydi."
+        "t": "Nutqiy (ONR, ZRR) va sensor qiyinchilikli bolalar",
+        "d": "Logoped va defektolog bilan uzviy hamkorlikda mayda motorika, taktil-ko'rgazmali o'yinlar, sekin aniq nutq namunasi hamda guruhda qabul qiluvchi do'stona muhit yaratiladi."
       },
       {
-        "t": "Ijtimoiy ta'siri",
-        "d": "Sog'lom bolalar nogironlarga nisbatan mehribon va g'amxo'r bo'lishadi, yordam berish tabiiy holga aylanadi."
+        "t": "Inklyuziv guruhda ijtimoiy-hissiy muhit",
+        "d": "Inklyuziv MTT guruhi nafaqat alohida ehtiyojli bolaga, balki barcha tarbiyalanuvchilarga ham foydali: tengdoshlarda empatiya, bag'rikenglik va tabiiy hamkorlik fazilatlari shakllanadi."
       },
       {
-        "t": "Hamkorlik zarurligi",
-        "d": "Muvaffaqiyat uchun ota-onalar, pedagoglar va mutaxassislar o'rtasida hamkorlik bo'lishi shart, faqat pedagogik ish yetarli emas."
+        "t": "PMPK va ota-onalar bilan hamkorlik",
+        "d": "Psixologik-tibbiy-pedagogik komissiya (PMPK) tavsiyalari ota-ona roziligi bilan MTTdagi IRDga kiritiladi; psixolog ota-onalardagi stigmatizatsiya va xavotirni kamaytirish ustida ishlaydi."
       }
     ],
     "mustKnow": [
-      "Majburiy ta'lim olish — konstitutsiyaviy huquqdir.",
-      "Inklyuziv ta'limni tashkil etish asosiy omillari: bola nuqsonining turi, darajasi va sinfdagi bolalar soni.",
-      "Inklyuziv ta'lim maqsadi — nogiron bolalarning tengdoshlari bilan yonma-yon o'qish huquqini ta'minlash.",
-      "O'quvchilar yoshi bir xil bo'lsa-da, ularning individual psixologik xususiyatlari va idrok darajasi har xil bo'ladi.",
-      "Inklyuziv ta'lim muvaffaqiyati uchun ota-onalar, pedagoglar va mutaxassislar hamkorligi zarurdir.",
-      "Inklyuziv muhit sog'lom bolalarda mehribonlik, e'tiborlik va g'amxo'rlik qiluvchi fazilatlarni shakllantiradi."
+      "Inklyuziyada bola muhitga emas, MTT muhiti va metodlar bolaning ehtiyojiga moslashtiriladi.",
+      "IRD (Individual rivojlantirish dasturi) multidissiplinar jamoa va ota-ona hamkorligida tuziladi hamda choraklik dinamika asosida yangilanadi.",
+      "Autizm spektri (RAS) bo'lgan tarbiyalanuvchilar uchun vizual jadval (PECS), barqaror rejim va tinch sensor burchak eng muhim tayanchdir.",
+      "«Nogiron» yoki «nuqsonli» tamg'alovchi so'zlar o'rniga «alohida ta'lim ehtiyojlari bo'lgan bola» (person-first) ilmiy-etik atamasi qo'llaniladi.",
+      "MTT psixologi tibbiy tashxis qo'ymaydi — klinik shubhada ota-onani PMPK yoki tor shifokor ko'rigiga muloyim yo'naltiradi."
     ],
     "mistakes": [
-      "Xato: Inklyuziv jarayonning murakkabligi metodika muammosidir. To'g'ri: Bu individual farqlar qonuniyatidir.",
-      "Xato: Tashkil etishda o'qituvchi tashqi ko'rinishi majburiy omildir. To'g'ri: Bola nuqsonining turi, darajasi va sinf soni asosiy omillardir.",
-      "Xato: Yosh bir xil bo'lgani uchun bolalar bir-biriga o'xshashdir. To'g'ri: Yosh bir xil bo'lsa ham, ularning xususiyatlari farq qiladi.",
-      "Xato: Faqat pedagogik ishlar inklyuziv ta'lim uchun yetarli. To'g'ri: Ota-onalar, pedagoglar va mutaxassislar hamkorligi talab etiladi."
+      "Inklyuziv guruh boshqa bolalarning rivojlanishini sekinlashtiradi deb o'ylash — xato. Tadqiqotlar barcha bolalarda empatiya va ijtimoiy intellekt o'sishini tasdiqlaydi.",
+      "Alohida ehtiyojli bolaga barcha uchun yagona qattiq shablon va baholash qo'llash — xato. Individual sur'at va IRD asosiy mezon hisoblanadi.",
+      "IRDni faqat psixolog yakka o'zi ota-onasiz tuzib qo'yishi — xato. Ota-ona va tarbiyachi teng huquqli hamkor sifatida qatnashishi shart."
     ],
     "mnemonics": [
-      "\"NDS\" — Nuqson turi, Darajasi, Sinf soni (tashkil etish omillari).",
-      "\"OPM\" — Ota-onalar, Pedagoglar, Mutaxassislar (zarur hamkorlik).",
-      "\"T-M-M\" — Teng huquq, Mehribonlik, Moslashish (inklyuziv ta'lim natijalari)."
+      "Inklyuziya oltin qoidasi: «Muhit bolaga moslashadi, bola qolipga tiqilmaydi».",
+      "RAS = Vizual jadval + Barqaror tartib + Sensor burchak; SDVG = Qisqa bosqich + Harakat almashinuvi + Maqtov."
     ],
-    "source": "Konstitutsiyaviy huquq va attestatsiya manbalari",
-    "updatedAt": "2026-07-28"
+    "source": "OʻRQ-637, OʻRQ-595, VMQ-802 («Ilk Qadam»), Inklyuziv maktabgacha ta'lim metodikasi",
+    "updatedAt": "2026-12-03"
   },
   "111": {
-    "summary": "Konspekt maktabgacha yoshdagi bolalar psixikasi, yetakchi faoliyatlar, nutq va xotira rivojlanishi, shuningdek, yosh inqirozlari va shaxs shakllanishiga oid asosiy tamoyillarni o'z ichiga oladi.",
+    "summary": "MTT psixologi attestatsiyasining bosh yadrosi (36%, 18/50 savol): 3–7 yoshli tarbiyalanuvchilarning bilish jarayonlari, syujetli-rolli o'yin, shaxs va hissiy-irodaviy soha, MTTga adaptatsiya, maktabga tayyorgarlik hamda klassik diagnostik metodikalar.",
     "keyPoints": [
       {
-        "t": "Nutq rivojlanish dialektikasi",
-        "d": "So'z zaxirasining ko'payishi grammatik tuzilishning murakkablashishiga olib keladi. 3 yosh uchun grammatik soddalik normal holat hisoblanadi."
+        "t": "Bilish jarayonlari (3–7 yosh)",
+        "d": "Idrokda sensor etalonlar (L. Venger) shakllanadi; diqqat va xotira dastlab ixtiyorsiz bo'lib, 5–7 yoshda ixtiyoriy elementlar kuchayadi; tafakkur ko'rgazmali-harakatdan (3–4) ko'rgazmali-obrazliga (4–6) va mantiqiy asoslarga (6–7) o'tadi."
       },
       {
-        "t": "Maktabgacha yosh xususiyatlari",
-        "d": "Bu davrda obrazli tafakkur ustunlik qiladi, nutq grammatik jihatdan shakllanadi. 'Men' deb bilish 3 yoshdan keyin shakllanadi."
+        "t": "Nutq va ichki nutq rivojlanishi",
+        "d": "Situativ nutqdan kontekstli (bog'lanishli) nutqqa o'tiladi. 3–5 yoshdagi egotsentrik (o'z-o'ziga gapirish) nutq L. Vigotskiyga ko'ra yo'qolmaydi, balki fikrlashni rejalashtiruvchi ichki nutqqa aylanadi."
       },
       {
-        "t": "Yetakchi faoliyatlar almashinuvi",
-        "d": "Rivojlanish qonuniyatiga ko'ra, predmet-manipulyativ faoliyat o'yin bilan, o'yin o'quv faoliyati bilan, o'quv esa shaxsiy-intim munosabatlar bilan almashinadi."
+        "t": "Syujetli-rolli o'yin — yetakchi faoliyat",
+        "d": "D. Elkoninga ko'ra o'yin tarkibida rol, o'yin harakatlari, qoidalar va o'rnini bosuvchi predmetlar bo'ladi. O'yin bolada ixtiyoriy xulq, tasavvur, empatiya va muloqotni rivojlantiruvchi bosh maktabdir."
       },
       {
-        "t": "Kichik maktab yoshi (7-11 yosh)",
-        "d": "Bu davrning yetakchi faoliyati o'quv faoliyatidir. O'qituvchining so'zi qonun hisoblanib, uning obro'si ota-onalarnikidan yuqori bo'lishi mumkin."
+        "t": "Shaxs, motivlar iyerarxiyasi va o'z-o'zini baholash",
+        "d": "Maktabgacha davr oxirida muhim motivlar ikkinchi darajali istaklarga bo'ysundiriladi (motivlar iyerarxiyasi). 3–6 yoshda o'z-o'zini baholashning biroz yuqori bo'lishi himoyaviy yosh me'yoridir."
       },
       {
-        "t": "3 yosh inqirozi belgilari",
-        "d": "Bolada 'Men o'zim' tushunchasi paydo bo'ladi, mustaqillikka intilish, negativizm va qaysarlik kuzatiladi. Inqiroz qisqa davom etadi."
+        "t": "MTTga adaptatsiya darajalari",
+        "d": "Yengil adaptatsiya (2–3 hafta), o'rta adaptatsiya (1–1,5 oy) va og'ir adaptatsiya (2 oydan uzoq, tez-tez kasallanish va kuchli yig'i). Bosqichli jadval, ota-onaning tinch xayrlashuvi va sevimli uy o'yinchog'i moslashuvni yengillashtiradi."
       },
       {
-        "t": "5 yoshli bola psixikasi",
-        "d": "Bola egotsentrik bo'lib, boshqa nuqtai nazarni tushunmashi qiyin. Irodasi to'liq shakllanmaganligi sababli qoidalarni inobatga olmaydi."
+        "t": "Tengdoshlar munosabati va temperament",
+        "d": "M. Lisina bo'yicha muloqot situativ-ishbilarmonlikdan (3–4) nosituativ-bilish (4–5) va nosituativ-shaxsiy (6–7) shaklga o'tadi. Sangvinik, xolerik, flegmatik va melanxolik temperament xususiyatlari tarbiyada inobatga olinadi."
       },
       {
-        "t": "Maktabga moslashish davri",
-        "d": "Maktabga borishning dastlabki 1-2 oyida stress va 'deadaptatsiya' kuzatiladi. Bu odatda o'tkinchi holat bo'lib, patologik deb baholash shoshilmasligi kerak."
+        "t": "Maktabga psixologik tayyorgarlikning 4 komponenti",
+        "d": "Intellektual (bilish va nutq), shaxsiy-motivatsion (o'quvchining ichki pozitsiyasi), irodaviy (qoida va namunaga bo'ysunish) hamda ijtimoiy-kommunikativ (tengdosh va kattalar bilan hamkorlik) tayyorgarlik."
       },
       {
-        "t": "Xotira rivojlanish bosqichlari",
-        "d": "Maktabgacha yoshda ixtiyoriy bo'lmagan xotira yetakchi hisoblanadi. Mazmunli xotira mexanik xotiradan ustun turadi."
+        "t": "MTT klassik diagnostik metodikalari",
+        "d": "Kern-Yirasek (maktabga tayyorgarlik), A. Luriya «10 so'z» (xotira), A. Kogan / «To'rtinchisi ortiqcha» (tafakkur), N. Gutkina «Uycha» va D. Elkonin «Grafik diktant» (ixtiyoriy diqqat), R. Temml-M. Dorki-V. Amen (xavotir), T. Rene-Jil va «Ikki uycha» (sotsiometriya)."
       }
     ],
     "mustKnow": [
-      "Kichik maktab yoshi (7-11 yosh) uchun yetakchi faoliyat o'quv faoliyatidir.",
-      "O'z-o'ziga gapirish hodisasi 3-4 yoshlarda o'yin faoliyati rivojlanishi bilan bog'liq paydo bo'ladi.",
-      "Bola maxsus maqsad bilan eslashga (ixtiyoriy xotira) faqat 6-7 yoshlarda o'rganadi.",
-      "Maktabga borishning dastlabki 1-2 oyida bola kuchli stressga uchraydi va 'deadaptatsiya' alomatlarini ko'rsatadi.",
-      "Ilk o'spirinlik davri (14-15 yosh) kasb tanlash muammosi bilan bog'liq bo'lib, subyektiv baholash xususiyatiga ega.",
-      "3 yosh inqirozida 'Men o'zim' degen so'zlar paydo bo'ladi va mustaqillikka intilish shakllanadi.",
-      "5 yoshli bola egotsentriklik tufayli o'z nuqtai nazaridan boshqa nuqtai nazarni tushunishda qiyinchilik tug'diradi."
+      "3–7 yoshning asosiy tafakkur turi — ko'rgazmali-obrazli tafakkur; asosiy xotira — ixtiyorsiz, emotsional-obrazli xotira.",
+      "L. Vigotskiy bo'yicha 3–5 yoshdagi egotsentrik nutq ichki nutqqa aylanib, bolaning o'z harakatini rejalashtirish vositasiga aylanadi.",
+      "Kern-Yirasek testi 3 topshiriqdan iborat: odam rasmini chizish, qisqa yozuvni nusxalash va 10 ta nuqta guruhini ko'chirish (3–5 ball — yuqori daraja).",
+      "R. Temml – M. Dorki – V. Amen metodikasi 4–7 yoshli bolalardagi xavotir indeksini (XI) 14 ta rasmli vaziyat orqali o'lchaydi.",
+      "«Grafik diktant» (D. Elkonin) va «Uycha» (N. Gutkina) maktabga tayyorlov guruhida ixtiyoriy diqqat hamda kattalar ko'rsatmasiga amal qilishni tekshiradi.",
+      "Maktabga tayyorgarlikda faqat o'qish-sanashni bilish yetarli emas — motivatsion va irodaviy yetuklik hal qiluvchi ahamiyatga ega."
     ],
     "mistakes": [
-      "Xato: 3 yosh inqirozi 3 yosh davom etadi. To'g'ri: Inqiroz qisqa vaqt ichida o'tadi.",
-      "Xato: 3 yoshli bola ijtimoiy munosabatlardan voz kechadi. To'g'ri: Ijtimoiy munosabatlarning shakli o'zgaradi, bola ulardan voz kechmaydi.",
-      "Xato: Maktabgacha yoshda ixtiyoriy xotira yetakchi hisoblanadi. To'g'ri: Maktabgacha yoshda ixtiyoriy bo'lmagan xotira yetakchi hisoblanadi."
+      "Maktabgacha bolada ixtiyoriy xotira va mantiqiy tafakkur yetakchi deb belgilash — xato. Yetakchisi: ixtiyorsiz xotira va ko'rgazmali-obrazli tafakkur.",
+      "Kern-Yirasek testida eng katta ball (15) eng yaxshi natija deb o'ylash — xato! Kern-Yirasekda 1 ball eng yaxshi, 5 ball eng past (3–5 jami ball — yuqori tayyorgarlik).",
+      "5 yoshli bolaning o'zini biroz yuqori baholashini manmanlik patologiyasi deyish — xato, bu sog'lom yosh me'yoridir."
     ],
     "mnemonics": [
-      "Yetakchi faoliyatlar: Chaqaloq (Predmet) -> Maktabgacha (O'yin) -> Maktab (O'quv) -> O'smir (Kasb).",
-      "3 yosh inqirozi: Men, Mustaqillik, Negativizm (3M).",
-      "Xotira: Kichik (O'zi-o'zi) -> Katta (Ma'nosini tushunib) -> Maktabgacha oxiri (Maqsadli)."
+      "Tafakkur 3 qadami: 1–3 Harakatli → 4–6 Obrazli → 6–7 Mantiqiy asoslar (HOM).",
+      "Maktabga tayyorgarlik 4 ustuni: Intellektual + Motivatsion + Irodaviy + Ijtimoiy (IMII).",
+      "Diagnostika: Kern-Yirasek (maktab), Temml-Dorki-Amen (xavotir), Grafik diktant (ixtiyoriy qoida), Luriya 10 so'z (xotira), Ikki uycha (sotsiometriya)."
     ],
-    "source": "Vygotskiy va Leontev nazariyasi",
-    "updatedAt": "2026-07-28"
+    "source": "L. Vigotskiy, D. Elkonin, L. Venger, M. Lisina, L. Bojovich, N. Gutkina, Maktabgacha yosh psixologiyasi",
+    "updatedAt": "2026-12-03"
   },
   "112": {
-    "summary": "Psixolog mutaxassisining kasb standarti talablari, faoliyatni tashkil etish, rejalashtirish va baholash mezonlari hamda hamkorlik yo'nalishlari.",
+    "summary": "MTT psixologining kasb standarti, psixologik xizmatning 5 asosiy yo'nalishi, kasbiy etika kodeksi hamda O'zbekiston Respublikasining maktabgacha ta'lim va bola huquqlariga oid qonunchiligi (OʻRQ-595, OʻRQ-637, OʻRQ-901, OʻRQ-139, VMQ-802, VMQ-391, VMQ-572).",
     "keyPoints": [
       {
-        "t": "Rejalashtirish bosqichining mazmuni",
-        "d": "Rejalashtirish bosqichida o'quvchilarning bilim darajasi, ehtiyoj va ko'rsatkichlari tahlil qilinadi hamda shunga mos aniq natija belgilanadi."
+        "t": "MTT psixologik xizmatining 5 yo'nalishi",
+        "d": "Psixoprofilaktika (xavflarning oldini olish), psixodiagnostika (valid metodikalar bilan o'rganish), psixokorreksiya va rivojlantirish, psixologik konsultatsiya hamda psixologik ma'rifat."
       },
       {
-        "t": "Baholash va qayta aloqa vazifalari",
-        "d": "Bu bosqichda o'qituvchi bilim darajasini kuzatib borishi va qiyinchilik bo'lganda boshqa mutaxassislar bilan maslahatlashishi lozim."
+        "t": "OʻRQ-595 (Maktabgacha ta'lim va tarbiya qonuni, 2019)",
+        "d": "Maktabgacha ta'lim yoshini tug'ilishdan 7 yoshgacha belgilaydi, MTT turlarini (umumiy, ko'p tarmoqli ixtisoslashtirilgan, inklyuziv, qo'shma) hamda 6–7 yoshli bolalar uchun majburiy bepul 1 yillik tayyorlovni kafolatlaydi."
       },
       {
-        "t": "Natijalarga qo'yiladigan talablar",
-        "d": "Rejalashtirish jarayonida belgilanadigan natijalar aniq, o'lchanadigan va o'quvchilar imkoniyatiga mos (erishiladigan) bo'lishi shart."
+        "t": "OʻRQ-637 (Ta'lim to'g'risida, 2020) va OʻRQ-901 (Pedagog maqomi, 2024)",
+        "d": "OʻRQ-637 uzluksiz ta'lim va inklyuziv huquqni mustahkamlaydi. OʻRQ-901 pedagog-psixologning sha'ni, kasbiy mustaqilligi, begona ishlarga jalb qilinmasligi hamda bolaga zo'ravonlikni qat'iy taqiqlashni belgilaydi."
       },
       {
-        "t": "O'quv dasturini moslashtirish",
-        "d": "O'qituvchi o'quvchilarning ehtiyojlari va qiziqishlarini inobatga olgan holda o'quv dasturini moslashtirishi, bu rejalashtirish vazifasining muhim qismidir."
+        "t": "VMQ-802 («Ilk Qadam» davlat o'quv dasturi)",
+        "d": "Bolaning 5 teng qimmatli rivojlanish sohasini (jismoniy, ijtimoiy-hissiy, nutq-savodxonlik, bilish va ijodiy), 5 rivojlantirish markazini hamda baho-reyting qo'ymay kuzatuv xaritasi yuritishni belgilaydi."
       },
       {
-        "t": "Rejalashtirish mantiqiy tartibi",
-        "d": "Rejalashtirish davlat talablaridan (Standartlar) boshlanadi, keyin o'quvchilar xususiyatlari hisobga olinadi, maqsadlar belgilanadi va vositalar tanlanadi."
+        "t": "Bola huquqlari kafolatlari (BMT Konvensiyasi va OʻRQ-139)",
+        "d": "Bola manfaatining ustuvorligi, o'yin va dam olish huquqi (31-modda), yoshiga mos fikrini bildirish huquqi hamda jismoniy va ruhiy zo'ravonlikdan to'liq himoyalanish kafolatlanadi."
       },
       {
-        "t": "Baholash asosida rejalashtirish",
-        "d": "Standart talabiga ko'ra, o'qituvchi baholash natijalari asosida o'quv rejasini moslashtirishi (masalan, amaliy ko'nikmalarga e'tibor qaratishi) shart."
+        "t": "Konfidensiallik va uning qonuniy istisnosi",
+        "d": "Bola va oila sirlari begonalarga va umumiy chatlarga oshkor qilinmaydi; protokollar qulflanadigan shkafda saqlanadi. Yagona istisno: bola hayotiga xavf yoki zo'ravonlik aniqlanganda darhol rahbar va himoya organlarini xabardor etish shart."
       },
       {
-        "t": "Hamkorlik yo'nalishi",
-        "d": "Kasb standartidagi 'Hamkorlik' yo'nalishi ota-onalar bilan ishlashni va muloqotni tartibga solishni o'z ichiga oladi."
+        "t": "Xabardor rozilik va vakolat chegarasi",
+        "d": "Chuqur diagnostika va korreksiya ota-onaning yozma roziligi bilan o'tkaziladi. MTT psixologi tibbiy tashxis qo'ymaydi va dori buyurmaydi — klinik xavfda shifokor ko'rigiga yo'naltiradi."
+      },
+      {
+        "t": "Mashg'ulot me'yorlari va attestatsiya (VMQ-391, VMQ-572)",
+        "d": "Mashg'ulot davomiyligi: kichik guruh 15 daq, o'rta 20 daq, katta 25 daq, tayyorlov 30 daqiqagacha. Kichik korreksion guruh — 4–6 nafar bola. VMQ-572 mutaxassis, 2-, 1- va oliy malaka toifalarini belgilaydi."
       }
     ],
     "mustKnow": [
-      "Rejalashtirish bosqichida o'quvchilarning bilim darajasini tahlil qilish va aniq natija belgilash talab etiladi.",
-      "Baholash bosqichida qiyinchilik bo'lganda boshqa mutaxassislar bilan maslahatlashish shart.",
-      "Natijalar aniq, o'lchanadigan va erishiladigan bo'lishi kerak; abstrakt maqsadlar zamonaviy standartga mos kelmaydi.",
-      "Rejalashtirish tartibi: Standartlar -> O'quvchilar xususiyatlari -> Maqsadlar -> Vositalar.",
-      "O'quv dasturini o'quvchilarning ehtiyojlari va qiziqishlariga moslashtirish rejalashtirish vazifasidir.",
-      "'3 ta usulni nomlash' kabi ifodalar maqsadni o'lchanadigan qiladi, 'tushunchaga ega bo'lish' esa o'lchanishi qiyin hisoblanadi."
+      "MTT psixologik xizmati 5 yo'nalishi: Profilaktika, Diagnostika, Korreksiya-rivojlantirish, Konsultatsiya va Ma'rifat.",
+      "OʻRQ-595: 0–7 yosh maktabgacha davr + 6–7 yoshda majburiy bepul 1 yillik tayyorlov.",
+      "VMQ-802 («Ilk Qadam»): 5 rivojlanish sohasi + 5 rivojlantirish markazi + baho qo'ymay kuzatuv xaritasi.",
+      "Konfidensiallik istisnosi: bolaga zo'ravonlik yoki hayotiga xavf bo'lganda jim turish taqiqlanadi, darhol rahbar va himoya idoralari xabardor qilinadi.",
+      "Psixolog tarbiyachini jazolovchi nazoratchi emas, balki metodik-hissiy hamkor; dori buyurish va tibbiy tashxis qo'yish vakolatiga ega emas.",
+      "Bola rasmlari va videolarini ijtimoiy tarmoqlarda joylash faqat ota-onaning yozma roziligi bilan mumkin."
     ],
     "mistakes": [
-      "Baholash bosqichida munosabat o'rnatishga undash va xavfsizlik qoidalarini tushuntirish vazifa sifatida ko'riladi. To'g'ri: Bu harakatlar tarbiya va muhit vazifalariga kiradi.",
-      "Rejalashtirishda o'quvchilarni hisobga olmaslik. To'g'ri: O'quvchilarning ehtiyojlari va xususiyatlarini inobatga olish zamonaviy kasb standartiga muvofiq talabdir.",
-      "Maqsad sifatida 'tushunchaga ega bo'lish' kabi abstrakt ifodalarni belgilash. To'g'ri: Maqsadlar aniq, o'lchanadigan va erishiladigan bo'lishi kerak."
+      "MTTda bolalarga «2–5» baho yoki reyting qo'yiladi deb hisoblash — xato. «Ilk Qadam» bo'yicha faqat shaxsiy rivojlanish kuzatuvi yuritiladi.",
+      "Ota-ona roziligisiz bola bilan yashirincha chuqur test o'tkazish mumkin deb o'ylash — xato, bu qonun va etikaning qo'pol buzilishidir.",
+      "Rahbar talab qilsa mijozning barcha shaxsiy oilaviy sirlarini ochib berish kerak deb hisoblash — xato; rahbarga shaxsiy sirlarsiz umumlashtirilgan guruh tahlili beriladi."
     ],
     "mnemonics": [
-      "Rejalashtirish ketma-ketligi: 'Standart -> Talaba -> Maqsad -> Vosita'.",
-      "Natija uch talab: 'Aniq, O'lchanadigan, Erishiladigan'.",
-      "Baholashda ikki qadam: 'Kuzatish va Maslahat'."
+      "5 yo'nalish: P-D-K-K-M (Profilaktika, Diagnostika, Korreksiya, Konsultatsiya, Ma'rifat).",
+      "Vaqt me'yori: 3–4 yosh = 15 daq | 4–5 = 20 daq | 5–6 = 25 daq | 6–7 = 30 daq.",
+      "Qonunlar: OʻRQ-595 (MTT), OʻRQ-637 (Ta'lim), OʻRQ-901 (Pedagog maqomi), VMQ-802 (Ilk Qadam)."
     ],
-    "source": "Kasb standarti talablari",
-    "updatedAt": "2026-07-28"
+    "source": "OʻRQ-595, OʻRQ-637, OʻRQ-901, OʻRQ-139, VMQ-802, VMQ-391, VMQ-572, MTT Psixologi Kasb standarti",
+    "updatedAt": "2026-12-03"
   },
   "113": {
-    "summary": "Pedagogik mahorat mavzusi didaktika metodlari, tafakkur turlari, mashg'ulot rejalashtirish bosqichlari va pedagogik kompetensiyalarni o'z ichiga oladi. Imtihonda induksiya va deduksiya farqi, rejalashtirish algoritmi va yoshga mos o'qitish usullari bilimga ega ekanligi tekshiriladi.",
+    "summary": "MTT psixologining pedagogik mahorati va amaliy metodikasi (20%, 10/50 savol): psixokorreksiya terapiya turlari (o'yin, ertak, qum, art-terapiya, psixogimnastika, sensomotor neyrokorreksiya), psixologik konsultatsiya, zo'ravonliksiz muloqot va pedagoglarda emotsional yonish profilaktikasi.",
     "keyPoints": [
       {
-        "t": "Induksiya va deduksiya metodi",
-        "d": "Induksiya bir qator alohida misollardan umumiy qoida yoki qonunni chiqarishdir. Deduksiya esa aksincha, umumiy qoidadan boshlab, uni maxsus vaziyatlarga tatbiq etish jarayonidir."
+        "t": "O'yin terapiyasi (V. Ekslayn va G. Lendret)",
+        "d": "Nodirektiv o'yin terapiyasida bolani shartsiz qabul qilish va tabiiy sur'atini hurmat qilish asosiy o'rin tutadi. Garri Lendretning chegara qo'yish «A-C-T» formulasi: 1) Hisni tan olish, 2) Chegarani aytish, 3) Xavfsiz muqobil berish."
       },
       {
-        "t": "Tafakkur turlari va xususiyatlari",
-        "d": "Abstrakt tafakkur bevosita idroksiz, qonuniyatlar asosida fikrlashdir. Aniq-vaziyatli tafakkur amaliyotga bog'liq, obrazli tafakkur esa tasvirlarga yo'naltirilgan bo'ladi."
+        "t": "Ertak terapiyasi (T. Zinkevich-Yevstigneyeva)",
+        "d": "Psixokorreksion, meditativ, didaktik va diagnostik ertaklar qo'llanadi. Qahramon bolaning o'z ismi bilan emas, ramziy obrazda berilib, qiyinchilikni yangi ko'nikma bilan yengadi."
       },
       {
-        "t": "Mashg'ulotni tahlil qilish mezonlari",
-        "d": "Maqsadga muvofiqlik standart bilan solishtiriladi. Mazmon chuqurligi nazariya va amaliyotni qamrab oladi, metodik ta'minot uslublarning mosligini, natijaviylik esa o'quvchilar yutuqlarini o'lchashni anglatadi."
+        "t": "Qum (D. Kalf) va Art-terapiya metodikalari",
+        "d": "Qum terapiyasida bola yasagan manzara uning ko'z o'ngida buzilmaydi va ochiq savollar bilan hikoyasi tinglanadi. Art-terapiyada badiiy mukammallik emas, hissiy ifoda va eksternalizatsiya («Qo'rquvimni kulgili qilaman») qadrlanadi."
       },
       {
-        "t": "Rejalashtirish tartibi",
-        "d": "Rejalashtirish davlat ta'lim standarti va dasturni o'rganishdan boshlanadi. Keyin maqsad va vazifalar belgilanadi, uslublar tanlanadi va natijalarni baholash uslubi aniqlanadi."
+        "t": "Psixogimnastika, nafas va sensomotor korreksiya",
+        "d": "M. Chistyakova psixogimnastikasi (mimika → pantomima → xulq tuzatish → relaksatsiya), «Toshbaqa» to'xtash usuli, «Muzqaymoq erishi» (E. Jekobson), «Sovun pufakchalari» nafasi va A. Semenovich sensomotor neyrokorreksiyasi."
       },
       {
-        "t": "Kompetensiyalar turlari",
-        "d": "Akademik kompetensiya bilim olishga, kommunikativ muloqotga, kasbiy kompetensiya esa kasb mahoratini amaliyotda qo'llashga yo'naltirilgan."
+        "t": "Psixologik konsultatsiya bosqichlari va texnikalari",
+        "d": "5 bosqich: kontakt → so'rovni aniqlashtirish → tahlil → yechim rejasi → yakunlash. Asosiy usullar: faol tinglash, parafrazalash, hislarni aks ettirish, reframing, normalizatsiya, shkala va mo'jiza savollari (S. de Sheyzer)."
       },
       {
-        "t": "Yosh xususiyatlarini hisobga olish",
-        "d": "O'smirlar (16-17 yosh) uchun muammoli vaziyatlar va mustaqil muhokama samarali hisoblanadi. Faqat ma'ruza yoki juda soddalashtirilgan o'yinlar bu yoshdagilar uchun samarasiz."
+        "t": "Nizosiz muloqot (T. Gordon, M. Rozenberg, K. Tomas-R. Kilmann)",
+        "d": "Tomas Gordon «Men-xabar»i, Marshall Rozenbergning 4 qadami (Kuzatuv → His → Ehtiyoj → Iltimos), «Sendvich» qayta aloqasi va Tomas-Kilmannning 5 nizo strategiyasi (hamkorlik, murosa, moslashish, qochish, raqobat)."
       },
       {
-        "t": "Individual yondashuv ahamiyati",
-        "d": "Har bir o'quvchining jinsi, yoshi va qobiliyatini hisobga olgan holda yondashuv muvaffaqiyatga olib keladi. Standarttalash individual rivojlanishga zid bo'lishi mumkin."
+        "t": "Emotsional yonish sindromi (K. Maslach) va profilaktika",
+        "d": "3 komponent: emotsional charchash, depersonalizatsiya (bolalarga sovuqqonlik) va kasbiy yutuq qisqarishi. Profilaktika: Balint guruhlari, ish-uy uzilish rituali, mikro-pauza va «Resurs xaltachasi»."
+      },
+      {
+        "t": "Pedagogik takt, ota-onalar treningi va jamoa iqlimi",
+        "d": "Ota-ona bilan bola shikoyatlarini bolaning ko'z o'ngida muhokama qilmaslik; hamkasbni bolalar oldida emas, yakka suhbatda yo'naltirish; ota-onalar bilan passiv ma'ruza emas, interaktiv keys va rolli treninglar o'tkazish."
       }
     ],
     "mustKnow": [
-      "Induksiya metodi yakuniy umumiy qoida yoki qonunni chiqarish uchun bir qator alohida, aniq misollardan foydalanishdir.",
-      "Deduksiya metodi umumiy qoida yoki qonundan boshlab, uni maxsus, aniq vaziyatlarga va misollarga tatbiq etish jarayonidir.",
-      "Abstrakt tafakkur narsa va hodisalarni bevosita idrok qilmasdan, ularning xususiyatlari, munosabatlari va qonuniyatlari asosida fikrlash qobiliyatidir.",
-      "Davlat ta'lim standartlari va asosiy umumta'lim dasturi ta'lim natijalarini, vazifalari va muddatlarini belgilovchi asosiy hujjat hisoblanadi.",
-      "O'smirlar (16-17 yosh) uchun muammoli vaziyatlar va mustaqil muhokama ularning faollik va mustaqillik ehtiyojiga mos keladi.",
-      "Rejalashtirish standart va dasturni o'rganishdan boshlanadi, keyin maqsad belgilanadi, uslublar tanlanadi va baholash aniqlanadi.",
-      "Kommunikativ kompetensiya muloqotga, akademik kompetensiya o'qish va bilim olishga, kasbiy kompetensiya amaliyotga yo'naltirilgan."
+      "Garri Lendret «A-C-T» chegara qo'yish: Hisni tan ol → Chegarani ayt → Xavfsiz muqobil taklif et.",
+      "Qum terapiyasida (Dora Kalf) bola yasagan manzara faqat bola xonadan chiqib ketganidan so'ng yig'ishtiriladi.",
+      "Korreksion mashg'ulot 4 bosqichi: Salomlashish rituali → Tayyorgarlik → Asosiy korreksion blok → Yakuniy refleksiya va resursli xayrlashish.",
+      "Kristina Maslach emotsional yonish 3 komponenti: Emotsional charchash + Depersonalizatsiya + Kasbiy qoniqish pasayishi.",
+      "Marshall Rozenberg zo'ravonliksiz muloqot: Xolis kuzatuv → His → Ehtiyoj → Aniq muloyim iltimos.",
+      "Konsultatsiyada psixolog ota-ona o'rniga yakka qaror chiqarmaydi, balki hamkorlikda kichik bajariladigan amaliy qadamni kelishadi."
     ],
     "mistakes": [
-      "Induksiya umumiy qoidadan boshlanadi degan xato. To'g'ri: Induksiya yakka misollardan umumiy qoidaga o'tadi, umumiy qoidadan boshlanishi deduksiya hisoblanadi.",
-      "Aniq-vaziyatli tafakkur ongsiz hodisalarini tahlil qilish uchun ishlatiladi degan xato. To'g'ri: Aniq-vaziyatli tafakkur amaliyotga bog'liq, ongsiz hodisalar uchun abstrakt tafakkur talab etiladi.",
-      "16-17 yoshli o'smirlar uchun faqat ma'ruza usuli samarali degan xato. To'g'ri: O'smirlar uchun faqat ma'ruza samarali bo'lmaydi, ular uchun muammoli vaziyatlar va mustaqil muhokama zarur."
+      "Agressiv bolaga faqat «urishma!» deb taqiq qo'yish yetarli deb o'ylash — xato. G'azabni xavfsiz chiqarish (yostiq, qog'oz g'ijimlash) va so'zli muloqot o'rgatilishi kerak.",
+      "Funksional tiklar yoki tirnoq tishlashda bolaga doim dakki berib qo'lini urish — xato, bu xavotirni oshirib simptomni kuchaytiradi.",
+      "G'azablangan ota-ona bilan bolalar ko'z o'ngida bahslashish — xato. Suhbatni tinch kabinetga ko'chirib, sokin ovozda de-eskalatsiya o'tkazish shart."
     ],
     "mnemonics": [
-      "Induksiya — 'I'ndividual (yakka)dan Umumiyga; Deduksiya — 'D'astlab Umumiydan.",
-      "Rejalashtirish tartibi: Standart -> Maqsad -> Usul -> Baholash (SMUB).",
-      "Kompetensiyalar: A-Akademik (o'qish), B-Bog'lanish (muloqot), C-Casbiy (amaliyot)."
+      "Lendret A-C-T: Angla (hisni) → Chegara qo'y → Taklif et (xavfsiz muqobil).",
+      "Maslach yonish 3D-Ch: Charchash + Depersonalizatsiya + Daraja (qoniqish) pasayishi.",
+      "Rozenberg 4 qadami: K-H-E-I (Kuzatuv → His → Ehtiyoj → Iltimos)."
     ],
-    "source": "Davlat ta'lim standartlari va asosiy umumta'lim dasturi",
-    "updatedAt": "2026-07-28"
+    "source": "G. Lendret, V. Ekslayn, T. Zinkevich-Yevstigneyeva, D. Kalf, M. Chistyakova, T. Gordon, M. Rozenberg, K. Maslach",
+    "updatedAt": "2026-12-03"
   }
 }
