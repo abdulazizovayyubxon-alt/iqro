@@ -25,6 +25,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   rus_tili: 1796210000000,    // 2026-12-02 — Rus tili 3 851 talik «Oliy Toifa+» yangi bazasi
   matematika: 1796223000000,  // 2026-12-02 — Matematika 3 521 talik «Oliy Toifa+» yangi bazasi
   kimyo: 1796231100000,       // 2026-12-02 — Kimyo 3 552 talik «Oliy Toifa+» yangi bazasi
+  geografiya: 1796263000000,  // 2026-12-03 — Geografiya 3 715 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**
