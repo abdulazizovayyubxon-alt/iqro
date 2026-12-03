@@ -28,6 +28,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   geografiya: 1796263000000,  // 2026-12-03 — Geografiya 3 715 talik «Oliy Toifa+» yangi bazasi
   mtt_psixolog: 1796283100000, // 2026-12-03 — MTT Psixologi 3 561 talik «Oliy Toifa+» yangi bazasi
   texnologiya_servis: 1796294000000, // 2026-12-03 — Texnologiya (Servis) 3 572 talik «Oliy Toifa+» yangi bazasi
+  fizika: 1796307300000, // 2026-12-03 — Fizika 3 565 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**
