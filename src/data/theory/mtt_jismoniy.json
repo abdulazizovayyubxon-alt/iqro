@@ -1,407 +1,407 @@
 {
   "137": {
-    "summary": "Valeologiya va sog'lom turmush tarzi: Sog'lom turmush tarzi asoslari va uni MTT kun tartibiga integratsiya qilish; 2–7 yoshli bola organizmining xususiyatlari, jismoniy sifatlar, yuklamani dozalash, chiniqtirish, mashg'ulot xavfsizligi va birinchi yordam.",
+    "summary": "Valeologiya va sog'lom turmush tarzi: maktabgacha yoshdagi (1–7 yosh) bola organizmining anatomik-fiziologik xususiyatlari, kun tartibi va uyqu gigiyenasi, qomat hamda yassioyoqlik profilaktikasi, tabiiy chiniqtirish tamoyillari, jismoniy yuklamani dozalash, salomatlik guruhlari va bolalarga shoshilinch birinchi yordam ko'rsatish qoidalari.",
     "keyPoints": [
       {
-        "t": "Sog'lom turmush tarzi asoslari va uni MTT kun tartibiga integratsiya",
-        "d": "Sog'lom turmush tarzi asoslari va uni MTT kun tartibiga integratsiya qilish. Dars avval isinishi (2) bilan boshlanadi, keyin gigiyena qoidalari (3) tushuntiriladi, suv ichish (1) amalda qo'llaniladi, oxirida uyga vazifa (4) beriladi. Shuning uchun 2,3,1,4 to'g'ri tartib."
+        "t": "Bola organizmining anatomik-fiziologik xususiyatlari",
+        "d": "Maktabgacha yoshda suyaklarda tog'ay to'qimasi ko'p, umurtqa egriliklari hali barqarorlashmagan; 5–6 yoshda tinch puls 90–100 zarba/daq, nafas tezligi 22–26 marta/daq bo'lib, asab tizimida qo'zg'alish jarayoni ustun turadi."
       },
       {
-        "t": "2–7 yoshli bola organizmining xususiyatlari, jismoniy sifatlar,",
-        "d": "2–7 yoshli bola organizmining xususiyatlari, jismoniy sifatlar, yuklamani dozalash, chiniqtirish, mashg'ulot xavfsizligi va birinchi yordam. 6‑yoshli bolalar uchun 10‑11 soat uyqu tavsiya etiladi; bu ma'lumot N.A. Xudayberdiyeva (2025) ishida keltirilgan."
+        "t": "Kun tartibi, uyqu va ratsional ovqatlanish",
+        "d": "3–4 yoshda sutkalik uyqu 12–12,5 soat, 5–7 yoshda 11–11,5 soat; kuniga ikki marta jami 3–4 soat ochiq havoda sayr qilinadi; ovqatlanishdan so'ng faol jismoniy mashg'ulotgacha kamida 40–60 daqiqa tanaffus saqlanadi."
       },
       {
-        "t": "Valeologiya va sog'lom turmush tarzi — 3-asosiy yo'nalish",
-        "d": "Valeologiya va sog'lom turmush tarzi — 3-asosiy yo'nalish. Ekran vaqtini cheklash (a) va sog'lom ovqatlanish rejasi (d) zararli odatlarni oldini olishga yordam beradi. Ikkinchi band (b) intensiv mashg'ulotni taklif qiladi, lekin 2 soat kichik yoshdagi bolalar uchun ortiqcha; (e) esa dam olishni cheklaydi, bu noto'g'ri."
+        "t": "Qomat va yassioyoqlik profilaktikasi",
+        "d": "To'g'ri qomat uchun mebel bo'yga moslanadi, boshda 150–200 g qumli xaltacha bilan yurish va simmetrik mashqlar qo'llaniladi; yassioyoqlikka qarshi massaj gilamchasi, oyoq barmoqlari bilan buyum terish va tovon tashqi qirrasida yurish samarali."
       },
       {
-        "t": "Valeologiya va sog'lom turmush tarzi — 4-asosiy yo'nalish",
-        "d": "Valeologiya va sog'lom turmush tarzi — 4-asosiy yo'nalish. 2‑5 yosh oralig'idagi bolalar uchun kunlik 12‑14 soat uyqu tavsiya etiladi, bu ularning rivojlanishi va sog'lom holatini ta'minlaydi. 8‑10 soat kichik yoshdagi bolalar uchun yetarli emas, 10‑12 va 14‑16 soatlar ham mos kelmaydi."
+        "t": "Tabiiy chiniqtirish omillari va 4 tamoyili",
+        "d": "Havo vannalari (eng yumshoq, 20–22 °C dan), suv muolajalari (oyoq yuvish 28–30 °C dan asta pasaytirib) va quyosh vannalari (9:00–11:00 da oq bosh kiyim bilan) tizimlilik, asta-sekinlik, individual yondashuv va ijobiy kayfiyat tamoyillariga tayanadi."
       },
       {
-        "t": "Valeologiya va sog'lom turmush tarzi — 5-asosiy yo'nalish",
-        "d": "Valeologiya va sog'lom turmush tarzi — 5-asosiy yo'nalish. Uyga vazifalar (1) bolalarga mustaqil mashg'ulot yaratadi – A. Mahalliy sog'lomlik dasturida ishtirok (2) jamoaviy sog'lomlikni rag'batlantiradi – B. Ota‑ona ma'ruzalarini tashkil etish (3) ota‑ona bilimini oshiradi – C."
+        "t": "Yuklamani dozalash va fiziologik egri chiziq",
+        "d": "Salomatlik bo'yicha bolalar asosiy, tayyorlov va maxsus tibbiy guruhlarga bo'linadi; mashg'ulotda puls 90–100 dan asosiy o'yinda 140–160 zarbagacha ko'tarilib, yakunda 100–110 ga qaytishi fiziologik me'yor hisoblanadi."
+      },
+      {
+        "t": "Shoshilinch birinchi yordam algoritmlari",
+        "d": "Lat yeyishda tinchlik va 10–15 daqiqa sovuq kompress; burun qonashida o'tqazib boshni oldinga egish va qansharga sovuq; quyosh urishida soyaga olish va nam kompress; shilinishda yuvib faqat chetiga antiseptik surtib steril bog'lam qo'yiladi."
       }
     ],
     "mustKnow": [
-      "C) 10‑11 soat — 6‑yoshli bolalar uchun 10‑11 soat uyqu tavsiya etiladi; bu ma'lumot N.A.",
-      "A) 1, 3, 2, 4 — Birinchi bosqich – tayanish nuqtasini tanlash (1).",
-      "A) 2, 3, 1, 4 — Dars avval isinishi (2) bilan boshlanadi, keyin gigiyena qoidalari (3) tushuntiriladi, suv ichish (1) amalda qo'llaniladi, oxirida uyga vazifa (4) beriladi.",
-      "B) 1-A, 2-D, 3-C — 1‑chi bandda ovqatlanish kunini belgilash – ota‑ona bilan menyu tuzish (A).",
-      "B) 1, 3, 4, 2 — Lat yeyishda avvalo yordam chaqirish (1), keyin odamni yotqizish va boshini yon tomonga egish (3), so'ng og'izni ochib, og'ir narsani olib tashlash (4), oxirida qorin bosimini kamaytirish uchun yengil bosish (2) amalga.",
-      "D) a, d — Ekran vaqtini cheklash (a) va sog'lom ovqatlanish rejasi (d) zararli odatlarni oldini olishga yordam beradi."
+      "Asosiy jismoniy mashg'ulot davomiyligi (SanQvaN): kichik (3–4) — 15 daq, o'rta (4–5) — 20 daq, katta (5–6) — 25 daq, tayyorlov (6–7) — 30 daq.",
+      "5–6 yoshli bolaning tinch pulsi 90–100 zarba/daq, asosiy o'yin cho'qqisida 140–160, yakunda 100–110 zarba/daq bo'lishi kerak.",
+      "Chiniqtirishning 4 oltin tamoyili: tizimlilik, asta-sekinlik, individual yondashuv va ijobiy emotsional kayfiyat.",
+      "Burundan qon ketganda boshni ORQAGA EMAS, biroz OLDINGA egib qansharga sovuq qo'yiladi va burun qanoti 5–10 daqiqa siqiladi.",
+      "Lat yeyishda darhol sovuq kompress (10–15 daq) va tinchlik beriladi; issiq qo'yish yoki kuchli uqalash qat'iyan taqiqlanadi.",
+      "MTT da 3–7 yoshli bolalarda chaqqonlik, egiluvchanlik va muvozanat eng jadal rivojlanuvchi (sezgir) jismoniy sifatlar sanaladi."
     ],
-    "mistakes": [
-      "Xato: \"D) 8‑9 soat\" variantini tanlash. To'g'ri: \"C) 10‑11 soat\" — 6‑yoshli bolalar uchun 10‑11 soat uyqu tavsiya etiladi; bu ma'lumot N.A.",
-      "Xato: \"B) 2, 1, 3, 4\" variantini tanlash. To'g'ri: \"A) 1, 3, 2, 4\" — Birinchi bosqich – tayanish nuqtasini tanlash (1).",
-      "Xato: \"B) 2, 1, 3, 4\" variantini tanlash. To'g'ri: \"A) 2, 3, 1, 4\" — Dars avval isinishi (2) bilan boshlanadi, keyin gigiyena qoidalari (3) tushuntiriladi, suv ichish (1) amalda qo'llaniladi, oxirida uyga vazifa (4) beriladi."
+    "commonMistakes": [
+      "Burundan qon ketganda boshni orqaga tashlash — qon tomoq va nafas yo'liga ketib xavf tug'diradi.",
+      "Lat yegan sohaga issiq kompress qo'yish yoki qattiq uqalash — teri osti qon quyilishi va shishni kuchaytiradi.",
+      "Kasallikdan uzoq tanaffusdan so'ng chiniqtirishni eski past haroratdan davom ettirish — qayta boshlang'ich iliq haroratdan boshlash shart.",
+      "Bolalarga tushki jaziramada (12:00–16:00) bosh kiyimsiz quyosh vannasi yoki to'yib ovqatlangach darhol yugurish mashg'uloti berish."
     ],
-    "mnemonics": [
-      "Kalit javob — C) 10‑11 soat: 6‑yoshli bolalar uchun 10‑11 soat uyqu tavsiya etiladi; bu ma'lumot N.A.",
-      "Kalit javob — A) 1, 3, 2, 4: Birinchi bosqich – tayanish nuqtasini tanlash (1).",
-      "Kalit javob — A) 2, 3, 1, 4: Dars avval isinishi (2) bilan boshlanadi, keyin gigiyena qoidalari (3) tushuntiriladi, suv ichish (1) amalda qo'llaniladi, oxirida uyga vazifa (4) beriladi."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zR SanQvaN 0016-21, MTT «Ilk qadam» davlat dasturi va Maktabgacha valeologiya asoslari",
+    "updatedAt": "2026-12-04"
   },
   "138": {
-    "summary": "Gimnastika turlari va qoidalari: Gimnastikaning asosiy turlari va farqlari; saf hamda umumrivojlantiruvchi mashqlar, maxsus qadamlar, akrobatika elementlari, snaryadlarda mashq, sug'urta qoidalari va mashqni o'rgatish metodikasi.",
+    "summary": "Gimnastika turlari va qoidalari: asosiy, gigiyenik, sport, badiiy, ritmik, akrobatik va davolash gimnastikasi farqlari; saf va qayta saflanish, maxsus qadamlar, buyumsiz va buyumli URM majmualari, akrobatika, snaryadlarda mashq, sug'urta va o'rgatish metodikasi.",
     "keyPoints": [
       {
-        "t": "Gimnastikaning asosiy turlari va farqlari",
-        "d": "Gimnastikaning asosiy turlari va farqlari. Gimnastik devorda tayanib sakrashda mat yoki yostiq qo'shish (a) va qo'llarga maxsus tayanish tayanchlari (b) sug'urta uchun asosiy usullar hisoblanadi. Tutunli tarmoqlar (e) xavfsizlikni kamaytiradi, d) esa noto'g'ri."
+        "t": "Gimnastika turlari va ularning vazifasi",
+        "d": "MTT da asosiy gimnastika (harakat poydevori), gigiyenik gimnastika (ertalabki, tetiklantiruvchi, jismoniy daqiqacha), ritmik va davolash-korreksion gimnastika keng qo'llaniladi; sport va badiiy gimnastikaning esa soddalashtirilgan elementlari beriladi."
       },
       {
-        "t": "saf hamda umumrivojlantiruvchi mashqlar, maxsus qadamlar, akrobatika",
-        "d": "saf hamda umumrivojlantiruvchi mashqlar, maxsus qadamlar, akrobatika elementlari, snaryadlarda mashq, sug'urta qoidalari va mashqni o'rgatish metodikasi. Umumrivojlantiruvchi mashqda takror soni va mushak guruhlari almashinuvi bir vaqtning o'zida bo'lishi kerak: a) takror soni 4 va e) har takrorda yangi guruh – bu to'g'ri kombinatsiya. Sur'at va nafas muvofiqligini alohida ko'rib chiqish kerak, lekin savolda ularning mosligi keltirilmagan."
+        "t": "Saf mashqlari va asosiy atamalar",
+        "d": "Sherenga — yelkama-yelka yonma-yon saf; kolonna — bir-birining ortida ketma-ket saf; oraliq (interval) — yonma-yon masofa; masofa (distansiya) — oldinma-keyin oraliq; burilishlar o'ngga-chapga 90° ni tashkil etadi."
       },
       {
-        "t": "Gimnastika turlari va qoidalari — 3-asosiy yo'nalish",
-        "d": "Gimnastika turlari va qoidalari — 3-asosiy yo'nalish. Yurish \"oyoq tashqi qirrasida\" demak, oyoqlarni tashqi tomonga keng yoyib, qo'llarni ham shu yo'nalishda harakatlantirish kerak; bu usulda tana muvozanati saqlanadi. Boshqa variantlar boshqa yurish turlariga tegishli."
+        "t": "Maxsus yurish qadamlari va buyumli URM",
+        "d": "Oyoq uchida, tovonlarda, tovon tashqi qirrasida, tizzani baland ko'tarib va yonlama yurish oyoq gumbazi va qomatni chiniqtiradi; URM majmuasi yuqoridan pastga (yelka → gavda → oyoq → sakrash/nafas) tuzilib, 60–80 sm tayoqcha, 50–65 sm halqa va 150–200 g xaltacha qo'llaniladi."
       },
       {
-        "t": "Gimnastika turlari va qoidalari — 4-asosiy yo'nalish",
-        "d": "Gimnastika turlari va qoidalari — 4-asosiy yo'nalish. Umumrivojlantiruvchi va gigiyenik gimnastika 2‑6 yoshdagi bolalarga yo'naltirilgan, sog'lomlashtirish va gigiyenik maqsadni birlashtiradi; barcha yoshga keng qo'llanilmaydi, maxsus asbob‑anjomlar talab qilinmaydi."
+        "t": "Akrobatika va muvozanat elementlari",
+        "d": "G'ujanaklanish (iyak ko'krakka, yumaloq orqa), yonboshga dumalash («G'o'lacha»), «Qaldirg'och» statik muvozanati va 5–7 yoshda faqat yumshoq to'shak hamda yo'riqchi sug'urtasida kuraklar orqali oldinga umbaloq oshish o'rgatiladi."
       },
       {
-        "t": "Gimnastika turlari va qoidalari — 5-asosiy yo'nalish",
-        "d": "Gimnastika turlari va qoidalari — 5-asosiy yo'nalish. a) va d) ikkalasi ham gigiyenik (ertalabki) gimnastikaga tegishli bo'lib, 2‑7 yoshda sog'lomlashtirish va umumrivojlantiruvchi maqsadga yo'naltirilgan. b) sport gimnastikasi, e) badiiy gimnastikaga oid."
+        "t": "Snaryadlar, chuqurlikka sakrash va sug'urta",
+        "d": "Shved devorida zina tashlamasdan oxirigacha tushiladi; skameyka (25–30 sm) oxirida albatta yumshoq to'shak bo'ladi; chuqurlikka sakrash 15–20 sm dan (3–4 yosh) 35–40 sm gacha (6–7 yosh) oyoq uchidan tizzani bukib bajariladi."
+      },
+      {
+        "t": "O'rgatish va tashkil etish metodikasi",
+        "d": "Sodda harakatlar yaxlit, murakkab harakatlar (umbaloq, arg'amchi) qismlarga bo'lib o'rgatiladi; yuzma-yuz turganda ko'zguli namoyish qo'llaniladi; frontal, oqimli va guruhli (stansiyali) usullar motor zichlikni oshiradi."
       }
     ],
     "mustKnow": [
-      "A) 1, 2, 3, 4 — Rondatda avvalo bosh orqaga egiladi (1), keyin oyoqlar birga qo'yiladi (2), qo'llar oldinga uzatiladi (3), oxirida tizza egib balandga ko'tariladi (4).",
-      "C) a, d — URM qoidalariga ko'ra, takror soni 5‑6 bo'lishi, mushak guruhlari almashinuvi va sur'at mosligi talab etiladi.",
-      "D) Mashqni yetarli intensivlik bilan bajarilmagan — Standartga ko'ra, har bir mashqni 8‑10 martadan bajarish lozim; 6 martadan kam bo'lsa, intensivlik yetarli emas, bu esa samaradorlik pasayishiga olib keladi.",
-      "D) 1, 2, 3, 4 — Saf mashqi standart bosqichlari: avval tayyorlov (1), keyin ijro (2), so'ng tana holatini tiklash (3), oxirida baholash va teskari aloqa (4).",
-      "B) 1, 2, 3, 4 — URM bosqichlari: avvalo dastlabki holat (1), keyin harakat (2), nafas bilan muvozanatni tiklash (3), oxirida harakatni yakunlash (4).",
-      "B) a, e — Umumrivojlantiruvchi mashqda takror soni va mushak guruhlari almashinuvi bir vaqtning o'zida bo'lishi kerak: a) takror soni 4 va e) har takrorda yangi guruh – bu to'g'ri kombinatsiya."
+      "URM anatomik tartibi (yuqoridan pastga): bo'yin-yelka → gavda egilishi/burilishi → oyoq cho'qqayishi → yengil sakrash va nafas tiklash.",
+      "URM mashqlari soni: kichik (3–4) — 4–5 ta, o'rta (4–5) — 5–6 ta, katta (5–6) — 6–7 ta, tayyorlov (6–7) — 7–8 ta.",
+      "Oldinga umbaloq oshishda bosh tepasiga (ensaga) emas, iyakni ko'krakka bosib kuraklar orqali yumshoq to'shakda sug'urta bilan aylaniladi.",
+      "Nafas qoidasi: ko'krak kengayganda (qo'llar yuqoriga-yonga) nafas olinadi, egilish va kuchlanishda ravon nafas chiqariladi.",
+      "Arg'amchi uzunligi to'g'ri tanlanganda o'rtasini ikki oyoq bilan bosilganda uchlari bolaning qo'ltiq ostigacha yetadi.",
+      "Ko'zguli namoyishda yo'riqchi bolalarga yuzma-yuz turib o'ngga bajariladigan harakatni o'zi chap tomonga ko'rsatadi."
     ],
-    "mistakes": [
-      "Xato: \"B) 2, 1, 3, 4\" variantini tanlash. To'g'ri: \"A) 1, 2, 3, 4\" — Rondatda avvalo bosh orqaga egiladi (1), keyin oyoqlar birga qo'yiladi (2), qo'llar oldinga uzatiladi (3), oxirida tizza egib balandga ko'tariladi (4).",
-      "Xato: \"D) a, e\" variantini tanlash. To'g'ri: \"C) a, d\" — URM qoidalariga ko'ra, takror soni 5‑6 bo'lishi, mushak guruhlari almashinuvi va sur'at mosligi talab etiladi.",
-      "Xato: \"A) Mashqning davomiyligi qisqa bo'lgan\" variantini tanlash. To'g'ri: \"D) Mashqni yetarli intensivlik bilan bajarilmagan\" — Standartga ko'ra, har bir mashqni 8‑10 martadan bajarish lozim;"
+    "commonMistakes": [
+      "Oldinga umbaloq oshishda boshni orqaga tashlab tepaga tayanish — bo'yin umurtqalariga xavfli bosim beradi.",
+      "Chuqurlikka sakrashda tekis qotgan oyoqlarda tovonga qo'nish — umurtqa va bosh miyaga zarba uzatadi.",
+      "Shved devoridan oxirgi zinagacha tushmasdan yuqoridan sakrab tushish yoki devor ostiga to'shak yozmaslik.",
+      "Yuzma-yuz turib ko'zguli namoyish qilmaslik — guruhda o'ng-chap yo'nalish chalkashligini keltirib chiqaradi."
     ],
-    "mnemonics": [
-      "Kalit javob — A) 1, 2, 3, 4: Rondatda avvalo bosh orqaga egiladi (1), keyin oyoqlar birga qo'yiladi (2), qo'llar oldinga uzatiladi (3), oxirida tizza egib balandga ko'tariladi (4).",
-      "Kalit javob — C) a, d: URM qoidalariga ko'ra, takror soni 5‑6 bo'lishi, mushak guruhlari almashinuvi va sur'at mosligi talab etiladi.",
-      "Kalit javob — D) Mashqni yetarli intensivlik bilan bajarilmagan: Standartga ko'ra, har bir mashqni 8‑10 martadan bajarish lozim; 6 martadan kam bo'lsa, intensivlik yetarli emas, bu esa samaradorlik pasayishiga olib ke..."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Maktabgacha jismoniy tarbiya nazariyasi, Gimnastika metodikasi va 2026-yil MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "139": {
-    "summary": "Harakatli o'yinlar: Harakatli o'yinlar tasnifi va vazifalari; o'yinni yosh guruhiga (kichik, o'rta, katta, maktabga tayyorlov) moslashtirish, o'tkazish metodikasi, milliy o'yinlar hamda ular orqali jismoniy sifatlarni rivojlantirish.",
+    "summary": "Harakatli o'yinlar: o'yinlarning syujetli, syujetsiz, estafeta va sport elementli turlari; yuqori, o'rtacha va kam harakatchanlik bo'yicha tasnifi; «Ilk qadam» rasmiy yosh guruhlariga (1–3, 3–4, 4–5, 5–6, 6–7) moslashtirish, o'zbek milliy o'yinlari va o'tkazish metodikasi.",
     "keyPoints": [
       {
-        "t": "Harakatli o'yinlar tasnifi va vazifalari",
-        "d": "Harakatli o'yinlar tasnifi va vazifalari. O'rta guruhda (5–6) o'yin qoidalari murakkablashadi, yakka va guruh harakati birga bo'ladi, oddiy musobaqa usuli bu talablarga mos keladi. To'siqdan sakrash va yakka yugurish faqat yakka harakatni ta'minlaydi, drama esa roli ko'proq talab qiladi."
+        "t": "Harakatli o'yinlarning asosiy tasnifi",
+        "d": "Mazmuniga ko'ra syujetli (obrazli), syujetsiz (qoidali harakat vazifasi), estafeta-musobaqa va sport elementli; yuklama darajasiga ko'ra yuqori (puls 140–160), o'rtacha va kam harakatli (tinchlantiruvchi) turlarga bo'linadi."
       },
       {
-        "t": "o'yinni yosh guruhiga",
-        "d": "o'yinni yosh guruhiga (kichik, o'rta, katta, maktabga tayyorlov) moslashtirish, o'tkazish metodikasi, milliy o'yinlar hamda ular orqali jismoniy sifatlarni rivojlantirish. Kichik guruh (2–4 yosh) o'yinlari sodda mazmun, katta hajmli jihoz va kam rol talab qiladi; guruh soni va joy hajmi bu mezonlardan eng muhimidir. Qoidalar murakkabligi va jamoa musobaqalari katta yoki maktabga tayyorlov guruhlari uchun mo'ljallangan."
+        "t": "«Ilk qadam» rasmiy yosh guruhlariga moslash",
+        "d": "Ilk yosh (1–3): 3–5 daq eng sodda taqlid; Kichik (3–4): 5–7 daq syujetli, boshlovchi yo'riqchi; O'rta (4–5): 6–8 daq boladan boshlovchi, ilk syujetsiz; Katta (5–6): 8–10 daq ilk estafeta va milliy o'yinlar; Tayyorlov (6–7): 10–12 daq murakkab estafeta va sport elementlari."
       },
       {
-        "t": "Harakatli o'yinlar — 3-asosiy yo'nalish",
-        "d": "Harakatli o'yinlar — 3-asosiy yo'nalish. Syujetli o'yinda maqsad aniq va vaqti belgilangan, kam haraka o'yinida harakat cheklangan va dam olishga yo'naltirilgan, syujetsiz o'yinda maxsus syujet yo'q, erkin harakat qilishga ruxsat beriladi. Shuning uchun 1‑A, 2‑C, 3‑B to'g'ri."
+        "t": "O'zbek milliy harakatli o'yinlari",
+        "d": "«Oq terakmi, ko'k terak», «Quvlashmachoq», «Arqon tortish», «Chori chambar», «Kim oladi-yo, shuginani-yo», «Berkinmachoq», «Xo'rozlar jangi» hamda MTT ga moslashtirilgan «Chillak» va «Besh tosh» o'yinlari milliy tarbiya va chaqqonlikni uyg'unlashtiradi."
       },
       {
-        "t": "Harakatli o'yinlar — 4-asosiy yo'nalish",
-        "d": "Estafetali o'yin jamoaviy hamkorlik va qo'shimcha belgi (bayroq, tayoq)ga ega, kam harakatli o'yin dam olishga yo'naltirilgan, musobaqa elementli o'yin raqobat va vaqtga e'tibor beradi. Shuning uchun 1‑A, 2‑B, 3‑C mosligi to'g'ri."
+        "t": "O'yinni tanlash va o'tkazish metodikasi",
+        "d": "Harakatli o'yin asosiy qismdagi harakatni takrorlamasdan boshqa mushak guruhlarini to'ldirishi kerak; tushuntirish 1–2 daqiqa qisqa va jonli bo'ladi; boshlovchi sanama bilan, jamoalar esa kamsitishsiz rangli lenta yoki «1–2» sanash bilan bo'linadi."
       },
       {
-        "t": "Harakatli o'yinlar — 5-asosiy yo'nalish",
-        "d": "Harakatli o'yinlar avval jamoalar tanlanadi, keyin qoidalar tushuntiriladi, so'ngra raqobatli sahnada harakat amalga oshiriladi, oxirida esa natijalar muhokama qilinadi va qaytma aloqa beriladi. Shuning uchun 1‑2‑3‑4 tartibi to'g'ri."
+        "t": "Yuklamani tartibga solish va variatsiya",
+        "d": "Yuklama maydon o'lchami, boshlovchilar soni, takror soni va 20–30 soniyalik tanaffuslar orqali boshqariladi; tanish o'yin bitta yangi to'siq, ikkinchi boshlovchi yoki ko'rish signali qo'shib murakkablashtiriladi."
+      },
+      {
+        "t": "Xavfsizlik, inklyuziya va psixologik qo'llab-quvvatlash",
+        "d": "Estafeta marrasi devordan kamida 2–3 m oldin chiziladi; ko'zni to'smaydigan tojcha-niqoblar ishlatiladi; alohida ehtiyojli bolalar uchun masofa, jihoz yoki rol moslanadi; yakunda tinch yurish va do'stlik g'alabasi e'tirof etiladi."
       }
     ],
     "mustKnow": [
-      "C) Kichik jamoaviy futbol — Katta guruh (7 yosh) uchun jamoa musobaqasi, murakkab qoidalar va rollar talab qilinadi; kichik jamoaviy futbol shu shartlarni qondiradi.",
-      "B) Guruh soni va joy hajmi — Kichik guruh (2–4 yosh) o'yinlari sodda mazmun, katta hajmli jihoz va kam rol talab qiladi; guruh soni va joy hajmi bu mezonlardan eng muhimidir.",
-      "D) Oddiy musobaqa usuli — O'rta guruhda (5–6) o'yin qoidalari murakkablashadi, yakka va guruh harakati birga bo'ladi, oddiy musobaqa usuli bu talablarga mos keladi.",
-      "D) a, d — Sur'atni yoshga moslashtirish (a) va tanaffus vaqtini yoshga qarab qisqartirish (d) yuklamani boshqarishning asosiy usullari.",
-      "B) 1, 2, 3, 4 — Harakatli o'yinlar avval jamoalar tanlanadi, keyin qoidalar tushuntiriladi, so'ngra raqobatli sahnada harakat amalga oshiriladi, oxirida esa natijalar muhokama qilinadi va qaytma aloqa beriladi.",
-      "D) Kichik guruh (2–4 yosh) — Kichik guruhda o'yin sodda mazmun, taqlidiy syujet, katta hajmli jihoz talab qiladi – bu tavsif 2–4 yoshga mos keladi."
+      "O'zbekiston MTT «Ilk qadam» rasmiy yosh guruhlari: Ilk (1–3), Kichik (3–4), O'rta (4–5), Katta (5–6), Maktabga tayyorlov (6–7 yosh).",
+      "Estafeta va jamoaviy musobaqa o'yinlari faqat Katta (5–6) va Tayyorlov (6–7) guruhlarida, harakat texnikasi pishgach kiritiladi.",
+      "Yuqori harakatchan o'yin asosiy qism yakunida, kam harakatli tinchlantiruvchi o'yin esa mashg'ulot yakuniy qismida o'tkaziladi.",
+      "Estafeta burilish konusi va marra chizig'i zal devoridan kamida 2–3 metr oldin xavfsiz tormozlanish uchun belgilanadi.",
+      "«Arqon tortish»da arqonni qo'lga o'ramaslik va birdan tashlab yubormaslik, «Oq terakmi, ko'k terak»da esa qo'llarni bel darajasida yumshoq tutashish shart.",
+      "Tezkorlik o'yinlari bola charchamasdan (tetik paytda) 5–8 soniyali qisqa urinishlar va to'liq dam olish pauzasi bilan beriladi."
     ],
-    "mistakes": [
-      "Xato: \"D) Boshqariladigan estafeta\" variantini tanlash. To'g'ri: \"C) Kichik jamoaviy futbol\" — Katta guruh (7 yosh) uchun jamoa musobaqasi, murakkab qoidalar va rollar talab qilinadi; kichik jamoaviy futbol shu shartlarni qondiradi.",
-      "Xato: \"C) Estafeta va sport o'yinlari qatnashuvi\" variantini tanlash. To'g'ri: \"B) Guruh soni va joy hajmi\" — Kichik guruh (2–4 yosh) o'yinlari sodda mazmun, katta hajmli jihoz va kam rol talab qiladi;",
-      "Xato: \"A) Yakka yugurish\" variantini tanlash. To'g'ri: \"D) Oddiy musobaqa usuli\" — O'rta guruhda (5–6) o'yin qoidalari murakkablashadi, yakka va guruh harakati birga bo'ladi, oddiy musobaqa usuli bu talablarga mos keladi."
+    "commonMistakes": [
+      "Kichik (3–4 yosh) guruhda musobaqa estafetasi yoki o'yindan uzoq chetlatish qoidasini qo'llash.",
+      "Jamoalarni «kuchlilar bir tomonga, sekinlar bir tomonga» tarzida tengsiz bo'lish yoki mag'lublarni tanqid qilish.",
+      "Marra chizig'ini to'g'ridan-to'g'ri zal devoriga taqab qo'yish yoki ko'z teshigi tor yuz niqoblaridan foydalanish.",
+      "Sayr oxirida bolalarni qattiq yugurtirib terlatib darhol sovuq yo'lak orqali guruh xonasiga olib kirish."
     ],
-    "mnemonics": [
-      "Kalit javob — C) Kichik jamoaviy futbol: Katta guruh (7 yosh) uchun jamoa musobaqasi, murakkab qoidalar va rollar talab qilinadi; kichik jamoaviy futbol shu shartlarni qondiradi.",
-      "Kalit javob — B) Guruh soni va joy hajmi: Kichik guruh (2–4 yosh) o'yinlari sodda mazmun, katta hajmli jihoz va kam rol talab qiladi; guruh soni va joy hajmi bu mezonlardan eng muhimidir.",
-      "Kalit javob — D) Oddiy musobaqa usuli: O'rta guruhda (5–6) o'yin qoidalari murakkablashadi, yakka va guruh harakati birga bo'ladi, oddiy musobaqa usuli bu talablarga mos keladi."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zR MTT «Ilk qadam» davlat dasturi, Harakatli o'yinlar metodikasi va O'zbek xalq o'yinlari to'plami",
+    "updatedAt": "2026-12-04"
   },
   "140": {
-    "summary": "Yengil atletika turlari va qoidalari: Yengil atletika turlari; yurish va yugurish (sprint bosqichlari, o'rta va uzoq masofa), sakrash hamda uloqtirish texnikasi, tipik xatolarni tahlil qilish va musobaqa qoidalarini qo'llash.",
+    "summary": "Yengil atletika turlari va qoidalari: sportcha yurish, yugurish (sprint, o'rta-uzoq masofa, estafeta, moki), sakrash (joydan va yugurib uzunlikka, «hatlash» balandlikka), uloqtirish (uzoqqa, gorizontal va vertikal nishonga) texnikasi, tipik xatolar, hakamlik va MTT xavfsizlik me'yorlari.",
     "keyPoints": [
       {
-        "t": "Yengil atletika turlari",
-        "d": "Sakrash mashg'ulotida avvalo umumiy tayyorlov (1), keyin maxsus tayyorlanish (2), sakrash (3) va oxirida tiklanish (4) amalga oshiriladi; bu ketma‑ketlik standart yengil atletika protokoliga mos keladi."
+        "t": "Yengil atletikaning 5 bo'limi va masofa tasnifi",
+        "d": "Rasmiy 5 bo'lim: sportcha yurish (uchish fazasi yo'q, tizza tik), yugurish, sakrash, uloqtirish va ko'pkurash (erkak dekatlon — 10, ayol geptatlon — 7). Sprint: 60–400 m; o'rta: 800–1500 m; uzoq: 3000–10000 m; marafon: 42,195 km."
       },
       {
-        "t": "yurish va yugurish",
-        "d": "yurish va yugurish (sprint bosqichlari, o'rta va uzoq masofa), sakrash hamda uloqtirish texnikasi, tipik xatolarni tahlil qilish va musobaqa qoidalarini qo'llash. Sportcha yurish 2‑5 yoshda xavfsiz (C), yugurish 2‑3 yoshda mashq qilish mumkin (A), sakrash 5‑7 yoshda mustahkamlikni oshiradi (D), uloqtirish 4‑7 yoshda tavsiya etiladi (B). Shuning uchun 1‑C, 2‑A, 3‑D, 4‑B to'g'ri."
+        "t": "Sprint fazalari, start va falstart qoidasi",
+        "d": "Sprint 4 fazadan iborat: start, start tezlanishi, masofa bo'ylab yugurish va finish (gavda tekisligi). MTT da yuqori start (kuchli oyoq + qarama-qarshi qo'l oldinda) qo'llaniladi; past startda 3 buyruq («Startga!», «Diqqat!», «Marsh!») beriladi. Signaldan oldin chiqish (<0,100 s) — falstart."
       },
       {
-        "t": "Yengil atletika turlari va qoidalari — 3-asosiy yo'nalish",
-        "d": "Yengil atletika turlari va qoidalari — 3-asosiy yo'nalish. Falstart – signal berilmasdan harakat (1‑C). Chiziqdan chiqish – start chizig'idan oldinda turish (2‑A). Sektor qoidasi buzilishi – batonni noto'g'ri sektor ichida uloqtirish (3‑B). Shuning uchun A varianti to'g'ri."
+        "t": "Sakrash turlari, 4 fazasi va o'lchash qoidasi",
+        "d": "Uzunlikka sakrash 4 fazali: yugurib kelish, depsinish, uchish, qo'nish. Joydan sakrash 2 oyoqda, yugurib sakrash 1 oyoqda depsiniladi. Natija depsinish chizig'idan qumdagi eng yaqin tana izigacha o'lchanadi; MTT balandlikka sakrashda elastik rezina ipda «Hatlash» qo'llaniladi."
       },
       {
-        "t": "Yengil atletika turlari va qoidalari — 4-asosiy yo'nalish",
-        "d": "Yengil atletika turlari va qoidalari — 4-asosiy yo'nalish. Falstart start signalidan oldin harakatga o'tish bilan belgilanadi; 0,05 s oldin harakatga o'tgan bola falstart qoidabuzarligini bajargan hisoblanadi. Boshqa variantlar bu holatga mos kelmaydi."
+        "t": "Uloqtirish texnikasi va qat'iy xavfsizlik",
+        "d": "MTT da 150–200 g qumli xaltacha va 50–60 g kichik to'p yelka ortidan qarama-qarshi oyoq oldinda 40–45° burchakda ikkala qo'lda teng uloqtiriladi. Qat'iy qoida: hamma bir chiziqdan bir yo'nalishga «Ot!» signalida otadi va faqat «Terib ol!» signalida birga teradi."
       },
       {
-        "t": "Yengil atletika turlari va qoidalari — 5-asosiy yo'nalish",
-        "d": "Yengil atletika turlari va qoidalari — 5-asosiy yo'nalish. Hakamlik – qoidalar nazorati (C). Natijani o'lchash – vaqt yoki masofa (B). Qoidalar nazorati – harakatlarning to'g'riligini tekshirish (A). Shuning uchun 1‑C, 2‑B, 3‑A to'g'ri."
+        "t": "MTT yosh me'yorlari va jismoniy monitoring",
+        "d": "Sprint: 3–4 yoshda 10 m, 4–5 da 15 m, 5–6 da 20 m, 6–7 da 30 m. Joydan uzunlikka sakrash: 40–50 sm dan 90–110 sm gacha. 3×10 m moki yugurish chaqqonlikni o'lchaydi; monitoring sentyabr va may oylarida bolaning o'z avvalgi natijasiga qiyoslanadi."
+      },
+      {
+        "t": "Stadion standartlari, hakamlik va Kids' Athletics",
+        "d": "Ochiq stadion 400 m (yo'lak eni 1,22 m, soat strelkasiga qarshi), yopiq manej 200 m, estafeta uzatish zonasi 30 m. Oq bayroq — urinish to'g'ri, qizil bayroq — zastup/sektor buzilishi. Qum chuqurchasi 25–30 sm yumshoq va toshsiz bo'lishi shart."
       }
     ],
     "mustKnow": [
-      "B) 3, 4, 2, 1, 5 — Dastlab o'qituvchi asosiy harakatni namoyish qiladi (3), keyin bolalar joydan turib uzunlikka sakrashni bajaradi (4).",
-      "B) 3 km dan 50 km gacha — Manbada sportcha yurish 3 km dan 50 km gacha masofalarda o'tkaziladi.",
-      "C) Uzoq masofa — Masofa 25 km – uzoq masofaga kiradi, chunki qisqa (60‑400 m) va o'rta (800‑5000 m) masofalardan ancha kattaroq.",
-      "A) 1-A, 2-B, 3-C — 200 m qisqa masofa (A), 1500 m o'rta masofa (B), 8000 m uzoq masofa (C).",
-      "C) 1-C, 2-A, 3-B — Falstart – signal berilmasdan harakat (1‑C).",
-      "C) 2, 1, 3, 4 — Sakrash avval yugurib kelish (tayyorlov), keyin depsinish (tayyorlanish), uchish (havoda harakat) va oxirida qo'nish (yerga tushish) bosqichlari ketma‑ketik amalga oshiriladi."
+      "Sprint 4 fazasi: Start → Start tezlanishi → Masofa bo'ylab yugurish → Finish (gavda/ko'krak tekisligi).",
+      "Uzunlikka sakrash 4 fazasi: Yugurib kelish → Depsinish → Uchish → Yumshoq qo'nish (va oldinga chiqib ketish).",
+      "Yelka ortidan uloqtirishda qarama-qarshi oyoq oldinda (o'ng qo'l otganda chap oyoq oldinda) turadi va 40–45° burchakda otadi.",
+      "Uloqtirish xavfsizligi: bir yo'nalishga umumiy «Ot!» signali → barcha tugatgach umumiy «Terib ol!» signali.",
+      "Stadion standartlari: ochiq 400 m, yopiq manej 200 m, yo'lak eni 1,22 m, estafeta uzatish zonasi 30 m, marafon 42,195 km.",
+      "Har qanday sprint va sakrashdan oldin 4–6 daq razminka (qizdirish), keyin esa 2–3 daq zaminka (sekin yurish va nafas) majburiy."
     ],
-    "mistakes": [
-      "Xato: \"C) 4, 3, 2, 5, 1\" variantini tanlash. To'g'ri: \"B) 3, 4, 2, 1, 5\" — Dastlab o'qituvchi asosiy harakatni namoyish qiladi (3), keyin bolalar joydan turib uzunlikka sakrashni bajaradi (4).",
-      "Xato: \"C) 60 m dan 200 m gacha\" variantini tanlash. To'g'ri: \"B) 3 km dan 50 km gacha\" — Manbada sportcha yurish 3 km dan 50 km gacha masofalarda o'tkaziladi.",
-      "Xato: \"D) O'rta masofa\" variantini tanlash. To'g'ri: \"C) Uzoq masofa\" — Masofa 25 km – uzoq masofaga kiradi, chunki qisqa (60‑400 m) va o'rta (800‑5000 m) masofalardan ancha kattaroq."
+    "commonMistakes": [
+      "O'ng qo'l bilan otganda o'ng oyoqni (bir nomli oyoqni) oldinga qo'yish — gavda buralishini bloklab zarbani zaiflashtiradi.",
+      "MTT da balandlikka sakrash uchun qattiq yog'och planka qo'yish — elastik rezina ip ishlatish shart.",
+      "Boshqalar hali otayotgan paytda bolaning o'z to'pini terishga sektorga yugurib chiqishi.",
+      "Finish chizig'ida keskin to'xtash yoki uzunlikka sakrashdan so'ng orqaga qadam tashlash (natija orqa izdan o'lchanadi)."
     ],
-    "mnemonics": [
-      "Kalit javob — B) 3, 4, 2, 1, 5: Dastlab o'qituvchi asosiy harakatni namoyish qiladi (3), keyin bolalar joydan turib uzunlikka sakrashni bajaradi (4).",
-      "Kalit javob — B) 3 km dan 50 km gacha: Manbada sportcha yurish 3 km dan 50 km gacha masofalarda o'tkaziladi.",
-      "Kalit javob — C) Uzoq masofa: Masofa 25 km – uzoq masofaga kiradi, chunki qisqa (60‑400 m) va o'rta (800‑5000 m) masofalardan ancha kattaroq."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Yengil atletika nazariyasi va metodikasi, World Athletics qoidalari va MTT «Ilk qadam» dasturi",
+    "updatedAt": "2026-12-04"
   },
   "141": {
-    "summary": "Suzish turlari va qoidalari: Suzish usullari (krol, chalqancha krol, brass, batterflyay) va qoidalari; harakat texnikasi fazalari, maktabgacha yoshda suvga o'rgatish bosqichlari, suvda xavfsizlik va cho'kishda birinchi yordam.",
+    "summary": "Suzish turlari va qoidalari: to'rt rasmiy sport usuli (ko'krakda krol, chalqancha krol, brass, batterflyay), kompleks suzish va estafeta tartiblari, maktabgacha yoshda suvga o'rgatish bosqichlari, MTT basseyni sanitariya me'yorlari, xavfsizlik va cho'kishda birinchi yordam.",
     "keyPoints": [
       {
-        "t": "Suzish usullari",
-        "d": "b) qo'l harakati (krol, chalqancha krol) va d) oyoq itarish (brass) suzish usullariga mos keladi. a) tanani qorin ostida tutish – bu batterflyay (delfin) usuliga yaqin, lekin e) to'liq suv ostida bo'lish – suv osti suzishiga tegishli, shuning uchun D varianti to'g'ri."
+        "t": "To'rt rasmiy sport suzish usuli",
+        "d": "Ko'krakda krol — eng tezkor, galma-gal qo'l-oyoq va yonboshdan nafas; chalqancha krol — suv ichidan start, yuz ochiq; brass — qo'l-oyoq simmetrik suv ostidan, uzun sirpanish; batterflyay — ikki qo'l baravar suv ustidan va delfin to'lqini."
       },
       {
-        "t": "harakat texnikasi fazalari, maktabgacha yoshda suvga o'rgatish",
-        "d": "harakat texnikasi fazalari, maktabgacha yoshda suvga o'rgatish bosqichlari, suvda xavfsizlik va cho'kishda birinchi yordam. Maktabgacha yoshdagi bolalar suzishni o'rganishni suvga ko'nikish bilan boshlashadi; bu bosqichda bola suvga kirib, tanasini erkin harakatlantiradi. Sirpanish, oyoq‑qo'l harakati va nafas chiqarish keyingi bosqichlarda amalga oshiriladi."
+        "t": "Kompleks suzish, start va burilish qoidalari",
+        "d": "Shaxsiy kompleks tartibi: batterflyay → chalqancha → brass → erkin usul. 4×100 m kompleks estafeta tartibi: chalqancha → brass → batterflyay → erkin usul. Brass va batterflyayda burilish hamda finishda devorga ikki qo'l baravar tegishi shart."
       },
       {
-        "t": "Suzish turlari va qoidalari — 3-asosiy yo'nalish",
-        "d": "Suzish turlari va qoidalari — 3-asosiy yo'nalish. Suzish musobaqalarida start chizig'idan 5 metr uzoqdan suzish start qoidalariga zid bo'lib, ruxsat etilmagan joydan boshlash hisoblanadi."
+        "t": "MTT bolalarini suzishga o'rgatishning 4 bosqichi",
+        "d": "1) Sayoz suvda o'yinlar bilan suvga ko'nikish; 2) Yuzni botirib suv ichiga to'liq nafas chiqarish («Choynak qaynadi»); 3) Qalqish («Qalqovich», «Yulduzcha») va ko'krak-chalqancha sirpanish; 4) Taxtacha bilan oyoq ishi, qo'l eshish va to'liq koordinatsiya."
       },
       {
-        "t": "Suzish turlari va qoidalari — 4-asosiy yo'nalish",
-        "d": "Suzish turlari va qoidalari — 4-asosiy yo'nalish. Burilish vaqtida qo'lni suvdan tortish – bu qoidaning aniq buzilishi, chunki burilish paytida qo'l suvga tegishi kerak. Startda oldinga bosib suzish, suv harorati va nafas olish qoidalari esa alohida talablar, lekin ushbu vaziyatda burilish qoidasi buzilgan hisoblanadi."
+        "t": "MTT basseyni SanQvaN va tashkiliy me'yorlari",
+        "d": "Havza chuqurligi 0,6–0,8 m, suv harorati 30–32 °C, xona havosi 28–30 °C; bir vaqtda suvga faqat 8–12 nafar bola 15–30 daqiqaga tushiriladi. Mashg'ulotdan oldin hamshira ko'rigi, sovunli dush va 5–7 daq quruqlik imitatsiyasi majburiy."
       },
       {
-        "t": "Suzish turlari va qoidalari — 5-asosiy yo'nalish",
-        "d": "Suzish turlari va qoidalari — 5-asosiy yo'nalish. Start oldidan tayyorlanish (a) va startda suzuvchi suzish chiziqidan chiqmasligi (e) suzish musobaqasining asosiy qoidalaridir. Burilishda qo'l harakati emas, tananing aylanishi talab qilinadi, shuning uchun (b) noto'g'ri; (d) esa maxsus sahnalik belgisi yo'q."
+        "t": "Suvda xavfsizlik qoidalari va moneliklar",
+        "d": "Havza chetida yugurmaslik, sherikni itarmaslik va boshidan bosmaslik, zina orqali sanab kirib-chiqish hamda yo'riqchining bir soniya ham havzadan uzoqlashmasligi qat'iy shart; isitma, shamollash, otit va teri toshmasida havzaga kiritilmaydi."
+      },
+      {
+        "t": "Cho'kish va mushak tortishishida birinchi yordam",
+        "d": "Cho'kishda darhol suvdan chiqarib tez yordam chaqiriladi, og'iz tozalanadi va nafas yo'q bo'lsa 5 qutqaruvchi nafas hamda ko'krak bosish darhol boshlanadi. Boldir tortishsa suvdan chiqarib oyoq uchini o'ziga tortib iliq uqalanadi."
       }
     ],
     "mustKnow": [
-      "D) a, d — Krol usulida muvofiqlik shundan iboratki, qo'l harakati va oyoq zarbasi mos keladi (a) va nafas olish uchun bir nafasga ikki qo'l harakati kiradi (d).",
-      "D) Krol (ko'krakda) usuli — Krol usuli eng oddiy va barqaror harakatlarni talab qiladi, shuning uchun kichik yoshdagi bolalar uchun xavfsizroq.",
-      "C) 1, 2, 3, 4 — Musobaqa qoidalariga ko'ra avvalo suv yuzasida boshlang'ich pozitsiya (1), keyin burilishdan oldin qo'llarni boshga uzatish (2), burilish amalga oshiriladi (3), oxirida finish chizig'iga yetib kelish (4).",
-      "D) 1, 2, 3, 4 — Burilishda avvalo boshni parallel holatda qo'yish (1), keyin qo'llarni qochirish (2), oyoqni burish (3) va oxirida qaytish chizig'iga qo'shish (4) amalga oshiriladi.",
-      "C) 2, 5, 3, 1, 4 — Chalqancha krol usulida fazalar ketma‑ketligi: suvga kirish → ushlash (ushlash) → tortishish → depsinish → suvdan chiqish.",
-      "D) 3, 1, 2, 4 — Avvalo qirg'oqdagi mashqlar (3) bajariladi, keyin suv harorati 28‑30 °C ga sozlanadi (1), suvda 20‑30 daqiqa bo'lish (2) va oxirida qizdiruvchi mashqlar (4) qo'shiladi."
+      "MTT basseyni standartlari: chuqurlik 0,6–0,8 m | suv 30–32 °C | havo 28–30 °C | guruhcha 8–12 bola.",
+      "Shaxsiy kompleks tartibi: Batterflyay → Chalqancha → Brass → Krol. Kompleks estafeta: Chalqancha → Brass → Batterflyay → Krol.",
+      "Suzish nafasi qoidasi: suv ustida og'izdan tez chuqur nafas olinadi, yuzni suvga tushirib suv ichiga to'liq pufakcha chiqariladi.",
+      "Brass va batterflyayda burilish hamda finish devoriga ikki qo'l bilan baravar tegish majburiy; chalqancha krol esa suv ichidan boshlanadi.",
+      "Basseyn mashg'ulotidan so'ng bolalar iliq dushda yuvinib, sochlarini fen bilan to'liq quritib 15–20 daqiqa iliq xonada moslashadi.",
+      "Suvda cho'kkan hushsiz bolani uzoq vaqt oyog'idan osiltirib vaqt yo'qotmasdan darhol og'izni tozalab reanimatsiya boshlanadi."
     ],
-    "mistakes": [
-      "Xato: \"A) b, e\" variantini tanlash. To'g'ri: \"D) a, d\" — Krol usulida muvofiqlik shundan iboratki, qo'l harakati va oyoq zarbasi mos keladi (a) va nafas olish uchun bir nafasga ikki qo'l harakati kiradi (d).",
-      "Xato: \"A) Batterflyay (delfin) usuli\" variantini tanlash. To'g'ri: \"D) Krol (ko'krakda) usuli\" — Krol usuli eng oddiy va barqaror harakatlarni talab qiladi, shuning uchun kichik yoshdagi bolalar uchun xavfsizroq.",
-      "Xato: \"D) 1, 3, 2, 4\" variantini tanlash. To'g'ri: \"C) 1, 2, 3, 4\" — Musobaqa qoidalariga ko'ra avvalo suv yuzasida boshlang'ich pozitsiya (1), keyin burilishdan oldin qo'llarni boshga uzatish (2), burilish amalga oshiriladi (3), oxirida finish."
+    "commonMistakes": [
+      "Shaxsiy kompleks tartibini (batterflyaydan boshlanadi) kompleks estafeta tartibi (chalqanchadan boshlanadi) bilan adashtirish.",
+      "25 nafar bolani bir yo'riqchi bilan bir vaqtda suvga tushirish — havzada guruh 8–12 bolalik ikki qismga bo'linishi shart.",
+      "Suv ichida nafasni ushlab qolib boshni baland ko'tarish — oyoqlar cho'kib qarshilik ortadi va nafas qisadi.",
+      "Sochi nam bolani basseyndan darhol sovuq ochiq havoga olib chiqish yoki bola lablari ko'karganda mashg'ulotni davom ettirish."
     ],
-    "mnemonics": [
-      "Kalit javob — D) a, d: Krol usulida muvofiqlik shundan iboratki, qo'l harakati va oyoq zarbasi mos keladi (a) va nafas olish uchun bir nafasga ikki qo'l harakati kiradi (d).",
-      "Kalit javob — D) Krol (ko'krakda) usuli: Krol usuli eng oddiy va barqaror harakatlarni talab qiladi, shuning uchun kichik yoshdagi bolalar uchun xavfsizroq.",
-      "Kalit javob — C) 1, 2, 3, 4: Musobaqa qoidalariga ko'ra avvalo suv yuzasida boshlang'ich pozitsiya (1), keyin burilishdan oldin qo'llarni boshga uzatish (2), burilish amalga oshiriladi (3), oxirida finish chizig'iga y..."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Suzish nazariyasi va metodikasi, World Aquatics qoidalari va MTT basseyn xavfsizligi SanQvaN",
+    "updatedAt": "2026-12-04"
   },
   "142": {
-    "summary": "Sport o'yinlari turlari va qoidalari: Sport o'yinlari (futbol, voleybol, basketbol, gandbol, shaxmat-shashka) maydoni, qoidalari, texnika va taktika elementlari; hakamlik hamda ularning elementlarini maktabgacha yoshda o'rgatish.",
+    "summary": "Sport o'yinlari turlari va qoidalari: futbol (va futzal), voleybol, basketbol (5×5 va 3×3), gandbol, shaxmat, shashka, badminton, stol tennisi hamda mini-xokkeyning rasmiy maydon, tarkib, vaqt va texnik qoidalari hamda ularni MTT yoshiga xavfsiz moslashtirish metodikasi.",
     "keyPoints": [
       {
-        "t": "Sport o'yinlari",
-        "d": "Voleybol jamoaviy sport turi bo'lib, standart holda har bir jamoada 6 o'yinchi bo'ladi. Bu ma'lumot sport o'yinlari ro'yxatidan olingan."
+        "t": "Futbol va futzal qoidalari hamda MTT moslashtiruvi",
+        "d": "Katta futbol: ~105×68 m, 11×11, 2×45 daq, darvoza 7,32×2,44 m, penalti 11 m, aut ikki qo'llab bosh ortidan. Futzal: 40×20 m, 5×5, 2×20 sof daq, darvoza 3×2 m, aut oyoqda, ofsayd yo'q. MTT da 3-o'lcham to'p, 4×4, 2×5–7 daq, bosh zarbasi va podkat taqiqlanadi."
       },
       {
-        "t": "hakamlik hamda ularning elementlarini maktabgacha yoshda o'rgatish",
-        "d": "hakamlik hamda ularning elementlarini maktabgacha yoshda o'rgatish. Badmintonning standart maydoni 6,1 × 13,4 m, lekin maktabgacha yoshdagi bolalar uchun kichikroq, ya'ni mini maydon tavsiya etiladi; keltirilgan o'lchamlar shu mini variantga yaqin."
+        "t": "Voleybol qoidalari va MTT «Pionerbol» ko'prigi",
+        "d": "Maydon 18×9 m, 6×6, to'r erkak 2,43 m / ayol 2,24 m, 25 ochkogacha (5-partiya 15, 2 ochko farq), ko'pi bilan 3 tegish (blok hisoblanmaydi), 1–6 zonalar soat strelkasi bo'ylab siljiydi, libero faqat orqa himoyada. MTT da havo shari va 1,4 m to'rda «Pionerbol» qo'llaniladi."
       },
       {
-        "t": "Sport o'yinlari turlari va qoidalari — 3-asosiy yo'nalish",
-        "d": "Sport o'yinlari turlari va qoidalari — 3-asosiy yo'nalish. Sariq kartochka – birinchi ogohlantirish (1‑A). Qizil kartochka – qoidabuzarlikning jiddiy shakli, o'yin to'xtatiladi (2‑C). Penaltı – qoidabuzarlikni davom ettirishda darvoza oldida bajariladi (3‑B). Erkin zarba – 11 m masofada bajariladi (4‑D)."
+        "t": "Basketbol qoidalari (5×5 va 3×3) hamda texnikasi",
+        "d": "Maydon 28×15 m, 5×5, 4×10 sof daq, halqa 3,05 m; jarima 1, yoy ichi 2, 6,75 m yoy orti 3 ochko; vaqt qoidalari: 24 s hujum, 8 s maydon, 5 s aut, 3 s zona; 2 qadamdan ortiq urmay yurish — probejka; 5 shaxsiy fol. MTT da 1,5–1,8 m savat va 3–4-o'lcham to'p ishlatiladi."
       },
       {
-        "t": "Sport o'yinlari turlari va qoidalari — 4-asosiy yo'nalish",
-        "d": "Sport o'yinlari turlari va qoidalari — 4-asosiy yo'nalish. Birinchi qoidalar – to'pni 45 soniyadan ortiq ushlash mumkin emas (4). Keyin darvoza oldidagi 6 m yarim doirada zarba berish mashqi (1). So'ngra 7 m chiziqni bosmaslik harakati (2). Oxirida o'yin ikki taymdan, tanaffus bilan yakunlanadi (3)."
+        "t": "Gandbol qoidalari va mini-gandbol",
+        "d": "Maydon 40×20 m, 7×7, 2×30 daq, darvoza 3×2 m; 6 m darvozabon zonasi, 7 m penalti, 9 m erkin tashlash; 3 qadam va 3 soniya qoidasi; 3 marta 2 daqiqa chetlatish = qizil kartochka; tizzadan past oyoq bilan o'ynash man. MTT da 0-o'lcham yumshoq to'p ishlatiladi."
       },
       {
-        "t": "Sport o'yinlari turlari va qoidalari — 5-asosiy yo'nalish",
-        "d": "Sport o'yinlari turlari va qoidalari — 5-asosiy yo'nalish. Majburiy olish qoidasi shashkada dondagi qo'rqinchli holatda raqibga qo'rqituvchi harakatga majbur qiladi; g2 dan e4 katakka yurish paytida qora donalar f3 va e4 kataklarda bo'lsa, o'yinchi A raqib donasini olishga majbur bo'ladi."
+        "t": "Shaxmat va shashka qoidalari",
+        "d": "Shaxmat: 64 katak (o'ng pastki h1 oq), 16+16 dona, farzin o'z rangida (oq d1), qiymatlar: piyoda 1, ot/fil 3, rux 5, farzin 9; shox — hujum, mot — g'alaba, pat — durang; rokirovka avval shoh 2 katak. Rus shashkasi: 64 katak, 12+12 tosh, faqat qora katak, urish majburiy; xalqaro: 100 katak, 20+20."
+      },
+      {
+        "t": "Badminton, stol tennisi va «Fair Play» madaniyati",
+        "d": "Badminton: 13,4×6,1 m, to'r 1,55 m, 21 ochko, volan yerga tushmaydi. Stol tennisi: 2,74×1,525 m, to'r 15,25 sm, 40 mm to'pcha, 11 ochko, 1 marta stolga sakraydi. MTT da yakka → juftlik → tayyorlov o'yini → 4×4 mini-o'yin bosqichida va «Fair Play» ruhida o'rgatiladi."
       }
     ],
     "mustKnow": [
-      "A) 1-A, 2-C, 3-B — 7 metrli chiziqni bosish eng yuqori jaza – 7 metrli jarima to'pi (1‑A).",
-      "A) 4, 1, 2, 3 — Birinchi qadam – qoidabuzarlik sodir bo'lganda ballarni qo'shish (4).",
-      "D) 1-A, 2-C, 3-B, 4-D — Sariq kartochka – birinchi ogohlantirish (1‑A).",
-      "D) 3, 2, 1, 4 — Birinchi qadam – og'irlikni teng taqsimlash (3).",
-      "B) 4, 1, 2, 3 — Birinchi qoidalar – to'pni 45 soniyadan ortiq ushlash mumkin emas (4).",
-      "D) Jeyms Neysmit — Rasmiy manbaga ko'ra, basketbol 1891‑yilda Jeyms Neysmit (James Naismith) tomonidan ixtiro qilingan."
+      "Tarkiblar: Futbol 11×11 | Gandbol 7×7 | Voleybol 6×6 | Basketbol 5×5 | Futzal 5×5 | Stritbol 3×3.",
+      "Asosiy o'lchamlar: Futbol darvoza 7,32×2,44 m (penalti 11 m) | Gandbol/Futzal 3×2 m (gandbol penalti 7 m) | Basketbol halqa 3,05 m | Voleybol to'r 2,43/2,24 m.",
+      "Qadam cheklovi: Basketbolda to'pni urmasdan 2 qadam, Gandbolda 3 qadam va 3 soniya ruxsat etiladi.",
+      "Shaxmat oltin qoidalari: o'ng pastki burchak (h1) OQ, farzin o'z rangida (oq d1), oqlar boshlaydi, ot yagona sakrovchi dona, pat = durang.",
+      "MTT moslashtirilgan to'p o'lchamlari: futbol 3-o'lcham, basketbol 3–4-o'lcham, gandbol 0-o'lcham, voleybol 180–210 g yumshoq to'p.",
+      "MTT shaxmat-shashka mashg'ulotida har 15 daqiqada 1,5–2 daqiqa ko'z va qomat jismoniy daqiqachasi o'tkazish majburiy."
     ],
-    "mistakes": [
-      "Xato: \"B) 1-B, 2-A, 3-C\" variantini tanlash. To'g'ri: \"A) 1-A, 2-C, 3-B\" — 7 metrli chiziqni bosish eng yuqori jaza – 7 metrli jarima to'pi (1‑A).",
-      "Xato: \"B) 1, 4, 2, 3\" variantini tanlash. To'g'ri: \"A) 4, 1, 2, 3\" — Birinchi qadam – qoidabuzarlik sodir bo'lganda ballarni qo'shish (4).",
-      "Xato: \"A) 1-D, 2-C, 3-A, 4-B\" variantini tanlash. To'g'ri: \"D) 1-A, 2-C, 3-B, 4-D\" — Sariq kartochka – birinchi ogohlantirish (1‑A)."
+    "commonMistakes": [
+      "Maktabgacha bolalarga futbolda bosh bilan zarba berish yoki podkat qilishga ruxsat berish.",
+      "Shaxmatda pat (shoxsiz yurish yo'q = durang) holatini mot (g'alaba) bilan adashtirish yoki taxtani o'ng burchagi qora qilib qo'yish.",
+      "Basketboldagi 2 qadam qoidasini gandboldagi 3 qadam qoidasi bilan yoki 24/8/5/3 soniya qoidalarini bir-biri bilan almashtirish.",
+      "To'pni ilish va uzatishni bilmagan bolalarni darhol katta jamoaviy o'yinga qo'yib yuborish (tartibsiz to'da hosil bo'ladi)."
     ],
-    "mnemonics": [
-      "Kalit javob — A) 1-A, 2-C, 3-B: 7 metrli chiziqni bosish eng yuqori jaza – 7 metrli jarima to'pi (1‑A).",
-      "Kalit javob — A) 4, 1, 2, 3: Birinchi qadam – qoidabuzarlik sodir bo'lganda ballarni qo'shish (4).",
-      "Kalit javob — D) 1-A, 2-C, 3-B, 4-D: Sariq kartochka – birinchi ogohlantirish (1‑A)."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "FIFA, FIVB, FIBA, IHF, FIDE, FMJD, BWF, ITTF qoidalari va MTT jismoniy tarbiya metodikasi",
+    "updatedAt": "2026-12-04"
   },
   "143": {
-    "summary": "Sport inshootlari: Sport inshootlari tasnifi va toifalari, maydon, zal hamda havza o'lchamlari; jihozlash, foydalanish qoidalari, texnika xavfsizligi va mavjud sharoitni tahlil qilib samaradorlikni baholash.",
+    "summary": "Sport inshootlari: ochiq va yopiq sport inshootlari tasnifi, MTT sport zali va ochiq maydonchasining SanQvaN me'yorlari (maydon, harorat, namlik, yorug'lik, shamollatish), qoplama va jihoz standartlari, inklyuziv to'siqsiz muhit, yong'in xavfsizligi va yillik texnik attestatsiya.",
     "keyPoints": [
       {
-        "t": "Sport inshootlari tasnifi va toifalari, maydon, zal hamda havza",
-        "d": "Sport inshootini yaratishda maydonning standart o'lchamlari, zalning balandligi va yoritish, suv havzasining chuqurligi hamda pol qoplamasining antislip xossalari ham birgalikda hisobga olinadi. Boshqa kombinatsiyalar qisman to'g'ri, lekin barcha muhim elementlarni qamrab olmaydi."
+        "t": "Sport inshootlari tasnifi va zonalari",
+        "d": "Inshootlar ochiq (stadion — shimol-janub o'qida, ochiq maydoncha, eko-yo'lak) va yopiq (MTT sport zali, 200 m yopiq manej, 25/50 m sport basseyni va MTT basseyni) turlariga bo'linadi; asosiy arenadan tashqari kiyinish, dush, jihoz ombori va tibbiyot punkti yordamchi zonalardir."
       },
       {
-        "t": "jihozlash, foydalanish qoidalari, texnika xavfsizligi va mavjud",
-        "d": "jihozlash, foydalanish qoidalari, texnika xavfsizligi va mavjud sharoitni tahlil qilib samaradorlikni baholash. Birinchi bosqich loyiha maqsadiga mosligini tekshirish (2), so'ng texnik nazorat va xavfsizlik (1), keyin hujjatlarni rasmiylashtirish (3) va oxirida qurilishni yakuniy tasdiqlash (4). Bu ketma-ketlik standart qabul qilish jarayoniga mos keladi."
+        "t": "MTT sport zali SanQvaN va mikroklimat me'yorlari",
+        "d": "Maydoni 75–100 m² (bir bolaga kamida 3–4 m²), shift balandligi >= 3–3,6 m, havo harorati 18–20 °C, nisbiy namlik 40–60%, yorug'lik 200–300 lyuks; har guruhdan oldin-keyin bolalarsiz 10–15 daqiqa o'tuvchi shamollatish va nam artib quritish shart."
       },
       {
-        "t": "Sport inshootlari — 3-asosiy yo'nalish",
-        "d": "Sport inshootlari — 3-asosiy yo'nalish. Har bir toifa o'ziga xos xususiyatga ega: 1‑ochiq inshoot – ochiq maydon (C), 2‑yopiq – ichki devor (D), 3‑kompleks – bir nechta sport turlari (A), 4‑yordamchi – xizmatlar (F), 5‑tomoshabin – maxsus joy (B), 6‑o'quv‑sport – mashg'ulot jihozlari (E)."
+        "t": "Zal himoya elementlari va jihozlar o'lchami",
+        "d": "Deraza va lampalar himoya panjarasi bilan, radiatorlar yog'och ekran bilan yopiladi; rozetkalar 1,8 m balandlikda bo'ladi; shved devori zina diametri 2,2–2,5 sm, skameyka 25–30 sm, gimnastika matlari 5–10 sm zich va tirqishsiz tutash bo'lishi shart."
       },
       {
-        "t": "Sport inshootlari — 4-asosiy yo'nalish",
-        "d": "Sport inshootlari — 4-asosiy yo'nalish. O'zbekiston Respublikasi Oliy Majlisi 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qildi."
+        "t": "Ochiq sport maydonchasi va qoplamalar",
+        "d": "200–250 m² ochiq maydonchada 30–40 m yugurish yo'lakchasi, oxirida qopqoq bilan yopiladigan 2×3 m qum chuqurchasi, 0,5–1% drenaj qiyaligi, soya ayvoncha va ichimlik suvi bo'ladi. Eng yaxshi qoplama — choksiz yumshoq rezina yoki maysa (asfalt va shag'al taqiqlanadi)."
       },
       {
-        "t": "Sport inshootlari — 5-asosiy yo'nalish",
-        "d": "Sport inshootlari — 5-asosiy yo'nalish. Manbada aniq ko'rsatilgan: 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qilingan."
+        "t": "Inklyuziv muhit va yong'in xavfsizligi",
+        "d": "Inklyuziv inshootda yumshoq qiyalikli tutqichli pandus, kamida 90 sm ostonasiz eshik va ko'rish zaif bolalar uchun sariq kontrast-taktil belgilar bo'ladi. Barcha evakuatsiya eshiklari tashqariga ochilib doimo bo'sh turishi va soz o't o'chirgich bo'lishi majburiy."
+      },
+      {
+        "t": "Nazorat, pasport, aptechka va jihoz gigiyenasi",
+        "d": "O'quv yili boshida komissiya barcha statsionar snaryadlarni yuklama bilan sinab dalolatnoma tuzadi (inshoot pasportiga ilova); yo'riqchi kunlik ko'rik o'tkazadi; zal aptechkasida faqat tashqi yordam vositalari (tabletkasiz) saqlanadi; to'plar sovunli yuviladi, xaltacha jildi haftalik yuviladi."
       }
     ],
     "mustKnow": [
-      "B) 04.09.2015 — Qonun 4‑sentabr, 2015‑yil sanasida qabul qilingan, shuning uchun to'g'ri yozilishi kun‑oy‑yil formatida 04.09.2015 bo'ladi.",
-      "B) 2015‑yil 4‑sentabrda — O'zbekiston Respublikasi Oliy Majlisi 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qildi.",
-      "D) 4‑sentabr, 2015‑yil — Manbada aniq ko'rsatilgan: 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qilingan.",
-      "A) 4‑sentabr 2015‑yil — Qonun 2015‑yil 4‑sentabrda yangi tahrirda qabul qilingan, bu ma'lumot matnda aniq keltirilgan.",
-      "B) 4‑sentabr 2015 — Qonun 2015‑yil 4‑sentabrda qabul qilingan.",
-      "A) 4, 3, 1, 2 — Birinchi bosqich – ommaviy tashkiliy komitetni tuzish (4), keyin hududiy (viloyat) darajada ruxsatnoma olish (3), mahalliy darajada joy tanlash (1), oxirida xalqaro standartlarga mos inshootni tanlash (2)."
+      "MTT sport zali me'yorlari: 75–100 m² (3–4 m²/bola) | Shift >= 3–3,6 m | 18–20 °C | 40–60% namlik | 200–300 lyuks.",
+      "Ochiq stadion bo'ylama o'qi SHIMOL–JANUB yo'nalishida quriladi (quyosh sportchilar ko'zini qamashtirmasligi uchun).",
+      "MTT ochiq maydonchasi: 30–40 m yugurish yo'lakchasi, 2×3 m qopqoqli qum chuqurchasi (25–30 sm yumshoq qum), 0,5–1% drenaj qiyaligi.",
+      "Statsionar snaryadlar (shved devori, darvoza, shit) har o'quv yili boshida komissiya tomonidan yuklama sinovidan o'tkazilib dalolatnoma imzolanadi.",
+      "Sport zali aptechkasida ichiladigan dorilar (tabletka) saqlanmaydi — faqat bint, plastir, vodorod peroksid, antiseptik, sovuq paket va qo'lqop.",
+      "Qo'lbola (noan'anaviy) jihozlar silliq, pishiq tikilgan, yuviladigan bo'lishi shart; kesilgan o'tkir plastik idish va mayda uziluvchi munchoq man etiladi."
     ],
-    "mistakes": [
-      "Xato: \"C) 09.04.2015\" variantini tanlash. To'g'ri: \"B) 04.09.2015\" — Qonun 4‑sentabr, 2015‑yil sanasida qabul qilingan, shuning uchun to'g'ri yozilishi kun‑oy‑yil formatida 04.09.2015 bo'ladi.",
-      "Xato: \"C) 2017‑yil 1‑oktabrda\" variantini tanlash. To'g'ri: \"B) 2015‑yil 4‑sentabrda\" — O'zbekiston Respublikasi Oliy Majlisi 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qildi.",
-      "Xato: \"A) 20‑oktabr, 2013‑yil\" variantini tanlash. To'g'ri: \"D) 4‑sentabr, 2015‑yil\" — Manbada aniq ko'rsatilgan: 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qilingan."
+    "commonMistakes": [
+      "Evakuatsiya chiqish eshigi oldini gimnastika to'shaklari yoki skameykalar bilan to'sib qo'yish.",
+      "Bolalar zalda shug'ullanayotgan vaqtda o'tuvchi shamollatish (yelvizak) ochish yoki pol qurimasdan guruhni kiritish.",
+      "Qum sakrash chuqurchasini yopiq qopqoqsiz qoldirish yoki asfalt/shag'al ustida sakrash mashg'uloti o'tkazish.",
+      "Nosoz qimirlayotgan snaryadda «buguncha o'tkazib olaylik» deb mashg'ulot davom ettirish — darhol foydalanishdan chiqarish shart."
     ],
-    "mnemonics": [
-      "Kalit javob — B) 04.09.2015: Qonun 4‑sentabr, 2015‑yil sanasida qabul qilingan, shuning uchun to'g'ri yozilishi kun‑oy‑yil formatida 04.09.2015 bo'ladi.",
-      "Kalit javob — B) 2015‑yil 4‑sentabrda: O'zbekiston Respublikasi Oliy Majlisi 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qildi.",
-      "Kalit javob — D) 4‑sentabr, 2015‑yil: Manbada aniq ko'rsatilgan: 2015‑yil 4‑sentabrda yangi tahrirdagi \"Jismoniy tarbiya va sport to'g'risida\" qonun qabul qilingan."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zR SanQvaN 0016-21 (MTT sanitariya qoidalari), Sport inshootlari tasnifi va MTT muhit standartlari",
+    "updatedAt": "2026-12-04"
   },
   "144": {
-    "summary": "Kasb standarti: MTT pedagogining kasbiy standarti: umumiy qoidalar, bilim-ko'nikma-malaka talablari, mehnat vazifalari, baholanadigan ko'rsatkichlar hamda faoliyat natijalarini tahlil qilish.",
+    "summary": "Kasb standarti: MTT jismoniy tarbiya yo'riqchisining huquqiy asoslari (MTT Qonuni, «Pedagogning maqomi to'g'risida»gi Qonun, Bola huquqlari konvensiyasi), mehnat vazifalari, rejalashtirish va hujjatlar, kasbiy etika, tibbiy-pedagogik va oila hamkorligi hamda uzluksiz kasbiy rivojlanish.",
     "keyPoints": [
       {
-        "t": "MTT pedagogining kasbiy standarti",
-        "d": "MTT pedagogining kasbiy standarti: umumiy qoidalar, bilim-ko'nikma-malaka talablari, mehnat vazifalari, baholanadigan ko'rsatkichlar hamda faoliyat natijalarini tahlil qilish. Kitob innovatsion pedagogik usullarni (B), VM 802‑son qarori davlat standartlarini (A), xalqaro metodika esa sport texnikalarini (C) o'z ichiga oladi."
+        "t": "Me'yoriy-huquqiy asoslar va pedagog maqomi",
+        "d": "MTT Qonuni 6 yoshda majburiy bir yillik tayyorlov va bola xavfsizligini, «Pedagogning maqomi to'g'risida»gi Qonun esa metodik erkinlik, malaka oshirish va ta'limdan tashqari ishlarga jalb qilmaslik kafolatini beradi; Bola huquqlari konvensiyasi bolaning eng ustun manfaatini belgilaydi."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Kasb standartining \"O'quv jarayonini rejalashtirish\" vazifasi o'quvchilarning ehtiyojlari va o'zlashtirish ko'rsatkichlarini tahlil qilish, shundan kelib chiqqan aniq, o'lchanadigan natijalarni belgilashni o'z ichiga oladi. Boshqa variantlar boshqa standartlarga tegishli."
+        "t": "Yo'riqchining lavozim vazifalari va hujjatlari",
+        "d": "Yo'riqchi barcha yosh guruhlarida mashg'ulot, ertalabki gimnastika, chiniqtirish va sport bayramlarini muvofiqlashtiradi. Asosiy hujjatlari: yillik istiqbolli reja, haftalik konspektlar, rivojlanish monitoringi xaritasi, jihozlar sinov dalolatnomasi va hamkorlik rejasi."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Berilgan vazifa bolalarning ehtiyojlari va yoshiga mos ravishda darsning aniq, o'lchanadigan va erishiladigan natijalarini belgilashni talab qiladi, bu kasb standartining \"O'quv jarayonini rejalashtirish\" bandiga to'g'ri keladi."
+        "t": "Uch tomonlama maqsad va «Ilk qadam» sohasi",
+        "d": "Har bir konspektda sog'lomlashtiruvchi, ta'limiy va tarbiyaviy vazifalar uyg'un rejalanadi. «Ilk qadam» dasturidagi «Jismoniy rivojlanish va sog'lom turmush» sohasi yirik motorika, mayda motorika, sensomotorika va xavfsizlik kichik sohalaridan iborat."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. Standartning maqsadi pedagog mehnatining sifatini oshirish, yuksak me'yoriy asos yaratish orqali mashg'ulot rejasini ham shu yo'nalishda tuzishni talab qiladi. Boshqa variantlar standartning maqsadi bilan bevosita bog'liq emas."
+        "t": "Kasbiy etika, maxfiylik va jamoaviy hamkorlik",
+        "d": "Bolaning tibbiy tashxisi, rivojlanish natijasi va foto-videosi ota-ona yozma roziligisiz tarqatilmaydi; jinsiy tenglik (gender) ta'minlanadi; hamshira (salomatlik guruhi, kasallikdan so'ng 25–30% yengil yuklama), tarbiyachi va musiqa rahbari bilan doimiy hamkorlik qilinadi."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. MTT standartida kichik yoshdagi bolalar uchun to'pning maksimal og'irligi 8 kg ga chegara qo'yilgan, shuning uchun 10 kg me'yordan oshadi va xavfsizlik talabi buziladi. Boshqa variantlar mezon bo'lishi mumkin, lekin asosiy xavfsizlik mezoni og'irlikdir."
+        "t": "Obyektiv kuzatuv, inklyuziya va xavfsizlik protokoli",
+        "d": "MTT da raqamli baho qo'yilmaydi — boshlang'ich, formativ va yakuniy kuzatuv aniq harakat faktlari bilan yuritiladi. Alohida ehtiyojli bolalar uchun YTR tuzilib umumiy guruhga moslanadi. Jarohatda: 1-yordam → hamshira/103 → direktor va ota-ona → dalolatnoma."
+      },
+      {
+        "t": "Attestatsiya, refleksiya va uzluksiz kasbiy rivojlanish",
+        "d": "2026-yil MMTV attestatsiyasi 35 mutaxassislik + 5 kasb standarti + 10 pedmahorat = 50 savoldan iborat. Yo'riqchi pedagogik refleksiya, ochiq mashg'ulot (jonli, sahnasiz), portfolio va muntazam tibbiy ko'rik-mehnat muhofazasi orqali o'sib boradi."
       }
     ],
     "mustKnow": [
-      "D) 1-A, 2-B, 3-C, 4-D — Rejalashtirish sifati past bo'lsa – yangi reja (A).",
-      "C) Oraliq kuzatish — Oraliq kuzatish dars davomida muntazam ravishda amalga oshiriladi, bu holatda har 15 daqiqada qayd qilish aynan shu usulga to'g'ri keladi.",
-      "B) 1-B, 2-C, 3-A — Seminar materialini tayyorlash – tajriba asosida metodik kontent yaratish (1‑B).",
-      "A) To'pning maksimal yuklama me'yori 8 kg dan oshmasligi — MTT standartida kichik yoshdagi bolalar uchun to'pning maksimal og'irligi 8 kg ga chegara qo'yilgan, shuning uchun 10 kg me'yordan oshadi va xavfsizlik talabi buziladi.",
-      "D) 1-A, 2-B, 3-C, 4-D — 1‑nafas olish texnikasi – bilim va ko'nikma (A); 2‑xavfsizlik qoidalari – xavfsizlik va nazorat (B); 3‑kuchni rivojlantirish – fizika harakat (C); 4‑guruh ichida hamkorlik – ijtimoiy ko'nikma (D).",
-      "A) 1-D, 2-B, 3-C — 1‑D – mehnat standartlari doimiy nazoratda bo'ladi; 2‑B – xavfsizlik talabi birinchi bosqichda ko'rib chiqiladi; 3‑C – hujjatlashtirish yakuniy hisobotga kiradi."
+      "2026-yil MMTV attestatsiya blupinti: 35 mutaxassislik + 5 kasb standarti + 10 pedagogik mahorat = 50 savol (90 daqiqa).",
+      "MTT da raqamli baho qo'yilmaydi — faqat aniq faktga tayangan boshlang'ich, formativ va yakuniy rivojlanish kuzatuvi yuritiladi.",
+      "Kasallikdan tuzalib qaytgan bolaga dastlabki 1–2 hafta yuklama 25–30% ga yumshatiladi va pediatr ruxsatnomasi tekshiriladi.",
+      "Bola jarohatlanganda qat'iy protokol: darhol 1-yordam → hamshira/103 → direktor va ota-onaga xabar → sabab tahlili va dalolatnoma.",
+      "Ota-onalardan majburiy pul yig'ish, hodisani yashirish, muddati o'tgan tibbiy daftarcha bilan ishlash va bolaga tazyiq o'tkazish qonunbuzarlikdir.",
+      "Kunlik harakat faolligi me'yori: bola uyg'oq vaqtining 50–60% i turli harakat shakllari (gimnastika, mashg'ulot, sayr, daqiqacha) bilan qoplanishi kerak."
     ],
-    "mistakes": [
-      "Xato: \"A) 1-D, 2-A, 3-B, 4-C\" variantini tanlash. To'g'ri: \"D) 1-A, 2-B, 3-C, 4-D\" — Rejalashtirish sifati past bo'lsa – yangi reja (A).",
-      "Xato: \"D) Yakuniy kuzatish\" variantini tanlash. To'g'ri: \"C) Oraliq kuzatish\" — Oraliq kuzatish dars davomida muntazam ravishda amalga oshiriladi, bu holatda har 15 daqiqada qayd qilish aynan shu usulga to'g'ri keladi.",
-      "Xato: \"C) 1-C, 2-A, 3-B\" variantini tanlash. To'g'ri: \"B) 1-B, 2-C, 3-A\" — Seminar materialini tayyorlash – tajriba asosida metodik kontent yaratish (1‑B)."
+    "commonMistakes": [
+      "Ochiq mashg'ulotda faqat eng chaqqon 10 bolani tanlab qolganlarni chetda qoldirish yoki bir oy repetitsiya qilingan sun'iy sahna ko'rsatish.",
+      "Bola natijalari yoki tibbiy zaifligini boshqa ota-onalar oldida muhokama qilish yoxud roziliksiz ijtimoiy tarmoqqa rasm joylash.",
+      "Ota-ona bilan murakkab vaziyatda guruh va bolalar oldida baland ovozda bahslashish — suhbat alohida tinch xonada o'tishi shart.",
+      "Yo'riqchi AKT dan foydalanishni mashg'ulot paytida bolalarga multfilm yoki uzun taqdimot qo'yib berish deb tushunish."
     ],
-    "mnemonics": [
-      "Kalit javob — D) 1-A, 2-B, 3-C, 4-D: Rejalashtirish sifati past bo'lsa – yangi reja (A).",
-      "Kalit javob — C) Oraliq kuzatish: Oraliq kuzatish dars davomida muntazam ravishda amalga oshiriladi, bu holatda har 15 daqiqada qayd qilish aynan shu usulga to'g'ri keladi.",
-      "Kalit javob — B) 1-B, 2-C, 3-A: Seminar materialini tayyorlash – tajriba asosida metodik kontent yaratish (1‑B)."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zR MTT Qonuni, «Pedagogning maqomi to'g'risida»gi Qonun, MTT kasbiy standarti va 2026-yil MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "145": {
-    "summary": "Pedagogik mahorat: Pedagogik-psixologik kompetensiyalar, \"Ilk qadam\" dasturi va bolalar rivojlanishini qo'llab-quvvatlash, pedagogik jarayonni loyihalash hamda innovatsion ta'lim texnologiyalari.",
+    "summary": "Pedagogik mahorat: jismoniy tarbiya mashg'ulotining 3 qismi va turlari, motor zichlik (65–80%) va pulsometriya, didaktik tamoyillar va o'rgatish metodlari, yosh psixologiyasi (yetakchi o'yin, Vigotskiy YRZ), pedagogik takt va pozitiv intizom, innovatsion sog'lomlashtiruvchi texnologiyalar.",
     "keyPoints": [
       {
-        "t": "Pedagogik-psixologik kompetensiyalar, \"Ilk qadam\" dasturi va bolalar",
-        "d": "Pedagogik-psixologik kompetensiyalar, \"Ilk qadam\" dasturi va bolalar rivojlanishini qo'llab-quvvatlash, pedagogik jarayonni loyihalash hamda innovatsion ta'lim texnologiyalari. Zaif tomonlarni aniqlash va mashg'ulot usulini qayta ko'rib chiqish o'z-o'zini baholashning asosiy qadamidir. Kuchi tomonlarni aniqlash ham muhim, lekin bu vaziyatda yetarli natija kelmagan bolalarning ehtiyojiga qarash zarur. Natijani bekor qilish yoki bir xil vazifani takrorlash metodik jihatdan noto'g'ri."
+        "t": "Mashg'ulot tuzilishi, turlari va sifat ko'rsatkichlari",
+        "d": "Mashg'ulot tayyorlov (10–15%), asosiy (70–75%: URM → yangi harakat → tanish harakat → faol o'yin) va yakuniy (10–15%: tinch yurish, nafas) qismlardan iborat. Umumiy zichlik 85–95%, motor zichlik 65–80%; pulsometriya 6 nuqtada 10 s × 6 formula bilan o'lchanadi."
       },
       {
-        "t": "Pedagogik mahorat — 2-asosiy yo'nalish",
-        "d": "Pedagogik mahorat — 2-asosiy yo'nalish. Berilgan maqsad aniq harakat (to'pni boshiga urish) va uning takrorlanishini (haftada 3 marta, 10 daqiqa) belgilab, fizikal ko'nikmalarni rivojlantirishga qaratilgan. Tashkiliy maqsad guruh tashkil etish, kognitiv maqsad bilim, motivatsion maqsad rag'batlantirishga yo'naltiriladi."
+        "t": "Didaktik tamoyillar va o'rgatish metodlari",
+        "d": "Ko'rgazmalilik (toza namoyish, izcha-mo'ljallar), onglilik, izchillik («oddiydan murakkabga»), kuchga moslik va mustahkamlik tamoyillari og'zaki, ko'rgazmali, jismoniy yo'naltirish, amaliy o'yin hamda aylanma (5–7 yoshda 4–5 tanish bekat) metodlari orqali amalga oshiriladi."
       },
       {
-        "t": "Pedagogik mahorat — 3-asosiy yo'nalish",
-        "d": "Pedagogik mahorat — 3-asosiy yo'nalish. SMART modeli maqsadni aniq, o'lchanadigan, erishish mumkin, real va vaqtga bog'liq qilib belgilashni talab qiladi, bu tavsifga mos keladi. Bloom taksonomiyasi o'qitish maqsadlarini tasniflaydi, Kirkpatrick baholash darajalarini ta'riflaydi, Kagan usuli pedagogik metod bo'lib, maqsad belgilash bilan bog'liq emas."
+        "t": "Yosh psixologiyasi va rivojlantiruvchi muhit",
+        "d": "3–7 yoshda yetakchi faoliyat — o'yin, tafakkur — ko'rgazmali-harakatli va obrazli; Vigotskiyning «Yaqin rivojlanish zonasi» (+1 pog'ona yordam → mustaqillik) asosiy mezon. Rivojlantiruvchi muhitning 5 tamoyili: xavfsiz, boy, o'zgaruvchan, ko'p funksiyali va ochiq."
       },
       {
-        "t": "Pedagogik mahorat — 4-asosiy yo'nalish",
-        "d": "Pedagogik mahorat — 4-asosiy yo'nalish. Kichik guruhda muammoli vazifani birga bajarish va natijani muhokama qilish – hamkorlikda o'rganish metodining asosiy xususiyatidir. Frontal darsda butun guruhga bir yo'nalishda ta'lim beriladi, mustaqil mashg'ulotda yakka yakka ishlanadi, inductiv metod esa kuzatish orqali umumiy qoidani chiqaradi."
+        "t": "Pedagogik texnika, muloqot va pozitiv intizom",
+        "d": "Demokratik uslub, pedagogik takt, perseptsiya va empatiya xavfsiz muhit quradi; baqirmasdan ritmik qarsak (1-2-3), noverbal ishora va «Samolyot qanoti» oraliq qoidasi qo'llaniladi; xatolar «Sendvich» (maqtov + 1 tuzatish + ishonch) usulida yumshoq tuzatiladi."
       },
       {
-        "t": "Pedagogik mahorat — 5-asosiy yo'nalish",
-        "d": "Pedagogik mahorat — 5-asosiy yo'nalish. Yo'riqchi har bir bolaga alohida e'tibor berib, mustaqil harakatni bajarishga imkon beradi – bu individual faol usulning asosiy xususiyati. Hamkorlikda o'rganish guruh ishini talab qiladi, frontal ta'lim esa butun sinfni bir yo'nalishda olib boradi, davrga asoslangan metod esa ma'lum bosqichli struktura bilan bog'liq."
+        "t": "Tabaqalashtirish, adaptatsiya va muvaffaqiyat vaziyati",
+        "d": "Yorliqlashsiz ikki darajali parallel yo'lakcha (differensiatsiya) qo'llaniladi; sust bolalar syujet bilan faollashtiriladi, serharakatlarga aniq vazifa beriladi; adaptatsiya davrida yangi bola majburlanmaydi; har bola tezlik, aniqlik, qomat yoki do'stlik bo'yicha muvaffaqiyat sezishi lozim."
+      },
+      {
+        "t": "Zamonaviy sog'lomlashtiruvchi va faol texnologiyalar",
+        "d": "Fitbol-gimnastika (45–55 sm, 90° tizza), o'yinli stretching (og'riqsiz 5–10 s), barmoq kineziologiyasi, parashyut-matoli inklyuziv o'yinlar, kvest, logoritmika, muammoli ta'lim, musiqali relaksatsiya va oilaviy loyihalar (1–4 hafta) yuqori samaradorlik beradi."
       }
     ],
     "mustKnow": [
-      "A) 3, 1, 2, 4 — Birinchi navbatda mashg'ulot maqsadi va xavfsizlik qoidalari (3) tushuntiriladi, keyin asosiy harakat (1) namoyish qilinadi, so'ng bolalarga amalda bajarish imkoniyati (2) beriladi, oxirida rag'bat (4) taqdim etiladi.",
-      "A) 2, 1, 3, 4 — Birinchi bosqichda holatni tayyorlash (yerga qo'yish) amalga oshiriladi, keyin asosiy harakat namoyish qilinadi, mustahkamlanish mashqlari qo'shiladi, oxirida baholash va rag'batlantirish amalga oshiriladi.",
-      "A) 3, 1, 2, 4 — Mashg'ulot avval motivatsiya va xavfsizlik qoidalarini (3) tushuntiradi, so'ng asosiy harakatni namoyish qiladi (1), keyin maxsus vazifalar bilan tanishtiradi (2) va oxirida baholash hamda rag'bat beradi (4).",
-      "A) 2, 1, 3, 4 — Avvalo xavfsizlik qoidalari (2) beriladi, keyin asosiy harakat (1) namoyish qilinadi, amaliy mashq (3) bajariladi, oxirida baholash va rag'batlantirish (4) amalga oshiriladi.",
-      "B) Yuklamani kamaytirish darajasi — 4 yoshdagi bolalar uchun 20 kg to'pni 5 metrga uchirish xavfsizlik me'yorlariga mos kelmaydi; standartga ko'ra bu vazifa yuklamani kamaytirish darajasiga kiradi, ya'ni og'irlikni kamaytirish yoki.",
-      "A) 1, 2, 3, 4 — Avvalo xavfsizlik qoidalari (1) beriladi, keyin o'qituvchi harakatni namoyish qiladi (2), bolalar amaliy mashq bajaradi (3), oxirida baholash va teskari aloqa (4) amalga oshiriladi."
+      "Asosiy qismning oltin tartibi: URM → Yangi murakkab harakat (tetik paytda) → Tanish harakat → Yuqori harakatchan o'yin.",
+      "Sifat me'yorlari: Umumiy zichlik 85–95% | Motor zichlik 65–80% | Pulsometriya 10 soniya × 6 (6 ta nuqta).",
+      "Xatoni tuzatishning «Sendvich» usuli: aniq ijobiy detalni maqtash → bitta asosiy xatoni to'g'ri namoyish bilan tuzatish → qayta sinov va ishonch.",
+      "Pozitiv intizom: «Yugurma! Baqirma!» emas, balki «Chiziq bo'ylab sokin yuramiz!», «1-2-3 — menga qara!» tarzida aniq to'g'ri yo'nalish berish.",
+      "Ochiq maydonda yo'riqchi o'zi quyoshga qarab turadi (bolalar ko'zi qamashmasligi uchun) va jihozlarni 2 savatdan yo'l-yo'lakay 15–20 s da tarqatadi.",
+      "Musiqa qoidasi: yangi murakkab harakat avval musiqasiz tinch muhitda o'rgatiladi, ko'nikma pishgach mos tempdagi musiqa qo'shiladi."
     ],
-    "mistakes": [
-      "Xato: \"B) 1, 2, 3, 4\" variantini tanlash. To'g'ri: \"A) 3, 1, 2, 4\" — Birinchi navbatda mashg'ulot maqsadi va xavfsizlik qoidalari (3) tushuntiriladi, keyin asosiy harakat (1) namoyish qilinadi, so'ng bolalarga amalda bajarish imkoniyati (2).",
-      "Xato: \"B) 2, 3, 1, 4\" variantini tanlash. To'g'ri: \"A) 2, 1, 3, 4\" — Birinchi bosqichda holatni tayyorlash (yerga qo'yish) amalga oshiriladi, keyin asosiy harakat namoyish qilinadi, mustahkamlanish mashqlari qo'shiladi, oxirida baholash va.",
-      "Xato: \"B) 2, 3, 1, 4\" variantini tanlash. To'g'ri: \"A) 3, 1, 2, 4\" — Mashg'ulot avval motivatsiya va xavfsizlik qoidalarini (3) tushuntiradi, so'ng asosiy harakatni namoyish qiladi (1), keyin maxsus vazifalar bilan tanishtiradi (2) va oxirida."
+    "commonMistakes": [
+      "Asosiy qismda avval yuqori harakatchan o'yinda bolalarni charchatib, keyin yangi murakkab harakatni o'rgatish.",
+      "Bitta snaryad oldida 25 bolani uzoq navbatga qo'yish yoki bitta-bitta to'p tarqatib motor zichlikni 40% dan tushirib yuborish.",
+      "Shovqin ko'tarilganda bolalar ustiga yanada baland baqirish — bu ovozni bo'g'adi va shovqinni kuchaytiradi.",
+      "Aylanma mashg'ulot bekatlariga yoki estafeta musobaqasiga hali yaxshi o'zlashtirilmagan yangi murakkab harakatni qo'yish."
     ],
-    "mnemonics": [
-      "Kalit javob — A) 3, 1, 2, 4: Birinchi navbatda mashg'ulot maqsadi va xavfsizlik qoidalari (3) tushuntiriladi, keyin asosiy harakat (1) namoyish qilinadi, so'ng bolalarga amalda bajarish imkoniyati (2) beriladi, oxirid...",
-      "Kalit javob — A) 2, 1, 3, 4: Birinchi bosqichda holatni tayyorlash (yerga qo'yish) amalga oshiriladi, keyin asosiy harakat namoyish qilinadi, mustahkamlanish mashqlari qo'shiladi, oxirida baholash va rag'batlantirish...",
-      "Kalit javob — A) 3, 1, 2, 4: Mashg'ulot avval motivatsiya va xavfsizlik qoidalarini (3) tushuntiradi, so'ng asosiy harakatni namoyish qiladi (1), keyin maxsus vazifalar bilan tanishtiradi (2) va oxirida baholash hamda..."
-    ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Maktabgacha pedagogika, Yosh psixologiyasi, «Ilk qadam» davlat dasturi va 2026-yil MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   }
 }

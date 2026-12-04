@@ -134,6 +134,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
         { id: 'mr_1', qHash: 'h6c', topicId: 63, q: "MTT direktor o'rinbosari savoli", nextReview: 6800 },
         { id: 'td_1', qHash: 'h6d', topicId: 186, q: 'Texnologiya va dizayn savoli', nextReview: 6900 },
         { id: 'ml_1', qHash: 'h6e', topicId: 97, q: 'MTT Logopedi savoli', nextReview: 6950 },
+        { id: 'mj_1', qHash: 'h6f', topicId: 137, q: 'MTT Jismoniy tarbiya savoli', nextReview: 6980 },
         { id: 'unreset_1', qHash: 'h7', topicId: 9999, q: 'Reset bo\'lmagan fan savoli', nextReview: 7000 },
       ],
       savedAt: BUILTIN_CATEGORY_RESET_AT.chqbt - 60_000,
@@ -149,6 +150,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(strippedBoth.stats.mtt_rahbar.totalAnswered).toBe(0);
     expect(strippedBoth.stats.texnologiya_dizayn.totalAnswered).toBe(0);
     expect(strippedBoth.stats.mtt_logoped.totalAnswered).toBe(0);
+    expect(strippedBoth.stats.mtt_jismoniy.totalAnswered).toBe(0);
     expect(strippedBoth.totalScore).toBe(4250);
 
     // Resetdan KEYIN saqlangan lokal zaxira esa saqlanib qoladi
