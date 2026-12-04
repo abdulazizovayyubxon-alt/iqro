@@ -1,452 +1,472 @@
 {
   "186": {
-    "summary": "Zamonaviy texnika va texnologiyalar: Texnika va texnologiyalarga oid asosiy tushunchalar, turlari va qo'llanilish sohalari; maishiy texnikaning ishlash tamoyillari; maishiy va sanoat texnikasini farqlash, konstruktiv elementlar tahlili.",
+    "summary": "Zamonaviy texnika va texnologiyalar (T186): mexanik uzatmalar (tasmali, tishli, chervyakli, zanjirli, reykali, friksion), harakat o'zgartirgichlar (krivoship-shatun, vint-gayka, kulachok), mashinalar tasnifi (energetik, ishchi, transport, axborot), maishiy texnika (sovutkich, SVCh, induksion plita, inverter konditsioner) va Industriya 4.0 (CNC, lazer, plazma, gidroabraziv, IoT, Digital Twin, AR/VR, yashil energetika).",
     "keyPoints": [
       {
-        "t": "Texnika va texnologiyalarga oid asosiy tushunchalar, turlari va",
-        "d": "Texnika va texnologiyalarga oid asosiy tushunchalar, turlari va qo'llanilish sohalari. Dastgohlarda texnika xavfsizligi (shaxsiy himoya vositalari): amaliyotda quyidagi texnologik vazifani bajaradi — ko'zoynak taqish, yenglarni shimarish, kiyimni qadash va qo'lqopsiz ishlash."
+        "t": "Mexanik uzatmalar va harakat o'zgartirgichlar",
+        "d": "Tasmali uzatma sirpanish hisobiga dvigatelni himoyalaydi; tishli uzatma sirpanishsiz katta moment uzatadi (i = z₂/z₁); chervyakli uzatma ayqash 90° vallarda katta nisbat va o'z-o'zidan tormozlanish beradi; krivoship-shatun aylanmani porshen harakatiga, reyka esa to'g'ri chiziqli siljishga aylantiradi."
       },
       {
-        "t": "maishiy texnikaning ishlash tamoyillari",
-        "d": "maishiy texnikaning ishlash tamoyillari. Tishli uzatma (shesterenkalar): amaliyotda quyidagi texnologik vazifani bajaradi — sirpanishlarsiz, qat'iy burchak tezligi va yuqori quvvat uzatish."
+        "t": "Mashinalarning 4 asosiy sinfi va energiya tizimlari",
+        "d": "Energetik mashinalar (dvigatel, generator) energiyani o'zgartiradi; texnologik (ishchi) mashinalar (tokarlik, frezalash, press) detal shaklini o'zgartiradi; transport mashinalari yuk/odam tashiydi; axborot mashinalari (PLC, CNC) boshqaradi. Gidravlika moy bosimi bilan ulkan kuch, pnevmatika esa siqilgan havo bilan tezkor harakat beradi."
       },
       {
-        "t": "maishiy va sanoat texnikasini farqlash, konstruktiv elementlar tahlili",
-        "d": "maishiy va sanoat texnikasini farqlash, konstruktiv elementlar tahlili. CNC frezalash dastgohi (shpindel va ko'p tig'li freza): amaliyotda quyidagi texnologik vazifani bajaradi — dastur bo'yicha aylanuvchi freza bilan murakkab 3D sirtlarga aniq ishlov berish."
+        "t": "Maishiy texnikaning fizik ishlash tamoyillari",
+        "d": "Kompressorli sovutkich xladagent bug'lanishida issiqlik yutadi (tashigach 4–6 soat tik turishi shart); SVCh pech 2,45 GGs magnetron bilan suv molekulalarini tebratadi (metall/folga taqiqlangan); induksion plita faqat ferromagnit idish tubida uyurma tok uyg'otadi; inverter konditsioner chastota rostlab 30–40% elektr tejaydi."
       },
       {
-        "t": "Zamonaviy texnika va texnologiyalar — 4-asosiy yo'nalish",
-        "d": "Zamonaviy texnika va texnologiyalar — 4-asosiy yo'nalish. SLA 3D bosib chiqarish (fotopolimer vanna va lazer): amaliyotda quyidagi texnologik vazifani bajaradi — suyuq fotopolimer smolaga ultrabinafsha nur yo'naltirib polimerlash."
+        "t": "Zamonaviy sanoat kesish va Industriya 4.0",
+        "d": "Lazer kesgich kontaktsiz aniq qirqadi; plazma 20 000°C gaz oqimi bilan qalin metallni tez kesadi; gidroabraziv 4000 atm suv+qum bilan tosh, shisha va titanni sovuq kesadi. Industriya 4.0 — IoT, Raqamli egizak (Digital Twin), 6 o'qli manipulyator, AR/VR trenajyor va yashil quyosh-shamol energetikasi uyg'unligidir."
       },
       {
-        "t": "Zamonaviy texnika va texnologiyalar — 5-asosiy yo'nalish",
-        "d": "Zamonaviy texnika va texnologiyalar — 5-asosiy yo'nalish. FDM 3D bosib chiqarish (ekstruder va filament): amaliyotda quyidagi texnologik vazifani bajaradi — termoplastik ipni qizdirib soplo orqali qatlam-qatlam eritib yotqizish."
+        "t": "Diagnostika, xavfsizlik va energiya tejamkorligi",
+        "d": "Teplovizor qizigan kontakt va podshipnikni kontaktsiz aniqlaydi; lazer dalnomer 1 mm aniqlikda o'lchaydi; ABS keskin tormozda rul boshqaruvini saqlaydi; elektromobil rekuperatsiyasi tormoz energiyasining 15–25% ini batareyaga qaytaradi; HEPA filtr 0,3 mkm changning 99,97% ini ushlaydi."
       }
     ],
     "mustKnow": [
-      "Asosiy vazifasi: dastur bo'yicha aylanuvchi freza bilan murakkab 3D sirtlarga aniq ishlov berish — CNC frezalash dastgohi (shpindel va ko'p tig'li freza): amaliyotda quyidagi texnologik vazifani bajaradi — dastur bo'yicha aylanuvchi freza.",
-      "Asosiy vazifasi: suyuq fotopolimer smolaga ultrabinafsha nur yo'naltirib polimerlash — SLA 3D bosib chiqarish (fotopolimer vanna va lazer): amaliyotda quyidagi texnologik vazifani bajaradi — suyuq fotopolimer smolaga ultrabinafsha nur.",
-      "Asosiy vazifasi: termoplastik ipni qizdirib soplo orqali qatlam-qatlam eritib yotqizish — FDM 3D bosib chiqarish (ekstruder va filament): amaliyotda quyidagi texnologik vazifani bajaradi — termoplastik ipni qizdirib soplo orqali.",
-      "Asosiy vazifasi: kulachok profili bo'yicha turtkichga murakkab qonuniyatli harakat berish — Kulachokli mexanizm (kulachok va turtkich): amaliyotda quyidagi texnologik vazifani bajaradi — kulachok profili bo'yicha turtkichga murakkab.",
-      "Asosiy vazifasi: korpusga faza o'tganda xavfli tokni yerga oqizib insonni elektr toki urishidan asrash — Dastgohlarni yerga ulash (zazemleniye) (sariq-yashil himoya o'tkazgichi): amaliyotda quyidagi texnologik vazifani bajaradi — korpusga.",
-      "Asosiy vazifasi: silindrsimon zagotovkani aniq markazlashtirib mustahkam qisib aylantirish — Dastgoh shpindelining patroni (uch kulachokli samomarkazlanuvchi mexanizm): amaliyotda quyidagi texnologik vazifani bajaradi — silindrsimon."
+      "Uzatish nisbati: i = n₁ / n₂ = z₂ / z₁ = D₂ / D₁. i > 1 — reduktor (tezlik ↓, moment ↑); i < 1 — multiplikator (tezlik ↑, moment ↓).",
+      "Ko'p pog'onali reduktorda umumiy uzatish nisbati va FIK ko'paytiriladi: i = i₁ × i₂; η = η₁ × η₂ (har doim < 100%).",
+      "Gidravlik pressda Paskal qonuni: F₂ = F₁ × (S₂ / S₁).",
+      "Maishiy texnika (220 V bir faza, davriy yuklama) vs Sanoat texnikasi (380 V uch faza, uzluksiz og'ir rejim).",
+      "Quyosh paneli o'zgarmas tok (DC) beradi; xonadon uchun 220 V 50 Gs (AC) ga quyosh inverteri aylantiradi.",
+      "Mexanizatsiya inson jismoniy kuchini, avtomatlashtirish esa jarayonni boshqarish va nazoratni ham mashinaga o'tkazadi."
     ],
     "mistakes": [
-      "Xato: \"Asosiy vazifasi: aylanayotgan detalga qo'lda bir tig'li keskichni tekkizib yo'nish texnologik jarayoni\" variantini tanlash. To'g'ri: \"Asosiy vazifasi: dastur bo'yicha aylanuvchi freza bilan murakkab 3D sirtlarga aniq ishlov berish\" — CNC.",
-      "Xato: \"Asosiy vazifasi: qizdirilgan plastmassa ipini koordinatali stol ustiga qatlamlash\" variantini tanlash. To'g'ri: \"Asosiy vazifasi: suyuq fotopolimer smolaga ultrabinafsha nur yo'naltirib polimerlash\" — SLA 3D bosib chiqarish (fotopolimer.",
-      "Xato: \"Asosiy vazifasi: yog'och qirindilarini gidravlik pressda siqib xona haroratida qotirish\" variantini tanlash. To'g'ri: \"Asosiy vazifasi: termoplastik ipni qizdirib soplo orqali qatlam-qatlam eritib yotqizish\" — FDM 3D bosib chiqarish."
+      "Xato: SVCh pechga zarhal hoshiyali tarelka yoki alyuminiy folga qo'yish. To'g'ri: metall kuchli uchqun chiqarib magnetronni kuydiradi.",
+      "Xato: Yangi kir yuvish mashinasini orqa transportirovka boltlarini yechmasdan yoqish. To'g'ri: avval boltlar yechilib, oyoqchalar suv darajasida tekislanadi.",
+      "Xato: Induksion plitaga alyuminiy yoki shisha idish qo'yish. To'g'ri: faqat magnitga tortiladigan ferromagnit tubli idish ishlaydi.",
+      "Xato: Yotqizib tashilgan sovutkichni darhol elektrga ulash. To'g'ri: kompressor moyi qaytib oqishi uchun 4–6 soat tik kutish shart."
     ],
     "mnemonics": [
-      "CNC frezalash dastgohi: Aniq konstruksiya, ishonchli mexanizm va to'g'ri texnologiya.",
-      "SLA 3D bosib chiqarish: Aniq konstruksiya, ishonchli mexanizm va to'g'ri texnologiya.",
-      "FDM 3D bosib chiqarish: Aniq konstruksiya, ishonchli mexanizm va to'g'ri texnologiya."
+      "Reduktor: tezlik ↓, moment ↑ (i > 1) | Multiplikator: tezlik ↑, moment ↓ (i < 1).",
+      "Chervyakli uzatma = ayqash 90° vallar + o'z-o'zidan tormozlanish.",
+      "Sovuq universal kesish (tosh/shisha/titan) = Gidroabraziv (4000 atm suv+qum).",
+      "AR = real muhit ustida raqamli qatlam | VR = to'liq 3D virtual trenajyor."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 6–9-sinf darsliklari va 2026-yilgi MMTV attestatsiya spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "187": {
-    "summary": "Materiallarga ishlov berish texnologiyasi: Yog'och, metall va kompozit materiallarning turlari va xossalari; rejalash, kesish, qirqish, teshish, egish, to'g'rilash, kavsharlash, biriktirish va pardozlash; yog'ochni kuydirish, mozaika va 3D ishlov berish; asbob-uskunalar va buyum tayyorlash jarayoni.",
+    "summary": "Materiallarga ishlov berish texnologiyasi (T187): yog'och, metall, polimer va kompozitlarning tuzilishi hamda xossalari; chizmachilik (ESKD), rejalash, o'lchash (shtangensirkul, mikrometr), arralash, randalash, egovlash, parmalash, tokarlik va frezalash dastgohlari, payvandlash-kavsharlash, birikmalar, pardozlash, pirografiya, mozaika (intarsiya, marketri) va 3D-modellashtirish/bosma.",
     "keyPoints": [
       {
-        "t": "Yog'och, metall va kompozit materiallarning turlari va xossalari",
-        "d": "Yog'och, metall va kompozit materiallarning turlari va xossalari. Materiallarga ishlov berish texnologiyasida 'Elektr yoyli payvandlash (MMA)' bo'yicha to'g'ri qoida: elektrod va metall orasida yonuvchi 5000°C li elektr yoyi bilan metallni eritib chok hosil qilish."
+        "t": "Yog'och va yog'och materiallariga ishlov berish",
+        "d": "Igna bargli (qarag'ay, archa) va yaproq bargli (eman, yong'oq, qayin, chinor) yog'ochlar 8–12% me'yoriy namlikkacha quritiladi. Fanera toq (3, 5, 7) o'zaro perpendikulyar shpon qatlamlaridan yelimlanadi; MDF — zich tolali, DSP — qirindili plita. Asosiy operatsiyalar: rejalash (reysmus, ugolnik), bo'ylama/ko'ndalang arralash, randalash (sherxebel→rubanok→fuganka), ship-uya va shkant birikmalari, jilvirlash va moy/lak pardozi."
       },
       {
-        "t": "rejalash, kesish, qirqish, teshish, egish, to'g'rilash, kavsharlash,",
-        "d": "rejalash, kesish, qirqish, teshish, egish, to'g'rilash, kavsharlash, biriktirish va pardozlash. Materiallarga ishlov berish texnologiyasida 'Parmalashda sovutish-moylash suyuqligi (SOJ)' bo'yicha to'g'ri qoida: kesish zonasidagi ishqalanish va haroratni pasaytirish, parma umrini uzaytirish."
+        "t": "Qora va rangli metallar, termik ishlov va chilangarlik",
+        "d": "Cho'yan (>2,14% C — mo'rt, quyiladi), po'lat (<2,14% C — konstruksion Po'lat 45 va asbobsozlik U8/U10). Rangli metallar: mis (yuqori elektr o'tkazuvchanlik), alyuminiy/dyuralyumin (yengil), latun (mis+rux), bronza (mis+qalay). Termik ishlov: toblash (qattiqlik ↑), bo'shatish (ichki zo'riqish ↓), yumshatish. Chilangarlik: kernirlash, zubila, egov (bosim faqat oldinga), metchik (ichki rezba), plashka (tashqi rezba)."
       },
       {
-        "t": "yog'ochni kuydirish, mozaika va 3D ishlov berish",
-        "d": "yog'ochni kuydirish, mozaika va 3D ishlov berish. Materiallarga ishlov berish texnologiyasida 'Yog'ochning qotishishi va qurishi' bo'yicha to'g'ri qoida: atmosfera yoki quritish kameralarida namlikni 8-12% standart me'yorgacha tushirish."
+        "t": "O'lchash asboblari, chizmachilik va metall dastgohlari",
+        "d": "Shtangensirkul (ShTs-1) aniqligi 0,1 mm; mikrometr aniqligi 0,01 mm. Chizmachilikda asosiy tutash qalin chiziq (s) ko'rinadigan konturni, shtrix chiziq ko'rinmas qirralarni, shtrix-punktir o'q va simmetriyani bildiradi. TV-6 tokarlik dastgohida keskich uchi markaz chizig'iga qo'yiladi; parmalashda yupqa detal qo'lda emas, mashina tiskisida qisilishi shart."
       },
       {
-        "t": "asbob-uskunalar va buyum tayyorlash jarayoni",
-        "d": "asbob-uskunalar va buyum tayyorlash jarayoni. Materiallarga ishlov berish texnologiyasida 'Texnologik xarita hujjati' bo'yicha to'g'ri qoida: detalni tayyorlashdagi operatsiyalar ketma-ketligi, asboblar, rejimlar va vaqt me'yorlari hujjati."
+        "t": "Payvandlash, kavsharlash, kompozitlar va badiiy pardoz",
+        "d": "Yoyli payvandlash (MMA, ~5000°C) asosiy metallni eritib biriktiradi; yumshoq kavsharlash (POS-61, kanifol, ~183–250°C) asosiy metallni eritmasdan qalay-qo'rg'oshin/qo'rg'oshinsiz pripoy bilan bog'laydi. Kompozitlar: shishaplastik va ugleplastik (karbon). Badiiy ishlov: pirografiya (yog'och kuydirish), intarsiya (o'yib qadash), marketri (shpon mozaikasi)."
       },
       {
-        "t": "Materiallarga ishlov berish texnologiyasi — 5-asosiy yo'nalish",
-        "d": "Materiallarga ishlov berish texnologiyasida 'Yog'och teksturasi' bo'yicha to'g'ri qoida: yillik halqalar, tola yo'nalishlari va o'zak nurlari hosil qilgan tabiiy chiroyli rasm."
+        "t": "CAD 3D-modellashtirish va additiv 3D-bosma",
+        "d": "3D-bosma zanjiri: CAD (Tinkercad/Fusion 360) → STL/OBJ eksport → Slayser (qatlamlash, infill 15–20%, 45° dan ortiq burchakka Support, Brim) → G-kod → printer. FDM (PLA — ekologik xavfsiz, PETG — mustahkam, ABS — issiqqa chidamli) termoplastik ipni eritadi; SLA fotopolimerni UV nur bilan qotiradi."
       }
     ],
     "mustKnow": [
-      "To'g'ri tavsifi: atsetilen va kislorod aralashmasi yonishidan hosil bo'lgan 3100°C li alangada eritish — Materiallarga ishlov berish texnologiyasida 'Gaz alangali payvandlash (atsetilen-kislorod)' bo'yicha to'g'ri qoida: atsetilen va.",
-      "To'g'ri tavsifi: elektrod va metall orasida yonuvchi 5000°C li elektr yoyi bilan metallni eritib chok hosil qilish — Materiallarga ishlov berish texnologiyasida 'Elektr yoyli payvandlash (MMA)' bo'yicha to'g'ri qoida: elektrod va metall.",
-      "To'g'ri tavsifi: uglerodi 0.45%, yaxshi toblanuvchi, mustahkam vallar, tishli g'ildiraklar tayyorlashda asosiy — Materiallarga ishlov berish texnologiyasida 'O'rtacha uglerodli po'lat (Po'lat 45)' bo'yicha to'g'ri qoida: uglerodi 0.45%,.",
-      "To'g'ri tavsifi: detalning ko'rinadigan kontur chiziqlarini qalin chizish uchun (qalinligi 0.5-1.4 mm) — Materiallarga ishlov berish texnologiyasida 'Chizmachilikda asosiy tutash qalin chiziq (s)' bo'yicha to'g'ri qoida: detalning.",
-      "To'g'ri tavsifi: uglerodi 0.8-1.0%, toblangandan so'ng yuqori qattiqlikka ega, egov va keskichlar uchun — Materiallarga ishlov berish texnologiyasida 'Asbobsozlik uglerodli po'lati (U8, U10)' bo'yicha to'g'ri qoida: uglerodi 0.8-1.0%,.",
-      "To'g'ri tavsifi: detalning fazoviy yaqqol tasvirini uchta o'q (120 daraja burchak) bo'yicha ko'rsatish — Materiallarga ishlov berish texnologiyasida 'Aksonometrik proyeksiyalar (izometriya)' bo'yicha to'g'ri qoida: detalning fazoviy."
+      "Po'lat vs Cho'yan chegarasi: uglerod 2,14% (po'lat < 2,14% C, cho'yan > 2,14% C).",
+      "Latun = mis + rux (Cu + Zn); Bronza = mis + qalay (Cu + Sn).",
+      "Metchik — ichki rezba (teshikda), Plashka — tashqi rezba (sterjenda); teshik diametri rezbadan qadamga kichik olinadi (M10×1,5 → Ø8,5 mm).",
+      "Shtangensirkul ShTs-1 = 0,1 mm aniqlik; Mikrometr = 0,01 mm aniqlik.",
+      "Kesish tezligi formulasi: v = (π × D × n) / 1000 (m/min).",
+      "3D-bosmada PLA (190–215°C) maktab uchun eng xavfsiz va deformatsiyasiz filament; 45° dan katta osilmalarda Support (tayanch) yoqiladi."
     ],
     "mistakes": [
-      "Xato: \"To'g'ri tavsifi: elektr batareyasidan olingan past kuchlanishli tok bilan qizdirish bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"To'g'ri tavsifi: sovuq suv oqimi ostida qismlarni bir-biriga ishqash bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash.",
-      "Xato: \"To'g'ri tavsifi: asosan elektr lampochkalarining qizish tolasini yasashga yaroqli bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash."
+      "Xato: Parmalash dastgohida metall plastinkani yalang qo'lda ushlab teshish. To'g'ri: parma ilib aylantirib qo'lni kesadi — faqat mashina tiskisida qisish shart!",
+      "Xato: Egovni orqaga tortishda ham bosib yurish. To'g'ri: bosim faqat oldinga ishchi yurishda beriladi, orqaga bo'sh qaytariladi.",
+      "Xato: Fanerada 4 yoki 6 ta juft qatlam bo'ladi deb o'ylash. To'g'ri: qiyshaymasligi uchun fanera doim toq (3, 5, 7...) simmetrik qatlamli bo'ladi.",
+      "Xato: Kislotali flyus bilan elektron plata kavsharlash. To'g'ri: elektronika uchun faqat neytral kanifol ishlatiladi, kislota yo'lakchalarni yemiradi."
     ],
     "mnemonics": [
-      "Gaz alangali payvandlash (atsetilen-kislorod): To'g'ri parametr, puxta mahorat va sifatli mahsulot.",
-      "Elektr yoyli payvandlash (MMA): To'g'ri parametr, puxta mahorat va sifatli mahsulot.",
-      "O'rtacha uglerodli po'lat (Po'lat 45): To'g'ri parametr, puxta mahorat va sifatli mahsulot."
+      "Metchik = ichki (teshik), Plashka = tashqi (bolt).",
+      "Po'lat < 2,14% C < Cho'yan | Latun = Cu+Zn, Bronza = Cu+Sn.",
+      "Randalash zanjiri: Sherxebel (qo'pol) → Rubanok (tekislash) → Fuganka (uzun ideal).",
+      "3D zanjir: CAD → STL → Slayser (G-kod) → Printer."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 5–9-sinf darsliklari; ESKD va 2026-yilgi MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "188": {
-    "summary": "Ijtimoiy-iqtisodiy texnologiya asoslari: Gidroponika usullari; mahkamlagich va sifon turlari; xonadonni ta'mirlash usullari (kosmetik, kapital) va kichik ta'mirlash; elektromontaj asbob-uskunalari; loyiha ishi bosqichlari va ularning mazmuni.",
+    "summary": "Ijtimoiy-iqtisodiy texnologiya asoslari (T188): gidroponika va aeroponika (NFT, DWC, tomchilatib, inert substratlar, pH/EC nazorati), mahkamlagichlar (dyubel, anker, kapalak), sifonlar (butilkasimon, tizzasimon, gofrali, quruq zatvor), xonadon ta'mirlash (kosmetik/kapital/joriy, shpaklyovka, gruntovka, laminat, GKLV), elektromontaj asboblari (indikator, stripper, krimper, multimetr, WAGO) va ijodiy loyiha bosqichlari hamda iqtisodiy-ekologik baholash.",
     "keyPoints": [
       {
-        "t": "Gidroponika usullari",
-        "d": "Gidroponika usullari. Iqtisodiy bilim asoslarida 'Amortizatsiya ajratmasi' tushunchasi: asosiy vositalarning jismoniy va ma'naviy eskirishi hisobiga qiymatini mahsulot tannarxiga bosqichma-bosqich o'tkazish."
+        "t": "Gidroponika va aeroponika agrotexnologiyasi",
+        "d": "Tuproqsiz muhitda mineral eritmada o'simlik yetishtirish 80–90% suv tejaydi. Usullari: DWC (kislorod purkalgan chuqur eritma — aeratorsiz ildiz chiriydi), NFT (qiya kanalda yupqa oqim), tomchilatib (yirik ekinlar) va aeroponika (havoda tuman purkash). Inert substratlar: keramzit, mineral paxta, perlit, kokos. Optimal pH = 5,5–6,5."
       },
       {
-        "t": "mahkamlagich va sifon turlari",
-        "d": "mahkamlagich va sifon turlari. Iqtisodiy bilim asoslarida 'Asosiy vositalar (fondlar)' tushunchasi: ishlab chiqarishda uzoq muddat (1 yildan ortiq) xizmat qiluvchi binolar, inshootlar va dastgohlar."
+        "t": "Mahkamlagichlar va santexnika sifonlari",
+        "d": "G'isht/betonga — plastik kengayuvchi dyubel; og'ir 35–50 kg yukka (konditsioner) — po'lat anker bolti; ichi bo'sh gipsokartonga — qanotli «kapalak» (babochka) dyubeli. Sifonlar: butilkasimon (pastki stakan oson ochiladi), tizzasimon (vanna/katta oqim), gofrali (albatta S-egilish kerak), quruq zatvorli (suv qurisa ham membrana hid to'sadi)."
       },
       {
-        "t": "xonadonni ta'mirlash usullari",
-        "d": "xonadonni ta'mirlash usullari (kosmetik, kapital) va kichik ta'mirlash. Iqtisodiy bilim asoslarida 'Talab va taklif qonuni' tushunchasi: talab ortib taklif kamayganda narx ko'tarilishi, taklif ortib talab kamayganda narx pasayishi."
+        "t": "Xonadon ta'mirlash turlari va materiallari",
+        "d": "Joriy ta'mir — mayda nosozlik; kosmetik — gulqog'oz, bo'yoq, plintus; kapital — elektr tarmog'i, quvurlar va to'siqlarni almashtirish. Chuqur o'yiq start suvog'i bilan, 1–3 mm yuza finish shpaklyovka bilan tekislanadi; gulqog'ozdan oldin gruntovka shart. Laminatda devor bo'ylab 8–10 mm kengayish tirqishi qoldiriladi; nam hammomda yashil GKLV ishlatiladi."
       },
       {
-        "t": "elektromontaj asbob-uskunalari",
-        "d": "elektromontaj asbob-uskunalari. Iqtisodiy bilim asoslarida 'Aylanma mablag'lar' tushunchasi: bitta ishlab chiqarish siklida to'liq qatnashib, o'z qiymatini tayyor mahsulotga birdaniga o'tkazuvchi xomashyolar."
+        "t": "Elektromontaj asboblari va xavfsiz ulanish",
+        "d": "Indikator otvyortka — faza borligini tekshirish; stripper — misni tirnamay izolyatsiya yechish; krimper — ko'p tolali simga NShVI gilza presslash; 1000 V dielektrik passatij; multimetr — V, A, Om va prozvanka (uzilgan simda). Mis va alyuminiyni bevosita burash yong'inga olib keladi — faqat pastali WAGO klemmasi yoki klemnik ishlatiladi."
       },
       {
-        "t": "loyiha ishi bosqichlari va ularning mazmuni",
-        "d": "loyiha ishi bosqichlari va ularning mazmuni. Iqtisodiy bilim asoslarida 'Investitsiya tushunchasi' tushunchasi: kelajakda daromad yoki ijtimoiy samara olish maqsadida loyihaga moddiy va moliyaviy resurslar kiritish."
+        "t": "Ijodiy loyiha bosqichlari, tannarx va biznes-reja",
+        "d": "4 rasmiy bosqich: 1-Qidiruv-tadqiqot (muammo, analog, g'oya), 2-Konstruktorlik (chizma, texnologik xarita, tannarx), 3-Texnologik ijro (yasash, sifat nazorati), 4-Yakuniy-taqdimot (sinov, iqtisodiy-ekologik baholash, himoya). Foyda = Bozor narxi − Tannarx; kran aeratori 30–50% suv, LED esa 80%+ elektr tejaydi."
       }
     ],
     "mustKnow": [
-      "Asosiy mohiyati: asosiy vositalarning jismoniy va ma'naviy eskirishi hisobiga qiymatini mahsulot tannarxiga bosqichma-bosqich o'tkazish — Iqtisodiy bilim asoslarida 'Amortizatsiya ajratmasi' tushunchasi: asosiy vositalarning jismoniy va.",
-      "Asosiy mohiyati: ishlab chiqarishda uzoq muddat (1 yildan ortiq) xizmat qiluvchi binolar, inshootlar va dastgohlar — Iqtisodiy bilim asoslarida 'Asosiy vositalar (fondlar)' tushunchasi: ishlab chiqarishda uzoq muddat (1 yildan ortiq).",
-      "Asosiy mohiyati: talab ortib taklif kamayganda narx ko'tarilishi, taklif ortib talab kamayganda narx pasayishi — Iqtisodiy bilim asoslarida 'Talab va taklif qonuni' tushunchasi: talab ortib taklif kamayganda narx ko'tarilishi, taklif.",
-      "Asosiy mohiyati: bitta ishlab chiqarish siklida to'liq qatnashib, o'z qiymatini tayyor mahsulotga birdaniga o'tkazuvchi xomashyolar — Iqtisodiy bilim asoslarida 'Aylanma mablag'lar' tushunchasi: bitta ishlab chiqarish siklida to'liq.",
-      "Asosiy mohiyati: foydaning xarajatlarga yoki ishlab chiqarish fondlariga nisbati foizidagi samaradorlik ko'rsatkichi — Iqtisodiy bilim asoslarida 'Renta va rentabellik darajasi' tushunchasi: foydaning xarajatlarga yoki ishlab chiqarish.",
-      "Asosiy mohiyati: bozor talabi, iste'molchilar ehtiyojlari va raqobatchilar faoliyatini tizimli o'rganish hamda tahlil qilish — Iqtisodiy bilim asoslarida 'Marketing tadqiqoti' tushunchasi: bozor talabi, iste'molchilar ehtiyojlari va."
+      "Gidroponika: 80–90% suv tejash, optimal pH = 5,5–6,5, EC/TDS tuz nazorati va DWC da majburiy kislorod aeratsiyasi.",
+      "Devor mahkamlagichlari: gipsokarton → kapalak dyubel; beton o'rta yuk → plastik dyubel; 35+ kg og'ir yuk → po'lat anker.",
+      "Laminat devor kengayish tirqishi: 8–10 mm (tirqishsiz yotqizilsa namlikda pol o'rtasidan shishib ko'tariladi).",
+      "Elektromontaj qoidasi: avtomatni o'chirish yetarli emas — indikator bilan kuchlanish yo'qligini tekshirish shart; multimetr prozvankasi faqat elektrdan uzilgan kabelda!",
+      "Mis + alyuminiy skrutkasi = galvanik korroziya va yong'in; yechim — WAGO klemmasi.",
+      "Ijodiy loyiha 4 bosqichi: Qidiruv-tadqiqot → Konstruktorlik → Texnologik ijro → Yakuniy-taqdimot."
     ],
     "mistakes": [
-      "Xato: \"Asosiy mohiyati: soliq qoidalarini buzganlik uchun to'lanadigan ma'muriy jarimalar bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash.",
-      "Xato: \"Asosiy mohiyati: bir martalik ishlab chiqarish siklida to'liq sarflanib ketuvchi xomashyolar bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"Asosiy mohiyati: ishlab chiqaruvchi xohlagan narxini majburiy qabul qildirish tartibi bo'yicha belgilangan amaliy talab\" variantini tanlash."
+      "Xato: 3 sm chuqur devor o'yig'ini birdaniga finish shpaklyovka bilan to'ldirish. To'g'ri: avval start gips suvog'i, so'ng 1–3 mm yupqa finish surtiladi.",
+      "Xato: Gofrali sifonni to'g'ri tortib o'rnatish. To'g'ri: suv qulfi (gidrozatvor) hosil qilish uchun pastga U-egilish berish majburiy.",
+      "Xato: Pichoq bilan sim izolyatsiyasini kesish. To'g'ri: pichoq misni halqasimon tirnab sindiradi — stripper ishlatish kerak.",
+      "Xato: Gipsokarton devorga oddiy beton dyubeli urish. To'g'ri: gips uvalanib tushadi — orqada ochiluvchi «kapalak» dyubeli shart."
     ],
     "mnemonics": [
-      "Amortizatsiya ajratmasi: To'g'ri hisob, rejalashtirish va barqaror iqtisodiy o'sish.",
-      "Asosiy vositalar (fondlar): To'g'ri hisob, rejalashtirish va barqaror iqtisodiy o'sish.",
-      "Talab va taklif qonuni: To'g'ri hisob, rejalashtirish va barqaror iqtisodiy o'sish."
+      "Sifonlar: Butilka = stakan ochiladi, Tizza = vanna, Quruq = suvsiz ham hid to'sadi.",
+      "Stripper = qobiq yechish | Krimper = NShVI gilza presslash | WAGO = Cu + Al xavfsiz ulash.",
+      "Yashil GKL (GKLV) = nam hammom; Laminat = 8–10 mm tirqish.",
+      "Loyiha 4 qadami: G'oya → Chizma → Yasash → Himoya."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 7–9-sinf darsliklari; 2026-yilgi rasmiy MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "189": {
-    "summary": "Xalq hunarmandchiligi texnologiyasi: Xalq hunarmandchiligining rivojlanish tarixi va turlari, hunarmandchilik maktablarining ish usullari; asbob-uskunalar va materiallar; xalq hunarmandchiligi asosida buyum tayyorlash.",
+    "summary": "Xalq hunarmandchiligi texnologiyasi (T189 — Dizayn yo'nalishi): yog'och o'ymakorligi (pargori, bag'dodi, islimiy, girih, Toshkent/Xiva/Qo'qon maktablari), ganchkorlik, kulolchilik maktablari (Rishton, G'ijduvon, Xorazm), misgarlik va kandakorlik, pichoqchilik (Chust, Shahrixon), temirchilik, sandiqsozlik, beshiksozlik, cholg'usozlik, panjara (kafasa), milliy lavh va naqqoshlik (axta andozasi).",
     "keyPoints": [
       {
-        "t": "Xalq hunarmandchiligining rivojlanish tarixi va turlari,",
-        "d": "Xalq hunarmandchiligida 'Kandakorlik (misgarlik) san'ati' ning mohiyati: mis, jez va bronza idishlar sirtiga maxsus qalamlar va bolg'acha vositasida naqsh tushirish."
+        "t": "Yog'och o'ymakorligi va milliy ornament turlari",
+        "d": "Chinor, yong'oq va qayrag'och taxtasiga iskanalar bilan o'yiladi. Pargori — sirkul (pargor) bilan uch qirrali geometrik o'yma; Bag'dodi — qo'sh tabaqali darvozalardagi chuqur ko'p qavatli bo'rtma o'yma. Naqshlar: Islimiy (egiluvchan novda, barg, gul) va Girih (matematik aniq ko'pburchak va yulduzlar to'ri)."
       },
       {
-        "t": "asbob-uskunalar va materiallar",
-        "d": "asbob-uskunalar va materiallar. Xalq hunarmandchiligida 'Milliy cholg'u asboblari yasash' ning mohiyati: tut, o'rik va yong'oq yog'ochlaridan tanbur, dutor, doira rezonatorlarini o'yib yasash."
+        "t": "O'zbekiston kulolchilik maktablari va texnologiyasi",
+        "d": "Rishton maktabi — cho'l o'simligi kulidan olingan qo'rg'oshinsiz feruza-moviy ishqor siri; G'ijduvon — iliq sarg'ish, yashil va jigarrang qo'rg'oshinli oquvchi sir; Xorazm (Xiva) — to'q ko'k/havorang koshin va badia. Xom loy charxda yasalgach avval soyada sekin quritilib, so'ng 900–1050°C xumdonda pishiriladi."
       },
       {
-        "t": "xalq hunarmandchiligi asosida buyum tayyorlash",
-        "d": "Xalq hunarmandchiligida 'Sadaf o'ymakorligi va xotamkorlik' ning mohiyati: yog'och buyumlar sirtiga suyak, sadaf va metall simlarni qadab geometrik bezak berish."
+        "t": "Metall hunarmandchiligi: kandakorlik, pichoqchilik, temirchilik",
+        "d": "Kandakorlik (Buxoro, Qo'qon, Xiva) — mis/jez idish ichiga qatron-mum (smola) quyib, po'lat qalam va bolg'acha zarbi bilan o'yma naqsh tushirish. Chust va Shahrixon pichoqlari — qayqi va to'g'ri tig'li po'latni zonal toblab (tig'i qattiq, dumi pishiq) sadaf-suyak dastaga o'rnatish. Temirchilik — 900–1150°C da bolg'alash (>1300°C kuyish/perejog)."
       },
       {
-        "t": "Xalq hunarmandchiligi texnologiyasi — 4-asosiy yo'nalish",
-        "d": "Xalq hunarmandchiligida 'Yog'och o'ymakorligi san'ati' ning mohiyati: chinor, yong'oq va qayrag'och yog'ochlariga pichoq va iskanalar bilan bo'rtma naqshlar o'yish."
+        "t": "Muhandislik duradgorlik hunarlari: lavh, panjara, cholg'u, beshik",
+        "d": "Milliy lavh — bitta yaxlit yong'oq/chinor taxtasidan birorta metall sharnirsiz buklanadigan qilib o'yilgan kitob tagligi. Panjara (kafasa) — mixsiz va yelimsiz yig'iluvchi salqin deraza to'ri (iqlimda yorilmaydi). Cholg'usozlik — 3–5 yil soyada quritilgan tut yog'ochidan jarangdor dutor/rubob yasash. Beshiksozlik — bug'lab egilgan tut/tol va ship-uya birikma."
       },
       {
-        "t": "Xalq hunarmandchiligi texnologiyasi — 5-asosiy yo'nalish",
-        "d": "Xalq hunarmandchiligida 'Naqqoshlik (koshinlik) san'ati' ning mohiyati: binolar shifti va ustunlariga o'simliksimon (islimiy) va geometrik (girih) naqshlar chizish."
+        "t": "Ganchkorlik, naqqoshlik va ustoz-shogird an'anasi",
+        "d": "Ganchkorlikda tez qotuvchi (15–30 daq) oq ganch kichik porsiyalarda qorilib nam holatda o'yiladi. Naqqoshlik va ganchkorlikda simmetrik naqsh teshikli qog'oz «axta» andozasi orqali ko'mir kukuni (xoka) urib ko'chiriladi. Ustoz-shogird tizimi jonli amaliy namuna va kasb odobini avloddan-avlodga yetkazadi."
       }
     ],
     "mustKnow": [
-      "Bosh xususiyati: mis, jez va bronza idishlar sirtiga maxsus qalamlar va bolg'acha vositasida naqsh tushirish — Xalq hunarmandchiligida 'Kandakorlik (misgarlik) san'ati' ning mohiyati: mis, jez va bronza idishlar sirtiga maxsus qalamlar va.",
-      "Bosh xususiyati: chinor, yong'oq va qayrag'och yog'ochlariga pichoq va iskanalar bilan bo'rtma naqshlar o'yish — Xalq hunarmandchiligida 'Yog'och o'ymakorligi san'ati' ning mohiyati: chinor, yong'oq va qayrag'och yog'ochlariga pichoq va.",
-      "Bosh xususiyati: binolar shifti va ustunlariga o'simliksimon (islimiy) va geometrik (girih) naqshlar chizish — Xalq hunarmandchiligida 'Naqqoshlik (koshinlik) san'ati' ning mohiyati: binolar shifti va ustunlariga o'simliksimon (islimiy).",
-      "Bosh xususiyati: qotish vaqti tez bo'lgan ganch qorishmasidan o'yma naqshli devor va shift bezaklarini yo'nish — Xalq hunarmandchiligida 'Ganchkorlik me'moriy bezagi' ning mohiyati: qotish vaqti tez bo'lgan ganch qorishmasidan o'yma.",
-      "Bosh xususiyati: oq surp yoki ipak matoga ilmoq, bosma va yo'rma choklar bilan anor, gul naqshlarini tikish — Xalq hunarmandchiligida 'Kashtachilik (so'zanado'zlik)' ning mohiyati: oq surp yoki ipak matoga ilmoq, bosma va yo'rma choklar.",
-      "Bosh xususiyati: qamish qalam va maxsus qora siyoh bilan arab va fors yozuvlarida nafis husnixat bitish — Xalq hunarmandchiligida 'Xattotlik (kalligrafiya) san'ati' ning mohiyati: qamish qalam va maxsus qora siyoh bilan arab va fors."
+      "Islimiy = o'simliksimon (novda, barg, gul) | Girih = matematik geometrik (yulduz, ko'pburchak).",
+      "Rishton = feruza-moviy ishqor siri | G'ijduvon = sariq-yashil-jigarrang iliq sir | Xorazm = to'q ko'k koshin.",
+      "Pichoqchilik bosh markazlari: Chust (Namangan) va Shahrixon (Andijon).",
+      "Kandakorlikda yupqa mis pachoq bo'lmasligi uchun ichiga eritilgan smola (qatron-mum) quyib qotiriladi.",
+      "Axta — teshikli qog'oz andoza (ko'mir kukuni xoka bilan naqsh ko'chirish).",
+      "Milliy lavh va panjara (kafasa) mixsiz, yelimsiz va metall sharnirsiz muhandislik yog'och san'atidir."
     ],
     "mistakes": [
-      "Xato: \"Bosh xususiyati: qog'oz varaqlariga suvli akvarel bo'yoqlari bilan miniatyura chizish bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"Bosh xususiyati: loy qorishmasini charxda aylantirib sirlangan sopol ko'zalar yasash bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"Bosh xususiyati: og'ir toshlarni bolg'a bilan yorib poydevor uchun tosh bloklar tayyorlash bo'yicha belgilangan amaliy talab\" variantini tanlash."
+      "Xato: Charxdan chiqqan ho'l sopol idishni darhol 950°C xumdonga qo'yish. To'g'ri: loydagi suv bug'lanib kengayib idishni portlatib yoradi — avval soyada sekin quritish shart.",
+      "Xato: Ganch qorishmasini katta chelakda birato'la qorib qo'yish. To'g'ri: ganch 15–30 daqiqada toshdek qotib qoladi — kichik porsiyalarda qoriladi.",
+      "Xato: Temirchilikda po'latni 1300°C dan yuqori oq-uchqunli haroratgacha qizdirish. To'g'ri: bu kuyish (perejog) berib metallni uvalanuvchan qiladi.",
+      "Xato: Lavh yasash uchun yumshoq qarag'ay tanlash. To'g'ri: sharnir tishlari sinmasligi uchun qattiq yong'oq yoki chinor kerak."
     ],
     "mnemonics": [
-      "Kandakorlik (misgarlik) san'ati: Milliy meros, yuksak did va an'anaviy hunarmandlik mahorati.",
-      "Yog'och o'ymakorligi san'ati: Milliy meros, yuksak did va an'anaviy hunarmandlik mahorati.",
-      "Naqqoshlik (koshinlik) san'ati: Milliy meros, yuksak did va an'anaviy hunarmandlik mahorati."
+      "Rishton = moviy ishqor | G'ijduvon = sariq-yashil | Chust/Shahrixon = pichoq | Buxoro/Qo'qon = kandakorlik.",
+      "Pargori = sirkul geometriyasi | Bag'dodi = chuqur darvoza | Axta = teshikli andoza.",
+      "Lavh = 1 yaxlit taxtadan sharnirsiz buklama | Panjara = mixsiz iqlimiy to'r.",
+      "Dutor yog'ochi = 3–5 yil soyada quritilgan tut."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 5–9-sinf darsliklari; O'zbekiston xalq amaliy san'ati (2026)",
+    "updatedAt": "2026-12-04"
   },
   "190": {
-    "summary": "Ishlab chiqarish va ro'zg'orshunoslik: O'zbekistondagi ishlab chiqarish turlari; texnologik jarayon tushunchasi va strukturasi; suv ta'minoti va kanalizatsiya elementlari, santexnika nosozliklari; qo'l elektr asboblari va maishiy texnikadagi kichik nosozliklarni bartaraf etish.",
+    "summary": "Ishlab chiqarish va ro'zg'orshunoslik (T190): ishlab chiqarish turlari (yakka, seriyali, ommaviy), texnologik jarayon ierarxiyasi (operatsiya, o'rnatish, o'tish, marshrut va operatsion xaritalar), O'zbekiston sanoati (Olmaliq, Bekobod, Asaka), OTK, 5S/Lean, santexnika kirish tuguni, kanalizatsiya qiyaligi, qo'l elektr asboblari (perforator, shurupovyort, UShM, lobzik, II sinf izolyatsiya) va maishiy ta'mirlash.",
     "keyPoints": [
       {
-        "t": "O'zbekistondagi ishlab chiqarish turlari",
-        "d": "O'zbekistondagi ishlab chiqarish turlari. Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Mikroto'lqinli pechdan xavfsiz foydalanish — metall idishlar va yopiq tuxumni solmaslik, faqat maxsus shisha yoki keramika idish ishlatish."
+        "t": "Ishlab chiqarish turlari va texnologik jarayon strukturasi",
+        "d": "Yakka (1 nusxa, universal dastgoh), Seriyali (partiyalab davriy), Ommaviy (konveyer, eng arzon tannarx). Jarayon → Operatsiya (1 ish o'rnidagi tugallangan qism) → O'rnatish (1 qisishda) → O'tish (1 asbob + 1 yuza). Marshrut xarita sexlar zanjirini, operatsion xarita esa eskiz va kesish rejimini batafsil ko'rsatadi."
       },
       {
-        "t": "texnologik jarayon tushunchasi va strukturasi",
-        "d": "texnologik jarayon tushunchasi va strukturasi. Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Xonadondagi devorlarni bo'yash texnologiyasi — yuzani shpaklyovka bilan tekislab, gruntovka surtib, rolik bilan bo'yoqni ikki qatlam yotqizish."
+        "t": "O'zbekiston sanoati, OTK, standartlar va 5S/Lean",
+        "d": "Olmaliq (OKMK) — rangli metallurgiya (mis, rux); Bekobod (O'zmetkombinat) — qora metallurgiya (po'lat, prokat); Asaka/Samarqand/Jizzax — avtomobilsozlik. OTK kirish, oraliq va yakuniy sifat nazoratini olib boradi. O'zDSt/ISO o'zaro moslikni kafolatlaydi (E27, M8). 5S: Saralash, Tartibga solish (soya taxtasi), Tozalash, Standartlashtirish, Takomillashtirish."
       },
       {
-        "t": "suv ta'minoti va kanalizatsiya elementlari, santexnika nosozliklari",
-        "d": "suv ta'minoti va kanalizatsiya elementlari, santexnika nosozliklari. Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Kanalizatsiya quvurlaridagi tiqilmalarni bartaraf etish — santexnik tros (po'lat sim) yordamida tiqilmani mexanik itarish va maxsus tozalovchi vosita quyish."
+        "t": "Santexnika kirish tuguni va kanalizatsiya me'yorlari",
+        "d": "Kirish tuguni tartibi: Sharli kirish krani (90° tez yopish) → Qo'pol filtr (gryazevik — qum/zangdan himoya) → Suv hisoblagichi + Qaytarma klapan → Bosim reduktori (3–4 atm). Boyler kirishiga qaytarma-saqlovchi klapan shart. Kanalizatsiya qiyaligi: 50 mm quvurda 3 sm/m, 110 mm quvurda 2 sm/m. FUM tasma rezba burilishi yo'nalishida o'raladi."
       },
       {
-        "t": "qo'l elektr asboblari va maishiy texnikadagi kichik nosozliklarni",
-        "d": "qo'l elektr asboblari va maishiy texnikadagi kichik nosozliklarni bartaraf etish. Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Xonadonda yong'in xavfsizligi choralari — nosoz elektr simlaridan foydalanmaslik, gaz jo'mraklarini nazorat qilish va o't o'chirgich bo'lishi."
+        "t": "Qo'l elektr asboblari va xavfsizlik markirovkasi",
+        "d": "Perforator (SDS-Plus pobedit buri) — temir-beton; Shurupovyort (treshchotka) — samorez; Bolgarka/UShM (11 000 ayl/min, himoya g'ilofi shart, yog'och diski qat'iy taqiq!); Elektr lobzik (teskari tishli pilka — toza laminat kesimi); Renovator — 3° tebranma burchak kesish. Qo'sh kvadrat belgisi = II sinf ikki qatlamli izolyatsiya; Brushless motor 30–40% batareya tejaydi."
       },
       {
-        "t": "Ishlab chiqarish va ro'zg'orshunoslik — 5-asosiy yo'nalish",
-        "d": "Ishlab chiqarish va ro'zg'orshunoslik — 5-asosiy yo'nalish. Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Issiqlik izolyatsiyasi choralari — deraza va eshik tirqishlarini maxsus zichlagichlar bilan yopish va devorlarni penoplast bilan qoplash."
+        "t": "Kundalik maishiy ta'mirlash va ro'zg'or ekologiyasi",
+        "d": "Yarmi sovuq radiator → Mayevskiy kranidan havo chiqarish; choynak/dazmol nakipi → limon kislotasi; PVX deraza qishki/yozgi rejimi → 4 mm kalitda eksantrik sapfa; shkaf eshigi → 3 vintli petlya; vilka almashtirishda sariq-yashil sim qat'iyan markaziy PE ga. Ventilyatsiya faqat qog'oz varag'ida tekshiriladi (olov taqiq!). 1 batareyka 400 L suvni zaharlaydi — maxsus punktga topshiriladi."
       }
     ],
     "mustKnow": [
-      "To'g'ri qoidasi: gaz hidini sezganda chiroqni yoqmasdan, darhol kranni yopish, derazalarni ochish va 104 ga qo'ng'iroq qilish — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Maishiy gaz uskunalaridan xavfsiz foydalanish — gaz hidini.",
-      "To'g'ri qoidasi: kiyim yorlig'idagi xalqaro belgilarga (harorat, dazmollash, yuvish) qat'iy amal qilish — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Kiyimlarni tozalash va dazmollash qoidalari — kiyim yorlig'idagi xalqaro belgilarga.",
-      "To'g'ri qoidasi: qulf mexanizmi silindriga grafit kukuni yoki maxsus WD-40 moyini purkab kalitni aylantirish — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Metall qulflarni moylash va sozlash — qulf mexanizmi silindriga grafit kukuni yoki.",
-      "To'g'ri qoidasi: cho'g'lanma lampalarga nisbatan 8-10 barobar kam elektr sarflab, uzoq xizmat qilish — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: LED yoritgichlarga o'tish afzalligi — cho'g'lanma lampalarga nisbatan 8-10 barobar kam.",
-      "To'g'ri qoidasi: antiseptiklar, bint, paxta, og'riq qoldiruvchi dorilarni yaroqlilik muddatini kuzatib bolalar yetmaydigan joyda saqlash — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Uy aptechkasi va birinchi yordam vositalari —.",
-      "To'g'ri qoidasi: santexnik tros (po'lat sim) yordamida tiqilmani mexanik itarish va maxsus tozalovchi vosita quyish — Ro'zg'orshunoslik va uy xo'jaligi me'yorida: Kanalizatsiya quvurlaridagi tiqilmalarni bartaraf etish — santexnik tros."
+      "Kanalizatsiya o'z-o'zini tozalash qiyaligi: 50 mm quvur = 3 sm/m; 110 mm quvur = 2 sm/m (haddan tik qiyalik ham tiqilma beradi!).",
+      "Qo'sh kvadrat belgisi = II sinf ikki qatlamli izolyatsiya; Sariq-yashil sim = qat'iyan PE (yerga ulash).",
+      "1,5 mm² mis kabelli uzaytirgich maksimal yuklamasi ~3,5 kVt (16 A); katta yukda g'altakli uzaytirgich to'liq yoyilishi shart!",
+      "Olmaliq = rangli metallurgiya (mis/rux) | Bekobod = qora metallurgiya (po'lat/prokat).",
+      "Xromlangan smesitel gaykasi tishli gaz kalitida emas, silliq razvodnoy kalit + latta bilan qotiriladi.",
+      "Li-Ion batareyalar sovuqda (-15°C) zaryadlanmaydi (+10..+25°C da optimal)."
     ],
     "mistakes": [
-      "Xato: \"To'g'ri qoidasi: gaz sizib chiqayotgan joyni gugurt chaqib olov bilan tekshirib ko'rish bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash.",
-      "Xato: \"To'g'ri qoidasi: barcha tabiiy ipak va jun matolarni 100 darajada qaynatib yuvish bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"To'g'ri qoidasi: qulf ichiga quyuq paxta yog'i quyib chang to'planishiga yo'l qo'yish bo'yicha belgilangan amaliy talab\" variantini tanlash."
+      "Xato: Bolgarkaga (UShM) tishli yog'och arra diskini qo'yish yoki himoya g'ilofini yechish. To'g'ri: bu o'ta og'ir halokatli jarohat manbai — qat'iyan taqiqlanadi!",
+      "Xato: Ventilyatsiya tortishini yonib turgan gugurt/zajigalka bilan tekshirish. To'g'ri: gaz sizishida portlash beradi — faqat yupqa qog'oz varag'i tutish shart.",
+      "Xato: FUM tasmani rezba burilishiga qarshi o'rash. To'g'ri: gayka buralganda yechilib suv oqadi — faqat burilish yo'nalishida tarang o'raladi.",
+      "Xato: Ishlatilgan batareyka va simobli lampani oddiy axlatga tashlash. To'g'ri: og'ir metallar tuproq-suvni zaharlaydi — maxsus qabul punktiga topshiriladi."
     ],
     "mnemonics": [
-      "Maishiy gaz uskunalaridan xavfsiz foydalanish: Ehtiyotkorlik, me'yor va xavfsiz turmush tarzi.",
-      "Kiyimlarni tozalash va dazmollash qoidalari: Ehtiyotkorlik, me'yor va xavfsiz turmush tarzi.",
-      "Metall qulflarni moylash va sozlash: Ehtiyotkorlik, me'yor va xavfsiz turmush tarzi."
+      "Kirish tuguni: Sharli kran → Gryazevik → Hisoblagich/Qaytarma → Reduktor.",
+      "Kanalizatsiya qiyaligi: 50 mm → 3 sm/m | 110 mm → 2 sm/m.",
+      "Radiator sovuq = Mayevskiy | Nakip = limon kislotasi | Deraza shamol = sapfa | Eshik qiyshiq = petlya vinti.",
+      "5S: Sarala → Tartibla (soya taxta) → Tozala → Standartla → Takomillashtir."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 6–9-sinf darsliklari; O'zDSt/ISO va ro'zg'or xavfsizligi (2026)",
+    "updatedAt": "2026-12-04"
   },
   "191": {
-    "summary": "Elektrotexnika va elektronika: Elektrotexnika va elektronikaning asosiy tushuncha va elementlari; elektron komponentlarning shartli belgilari; elektr yoritish asboblari turlari; avtomatika va avtomatik qurilmalar; raqamli hisoblash qurilmalari.",
+    "summary": "Elektrotexnika va elektronika (T191): passiv va yarimo'tkazgich komponentlar (rezistor, kondensator, diod, LED, bipolyar va MOSFET tranzistor, fotorezistor, termorezistor, stabilitron, optron), elektr zanjirlari qonunlari (Om, quvvat, Joul-Lens, ketma-ket/parallel), himoya apparatlari (avtomat, UZO, RKN, yerga ulash), yoritish (4000 K LED), raqamli mantiq (AND, OR, NOT, ikkilik tizim) va elektr xavfsizligi.",
     "keyPoints": [
       {
-        "t": "Elektrotexnika va elektronikaning asosiy tushuncha va elementlari",
-        "d": "Elektrotexnika va elektronika qoidalarida: O'tkazgichlarning ketma-ket ulanishi — barcha elementlardan bir xil tok oqib, umumiy qarshilik ularning yig'indisiga teng bo'lishi."
+        "t": "Elektron komponentlar va shartli belgilar",
+        "d": "Rezistor (□) tokni cheklaydi (4 rang halqa bilan kodlanadi); kondensator (┤├) zaryad to'plab pulsatsiyani tekislaydi (elektrolitikda qutbga qat'iy rioya!); diod (▷|) tokni anoddan katodga bir tomonlama o'tkazadi (4 diodli Grets ko'prigi); bipolyar tranzistor baza toki bilan, MOSFET esa zatvor kuchlanishi bilan boshqariladi; stabilitron teskari ulanib kuchlanishni barqarorlaydi; optron yorug'lik orqali galvanik ajratadi."
       },
       {
-        "t": "elektron komponentlarning shartli belgilari",
-        "d": "elektron komponentlarning shartli belgilari. Elektrotexnika va elektronika qoidalarida: Elektr xavfsizligida 36 V va 12 V kuchlanish — yuqori xavfli va nam xonalarda inson hayoti uchun xavfsiz hisoblangan past kuchlanish."
+        "t": "Asosiy qonunlar va zanjir ulanishlari",
+        "d": "Om qonuni: I = U / R. Quvvat: P = U · I. Joul-Lens: Q = I² · R · t (bo'shagan kontakt qarshiligi R ortib yong'in chiqaradi!). Ketma-ket ulanishda I bir xil, R = R₁ + R₂; bitta lampa kuysa hammasi o'chadi. Parallel ulanishda U bir xil (220 V), R = (R₁·R₂)/(R₁+R₂), iste'molchilar mustaqil ishlaydi. Batareyalar ketma-ketda V ni, parallelda A·soat ni oshiradi."
       },
       {
-        "t": "elektr yoritish asboblari turlari",
-        "d": "elektr yoritish asboblari turlari. Elektrotexnika va elektronika qoidalarida: Multimetr (tester) asbobi — kuchlanish, tok kuchi, qarshilik va zanjir yaxlitligini o'lchovchi universal asbob."
+        "t": "Elektr shiti himoya apparatlari va xavfsizlik me'yorlari",
+        "d": "Avtomat (1,5 mm² yoritish → 10 A; 2,5 mm² rozetka → 16 A) simni ortiqcha yuk va qisqa tutashuvdan asraydi; UZO (30 mA, 0,03 s) inson hayotini tok sizishidan saqlaydi; Kuchlanish relesi (RKN, 190–250 V) nol uzilib 380 V kelganda jihozlarni himoyalaydi. Xavfsiz kuchlanish: ustaxonada 36 V, o'ta xavfli nam joyda 12 V. 50–100 mA (50 Gs) yurak uchun halokatli!"
       },
       {
-        "t": "avtomatika va avtomatik qurilmalar",
-        "d": "avtomatika va avtomatik qurilmalar. Elektrotexnika va elektronika qoidalarida: Transformator qurilmasi — elektromagnit induksiya asosida o'zgaruvchan tok kuchlanishini oshirish yoki pasaytirish."
+        "t": "Yoritish texnologiyasi, transformator va 3 faza",
+        "d": "LED yoritish (90–130 lm/Vt, simobsiz, 50 000 soat) sinf-ustaxonada 4000 K neytral oq rangda va pulsatsiyasiz (smartfon kamerasida tekshiriladi) tanlanadi. Galogen kolbasiga yalang qo'l tekkizilmaydi; singan simobli lampada changyutkich ishlatilmaydi! Transformator faqat o'zgaruvchan tokda (AC 50 Gs) ishlaydi. Uch fazali (380 V) asinxron motor reversi uchun ixtiyoriy 2 faza almashtiriladi."
       },
       {
-        "t": "raqamli hisoblash qurilmalari",
-        "d": "raqamli hisoblash qurilmalari. Elektrotexnika va elektronika qoidalarida: O'zgaruvchan elektr toki — vaqt o'tishi bilan yo'nalishi va qiymati davriy ravishda o'zgarib turuvchi tok (50 Gts)."
+        "t": "Avtomatika va raqamli mantiq asoslari",
+        "d": "Avtomatika zanjiri: Datchik → Kontroller → Ijrochi (rele/SSR). Fotorele (LDR) qorong'ida yoqadi; PIR+LUX faqat qorong'i harakatda yoqadi; termostat haroratni yopiq konturda ushlaydi. Raqamli darvozalar: AND (barchasi 1 → 1), OR (kamida bittasi 1 → 1), NOT (0↔1). 1 bayt = 8 bit; ikkilik 1010₂ = 10, 1101₂ = 13."
       }
     ],
     "mustKnow": [
-      "Asosiy vazifasi: yuqori xavfli va nam xonalarda inson hayoti uchun xavfsiz hisoblangan past kuchlanish — Elektrotexnika va elektronika qoidalarida: Elektr xavfsizligida 36 V va 12 V kuchlanish — yuqori xavfli va nam xonalarda inson hayoti.",
-      "Asosiy vazifasi: vaqt o'tishi bilan yo'nalishi va qiymati davriy ravishda o'zgarib turuvchi tok (50 Gts) — Elektrotexnika va elektronika qoidalarida: O'zgaruvchan elektr toki — vaqt o'tishi bilan yo'nalishi va qiymati davriy ravishda.",
-      "Asosiy vazifasi: tarkibida erkin zaryad tashuvchilar bo'lmagan, elektr tokini o'tkazmaydigan materiallar (chinni, rezina, plastmassa) — Elektrotexnika va elektronika qoidalarida: Izolyatsiyalovchi materiallar (dielektriklar) — tarkibida.",
-      "Asosiy vazifasi: barcha elementlardan bir xil tok oqib, umumiy qarshilik ularning yig'indisiga teng bo'lishi — Elektrotexnika va elektronika qoidalarida: O'tkazgichlarning ketma-ket ulanishi — barcha elementlardan bir xil tok oqib, umumiy.",
-      "Asosiy vazifasi: nol va faza simlari iste'molchisiz to'g'ridan-to'g'ri tutashib tokning keskin ortishi va simning erishi — Elektrotexnika va elektronika qoidalarida: Qisqa tutashuv hodisasi — nol va faza simlari iste'molchisiz.",
-      "Asosiy vazifasi: zanjirdagi kuchlanish o'zgarganda ham chiqish kuchlanishini qat'iy doimiy darajada ushlab turish — Elektrotexnika va elektronika qoidalarida: Stabilizator (stabilitron) — zanjirdagi kuchlanish o'zgarganda ham chiqish."
+      "Om qonuni: I = U / R; LED rezistori: R = (U_manba − U_LED) / I_LED (masalan 5 V va 2 V 20 mA qizil LED uchun 150–220 Om).",
+      "Ampermetr zanjirga qat'iyan KETMA-KET, Voltmetr PARALLEL, Ommetr/Prozvanka esa faqat UZILGAN zanjirda ulanadi.",
+      "Himoya uchligi: Avtomat → simni; UZO (30 mA) → insonni; RKN (190–250 V) → jihozlarni himoyalaydi.",
+      "Xonadon liniyalari: 1,5 mm² mis → 10 A (yoritish); 2,5 mm² mis → 16 A (rozetka, max 3520 Vt); 4–6 mm² → 25–32 A (plita).",
+      "O'zbekiston tarmog'i: 220 V / 50 Gs (1 faza), 380 V / 50 Gs (3 faza). Xavfsiz chegara: 36 V (ustaxona), 12 V (o'ta xavfli nam).",
+      "Elektr urgan jabrlanuvchiga yalang qo'l tegmasdan avval rubilnik/avtomat o'chiriladi yoki quruq yog'ochda sim ajratiladi."
     ],
     "mistakes": [
-      "Xato: \"Asosiy vazifasi: asosan og'ir sanoat po'lat quyish korxonalarida ishlatiladigan yuqori volt texnologik jarayoni\" variantini tanlash.",
-      "Xato: \"Asosiy vazifasi: yo'nalishi va kattaligi kamdan-kam hollarda o'zgarmaydigan doimiy tok bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"Asosiy vazifasi: asosan suyuq holdagi kislotalar va tuzlarning suvdagi eritmalari bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash."
+      "Xato: Svetodiodni 5 V manbaga rezistorsiz ulash. To'g'ri: LED kristali bir soniyada kuyadi — albatta ketma-ket 150–220 Om rezistor kerak.",
+      "Xato: Multimetrni Amper (A) rejimida 220 V rozetkaga tiqish. To'g'ri: ichki shunt orqali qisqa tutashuv bo'lib asbob portlaydi — faqat AC V (~750 V) rejimi!",
+      "Xato: Transformatorga batareyadan o'zgarmas tok (DC) ulash. To'g'ri: ikkilamchi o'ramda 0 V chiqadi, birlamchi o'ram esa qizib kuyadi.",
+      "Xato: Breadboardda rezistorning ikkala oyog'ini bitta 5-teshikli ustunga tiqish. To'g'ri: ular ichkaridan tutashgan — har xil ustunlarga ulash shart."
     ],
     "mnemonics": [
-      "Elektr xavfsizligida 36 V va 12 V kuchlanish: Sxemadagi aniqlik, xavfsiz elektr va to'g'ri parametr.",
-      "O'zgaruvchan elektr toki: Sxemadagi aniqlik, xavfsiz elektr va to'g'ri parametr.",
-      "Izolyatsiyalovchi materiallar (dielektriklar): Sxemadagi aniqlik, xavfsiz elektr va to'g'ri parametr."
+      "Avtomat = SIM | UZO = INSON | RKN = JIHOZ.",
+      "Ampermetr = ketma-ket | Voltmetr = parallel | Ommetr = uzilgan.",
+      "AND = hammasi 1 | OR = bitta 1 yetarli | NOT = teskari.",
+      "3 faza motor teskari aylansa = ixtiyoriy 2 fazani almashtir!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 8–9-sinf darsliklari; PUE va elektr xavfsizligi me'yorlari (2026)",
+    "updatedAt": "2026-12-04"
   },
   "192": {
-    "summary": "Kasb tanlashga yo'llash: Kasblarni turli tasniflar asosida guruhlash, mehnat turlarini tahlil qilish; kasb tanlashda qiziqish, mayl va qobiliyatning ahamiyati; kasbga yaroqlilik va moslik; professiogramma va kasb tanlash varaqasi.",
+    "summary": "Kasb tanlashga yo'llash (T192): kasb, mutaxassislik, malaka (1–6 razryad) va lavozim farqi; Y.A. Klimov 5 kasb tipi va 4 yarusli kasb formulasi (predmet–maqsad–vosita–sharoit); J. Xolland (RIASEC); «Xohlayman — Bajara olaman — Kerak» modeli; professiogramma, psixogramma, DDO va Golomshtok testlari; kasbiy sinov, dual ta'lim, WorldSkills, Hard/Soft Skills, T-shaped, Lifelong Learning, LPP, rezyume/portfolio, yashil kasblar va 18 yoshgacha mehnat muhofazasi.",
     "keyPoints": [
       {
-        "t": "Kasblarni turli tasniflar asosida guruhlash, mehnat turlarini tahlil",
-        "d": "Kasblarni turli tasniflar asosida guruhlash, mehnat turlarini tahlil qilish. Kasb tanlash nazariyasida: Mehnat bozori monitoringi — turli sohalarda talab yuqori bo'lgan kasblar va bo'sh ish o'rinlarini doimiy o'rganish."
+        "t": "Asosiy tushunchalar va Y.A. Klimov kasblar tasnifi",
+        "d": "Kasb — keng soha (muhandis); Mutaxassislik — tor yo'nalish (energetik); Malaka — daraja (1–6 razryad / toifa); Lavozim — shtat o'rni (sex boshlig'i). Klimov 5 tipi: Odam–Texnika (CNC, elektrchi), Odam–Belgi (dasturchi, chizmachi), Odam–Tabiat (gidroponika, agronom), Odam–Badiiy obraz (dizayner, o'ymakor), Odam–Odam (pedagog, shifokor). 4 yarus: Predmet + Maqsad (G/P/I) + Vosita (R/M/A/F) + Sharoit (B/O/N/M)."
       },
       {
-        "t": "kasb tanlashda qiziqish, mayl va qobiliyatning ahamiyati",
-        "d": "Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Xohlayman' — insonning shaxsiy qiziqishlari, mayllari, orzu va intilishlari majmui."
+        "t": "Ongli kasb tanlash modeli va diagnostika usullari",
+        "d": "«Xohlayman» (qiziqish/mayl) + «Bajara olaman» (qobiliyat/sog'liq) + «Kerak» (bozor talabi) kesishmasi optimal tanlov beradi. Qiziqish — bilishga intilish, mayl — amalda yasashga faol ehtiyoj; layoqat tug'ma, qobiliyat mashqda rivojlanadi. Professiogramma — kasbning to'liq pasporti; Psixogramma — uning ruhiy talablar qismi. Testlar: Klimov DDO (20 juft), J. Xolland RIASEC (6 tip), Golomshtok qiziqishlar xaritasi (29 soha)."
       },
       {
-        "t": "kasbga yaroqlilik va moslik",
-        "d": "kasbga yaroqlilik va moslik. Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Kerak' — mehnat bozorining real talabi, jamiyat va davlat ehtiyojlari hamda ish o'rinlari mavjudligi."
+        "t": "Yaroqlilik darajalari, tibbiy cheklovlar va tipik xatolar",
+        "d": "Mutlaq yaroqlilik (uchuvchi, jarroh, dispetcher) vs Nisbiy yaroqlilik (mashqda egallanadi). Daltonizm (rang ajratmaslik) elektromontajchi va mashinist uchun tibbiy qarshi ko'rsatmadir. Tipik xatolar: moda/maoshga uchish, o'quv fanini bitta kasb bilan tenglash, shaxsga mehrni kasbga ko'chirish, do'stga ergashish, tashqi romantik jiloga aldanish."
       },
       {
-        "t": "professiogramma va kasb tanlash varaqasi",
-        "d": "Kasb tanlash nazariyasida: Professiogramma hujjati — kasbning mazmuni, mehnat sharoitlari va mutaxassisga qo'yiladigan psixofiziologik talablar tavsifi."
+        "t": "Zamonaviy kasbiy ta'lim, WorldSkills va 2026-yil ko'nikmalari",
+        "d": "Dual ta'lim — texnikumda nazariya + real korxonada haq to'lanadigan amaliyot. WorldSkills — xalqaro kasbiy mahorat olimpiadasi. Hard Skills (CAD, payvandlash, Arduino) + Soft Skills (muloqot, jamoa, vaqt boshqaruvi). T-shaped mutaxassis — 1 chuqur soha + keng yondosh bilim; Lifelong Learning — umr bo'yi o'rganish; Yashil kasblar (quyosh, elektromobil, eko-dizayn) va frilans."
       },
       {
-        "t": "Kasb tanlashga yo'llash — 5-asosiy yo'nalish",
-        "d": "Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Bajara olaman' — shaxsning sog'lig'i, aqliy va jismoniy qobiliyatlari hamda kasbiy layoqati."
+        "t": "Shaxsiy kasbiy reja (LPP), rezyume/portfolio va mehnat huquqi",
+        "d": "LPP — asosiy maqsad (A-reja) + zaxira B-reja. Rezyume (CV) — 1–2 betlik qisqa xulosa; Portfolio — tayyor 3D-model, chizma va buyumlar to'plami (dizayner uchun hal qiluvchi). Kasbiy sinov (proba) — real kasb vazifasini ustaxonada qo'lda bajarib ko'rish. O'zR Mehnat kodeksi: 18 yoshga to'lmaganlarni og'ir, yerosti, zararli va tungi ishlarga jalb etish qat'iyan taqiqlanadi!"
       }
     ],
     "mustKnow": [
-      "To'g'ri tavsifi: mehnat bozorining real talabi, jamiyat va davlat ehtiyojlari hamda ish o'rinlari mavjudligi — Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Kerak' — mehnat bozorining real talabi, jamiyat va davlat ehtiyojlari hamda.",
-      "To'g'ri tavsifi: shaxsning sog'lig'i, aqliy va jismoniy qobiliyatlari hamda kasbiy layoqati — Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Bajara olaman' — shaxsning sog'lig'i, aqliy va jismoniy qobiliyatlari hamda kasbiy layoqati.",
-      "To'g'ri tavsifi: insonning shaxsiy qiziqishlari, mayllari, orzu va intilishlari majmui — Kasb tanlash nazariyasida: Kasb tanlash formulasi: 'Xohlayman' — insonning shaxsiy qiziqishlari, mayllari, orzu va intilishlari majmui.",
-      "To'g'ri tavsifi: muayyan kasbiy faoliyatni muvaffaqiyatli egallash va yuqori natijalarga erishish imkonini beruvchi individual xususiyatlar — Kasb tanlash nazariyasida: Kasbiy layoqat va qobiliyat — muayyan kasbiy faoliyatni.",
-      "To'g'ri tavsifi: muntazam o'z ustida ishlash, yangi texnologiyalarni o'rganish va malaka toifasini ko'tarish — Kasb tanlash nazariyasida: Kasbiy mahorat va toifa oshirish — muntazam o'z ustida ishlash, yangi texnologiyalarni o'rganish va.",
-      "To'g'ri tavsifi: kasbning mazmuni, mehnat sharoitlari va mutaxassisga qo'yiladigan psixofiziologik talablar tavsifi — Kasb tanlash nazariyasida: Professiogramma hujjati — kasbning mazmuni, mehnat sharoitlari va mutaxassisga qo'yiladigan."
+      "Klimov 5 kasb tipi: Texnika, Belgi tizimi, Tabiat, Badiiy obraz, Odam. Dizayn yo'nalishi asosan Texnika + Badiiy obraz + Belgi kesishmasidir.",
+      "Psixogramma ⊂ Professiogramma (psixogramma professiogrammaning ruhiy talablar qismidir).",
+      "Layoqat (zadatki) tug'ma bo'ladi; qobiliyat esa faqat mehnat va amaliy mashq jarayonida shakllanadi.",
+      "«Xohlayman» = 0 → kasbiy yonish (burnout); «Kerak» = 0 → ishsizlik xavfi; 3 halqa kesishmasi = muvaffaqiyat.",
+      "Xolland RIASEC: texnologiya va dizayn uchun Realistik (R), Tadqiqotchi (I) va Artistik (A) yetakchi.",
+      "18 yoshgacha o'smirlar uchun tungi smena, og'ir va zararli ishlar qonun bilan qat'iyan taqiqlangan."
     ],
     "mistakes": [
-      "Xato: \"To'g'ri tavsifi: kelajakda butunlay yo'qolib ketadigan talabsiz kasblarni tanlash bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"To'g'ri tavsifi: jismoniy imkoniyatini hisobga olmasdan og'ir konchilik kasbini tanlash\" variantini tanlash. To'g'ri: \"To'g'ri tavsifi: shaxsning sog'lig'i, aqliy va jismoniy qobiliyatlari hamda kasbiy layoqati\" — Kasb tanlash nazariyasida:.",
-      "Xato: \"To'g'ri tavsifi: mehnat bozoridagi eng kam oylik to'lanadigan sohani tanlash texnologik jarayoni\" variantini tanlash. To'g'ri: \"To'g'ri tavsifi: insonning shaxsiy qiziqishlari, mayllari, orzu va intilishlari majmui\" — Kasb tanlash."
+      "Xato: «Matematikani sevaman, demak faqat buxgalter bo'laman» deb o'ylash. To'g'ri: bitta maktab fani o'nlab turli kasblarga (dasturchi, muhandis, me'mor) asos bo'ladi.",
+      "Xato: Faqat bitta oliygohni ko'zlab zaxira (B) rejasiz harakat qilish. To'g'ri: LPP da albatta texnikum/dual ta'lim kabi zaxira B-reja bo'lishi shart.",
+      "Xato: Qiziqish bilan maylni bir xil deb bilish. To'g'ri: video ko'rish qiziqish, to'garakda qo'l bilan yasashga intilish barqaror mayldir.",
+      "Xato: Ota-ona amalga oshmagan orzusini bolaga majburlashi. To'g'ri: DDO natijasi, portfolio va kasbiy sinov asosida ochiq dialog o'tkazish kerak."
     ],
     "mnemonics": [
-      "Kasb tanlash formulasi: 'Kerak': Qiziqish, qobiliyat va talab — ongli kasb tanlovi garovi.",
-      "Kasb tanlash formulasi: 'Bajara olaman': Qiziqish, qobiliyat va talab — ongli kasb tanlovi garovi.",
-      "Kasb tanlash formulasi: 'Xohlayman': Qiziqish, qobiliyat va talab — ongli kasb tanlovi garovi."
+      "Kasb (muhandis) → Mutaxassislik (energetik) → Malaka (5-razryad) → Lavozim (boshliq).",
+      "3 halqa: Xohlayman (mayl) + Bajara olaman (qobiliyat/sog'liq) + Kerak (bozor).",
+      "Hard Skills = CAD/Arduino/payvand | Soft Skills = muloqot/jamoa/mas'uliyat.",
+      "T-shaped = 1 chuqur mutaxassislik + keng yondosh ko'nikmalar."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 8–9-sinf darsliklari; O'zR Mehnat kodeksi va 2026-yilgi MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "193": {
-    "summary": "Robototexnika asoslari: Arduino mikrokontroller platasining asosiy qismlari va vazifalari; platani ishga tushirish va asosiy dasturlarni yozish; texnik imkoniyatlarni loyihalarda qo'llash; robotlarning asosiy komponentlari va turlari.",
+    "summary": "Robototexnika asoslari (T193): mexatronika va robotning 3 quyi tizimi (sensor–kontroller–aktuator), Arduino Uno (ATmega328P, D0–D13, PWM ~3,5,6,9,10,11, A0–A5 10-bit ADC, Vin 7–12 V), C++ sketch (setup, loop, pinMode, INPUT_PULLUP, digital/analog, map, millis, debounce, for/if/while), datchiklar (HC-SR04, IR, PIR, DHT11/22, tuproq, MQ-2, MPU-6050, enkoder), aktuatorlar (SG90, Stepper, L298N, I2C LCD), ESP32, kobot, ekzoskelet, PID va Azimov qonunlari.",
     "keyPoints": [
       {
-        "t": "Arduino mikrokontroller platasining asosiy qismlari va vazifalari",
-        "d": "Arduino mikrokontroller platasining asosiy qismlari va vazifalari. Robototexnika asoslarida: Arduino UNO mikrokontrolleri — ATmega328P chipi asosida dastur kodini bajarish, datchiklardan signallarni qabul qilish va ijrochilarni boshqarish."
+        "t": "Arduino Uno apparat tuzilishi va pinlar xaritasi",
+        "d": "ATmega328P chipi (16 MGs, 32 KB Flash, 2 KB SRAM, 5 V mantiq). 14 ta raqamli pin (D0–D13), ulardan 6 tasi PWM (~3, 5, 6, 9, 10, 11 — analogWrite 0..255). 6 ta analog kirish (A0–A5 — 10-bit ADC 0..1023). I2C: A4 (SDA), A5 (SCL). Vin kirishi: 7–12 V (optimal 9 V). 1 pin maksimal toki 40 mA (tavsiya 20 mA) — motorlar faqat L298N drayveri orqali ulanadi!"
       },
       {
-        "t": "platani ishga tushirish va asosiy dasturlarni yozish",
-        "d": "platani ishga tushirish va asosiy dasturlarni yozish. Robototexnika asoslarida: Dasturdagi 'loop()' funksiyasi — mikrokontroller yoqilgan paytda asosiy dastur kodini to'xtovsiz siklik ravishda qayta-qayta bajarish."
+        "t": "Arduino IDE dasturlash asoslari va funksiyalar",
+        "d": "void setup() boshida 1 marta (pinMode, Serial.begin(9600)), void loop() cheksiz takrorlanadi. INPUT_PULLUP ichki 20–50 kOm rezistor bilan tugma shovqinini yo'qotadi; debounce (20–50 ms) kontakt titrashini filtrlaydi. millis() (unsigned long) dasturni bloklamaydi (delay() esa to'xtatib qo'yadi!). map(val, 0, 1023, 0, 180) diapazon o'giradi. Tiplar: int (−32768..32767), float (kasr), bool, unsigned long."
       },
       {
-        "t": "texnik imkoniyatlarni loyihalarda qo'llash",
-        "d": "texnik imkoniyatlarni loyihalarda qo'llash. Robototexnika asoslarida: Analog va raqamli kirish portlari farqi — raqamli port faqat 0 yoki 1 (LOW/HIGH) qabul qiladi, analog port esa 0 dan 1023 gacha qiymat o'qiydi."
+        "t": "Robototexnika datchiklari va hisob-kitoblari",
+        "d": "HC-SR04 ultratovush (Trig 10 mks → Echo, 2–400 sm, S = t / 58 sm); IR chiziq datchigi (oq qaytaradi, qora yutadi — Line Follower); PIR (issiq harakat); DHT22 (−40..+80°C) vs DHT11 (0..50°C); MQ-2 (gaz/tutun); MPU-6050 (giroskop+akselerometr); Enkoder (aylanish/masofa); LDR + 10 kOm rezistor (kuchlanish bo'lgichi)."
       },
       {
-        "t": "robotlarning asosiy komponentlari va turlari",
-        "d": "robotlarning asosiy komponentlari va turlari. Robototexnika asoslarida: Dasturda 'analogRead()' buyrug'i — belgilangan analog portdagi kuchlanishni 0 dan 1023 gacha raqamli qiymat sifatida o'qib olish."
+        "t": "Aktuatorlar, motor drayverlari va simsiz aloqa",
+        "d": "SG90 servodvigateli (Servo.h, 0°–180°, 2+ servoga alohida 5 V manba shart); Qadamli dvigatel / Stepper (1,8° = 200 qadam/aylanish, 3D/CNC); L298N (2 DC motor yo'nalish + PWM tezlik, umumiy GND majburiy!). I2C LCD 1602 (faqat 2 sim — A4/A5); Buzzer (tone()). Simsiz: HC-05 Bluetooth, ESP32 (Wi-Fi + BT, 3,3 V mantiq — 5 V ga chidamsiz!)."
       },
       {
-        "t": "Robototexnika asoslari — 5-asosiy yo'nalish",
-        "d": "Robototexnika asoslarida: H-ko'prik drayveri (L298N) — mikrokontroller signali bilan ikkita o'zgarmas tok motorining tezligi va aylanish yo'nalishini boshqarish."
+        "t": "Mexatronika, PID, zamonaviy robotlar va Azimov qonunlari",
+        "d": "Robot = Sensor → Kontroller → Aktuator. Differensial shassi (2 motor farqi bilan 360° burilish) + PID-rostlagich. Gusenitsa — qum/qor/vayrona; Kobot — kuch sensorli panjarasiz hamkor; Ekzoskelet — kiyiluvchi kuch karkasi. Azimov 3 qonuni: 1-inson xavfsizligi > 2-buyruq > 3-o'zini himoya. Blok-sxema (romb=shart) va Tinkercad Circuits virtual sinovi."
       }
     ],
     "mustKnow": [
-      "Asosiy vazifasi: raqamli port faqat 0 yoki 1 (LOW/HIGH) qabul qiladi, analog port esa 0 dan 1023 gacha qiymat o'qiydi — Robototexnika asoslarida: Analog va raqamli kirish portlari farqi — raqamli port faqat 0 yoki 1 (LOW/HIGH) qabul.",
-      "Asosiy vazifasi: belgilangan analog portdagi kuchlanishni 0 dan 1023 gacha raqamli qiymat sifatida o'qib olish — Robototexnika asoslarida: Dasturda 'analogRead()' buyrug'i — belgilangan analog portdagi kuchlanishni 0 dan 1023 gacha.",
-      "Asosiy vazifasi: datchik ko'rsatkichlari, robot holati va matnli xabarlarni ekranda ko'rsatish — Robototexnika asoslarida: OLED (yoki LCD 1602) displey moduli — datchik ko'rsatkichlari, robot holati va matnli xabarlarni ekranda ko'rsatish.",
-      "Asosiy vazifasi: ATmega328P chipi asosida dastur kodini bajarish, datchiklardan signallarni qabul qilish va ijrochilarni boshqarish — Robototexnika asoslarida: Arduino UNO mikrokontrolleri — ATmega328P chipi asosida dastur kodini.",
-      "Asosiy vazifasi: mikrokontroller signali bilan ikkita o'zgarmas tok motorining tezligi va aylanish yo'nalishini boshqarish — Robototexnika asoslarida: H-ko'prik drayveri (L298N) — mikrokontroller signali bilan ikkita o'zgarmas tok.",
-      "Asosiy vazifasi: 3.7 V nominal kuchlanishli, qayta zaryadlanuvchi yuqori energiya zichligiga ega quvvat manbai — Robototexnika asoslarida: Litiy-ion (Li-ion 18650) akkumulyatori — 3.7 V nominal kuchlanishli, qayta zaryadlanuvchi yuqori."
+      "Arduino Uno PWM (~) pinlari: 3, 5, 6, 9, 10, 11 (analogWrite: 0..255); Analog (A0–A5) analogRead: 0..1023.",
+      "HC-SR04 masofa formulasi: S (sm) = t (mks) / 58.",
+      "Ko'p manbali sxemada (Arduino + L298N/Servo tashqi batareya) barcha GND (minus) chiziqlari o'zaro ulanishi SHART!",
+      "Arduino Uno = 5 V mantiq | ESP32 = 3,3 V mantiq (ESP32 piniga to'g'ridan-to'g'ri 5 V berish uni kuydiradi).",
+      "millis() doim unsigned long tipida saqlanadi; bloklovchi uzun delay() o'rniga ko'p vazifali robotda millis() ishlatiladi.",
+      "Arduino Uno I2C pinlari: SDA = A4, SCL = A5. Flash xotiradagi dastur quvvat o'chsa ham o'chmaydi."
     ],
     "mistakes": [
-      "Xato: \"Asosiy vazifasi: analog portlar simsiz ishlaydi, raqamli portlar asosan sim bilan ishlaydi bo'yicha belgilangan amaliy talab\" variantini tanlash.",
-      "Xato: \"Asosiy vazifasi: asosan raqamli portga 5 volt kuchlanish chiqarib berish bo'yicha belgilangan amaliy me'yoriy talablar\" variantini tanlash.",
-      "Xato: \"Asosiy vazifasi: asosan robotni masofadan radio orqali boshqaruvchi pult bo'lish texnologik jarayoni\" variantini tanlash. To'g'ri: \"Asosiy vazifasi: datchik ko'rsatkichlari, robot holati va matnli xabarlarni ekranda ko'rsatish\" —."
+      "Xato: DC motorni to'g'ridan-to'g'ri Arduino piniga ulash. To'g'ri: pin max 40 mA beradi — motor L298N drayveri va alohida batareyadan ulanishi shart.",
+      "Xato: L298N va Arduino GND larini birlashtirmay qo'yish. To'g'ri: umumiy nol bo'lmasa boshqaruv signallari ishlamaydi.",
+      "Xato: 7-raqamli pinga analogWrite(7, 128) berib yarim yorqinlik kutish. To'g'ri: 7-pin PWM emas (faqat ~3, 5, 6, 9, 10, 11).",
+      "Xato: Serial Monitor bod tezligini 115200 qo'yib kodda Serial.begin(9600) yozish. To'g'ri: g'alati belgilar chiqadi — ikkala tezlik bir xil bo'lishi shart."
     ],
     "mnemonics": [
-      "Analog va raqamli kirish portlari farqi: Aniq sensor, to'g'ri algoritm va ishonchli mexatronika.",
-      "Dasturda 'analogRead()' buyrug'i: Aniq sensor, to'g'ri algoritm va ishonchli mexatronika.",
-      "OLED (yoki LCD 1602) displey moduli: Aniq sensor, to'g'ri algoritm va ishonchli mexatronika."
+      "PWM pinlari: 3, 5, 6, 9, 10, 11 (analogWrite 0..255) | Analog A0–A5 (analogRead 0..1023).",
+      "Uno I2C = A4 (SDA), A5 (SCL) | HC-SR04 = t / 58.",
+      "delay() uxlaydi → millis() bloklamaydi (unsigned long).",
+      "Ko'p manba = barcha GND birlashsin! | ESP32 = 3,3 V!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Texnologiya (Texnologiya va dizayn) 8–9-sinf darsliklari; Arduino va robototexnika asoslari (2026)",
+    "updatedAt": "2026-12-04"
   },
   "194": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "O'qituvchi kasb standarti (T194 — Texnologiya va dizayn ustaxonasi kontekstida): O'RQ-901 «Pedagogning maqomi to'g'risida», o'qituvchi kasbiy standartining 6 sohasi, ustaxona 5 turdagi xavfsizlik yo'riqnomalari (kirish, dastlabki, davriy, navbatdan tashqari, maqsadli), elektr-yong'in va birinchi yordam algoritmlari, inklyuziv ustaxona, UKR, attestatsiya toifalari, Lesson Study, pedagogik etika, akademik halollik va kiberxavfsizlik.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "'Pedagogning maqomi to'g'risida'gi Qonunning 5-moddasida pedagogning sha'ni, qadr-qimmati va ishchanlik obro'si davlat himoyasida ekanligi, uning kasbiy faoliyatiga asossiz aralashish taqiqlanishi qat'iy belgilangan."
+        "t": "O'RQ-901 va Kasbiy standartning 6 sohasi",
+        "d": "O'RQ-901 pedagog sha'ni, daxlsizligi, metod tanlash erkinligi va majburiy begona mehnatga jalb etish taqiqini qonunan kafolatlaydi. Kasbiy standart 6 sohasi: 1) O'quv jarayonini rejalashtirish; 2) Ta'lim samaradorligi; 3) Baholash va qayta aloqa; 4) Tarbiya va ijtimoiy-hissiy rivojlantirish; 5) Xavfsiz rivojlantiruvchi ta'lim muhiti; 6) O'z-o'zini rivojlantirish va hamkorlik."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Kasb standarti — 2-asosiy yo'nalish. Ota-onalar tajribasidan foydalanish kasbga yo'naltirishning eng ta'sirchan usulidir. Jonli mutaxassis bilan muloqot o'quvchilarda real hayotga tayyorgarlik va mehnatsevarlikni shakllantiradi."
+        "t": "Ustaxonada 5 turdagi xavfsizlik yo'riqnomasi va SHHV",
+        "d": "Kirish (yil boshida), Dastlabki (har yangi dastgoh/ish oldidan), Davriy (har yarim yilda), Navbatdan tashqari (yangi jihoz yoki jarohatda), Maqsadli (ekskursiya/bir martalik tadbir — buyruq + ota-ona roziligi bilan). Aylanuvchi dastgohda qo'lqop va osiluvchi yeng/soch QAT'IY TAQIQ; qirindi faqat cho'tka-kurakchada; lazerda PVX kesish taqiq; dars paytida ustaxonani qarovsiz qoldirish man etiladi."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standarti — 3-asosiy yo'nalish. Kasbiy standart o'qituvchidan o'z fanini mukammal bilish, bolalar psixologiyasini tushunish, zamonaviy metodlarni qo'llash, samarali muloqot va AKT dan foydalanishni talab qiladi."
+        "t": "Birinchi yordam va yong'in-evakuatsiya algoritmlari",
+        "d": "Payalnik kuyishi = 10–15 daqiqa sovuq oqar suv + steril bog'lam (yog'/tish pastasi taqiq!). Ko'zga qirindi = ishqalamay iliq suvda yuvish + oftalmolog. Kesilish = spirtli yod faqat yara atrofiga + steril bint. Elektr yong'ini = qizil STOP tugmasidan uzish + CO2/kukun (suv taqiq!). Har jarohatda: birinchi yordam → hamshira/103 → direktor/ota-ona → dalolatnoma."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti o'qituvchidan zamon bilan hamnafas bo'lishni, yangi pedagogik texnologiyalarni muntazam o'rganib, dars jarayoniga tatbiq etishni talab qiladi."
+        "t": "Inklyuziv ustaxona, sanitariya va ergonomika me'yorlari",
+        "d": "Alohida ehtiyojli bolalar uchun ITR, rasmli-taktil xarita, vizual signal, aravachaga mos past verstak yoki vaqtincha gipsli qo'lda OTK/3D-eskiz roli. Yoritish: 300–500 lyuks, 4000 K, chapdan tabiiy yorug'lik; verstak balandligi — tirsak 90° bukilganda kaft tekis tegsin; oxirgi 5 daqiqa sanash va tozalash; 5–6-sinfda qo'l asboblari, 7–9-sinfda nazoratli dastgoh."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. O'qituvchining yillik taqvim-mavzu rejasi (KTP) davlat ta'lim standarti va vazirlik tomonidan tasdiqlangan namunaviy o'quv dasturi asosida tuzilib, darslarning izchilligi va tizimliligini kafolatlaydi."
+        "t": "Pedagogik etika, UKR, attestatsiya va kiberxavfsizlik",
+        "d": "Akademik halollik (plagiat yo'q), maxfiylik (bola bahosi va oila siri umumiy chatda muhokama qilinmaydi), manfaatlar to'qnashuvidan tiyilish, bullingga nol toqat, gender tengligi. UKR (yillik kredit-modul), toifalar (mutaxassis→2→1→oliy), 2 bosqichli attestatsiya, Lesson Study, murabbiylik, kasbiy refleksiya va eMaktab parol gigiyenasi."
       }
     ],
     "mustKnow": [
-      "'Pedagogning maqomi to'g'risida'gi Qonunning 5-moddasida pedagogning sha'ni, qadr-qimmati va ishchanlik obro'si davlat himoyasida ekanligi, uning kasbiy faoliyatiga asossiz aralashish taqiqlanishi qat'iy belgilangan.",
-      "Jamoa shakllanishining birinchi bosqichi (Birlamchi birlashuv / talabchanlik bosqichi) — Makarenko nazariyasiga ko'ra, 1-bosqichda o'qituvchining qat'iy talabi jamoani birlashtiradi.",
-      "'Pedagogning maqomi to'g'risida'gi Qonunga ko'ra, pedagoglarni majburiy mehnatga, obodonlashtirishga, hisob-kitob va jamoat tadbirlariga majburiy jalb etish taqiqlanadi va ma'muriy javobgarlikka sabab bo'ladi.",
-      "SMART tamoyilidagi 'Measurable' (o'lchanuvchanlik) talabi dars yakunida o'quvchining o'zlashtirish darajasini aniq mezonlar, testlar yoki amaliy topshiriqlar vositasida aniq tekshirib baholashni anglatadi.",
-      "O'quvchilarning yosh va psixologik imkoniyatlariga muvofiqlik (tushunarlilik) didaktik tamoyili — Didaktikadagi tushunarlilik va yoshga muvofiqlik tamoyili mavzuning o'quvchi idrokiga mos berilishini talab qiladi.",
-      "O'qituvchining yillik taqvim-mavzu rejasi (KTP) davlat ta'lim standarti va vazirlik tomonidan tasdiqlangan namunaviy o'quv dasturi asosida tuzilib, darslarning izchilligi va tizimliligini kafolatlaydi."
+      "5 yo'riqnoma: Kirish (yil boshi) | Dastlabki (yangi ish) | Davriy (har yarim yil) | Navbatdan tashqari (hodisa/yangi jihoz) | Maqsadli (ekskursiya).",
+      "Aylanuvchi dastgohlarda (tokarlik, parmalash, frezalash) mato qo'lqop kiyish QAT'IYAN TAQIQLANGAN!",
+      "Kuyishda = 10–15 daq sovuq oqar suv (yog' TAQIQ); Elektr yong'inida = CO2/kukun (suv TAQIQ); Yod = faqat yara atrofiga!",
+      "Maktab ustaxonasi aptekachasida ichki retseptli dorilar (tabletkalar) saqlanmaydi va o'quvchilarga berilmaydi.",
+      "Baho intizomiy jazo quroli emas — u faqat ochiq mezonli rubrika asosida ish sifatini aks ettirishi shart.",
+      "Evakuatsiya yakunidagi hal qiluvchi amal — xavfsiz maydonda jurnal bo'yicha nomma-nom yo'qlama qilish."
     ],
     "mistakes": [
-      "Xato: \"Pedagog xodim maktab binosidagi barcha ta'mirlash, tozalash va obodonlashtirish ishlariga shaxsan javobgar etib belgilanadi hamda har kuni hisobot topshiradi\" variantini tanlash.",
-      "Xato: \"O'quvchilar o'rtasida anarxiya va qat'iy intizomsizlik hukm suradigan oraliq davr\" variantini tanlash. To'g'ri: \"Jamoa shakllanishining birinchi bosqichi (Birlamchi birlashuv / talabchanlik bosqichi)\" — Makarenko nazariyasiga ko'ra,.",
-      "Xato: \"Dars jadvaliga muvofiq o'quv mashg'ulotlarini tashkil etish hamda fan bo'yicha to'garak va fakultativ darslarni sifatli olib borishga\" variantini tanlash."
+      "Xato: Kichik ustaxona jarohatini «rahbariyat bilmasin» deb yashirish. To'g'ri: hamshira, direktor va ota-onani darhol xabardor qilib dalolatnoma tuzish shart.",
+      "Xato: Ota-ona shikoyatiga umumiy Telegram guruhida bolaning xatolarini sanab javob berish. To'g'ri: maxfiylikni saqlab shaxsiy suhbatda rubrikani ko'rsatish kerak.",
+      "Xato: 5 daqiqaga telefon uchun ishlab turgan dastgohli ustaxonadan chiqib ketish. To'g'ri: ustaxonani bir daqiqa ham qarovsiz qoldirish qat'iyan man etiladi.",
+      "Xato: Lazer kesgichda PVX plastik kesish. To'g'ri: PVX o'ta zaharli xlor gazi chiqaradi — faqat ruxsat etilgan fanera, karton va akril kesiladi."
     ],
     "mnemonics": [
-      "Pedagog daxlsizligi: Ustoz sha'ni — davlat himoyasida; qonuniy maqom o'qituvchining erkin va samarali ijodiy mehnat qilishi garovidir.",
-      "Jamoa bosqichlari: O'qituvchi talabi, faollar suyanchi, jamoa qudrati; birdam jamoa tarbiyaning ulug' beshigidir.",
-      "Pedagog mehnati daxlsiz: Ustozning o'rni — sinfxonada; ortiqcha hisobot va begona mehnatdan ozod ustoz sifatli ta'lim berur."
+      "Kuyish = sovuq suv | Ko'z = ishqalama | Yod = atrofga | Elektr yong'in = CO2/kukun.",
+      "Aylanuvchi stanok = qo'lqop YO'Q, ko'zoynak BOR, soch/yeng YIG'ILGAN.",
+      "Jarohat algoritmi: 1-yordam → 103/hamshira → Direktor/Ota-ona → Dalolatnoma.",
+      "6 soha: Reja + Samaradorlik + Baho + Tarbiya + Xavfsiz muhit + Kasbiy o'sish."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-901 «Pedagogning maqomi to'g'risida»; O'qituvchi kasbiy standarti va 2026-yilgi MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "195": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda texnologiya ta'limi metodikasi.",
+    "summary": "Pedagogik mahorat (T195 — Texnologiya va dizayn metodikasi, baholash va kommunikatsiya): 90 daqiqalik dars vaqt nisbati (25/75), uch instruktaj (kirish, joriy, yakuniy), SMART, Bloom taksonomiyasi, 4K, STEAM, Loyiha metodi, Design Thinking, Flipped Classroom, Vigotskiy ZPR va Skaffolding, analitik rubrika, formativ/summativ/diagnostik/ipsativ baholash, Sendvich va Feed-forward, Growth Mindset, ijodiy metodlar (Aqliy hujum, SCAMPER, TRIZ, 6 shlyapa, SWOT, Venn, Isikava, Jigsaw, 5 Nega) hamda «Men-xabar» va Win-Win kommunikatsiyasi.",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Ta'lim-tarbiya o'quvchining yosh xususiyatlariga (boshlang'ich sinfda ko'rgazmalilik va o'yin, o'smirlikda o'zaro muloqot va mustaqil tahlil) tayanmagan holda rejalashtirilsa, hech qachon kutilgan natijani bermaydi. Qoida: Yoshga mos yondashuv — muvaffaqiyat garovidir."
+        "t": "Texnologiya darsi metodikasi va uch instruktaj tizimi",
+        "d": "Qo'shaloq 90 daqiqalik darsda 25% nazariya, 70–75% bevosita amaliyot. Kirish instruktaji (normal → sekin qadamlar → normal sur'atda jonli namoyish + xavfsizlik), Joriy instruktaj (verstaklar bo'ylab aylanib tuzatish; ommaviy xatoda frontal to'xtatish), Yakuniy instruktaj (eng sifatli ish + texnologik xato tahlili). Dastgoh tanishuvi: o'chiq mashq → salt yurish → zagotovka. Elektronika: quvvatsiz yig'ish → ustoz tekshiruvi → quvvat."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. Backward Design (Teskari dizayn) tamoyili darsni faoliyatdan emas, eng avvalo 'kutilayotgan pirovard natija'ni aniqlashdan, so'ngra uni baholash dalillarini va nihoyat o'quv tajribalarini loyihalashdan boshlashni talab qiladi. Qoida: Yakuniy maqsadni bilmasdan yo'lga chiqilmaydi."
+        "t": "Zamonaviy ta'lim texnologiyalari va rejalashtirish",
+        "d": "Backward Design (1-natija → 2-rubrika → 3-mashqlar), SMART maqsad, Bloom 6 darajasi (Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish). Loyiha metodi (Dyui/Kilpatrik), STEAM, Design Thinking (Empatiya → G'oya → Karton prototip → Sinov), Teskari sinf (uyda video, sinfda 100% amaliyot), ZPR (Vigotskiy) va Skaffolding (tayanch shablondan mustaqillikka)."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Psixologik qonuniyatlarga ko'ra, o'quvchining faol diqqat kontsentratsiyasi 12-15 daqiqadan so'ng pasayadi. Shuning uchun faoliyat turlarini muntazam almashtirish (eshitish -> bahslashish -> amaliy yozish -> taqdimot) dars samaradorligini yuqori darajada ushlab turadi. Mnemofraza: Faoliyat almashinuvi — zehnning qayta tetiklanishidir."
+        "t": "Baholash turlari, rubrikalar va qayta aloqa",
+        "d": "Diagnostik (boshida), Formativ (jarayonda bahosiz ko'mak: Svetofor, Mini-doska, Exit Ticket), Summativ (yakuniy ball), Ipsativ (o'zining kechagi natijasi bilan qiyos). Analitik rubrika har mezonni alohida ballab validlik va ishonchlilikni ta'minlaydi (Halo effektini to'sadi). Qayta aloqa: Sendvich, 2 yulduz + 1 tilak, Feed-forward va 5 daqiqalik tuzatish (halqani yopish)."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. Forobiy fozil rahbar va ustoz uchun 12 ta fazilatni sanaydi: sog'lom aql, kuchli xotira, ravon va tushunarli nutq, ilmga muhabbat, adolatparvarlik, haqgo'ylik hamda nafsni tiyish. Bu pedagogik mahoratning klassik mezonidir. Mnemofraza: Fozil ustoz — fozil jamiyat bunyodkori."
+        "t": "Ijodiy, tahliliy va hamkorlik metodlari",
+        "d": "Aqliy hujum (1-bosqich 0 tanqid) + Nuqtali ovoz berish; SCAMPER (7 savolda buyumni yangilash); TRIZ (Altshuller — texnik ziddiyat); Edvard de Bono 6 shlyapasi; Bionika; Morfologik matritsa; SWOT; Venn; Baliq skeleti (Isikava) + 5 Nega; Klaster; T-jadval; Jigsaw (Arra); Think-Pair-Share; Qor to'pi; Galereya sayri; Insert (✓,+,−,?); B-B-B; Sinkveyn; Elevator Pitch (60 s)."
       },
       {
-        "t": "ta'lim texnologiyalari hamda texnologiya ta'limi metodikasi",
-        "d": "ta'lim texnologiyalari hamda texnologiya ta'limi metodikasi. Uilyam Kilpatrik Jon Dyui g'oyalarini rivojlantirib, 1918-yilda 'Loyiha metodi' asarini yaratdi. U ta'lim bolaning chin ko'ngildan qilgan maqsadli faoliyati bo'lishi kerakligini uqtirdi."
+        "t": "Motivatsiya, psixologiya va demokratik kommunikatsiya",
+        "d": "O'sish tafakkuri (K. Duek — «HALI o'rganmadim», tug'ma aql emas, harakat va strategiyani maqtash), Pigmalyon effekti (ustoz ishonchi), Kognitiv yuklama (bir paytda 4–5 yangi element), Intervallangan takror (1 kun–1 hafta–1 oy). Demokratik fasilitator uslubi, «Men-xabar», faol tinglash, Win-Win kelishuv, o'smir bilan omma oldida tortishmaslik, sarkazm taqiqi va «Ijobiy qo'ng'iroq»."
       }
     ],
     "mustKnow": [
-      "Uilyam Xerd Kilpatrik (AQSH) — Uilyam Kilpatrik Jon Dyui g'oyalarini rivojlantirib, 1918-yilda 'Loyiha metodi' asarini yaratdi.",
-      "'Dars yakunida o'quvchilar halollik va yolg'onchilik o'rtasidagi 3 ta asosiy farqni hayotiy vaziyatlar tahlili orqali ko'rsatib bera oladilar' — Birinchi variantda vaqt (dars yakunida), aniq harakat (ko'rsatib bera oladilar),.",
-      "Har 12-15 daqiqada faoliyat turini almashtirish (tinglashdan bahsga, yakka tartibdan guruhli ishga o'tish) — Psixologik qonuniyatlarga ko'ra, o'quvchining faol diqqat kontsentratsiyasi 12-15 daqiqadan so'ng pasayadi.",
-      "'O'lik zona' — o'qituvchi kam e'tibor beradigan yoki ko'zi yetmaydigan hududlardir (ko'pincha orqa burchaklar).",
-      "Kirish/motivatsiya (5 daq), faol o'rganish/tahlil (20 daq), amaliy mashg'ulot (15 daq) hamda xulosa/refleksiya (5 daq) — Zamonaviy darsda faoliyat dinamik taqsimlanadi: 3-5 daqiqa motivatsiya, 15-20 daqiqa yangi tushunchalar va axborot.",
-      "'Exit ticket' har bir o'quvchidan dars tugashidan oldin 1-2 daqiqada dars xulosasini qog'ozga yozdirib olish bo'lib, o'qituvchiga maqsadga kim qanday erishganini bir lahzada ko'rsatib beradi."
+      "Texnologiya darsi nisbati: ~25% nazariya + 70–75% amaliyot; ko'rgazmali namoyish: Normal → Sekin qadamlar → Normal.",
+      "Backward Design (Teskari dizayn): 1-yakuniy natija → 2-baholash rubrikasi → 3-dars mashqlari.",
+      "Validlik = aynan kerakli ko'nikmani o'lchash (arralashni testda emas, amalda baholash); Ishonchlilik = turli tekshiruvchida barqaror bir xil ball.",
+      "Growth Mindset (K. Duek): bolaning tug'ma aqlini emas, sabri, harakati va strategiyasini maqtash; «eplolmayman» → «HALI o'rganmadim».",
+      "Qayta aloqa halqasini yopish: kamchilikni ko'rsatib ketmasdan, darsda detalni tuzatish uchun 5 daqiqa vaqt berish.",
+      "Kognitiv yuklama chegarasi: bir darsda 4–5 ta yangi tayanch tushuncha; savoldan keyin 3–5 soniya Kutish vaqti."
     ],
     "mistakes": [
-      "Xato: \"Yan Amos Komenskiy (Chexiya)\" variantini tanlash. To'g'ri: \"Uilyam Xerd Kilpatrik (AQSH)\" — Uilyam Kilpatrik Jon Dyui g'oyalarini rivojlantirib, 1918-yilda 'Loyiha metodi' asarini yaratdi.",
-      "Xato: \"'Dars mobaynida o'quvchilarning barchasi halollik va to'g'riso'zlik tushunchalarini juda chuqur va keng ma'noda to'liq anglab yetadilar'\" variantini tanlash.",
-      "Xato: \"O'quvchilarga qat'iy intizomiy talablar qo'yish orqali ularning diqqatini faqat bitta nuqtada ushlab turish\" variantini tanlash. To'g'ri: \"Har 12-15 daqiqada faoliyat turini almashtirish (tinglashdan bahsga, yakka tartibdan guruhli ishga."
+      "Xato: 90 daqiqalik darsda 65 daqiqa nazariy ma'ruza o'qish. To'g'ri: amaliyotga kamida 70–75% vaqt ajratilishi shart.",
+      "Xato: «Tushundingizmi?» deb og'zaki so'rab cheklanish. To'g'ri: 2 daqiqalik Chiqish chiptasi yoki Mini-doskada 100% sinfni real tekshirish kerak.",
+      "Xato: O'smirning qo'pol e'tiroziga butun sinf oldida baqirib javob qaytarish yoki kinoyali sarkazm qilish. To'g'ri: bosiq chegara qo'yib, tanaffusda yakka hurmatli suhbatda hal etish kerak.",
+      "Xato: A'lochi bolaning bo'sh ishiga obro'si tufayli avtomatik «5» qo'yish (Halo effekti). To'g'ri: barcha uchun yagona ochiq analitik rubrika qo'llanadi."
     ],
     "mnemonics": [
-      "Kilpatrik merosi: Maqsadli yurak amali; loyiha metodi bolaning qalb istagini amaliy natijaga aylantiradi.",
-      "SMART maqsad: Vaqt + Miqdor (3 ta) + Aniq harakat (ko'rsatib beradi).",
-      "Diqqat to'lqini = 15 daqiqada bir faoliyatni almashtirish."
+      "3 instruktaj: Kirish (namoyish) → Joriy (aylanib tuzat) → Yakuniy (tahlil).",
+      "Sendvich = Yutuq + Aniq qadam + Ishonch | 2 yulduz + 1 tilak.",
+      "TRIZ = ziddiyat | SCAMPER = 7 savol | Isikava = brak ildizi | Jigsaw = ekspert.",
+      "Pedagog roli = ma'ruzachi emas, demokratik FASILITATOR!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "Pedagogik mahorat, didaktika va Texnologiya (Dizayn) o'qitish metodikasi (2026-yilgi MMTV spetsifikatsiyasi)",
+    "updatedAt": "2026-12-04"
   }
 }
