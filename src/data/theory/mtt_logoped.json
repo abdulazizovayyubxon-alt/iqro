@@ -1,516 +1,432 @@
 {
   "97": {
-    "summary": "Mazkur mavzu bo'g'izdagi teshikni davolash maqsadida rezina trubka qo'llash muddati va tibbiy maqsadlarini o'z ichiga oladi. Imtihonda 3-5 oylik muddat va retsidivga qarshi kurashishga oid bilishlar talab etiladi.",
+    "summary": "Tovush talaffuzi buzilishlari (T97): funksional va mexanik dislaliya, sigmatizm, rotatsizm, lambdatsizm, kappatsizm, gammatsizm, xitizm, yotatsizm, o‘zbek tiliga xos chuqur til orqa (Q, G‘, X, NG) undoshlar hamda tovush qo‘yish, avtomatlashtirish va differensiatsiya bosqichlari.",
     "keyPoints": [
       {
-        "t": "Taqish muddati",
-        "d": "Rezina trubka uzoq muddat, ya'ni 3-5 oy davomida taqib yuriladi."
+        "t": "Funksional va mexanik dislaliya farqi",
+        "d": "Funksional dislaliyada artikulyatsiya a’zolari va eshitish sog‘lom bo‘lib, neyrodinamik yoki taqlidiy sabab ustun (akustik-fonematik, artikulyator-fonematik, artikulyator-fonetik). Mexanik dislaliyada esa tish-jag‘ anomaliyasi (prognatiya, progeniya, ochiq tishlam), gotik tanglay yoki qisqa til yuganchasi mavjud."
       },
       {
-        "t": "Retsidivga qarshi kurash",
-        "d": "Trubka taqishning asosiy vazifasi kasallikning qaytalanishiga qarshi kurashishdan iborat."
+        "t": "Monomorf, polimorf va fiziologik dislaliya",
+        "d": "Monomorf shaklda bitta tovush yoki bitta guruh, polimorf shaklda esa ikki va undan ortiq turli guruh tovushlari buziladi. 5 yoshgacha bo‘lgan artikulyatsion yetilmaslik fiziologik dislaliya sanaladi; 5 yoshdan keyin saqlansa tizimli logopedik korreksiya talab etiladi."
       },
       {
-        "t": "Teshikni davolash",
-        "d": "Bo'g'izdagi teshikni to'liq davolash va bitishini ta'minlash uchun trubka qo'llaniladi."
+        "t": "Sigmatizm va parasigmatizm turlari",
+        "d": "Hushtaksimon (S, Z, Ts) va shipillovchi (Sh, J, Ch) buzilishi sigmatizm (tishlararo, yon, lab-tish, tish oldi, burun) va parasigmatizm (almashtirish) ga bo‘linadi. S uchun sovuq ingichka pastki havo oqimi, Sh uchun esa piyola shaklidagi yuqori til va keng iliq havo oqimi zarur."
       },
       {
-        "t": "Nafas olish usuli",
-        "d": "Trubka taqilgan davrda nafas olish faqat trubka orqali amalga oshiradi."
+        "t": "Rotatsizm, lambdatsizm va til orqa nuqsonlari",
+        "d": "R buzilishi rotatsizm (velar, uvulyar, bir zarbli, yon, pararotatsizm), L buzilishi lambdatsizm (ikki labli, tishlararo, paralambdatsizm), K/G buzilishi kappatsizm/gammatsizm, X/Y buzilishi xitizm/yotatsizm deb ataladi. O‘zbek tilida Q–K, G‘–G, H–X va yaxlit NG burun fonemasi alohida e’tiborda bo‘ladi."
       },
       {
-        "t": "Ovoz holati",
-        "d": "Bu davrda ovoz bo'lmaydi (afoniya) yoki nutq monoton yoki shivirlash shaklida bo'ladi."
+        "t": "Tovush qo‘yishning uch usuli va tayanch tovushlar",
+        "d": "Taqlid usuli (ko‘zgu, quloq va kaft orqali zondsiz), mexanik usul (steril Rau zondlari va shpatel bilan) va aralash usul qo‘llaniladi. Tayanch tovush tamoyili: S→Sh, T→K, D→R, I+A→Y."
       },
       {
-        "t": "Organlarni himoya",
-        "d": "Trubka orqali nafas olish va ovozning yo'qolishi a'zolarni asraydigan vaqtinchalik holatdir."
-      },
-      {
-        "t": "Muddat ahamiyati",
-        "d": "Qisqa muddatli (bir necha kun) taqish maqsadga erishish uchun yetarli emas."
+        "t": "To‘rt bosqichli klassik korreksiya tizimi",
+        "d": "1) Tayyorlov (nafas, artikulyatsion gimnastika, fonematik eshitish); 2) Izolyatsiyada tovush qo‘yish; 3) Bo‘g‘in → so‘z → gap → hikoyada avtomatlashtirish; 4) O‘xshash tovushlar (S–Sh, R–L) bilan differensiatsiya qilish."
       }
     ],
     "mustKnow": [
-      "Rezina trubka taqish muddati 3-5 oyni tashkil etadi.",
-      "Trubka taqishning asosiy maqsadi kasallikning qaytalanishiga (retsidiv) qarshi kurashishdir.",
-      "Trubka bo'g'izdagi teshikni davolash maqsadida taqiladi.",
-      "Trubka taqilganda nafas olish trubka orqali amalga oshadi.",
-      "Trubka taqilganda ovoz bo'lmaydi (afoniya) yoki nutq monoton bo'ladi.",
-      "Nafas olishni oshirish yoki spaznni oldini olish birinchi darajali maqsad emas."
+      "Dislaliyada eshitish, intellekt va nutq apparati innervatsiyasi 100% saqlangan bo‘ladi (dizartriyadan bosh farqi).",
+      "Polimorf dislaliyada ontogenetik qo‘yish tartibi: K/G → S/Z → Sh/J → L/R.",
+      "Tovushni almashtirish (para-) ko‘proq fonematik yetishmovchilikni, buzib aytish esa noto‘g‘ri artikulyatsion qolipni bildiradi.",
+      "Rau zondlari tovush qo‘yish uchun, Novikova zondlari esa mushak massaji uchun ishlatiladi; sterilizatsiya va ilitish majburiy.",
+      "Qisqa til yuganchasi elastik bo‘lsa «qo‘ziqorin» va «garmoshka» mashqlari bilan cho‘ziladi; fibroz bo‘lsa frenulotomiyadan so‘ng darhol cho‘zish mashqlari boshlanadi.",
+      "Ota-onaga uyda faqat logoped qo‘yib pishirgan bosqichni mustahkamlash topshiriladi, yangi tovushni qo‘yish emas."
     ],
-    "mistakes": [
-      "Xato: Trubka bir necha kun taqiladi. To'g'ri: Trubka 3-5 oy taqiladi.",
-      "Xato: Asosiy maqsad nafas olishni oshirish. To'g'ri: Asosiy maqsad retsidivga qarshi kurashish va teshikni davolash."
-    ],
-    "mnemonics": [
-      "3-5 oy — teshik bitishi va kasallik qaytamasligi uchun.",
-      "Trubka — nafas yo'li, ovoz — yo'q (afoniya)."
-    ],
-    "source": "Manba ma'lumotlari asosida",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Yashirin dizartriyani oddiy dislaliya deb baholab, mushak tonusi va prosodikani tekshirmay qoldirish.",
+      "Tayyorlov bosqichini qisqartirib, artikulyatsiya mushaklari tayyor bo‘lmasdan darhol R yoki Sh qo‘yishga urinish.",
+      "Qo‘yilgan tovush bo‘g‘inda pishmasdan darhol tez aytish yoki differensiatsiyaga o‘tib ketish.",
+      "O‘zbek tiliga xos Q, G‘, H va yaxlit NG tovushlarini korreksiya diagnostikasidan tushirib qoldirish."
+    ]
   },
   "98": {
-    "summary": "Markaziy asab tizimi shikastlanishi bilan bog'liq nutq buzilishlarini tuzatish bo'yicha 1940-1950-yillardagi ilmiy ishlar, metodikalar va mualliflarning hissasi ko'rib chiqiladi.",
+    "summary": "Markaziy (neyrogen) nutq buzilishlari (T98): motor va sensor alaliya, bolalar afaziyasi shakllari (A.R. Luriya), Broke va Vernike markazlari, dizartriyaning neyroanatomik asoslari (V, VII, IX, X, XII bosh miya nervlari) hamda karlik, autizm va aqliy zaiflikdan differensial diagnostika.",
     "keyPoints": [
       {
-        "t": "E.S. Beynning 1948-yilgi ishi",
-        "d": "E.S. Beyn 1948-yilda kattalardagi sensor afaziya uchun akustik-gnostik funksiyani tiklash metodikasini ishlab chiqqan."
+        "t": "Alaliya va afaziya o‘rtasidagi asosiy chegara",
+        "d": "Alaliya — uch yoshgacha (nutq shakllanmasdan oldin) bosh miya nutq zonalari erta organik shikastlanishi natijasida nutqning rivojlanmasligi. Afaziya esa uch yoshdan keyin shakllanib ulgurgan nutqning jarohat, infeksiya yoki qon aylanishi buzilishidan yo‘qolishidir."
       },
       {
-        "t": "Akustik-gnostik funksiya tiklash",
-        "d": "Beyn metodikasi o'xshash tovushlarni idrok etishni yaxshilash orqali farqlash qobiliyatini tiklashga qaratilgan."
+        "t": "Motor alaliya (afferent va efferent shakllar)",
+        "d": "Bola atrofdagilar nutqini tushunadi, ammo ekspressiv nutq keskin kechikadi. Afferent shakl (tepa bo‘lagi) da kinestetik artikulyatsion apraksiya, efferent shakl (Broke zonasi) da esa bo‘g‘indan bo‘g‘inga o‘tishda perseveratsiya va so‘z tuzilishi buzilishi ustun."
       },
       {
-        "t": "O.P. Kaufman tavsiyalari",
-        "d": "O.P. Kaufman 1947-yilda motor afaziyada artikulyar faoliyatni tashkil etishni dastlabki o'ringa qo'yishni tavsiya etgan."
+        "t": "Sensor va sensor-motor alaliya",
+        "d": "Sensor alaliyada chakka bo‘lagi zararlanib, jismoniy eshitish saqlangan holda nutq ma’nosini tushunish buziladi; exolaliya va eshitish beqarorligi xos. Korreksiya tinch muhitda ko‘rish tayanchi va predmet-so‘z bog‘lanishidan boshlanadi."
       },
       {
-        "t": "Ichki nutqning yo'qolishi",
-        "d": "Kaufman 1947-yilda motor afaziya bilan kasallangan insonlar ichki nutqining yo'qolish holatini tahlil etgan."
+        "t": "A.R. Luriya bo‘yicha afaziya shakllari",
+        "d": "Efferent motor (Broke, telegraf uslubi), afferent motor (kinestetik poza qidirish), dinamik (peshona, ichki gap rejasi yo‘qligi), akustik-gnostik sensor (Vernike, fonematik tushunmaslik), akustik-mnestik (eshitish xotirasi torligi) va semantik (fazoviy-mantiqiy munosabatlar)."
       },
       {
-        "t": "Reabilitatsion ta'lim masalalari",
-        "d": "V.M. Kogan va R.G. Ananev 1946-1947-yillarda reabilitatsion ta'lim masalalari bilan shug'ullangan."
+        "t": "Nutq apparatini boshqaruvchi bosh miya nervlari",
+        "d": "V (uch shoxli) — pastki jag‘ va chaynash; VII (yuz) — mimika va lablar; IX–X (til-halqum va sayyor) — yumshoq tanglay, yutish va ovoz boylamlari; XII (til osti) — tilning barcha nozik va simmetrik harakatlari."
       },
       {
-        "t": "Neyropsixologiya asoschisi",
-        "d": "A.R. Luriya neyropsixologiya asoschisi sifatida e'tirof etiladi."
-      },
-      {
-        "t": "O'qish va yozishni tiklash",
-        "d": "E.S. Beyn tomonidan o'qish va yozishni tiklash metodlari 1959 va keyingi yillarda ishlab chiqilgan."
+        "t": "Differensial diagnostika uchburchagi",
+        "d": "Alaliyada audiogramma sog‘lom (karlikdan farqi), ko‘z aloqasi va muloqot istagi bor (autizmdan farqi), noverbal tafakkur va Segen sinovi yoshiga mos saqlangan (aqliy zaiflikdan farqi)."
       }
     ],
     "mustKnow": [
-      "E.S. Beyn 1948-yilda kattalardagi sensor afaziya uchun akustik-gnostik funksiyani tiklash metodikasini ishlab chiqqan.",
-      "O.P. Kaufman 1947-yilda motor afaziya bilan kasallangan insonlar ichki nutqining yo'qolish holatini tahlil etgan.",
-      "V.M. Kogan va R.G. Ananev 1946-1947-yillarda reabilitatsion ta'lim masalalari bilan shug'ullangan.",
-      "E.S. Beyn metodikasi o'xshash tovushlarni idrok etishni yaxshilash orqali farqlash qobiliyatini tiklashga asoslangan.",
-      "O.P. Kaufman motor afaziyada artikulyar faoliyatni tashkil etishni dastlabki o'ringa qo'yishni tavsiya etgan.",
-      "A.R. Luriya neyropsixologiya asoschisi hisoblanadi."
+      "Broke markazi = chap peshona bo‘lagi quyi burmasi (ekspressiv motor dastur); Vernike markazi = chap chakka bo‘lagi yuqori burmasi (fonematik tushunish).",
+      "Sensor alaliya tashxisini surdolog audiometriyasi xulosasisiz yakuniy qo‘yish qat’iyan mumkin emas.",
+      "Exolaliya (eshitgan so‘zni ma’nosiz qaytarish) sensor alaliyada nutq yaxshilanishi emas, tushunish buzilishining belgisidir.",
+      "Anartriya — dizartriyaning eng og‘ir bosqichi bo‘lib, og‘zaki talaffuz imkonsizligi sababli muqobil muloqot (PECS) kiritiladi.",
+      "Uch-olti yoshda miya neyroplastikligi eng yuqori bo‘lgani uchun erta kompleks (nevrolog + surdolog + logoped + psixolog) yordam hal qiluvchidir.",
+      "BSF fonidagi dizartriyada avval refleks-taqiqlovchi tana holati va tonus normallashtiriladi, so‘ng artikulyatsiyaga o‘tiladi."
     ],
-    "mistakes": [
-      "E.S. Beyn akustik-gnostik funksiyani tiklash metodikasini 1947-yilda ishlab chiqqan — Notog'ri, to'g'ri sanasi: 1948-yil.",
-      "O.P. Kaufman sensor afaziya bilan shug'ullangan — Notog'ri, u motor afaziya va ichki nutq bilan shug'ullangan.",
-      "Kogan va Ananev aniq metodikani ishlab chiqqan — Notog'ri, ular reabilitatsiya masalalari va umumiy tamoyillarga e'tibor berishgan."
-    ],
-    "mnemonics": [
-      "\"Beyn-48\": E.S. Beyn (B) -> 1948 -> Sensor afaziya (S) -> Tovushlarni farqlash.",
-      "\"Kaufman-47\": O.P. Kaufman -> 1947 -> Motor afaziya -> Artikulyasiya (A).",
-      "\"T-Y-O\": Tahlil (1947) -> Yo'qolgan nutq (1947) -> O'qish (1959)."
-    ],
-    "source": "Imtihon tayyorlov materiallari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Gapirmaydigan motor alaliyali bolani og‘zaki javob bermagani uchungina aqliy zaif deb baholash.",
+      "Sensor alaliyali bolaga shovqinli guruhda baland va ko‘p gapirib eshitish analizatorini charchatib qo‘yish.",
+      "Alaliya (paydo bo‘lmagan nutq) bilan afaziya (shakllanib ulgurgan nutqning yo‘qolishi) tushunchalarini adashtirish.",
+      "Dinamik afaziyada tashqi tayanch sxemalar bermasdan boladan mustaqil erkin hikoya talab qilish."
+    ]
   },
   "99": {
-    "summary": "Motor nutq buzilishlari, xususan, dizartriyaning etiologiyasi, klinik shakllari, tuzatish bo'yicha asosiy tamoyillar hamda ota-onalarning jarayondagi ishtiroki haqida ma'lumotlar.",
+    "summary": "Motor nutq buzilishlari (T99): artikulyatsiya apparati faol va passiv a’zolari, dizartriyaning klinik shakllari (bulbar, psevdobulbar, ekstrapiramidal, miyyacha, po‘stloq, yashirin), mushak tonusi (gipertonus, gipotoniya, distoniya), apraksiya, logopedik massaj (qo‘l va Novikova zondlari), bioenergoplastika va Su-Jok.",
     "keyPoints": [
       {
-        "t": "Dizartriyaning ta'rifi",
-        "d": "Bu markaziy nerv sistemasining organik shikastlanishi oqibatida kelib chiqadigan nutq motorikasining yetishmovchiligi va nutq ifodali tomonlarining buzilishidir."
+        "t": "Artikulyatsiya apparatining faol va passiv a’zolari",
+        "d": "Faol a’zolar (harakatlanuvchi): til, lablar, pastki jag‘ va yumshoq tanglay. Passiv a’zolar (tayanch): tishlar, alveolalar, qattiq tanglay va yuqori jag‘. Faol a’zolar gimnastika va massaj bilan chiniqadi; passiv a’zo nuqsonida ortodont kerak."
       },
       {
-        "t": "Nafas olishni o'rgatish",
-        "d": "Asosiy maqsad to'g'ri, diyafragmal (qorin) nafasni o'rgatish va nafas olish, ovoz chiqarish hamda nutq ritmi o'rtasidagi muvofiqlashtirishni ta'minlashdir."
+        "t": "Dizartriyaning besh klinik shakli",
+        "d": "Bulbar (sust falaj, gipotoniya, atrofiya); psevdobulbar (spastik gipertonus, gipersalivatsiya, sinkineziya); ekstrapiramidal (giperkinezlar, o‘zgaruvchan tonus); miyyacha (ataksiya, skanirlangan uzuq nutq); po‘stloq (lokal apraksiya). MTTda eng ko‘p yengil yashirin dizartriya uchraydi."
       },
       {
-        "t": "Dislaliya bilan farqi",
-        "d": "Dislaliya faqat funksional talaffuz buzilishi bo'lib, nutq apparati anatomik jihatdan to'liq bo'lishiga qaramay, organik shikastlanish kuzatilmaydi."
+        "t": "Mushak tonusi va differensial logopedik massaj",
+        "d": "Gipertonusda sekin, iliq, mayin bo‘shashtiruvchi massaj (silash, yengil vibratsiya); gipotoniyada tez, qisqa faollashtiruvchi massaj (qoqish, chimchilash); distoniyada joriy tonusga mos aralash yondashuv qo‘llaniladi. Novikova to‘plami 8 ta maxsus massaj zondidan iborat."
       },
       {
-        "t": "Spastik dizartriya",
-        "d": "Piramidal tizimning shikastlanishi oqibatida mushak tonusi oshadi (gipertoniya), bu esa harakatlarning sekinlashishi va cheklanishiga olib keladi."
+        "t": "Kinestetik va kinetik artikulyatsion apraksiya",
+        "d": "Mushak kuchi saqlangan holda kinestetik apraksiyada bitta tovush pozasini ko‘zgusiz topish, kinetik apraksiyada esa bir harakatdan ikkinchisiga («tabassum–naycha») tez o‘tish buziladi."
       },
       {
-        "t": "Ota-onalarning roli",
-        "d": "Ota-onalarning ishtiroki ularga nutq nuqsonlarini bartaraf etish qonun-qoidalari va usullarini bilish imkonini beradi hamda uy sharoitida samarali yordam berishiga xizmat qiladi."
+        "t": "Motor diagnostikaning 6 mezoni va patologik belgilar",
+        "d": "Harakat hajmi, aniqligi, sur’ati, o‘tish tezligi, simmetriyasi va barqaror ushlash tekshiriladi. Til deviatsiyasi (qiyshayishi), oral sinkineziyalar (jag‘/barmoq qo‘shilishi), tremor va gipersalivatsiya neyrogen asosni ko‘rsatadi."
       },
       {
-        "t": "Psevdobulbar sindrom",
-        "d": "Mushaklarning parezi sababli so'lak oqishi va og'iz bo'shlig'ining tug'ma reflekslari oshib ketishi kuzatiladi, intellekt ko'pincha normal bo'ladi."
-      },
-      {
-        "t": "Dizartriyaning shakllari",
-        "d": "Bulbar (atrofiya), serebellar (muvozanat buzilishi), ekstrapiramidal (giperkinezlar) va kortikal (selektiv artikulyatsiya) shakllari mavjud."
+        "t": "Zamonaviy motor texnologiyalar: bioenergoplastika va Su-Jok",
+        "d": "Bioenergoplastika til harakatini kaft-barmoq harakati bilan sinxron birlashtiradi. Su-Jok tikanli sharcha va halqachalari, neyrogimnastika («musht–qirra–kaft») va qorin-diafragmal nafas motor korreksiyani tezlashtiradi."
       }
     ],
     "mustKnow": [
-      "Dizartriya — markaziy nerv sistemasining organik shikastlanishi oqibatida kelib chiqadigan nutq motorikasining yetishmovchiligi (parez) va nutq ifodali tomonlarining buzilishidir.",
-      "Dizartriyada asosiy maqsad — to'g'ri, diyafragmal (qorin) nafasni o'rgatish va nafas olish, ovoz chiqarish hamda nutq ritmi o'rtasidagi muvofiqlashtirishni ta'minlashdir.",
-      "Dislaliya — nutq apparati anatomik jihatdan to'liq bo'lishiga qaramay, faqat funksional talaffuz buzilishi bo'lib, organik shikastlanish kuzatilmaydi.",
-      "Spastik dizartriyada piramidal tizimning shikastlanishi oqibatida mushak tonusi oshadi (gipertoniya), bu esa harakatlarning sekinlashishi va cheklanishiga olib keladi.",
-      "Bulbar dizartriyada periferik falaj belgilari (atrofiya va reflekslar yo'qolishi) kuzatiladi.",
-      "Psevdobulbar dizartriyada markaziy falaj belgilari (spastiklik va patologiyali reflekslar) mavjud bo'lib, kasallik markaziy kelib chiqishga ega.",
-      "Ekstrapiramidal shaklida giperkinezlar va tonus beqarorligi xarakterlidir."
+      "Massajga mutlaq qarshi ko‘rsatmalar: tana harorati, stomatit, gerpes, teri toshmalari va faol epileptik xurujlar.",
+      "Logopedik massaj ovqatlangandan kamida 1,5 soat o‘tib o‘tkaziladi; qusish refleksi yuqori bolada tashqi yuzdan ichkariga asta ko‘niktiriladi.",
+      "Yashirin dizartriyaning dislaliyadan bosh farqi: qo‘yilgan tovush erkin nutqda uzoq avtomatlashmaydi, prosodika monoton, til uchi titraydi.",
+      "Dizartriyada avval unlilar tiniqligi va diafragmal nafas tiklanadi, so‘ng P/B/M → T/D → S/Sh → L/R tartibida ishlanadi.",
+      "Ota-onaga uyda xavfsiz gimnastika, nafas, chaynash va naychadan ichish o‘rgatiladi; professional zondli massajni faqat mutaxassis bajaradi.",
+      "Nafas o‘yinlari ketma-ket 3–5 martadan oshirilmaydi (giperventilyatsiya va bosh aylanishining oldini olish)."
     ],
-    "mistakes": [
-      "Xato: Dizartriya faqat periferik kelib chiqishga ega. To'g'ri: Dizartriya har doim markaziy asab tizimining organik shikastlanishi bilan birga keladi.",
-      "Xato: Dizartriyada intellekt jiddiy kamayadi. To'g'ri: Dizartriyada intellekt ko'pincha saqlanadi (normal bo'ladi).",
-      "Xato: Nafas mashqlari faqat mashg'ulot boshida o'tkaziladi. To'g'ri: Nafas olish mashqlari butun mashg'ulot davomida, har xil bosqichlarda element sifatida kiritilishi mumkin.",
-      "Xato: Ko'krak qafasi orqali yuza nafas olish to'g'ri hisoblanadi. To'g'ri: Ko'krak qafasi orqali yuza nafas olish noto'g'ri hisoblanadi, diyafragmal nafas o'rgatiladi."
-    ],
-    "mnemonics": [
-      "CNS + Organik shikastlanish = Dizartriya.",
-      "Qorin (Diyafragmal) — To'g'ri; Ko'krak — Noto'g'ri.",
-      "Bulbar — Falaj; Serebellar — Muvozanat; Ekstrapiramidal — Giperkinez."
-    ],
-    "source": "Logopediya nazariyasi va amaliyoti",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Spastik gipertonusli tilga faollashtiruvchi tez qoqish massaji qilib spastiklikni keskin kuchaytirib yuborish.",
+      "Oral sinkineziya (til bilan birga jag‘ yopilishi) ni nazorat qilmasdan artikulyatsion gimnastika o‘tkazish.",
+      "Faqat tovush qo‘yish bilan cheklanib, dizartriyadagi nafas, ovoz va monoton prosodika ustida ishlamaslik.",
+      "Qattiq yig‘lab qarshilik ko‘rsatayotgan bolaga majburan zondli massaj o‘tkazish."
+    ]
   },
   "100": {
-    "summary": "Nutqning ritm va ravonligi buzilishlari, xususan, duduqlanishning qaytalanish sabablari, profilaktikasi va korreksiyasi ko'rib chiqiladi. Imtihonda asab tizimiga ta'sir etuvchi ijtimoiy, maishiy va tartibli omillar, shuningdek kasallik zaminini bartaraf etishga e'tibor beriladi.",
+    "summary": "Nutqning ritm va ravonligi buzilishlari (T100): duduqlanishning nevrotik va nevrozsimon shakllari, klonik va tonik tutqanoqlar, nafas-ovoz-artikulyatsiya spazmlari, fiziologik tutilishdan farqi, logofobiya, embolofraziya, taxilaliya, bradilaliya, poltern, logoritmika va bosqichli ravonlik tizimi.",
     "keyPoints": [
       {
-        "t": "Oilarning ahamiyati",
-        "d": "Oila 'birlamchi va kuchli asos', his-hayajonli bog'lanish esa 'jiddiy ruhiy omil' sifatida ta'riflanadi."
+        "t": "Tutqanoq shakllari va joylashuvi",
+        "d": "Shakliga ko‘ra: klonik (bo‘g‘in takrori: «ba-ba-bahor»), tonik (uzoq qotib qolish: «b...ahor») va aralash. Joylashuviga ko‘ra: nafas (inspirator/ekspirator), ovoz (hiqildoqda unli tiqilishi) va artikulyatsiya (lab/til/tanglay) tutqanoqlari."
       },
       {
-        "t": "Vazifalarning mazmuni",
-        "d": "Vazifalar 'pedagogik va ruhiy ta'sir etish majmuyi' orqali amalga oshiriladi, ular faqat pedagogik ta'sir bilan cheklanmaydi."
+        "t": "Nevrotik va nevrozsimon duduqlanish farqi",
+        "d": "Nevrotik (funksional) shakl kuchli stress/qo‘rquvdan to‘satdan chiqadi, yolg‘iz o‘yinda deyarli ravon, begonalarda kuchayadi. Nevrozsimon (organik) shakl erta organik fonda 3–4 yoshda asta boshlanib barcha vaziyatlarda barqaror saqlanadi."
       },
       {
-        "t": "Qaytalanish sabablari",
-        "d": "Yomon ijtimoiy-maishiy sharoitlar, qo'pol muomala, ruhiy zo'riqish va asabiylashish kasallikning qaytalanishiga olib keladi."
+        "t": "Fiziologik tutilishlar va haqiqiy duduqlanish chegarasi",
+        "d": "2–5 yoshda fikr tezligi nutq motorikasidan o‘zib ketganda spazmsiz, tarangliksiz va qo‘rquvsiz vaqtinchalik takrorlar kuzatiladi. Vahima qilib tanbeh berilmasa o‘tib ketadi; bosim ostida esa haqiqiy duduqlanishga aylanishi mumkin."
       },
       {
-        "t": "Kun tartibining o'rni",
-        "d": "Faoliyat, uxlash, ovqatlanish va dam olish tartiblarining buzilishi asab tizimini zaiflashtirib, qaytalanishni keltirib chiqaradi."
+        "t": "Temp buzilishlari: taxilaliya, bradilaliya va poltern",
+        "d": "Taxilaliya — spazmsiz patologik tez nutq (sekinlashtirish, metronom); bradilaliya — tormozlanish ustun o‘ta sekin nutq (jonli o‘yin, tezlashtirish); poltern (battarizm) — tez, tartibsiz va grammatik uzuq nutq (ichki rejalash)."
       },
       {
-        "t": "Asab tizimining yuklanishi",
-        "d": "O'qish va qo'shimcha mashg'ulotlar tufayli asab sistemasini haddan ortiq charchatib qo'yish nutq nuqsonining qaytalanishiga sabab bo'ladi."
+        "t": "Ravon nutqni shakllantirish bosqichlari va texnikalar",
+        "d": "Sokin nutqiy rejim (7–10 kun, jazo emas!) → mushak relaksatsiyasi → diafragmal nafas va yumshoq ovoz hujumi → qo‘shma (birgalikdagi) nutq → aks-sado nutqi → savol-javob → qayta hikoya → mustaqil muloqot. N.A. Cheveleva qo‘l mehnati tizimi (hamroh → yakuniy → rejalovchi)."
       },
       {
-        "t": "Kasallik zamin (omili)",
-        "d": "Asabiylashish, his-hayajonlarni bostirish va sekin o'tib ketadigan surunkali kasalliklar kasallik paydo bo'lgan zaminini tashkil qiladi."
-      },
-      {
-        "t": "Atrof muhit ta'siri",
-        "d": "Duduqlanishi yo'qolgan bolaga atrofdagilarning befarq murosahatda bo'lishi ham qaytalanish sabablaridan biri hisoblanadi."
+        "t": "Logoritmika va oilaviy gigiyena",
+        "d": "Logoritmika musiqa, harakat va nutq ritmini birlashtiradi (yurish → nafas/ovoz → asosiy o‘yin → relaksatsiya). Qat’iy kunduzgi-tungi uyqu, gadjet cheklovi, kattalarning sokin sur’ati va kuz-bahor profilaktikasi qaytalanishni to‘sadi."
       }
     ],
     "mustKnow": [
-      "Oila 'birlamchi va kuchli asos' sifatida ta'riflanadi",
-      "His-hayajonli bog'lanish 'jiddiy ruhiy omil' hisoblanadi",
-      "Vazifalar 'pedagogik va ruhiy ta'sir etish majmuyi' bilan amalga oshiriladi",
-      "Duduqlanish qaytalanishining asosiy sababi: faoliyat, uxlash, ovqatlanish, dam olish tartiblarining buzilishi",
-      "Asab tizimini haddan ortiq charchatib qo'yish: o'qish, qo'shimcha mashg'ulot va ish bilan bog'liq yuklanish",
-      "Kasallik zamini: asabiylashish, his-hayajonlarni bostirish, sekin o'tib ketadigan surunkali kasalliklar",
-      "Qaytalanish sababi: yomon ijtimoiy-maishiy shart-sharoitlar (qo'pol muomala bilan)"
+      "Logofobiya — gapirishdan va tutilishdan qo‘rqish; embolofraziya — tutilishni berkitish uchun ortiqcha «ana, o‘sha» so‘zlari qo‘shish.",
+      "Duduqlanish to‘lqinsimon kechadi: bir necha kunlik yaxshilanishda korreksiya va rejimni muddatidan oldin to‘xtatish qaytalanish beradi.",
+      "Tabiiy chapaqay bolani majburan o‘ng qo‘lga o‘rgatish va 2–3 yoshda uzun she’r yodlatish kuchli qo‘zg‘atuvchi xavf omillaridir.",
+      "Yumshoq ovoz hujumi — nafas chiqarishning ilk soniyasida hiqildoqni qismay unli tovushni mayin boshlash.",
+      "Qo‘g‘irchoq teatri roli uyatchan va duduqlanuvchi bolaga xavfsiz himoya qalqoni berib ravonlikni ochadi.",
+      "Duduqlanishda nevrolog, logoped, psixolog, musiqa rahbari, tarbiyachi va oila birgalikda yagona rejimda ishlashi shart."
     ],
-    "mistakes": [
-      "Vazifalar faqat pedagogik ta'sir bilan amalga oshiradi — xato. To'g'risi: vazifalar pedagogik va ruhiy ta'sir etish majmuyi bilan amalga oshiradi",
-      "Zamin faqat jismoniy omillardan iborat — xato. To'g'risi: zamin asabiylashish, his-hayajonlarni bostirish va surunkali kasalliklarni o'z ichiga oladi",
-      "Muvaffaqiyatlarni mustahkamlamaslik ijtimoiy sharoitlar tarkibiga kiradi — xato. To'g'risi: ijtimoiy-maishiy sharoitlar qo'pol muomala va ruhiy zo'riqishni o'z ichiga oladi"
-    ],
-    "mnemonics": [
-      "K.U.N. — Kun tartibi buzilishi, Uyqu yetishmasligi, Nerviy tizim charchoqi (qaytalanish sabablari)",
-      "Z.A.M.I.N. — Zamonaviy sharoitlar, Asabiylashish, Muomala (qo'pol), Ichki kasalliklar (surunkali), Nutq zaminini bartaraf etish",
-      "O.I.L.A. — Oila (birlamchi asos), Ijtimoiy sharoitlar, Logoped ta'siri, Asab tizimi"
-    ],
-    "source": "Tasdiqlangan test izohlari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Duduqlanayotgan bolani «shoshma, to‘g‘ri ayt, qaytadan boshla» deb to‘xtatish yoki so‘zini o‘rniga tez aytib qo‘yish.",
+      "Bayram tadbirlarida duduqlanuvchi bolaga tayyorgarliksiz uzun yakka she’r yodlatib sahnaga majburan chiqarish.",
+      "Sokin nutqiy rejimni bolaga qattiq jazo va mutlaq sukut tarzida qo‘llab stressni oshirib yuborish.",
+      "MTTda sokin muhit yaratib, uydagi janjal, kechki ekran va tartibsiz uyquni o‘zgartirmay qoldirish."
+    ]
   },
   "101": {
-    "summary": "Mavzu tovush talaffuzi va ovoz rezonansi buzilishlariga, xususan, rinolaliya va rinofoniyaning anatomik-fiziologik sabablari, diagnostika usullari va logopedik korreksiya bosqichlariga bag'ishlangan.",
+    "summary": "Tovush talaffuzi va ovoz rezonansi buzilishlari (T101): ochiq, yopiq (old/orqa) va aralash rinolaliya, submukoz yashirin yoriq, rinofoniya, Gutzman va ko‘zgu sinovlari, uranoplastika oldi/keyingi reabilitatsiya, funksional/organik disfoniya, afoniya, fonasteniya va bolalar ovoz gigiyenasi.",
     "keyPoints": [
       {
-        "t": "Logopedik korreksiya bosqichlari",
-        "d": "Tayyorlov bosqichi (massaj), apparatni tayyorlash (nafas va gimnastika), tovushlarni chiqarish (avval unli, keyin undosh) va nutqda mustahkamlashdan iborat."
+        "t": "Ochiq, yopiq va aralash rinolaliya mexanizmi",
+        "d": "Ochiq organik rinolaliyada tanglay yorig‘i tufayli havo burunga ketib barcha og‘iz tovushlari manqalanadi. Yopiq rinolaliyada (old: polip/shish; orqa: adenoid) burun yo‘li berkilib, M, N, NG burun sonorlari B, D, G ga aylanadi. Aralash shaklda ikkalasi birga keladi."
       },
       {
-        "t": "Rinofoniya va rinolaliya farqi",
-        "d": "Anatomik nuqsonlar bo'lmaganda rinofoniya, tanglay yoriqligi bo'lganda rinolaliya tashxisi qo'yiladi. O'zbekistonda terminologiya shunday belgilangan."
+        "t": "Submukoz (yashirin) yoriq va diagnostik sinovlar",
+        "d": "Submukoz yoriqda shilliq qavat butun, ammo ostida suyak-mushak kemtikligi bor; ayrilgan kichik tilcha va dimog‘li ovoz bosh signaldir. Gutzman sinovi (A va I da burunni berkitishda ohang keskin o‘zgarishi) hamda sovuq ko‘zgu/paxta sinovi tezkor aniqlab beradi."
       },
       {
-        "t": "Ochiq rinolaliya mexanizmi",
-        "d": "Yumshoq tanglay funksiyasi buzilib, og'iz va burun bo'shliqlari ajralmaydi. Natijada portlovchi tovushlar uchun zarur havo bosimi hosil bo'lmaydi."
+        "t": "Rinofoniya, disfoniya, afoniya va fonasteniya",
+        "d": "Rinofoniya — talaffuz to‘g‘ri, faqat tembr dimog‘li. Disfoniya — ovoz xirillashi (funksional: boylam sog‘lom; organik: tuguncha/laringit). Afoniya — jarangli ovoz to‘liq yo‘qolib faqat shivir qolishi. Fonasteniya — ovozning tez charchab so‘nishi."
       },
       {
-        "t": "Gutsman diagnostika usuli",
-        "d": "Ochiq rinolaliyani aniqlashning eng oddiy funksional usuli. Burun yo'li ochiq va yopiq holatda unli tovushlar talaffuz qilinadi va jarangdorlik o'zgarishi tekshiriladi."
+        "t": "Uranoplastika oldi va keyingi korreksiya (Ippolitova va Yermakova)",
+        "d": "Operatsiyagacha (Ippolitova) til ildizining orqaga tortilishi va yuz sinkineziyasi bartaraf etiladi, og‘iz nafasi tayyorlanadi. Operatsiyadan keyin jarroh ruxsati bilan chandiq massaji, yumshoq tanglay mashqlari (esnash, quruq yo‘tal, A–E) va fonopedik vokal mashqlar (Yermakova) o‘tkaziladi."
       },
       {
-        "t": "Tovush buzilishlarining xarakteri",
-        "d": "Barcha nutq tovushlari buziladi, portlovchilar noaniq, shovqinlilarga esa xirillagan tovush qo'shiladi. Nutq bir ohangli va noaniq bo'ladi."
+        "t": "Ochiq rinolaliyada unli va undosh qo‘yish tartibi",
+        "d": "Unlilar keng og‘izdan torga qarab tozalanadi: A → E/O → U → I (eng qiyini). Undoshlar tilni oldinga chiqarish uchun oldindan orqaga qo‘yiladi: F/V → P/B/T/D → S/Sh → K/G/L/R."
       },
       {
-        "t": "Terminologik xususiyatlar",
-        "d": "O'zbekistonda tanglay yoriqligi rinolaliya, chet elda esa palatolaliya deb ataladi. 'Dimog' bilan gapirish' atamasi eskirgan hisoblanadi."
+        "t": "Ovoz gigiyenasi va LOR/eshitish nazorati",
+        "d": "Tanglay mushaklari Yevstaxiy nayiga bog‘liqligi sababli rinolaliyali bolalarda otit va eshitish pasayishi yiliga 2 marta tekshiriladi. Bolalarda 2 haftadan ortiq xirillashda foniatr ko‘rigi, ovoz dami, nam havo va qichqirmaslik rejimi shart."
       }
     ],
     "mustKnow": [
-      "Ochiq rinolaliyani aniqlashning eng oddiy funksional usuli Gutsman usuli hisoblanadi.",
-      "Rinofoniya — qo'pol artikulatsion buzilishlar (yumshoq tanglay yoriqlari va boshqa anatomik nuqsonlar) bo'lmagan hollarda kuzatiladigan noto'g'ri talaffuz va burun ohangi.",
-      "Logopedik ta'sir tanglay mushak tonusini oshirish (massaj) bilan boshlanadi, keyin nafas olish va gimnastika, so'ngra tovushlarni chiqarish va nutqda mustahkamlash davom etadi.",
-      "Ochiq rinolaliyada yumshoq tanglay funksiyasi buzilgani uchun og'iz bo'shlig'i burun bo'shlig'idan ajralib qolmaydi va havo bosimi hosil bo'lmaydi.",
-      "Portlovchi tovushlar talaffuz etilishi uchun og'iz bo'shlig'ida havo bosimi to'lanishi va to'siqdan keyin kuchli chiqishi zarur.",
-      "Rinolaliya sistemali nuqson bo'lib, u faqat ayrim tovushlarga emas, balki barcha nutq tovushlariga ta'sir qiladi."
+      "Xeyloplastika = yuqori labni tikish; Uranoplastika = tanglay yorig‘ini tikish; Obturator = operatsiyagacha vaqtinchalik plastinka.",
+      "Gutzman sinovi faqat og‘iz unlilari A va I da o‘tkaziladi (M/N da emas!).",
+      "Yopiq organik rinolaliyada avval LOR shifokor adenoid/polip to‘sig‘ini olib tashlaydi, so‘ng M, N, NG tiklanadi.",
+      "Rinolaliyada uzoq dimog‘li talaffuz tufayli ikkilamchi fonematik buzilish va kelajakda akustik disgrafiya xavfi yuqori.",
+      "Bolalar ovoz boylamlari kalta va nozik; doimiy qichqirish ovoz boylamlari tugunchasini (organik disfoniya) keltirib chiqaradi.",
+      "Ochiq rinolaliyada yuz sinkineziyasi (burun qanotini qisish) ko‘zgu oldida tinch nafas mashqi bilan bartaraf etiladi."
     ],
-    "mistakes": [
-      "Palatolaliya atamasini O'zbekistondagi anatomik nuqsonlari bo'lmagan holatlar uchun ishlatish (to'g'risi: rinofoniya).",
-      "Rinolaliyani faqat ayrim tovushlarning izolyatsiyalangan buzilishi deb hisoblash (to'g'risi: barcha nutq tovushlariga ta'sir etuvchi sistemali nuqson).",
-      "'Dimog' bilan gapirish' atamasini hozirgi kunda foydalanish (to'g'risi: bu atama eskirgan)."
-    ],
-    "mnemonics": [
-      "Gutsman: 'A va I' — burunni ushlab, 'A' va 'I'ni ayt, o'zgarmasa — ochiq rinolaliya.",
-      "Korreksiya tartibi: Massaj -> Nafas -> Tovush -> Nutq (MNNT).",
-      "Rinolaliya belgisi: Barcha tovushlar + Burun ohangi + Bosim yo'q."
-    ],
-    "source": "O'zbekiston logopediyasi bo'yicha o'quv-metodik manbalar",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Uranoplastikadan keyin jarroh ruxsatisiz erta va qo‘pol chandiq massaji boshlash.",
+      "Rinolaliyada eng qiyin tor I unlisidan yoki til orqa K, G tovushlaridan korreksiyani boshlash.",
+      "Ikki haftadan ortiq xirillab yurgan bolani foniatrga yubormay bayramda baland qo‘shiq ayttirish.",
+      "Ayrilgan kichik tilcha va dimog‘li ovoz kombinatsiyasini oddiy funksional buzilish deb baholash."
+    ]
   },
   "102": {
-    "summary": "Nutqning umumiy rivojlanmaganligini tuzatishda tibbiy-psixologik-pedagogik komplekslik, rivojlanish qonuniyatlari va ontogenetik tamoyillar o'rganiladi.",
+    "summary": "Nutqning umumiy rivojlanmaganligi (T102): R.E. Levina pedagogik tasnifi (FN, FFN, NUR), NUR I–III darajalar hamda T.B. Filicheva IV darajasi, leksik mavzular, fe’l lug‘ati, kelishiklar, A.K. Markova bo‘g‘in tuzilishi, mnemotexnika va bog‘lanishli hikoya turlari.",
     "keyPoints": [
       {
-        "t": "Komplekslik tamoyili",
-        "d": "Nutq buzilishlarini tuzatish kompleksi tibbiy, psixologik va pedagogik xususiyatga ega bo'lishi kerak."
+        "t": "NUR ta’rifi va FFNdan farqi",
+        "d": "NURda eshitish va birlamchi intellekt saqlangan holda nutqning barcha qatlamlari (fonetika, fonema, lug‘at, grammatika, hikoya) tizimli buziladi. FFNda esa faqat talaffuz va fonematik idrok zararlangan, lug‘at va grammatika me’yorida."
       },
       {
-        "t": "Rivojlanish tamoyili",
-        "d": "Anomal bolalar rivojlanishining umumiy va o'ziga xos qonuniyatlarini, yaqin rivojlanish doirasidagi vazifalarni hisobga oladi."
+        "t": "NUR I–IV darajalarining aniq chegarasi",
+        "d": "NUR I — umumiy so‘zsiz bosqich (imo-ishora, taqlid). NUR II — qisqa boshlang‘ich fraza va qo‘pol agrammatizm. NUR III — kengaytirilgan fraza bor, murakkab grammatika va fonetika chala. NUR IV (Filicheva) — yengil qoldiq daraja, maktabda disgrafiya xavfi."
       },
       {
-        "t": "Ontogenetik tamoyil",
-        "d": "Ontogezisdagi faoliyat turlarini hisobga olishni anglatadi."
+        "t": "Leksik mavzular, fe’l lug‘ati va so‘z yasash",
+        "d": "Haftalik yagona leksik mavzu (sabzavotlar, fasllar, kasblar) orqali passiv lug‘at faolga o‘tkaziladi. Fe’l lug‘ati frazani ochuvchi yurakdir; umumlashtiruvchi so‘zlar, antonim-sinonimlar va o‘zbekcha qo‘shimchalar (-cha, -chi, -li, -siz) o‘yinda pishiriladi."
       },
       {
-        "t": "Faoliyat tamoyili",
-        "d": "Logopedik ish bolaning yetakchi faoliyatlarini (predmet-amaliy, o'yin, tashkiliy) hisobga olgan holda amalga oshiriladi."
+        "t": "O‘zbek tili grammatikasi va bo‘g‘in tuzilishi",
+        "d": "Kelishiklar, fazoviy ko‘makchilar (ustida, ostida, ichida) va sanoq son bilan «-lar» tushishi («beshta olma») predmetli o‘yinlarda mustahkamlanadi. So‘z bo‘g‘in tuzilishi A.K. Markova sinflari bo‘yicha 2 ochiq bo‘g‘indan 4–5 bo‘g‘inli undosh birikmalargacha ishlanadi."
       },
       {
-        "t": "3 yoshli bolalar",
-        "d": "Ular uchun yetakchi faoliyat o'yin hisoblanadi, shuning uchun tuzatish ishini o'yinda tashkil etish zarur."
+        "t": "Bog‘lanishli nutq va mnemotexnika bosqichlari",
+        "d": "Soddadan murakkabga: savol-javob → qayta hikoya → syujetli rasmlar seriyasi → T.A. Tkachenko tasviriy sxemasi → ijodiy hikoya. Mnemotexnika: mnemokvadrat (1) → mnemoyo‘lakcha (3–4) → mnemojadval (6–9 katak)."
       },
       {
-        "t": "4 yoshli bolalar",
-        "d": "Ular uchun ham yetakchi faoliyat o'yin hisoblanadi va logoped shu tamoyilga amal qiladi."
-      },
-      {
-        "t": "Yaqin rivojlanish doirasi",
-        "d": "Pedagogik vazifalar belgilashda bolaning yaqin rivojlanish doirasi hisobga olinishi shart."
+        "t": "Tashkiliy shakllar va tarbiyachi aloqa daftari",
+        "d": "Yakka mashg‘ulot (tovush qo‘yish), kichik guruh (3–5 bola, avtomatlashtirish), frontal mashg‘ulot (leksika, grammatika, hikoya; 15/20/25/30 daq) va tarbiyachining kechki logopedik soati aloqa daftari asosida uyg‘unlashadi."
       }
     ],
     "mustKnow": [
-      "Tuzatish kompleksi tibbiy-psixologik-pedagogik xususiyatga ega bo'lishi kerak.",
-      "Rivojlanish tamoyili anomaliya bo'lgan bolalar rivojlanishining umumiy va o'ziga xos qonuniyatlarini hisobga oladi.",
-      "Ontogenetik tamoyil ontogezisdagi faoliyat turlarini hisobga olishni anglatadi.",
-      "3 va 4 yoshli bolalar uchun yetakchi faoliyat o'yin hisoblanadi.",
-      "Faoliyat tamoyili bolaning yetakchi faoliyatlarini (predmet-amaliy, o'yin, tashkiliy) hisobga oladi."
+      "3 yoshgacha odatda nutq rivojlanishi temp kechikishi (ZRR), 3 yoshdan keyin tizimli orqada qolishda NUR xulosasi qo‘yiladi.",
+      "NURli bolada ko‘rish xotirasi va noverbal tafakkur nisbatan saqlangan — mnemojadval va sxemalarga tayanish eng samarali yo‘ldir.",
+      "Bo‘g‘in tuzilishi xatolari: eliziya (tushish), metateza (almashish), iteratsiya (orttirish), kontaminatsiya (ikki so‘zni aralashtirish).",
+      "Gapni kengaytirish va tayoqchalar bilan so‘z sxemasi tuzish NUR II→III o‘tishini hamda savodga tayyorgarlikni tezlashtiradi.",
+      "Tarbiyachi yangi tovush qo‘ymaydi, balki logoped yozib bergan aloqa daftari bo‘yicha pishgan ko‘nikmalarni takrorlaydi.",
+      "NUR monitoringi yiliga 3 marta (sentyabr, yanvar, may) 6 blok bo‘yicha qiyosiy o‘tkaziladi."
     ],
-    "mistakes": [
-      "Faqat tibbiy davolashni qo'llash — Tibbiy-psixologik-pedagogik kompleks yondashuv.",
-      "Faqat nutqga qaratilgan mashg'ulotlar — Bolaning faoliyati va umumiy rivojlanishini hisobga olish.",
-      "Faqat o'ziga xos tomonlarga qarash — Umumiy va o'ziga xos qonuniyatlarni hisobga olish.",
-      "Logopedik ishni izolyatsiyada olib borish — Ota-onalar bilan hamkorlikda tashkil etish."
-    ],
-    "mnemonics": [
-      "KRO: Komplekslik, Rivojlanish, Ontogenez.",
-      "O'yin: 3-4 yoshdagi bolalar uchun yetakchi faoliyat."
-    ],
-    "source": "Logopedik tuzatish tamoyillari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "NURli bolada faqat tovush qo‘yish bilan cheklanib, fe’l lug‘ati, kelishiklar va bog‘lanishli hikoyani e’tiborsiz qoldirish.",
+      "NUR I darajada ilk so‘zini aytayotgan bolani talaffuz xatosi uchun to‘xtatib nutq faolligini so‘ndirish.",
+      "NUR IV yengil qoldiq darajani to‘liq tuzaldi deb qoldirib, maktabda agrammatik disgrafiyaga yo‘l qo‘yish.",
+      "Rus tilidan to‘g‘ridan-to‘g‘ri ko‘chirilgan mashqlarni o‘zbek tili agglyutinativ grammatikasiga moslashtirmay qo‘llash."
+    ]
   },
   "103": {
-    "summary": "Yozma nutq buzilishlari, xususan, disgrafiyaning (akustik, optik, agrammatik) turlari, ularning belgilari, tuzatish metodikasi hamda yoshga mos o'quv usullari ko'rib chiqiladi.",
+    "summary": "Yozma nutq buzilishlari (T103): disgrafiyaning 5 asosiy shakli (artikulyator-akustik, akustik, til tahlili-sintezi, agrammatik, optik), agrafiya, disorfografiya, o‘zbek lotin alifbosining optik juftlari va digraflari (Sh, Ch, Ng), grafomotorika, fazoviy mo‘ljal va MTTda erta profilaktika.",
     "keyPoints": [
       {
-        "t": "Disgrafiyaning ta'rifi",
-        "d": "Bu yozma nutqning qisman buzilishi bo'lib, u eshitish yoki intellekt nuqsonlari tufayli emas, balki yozuvni shakllantirish mexanizmlarining yetarli darajada rivojlanmasligi sababli yuzaga keladi."
+        "t": "Disgrafiya, agrafiya va disorfografiya chegarasi",
+        "d": "Disgrafiya — takroriy spetsifik xatolar bilan yozuvning qisman barqaror buzilishi. Agrafiya — yozish qobiliyatining to‘liq yo‘qligi. Disorfografiya — imlo qoidalarini bilgan holda morfologik tahlil zaifligidan amalda qo‘llay olmaslik."
       },
       {
-        "t": "Disgrafiyaning asosiy turlari",
-        "d": "Logopediyada akustik, optik, agrammatik va artikulyator-akustik turlari standart hisoblanadi. 'Dinamiko-afektiv disgrafiya' atamasi esa standart tasnifda uchramaydi."
+        "t": "Disgrafiyaning beshta klassik shakli",
+        "d": "1) Artikulyator-akustik (og‘zaki talaffuz xatosi yozuvga ko‘chadi); 2) Akustik (og‘zaki to‘g‘ri, yozuvda B–P, D–T, S–Sh almashadi); 3) Til tahlili-sintezi (unli tushishi «ktb», o‘rin almashishi, qo‘shib yozish); 4) Agrammatik (kelishik/qo‘shimcha); 5) Optik (b–d, p–q, ko‘zgusimon yozuv)."
       },
       {
-        "t": "Akustik disgrafiya belgilari",
-        "d": "Fonematik eshitish va tovushlarni differensiya qilish yetishmovchiligi tufayli yuzaga keladi. Og'zaki nutqda tovushlar to'g'ri talaffuz qilinsa ham, yozuvda ular almashtiriladi."
+        "t": "Yozuvning 4 analizatorli psixofiziologik tizimi",
+        "d": "Xatosiz yozuv eshitish (fonema), nutq-harakat (ichki talaffuz), ko‘rish-fazoviy (harf shakli) va qo‘l-grafomotor (qalam harakati) analizatorlarining yagona hamkorligiga asoslanadi."
       },
       {
-        "t": "Optik va agrammatik turlar",
-        "d": "Optik disgrafiya vizual obrazlar bilan bog'liq bo'lib, o'xshash harflarni almashtirishiga olib keladi. Agrammatik disgrafiya grammatik qoidalarga rioya qilmaslik va gap tuzilishidagi xatolar bilan belgilanadi."
+        "t": "O‘zbek lotin alifbosiga xos profilaktika",
+        "d": "b–d, p–q, n–u, o–o‘, g–g‘ optik juftlari hamda Sh, Ch, Ng digraflari («bitta tovush — ikki do‘st harf») tayyorlov guruhida alohida pishiriladi. Undoshlar harf nomi («be, em») bilan emas, qisqa tovush ([b], [m]) tarzida beriladi."
       },
       {
-        "t": "Xatolarning sistematik xarakteri",
-        "d": "Disgrafiyaga xos asosiy belgi — xatolarning tasodifiy emas, balki qoida asosida takrorlanadigan (sistematik) va barqaror bo'lishidir. Bola qoidani bilib, qayta-qayta xato qiladi."
+        "t": "Fazoviy mo‘ljal, ko‘rish gnozisi va grafomotorika",
+        "d": "Fazo tana sxemasidan → xona → qog‘oz varag‘i → harf elementlariga o‘tadi. Shtrixlash, qaychi bilan qirqish, katakli grafik diktant, kesma alifbo, harf konstruksiyasi va ikki qo‘lli chizish yozuv poydevorini quradi."
       },
       {
-        "t": "Yoshga mos metodika",
-        "d": "Mashg'ulot mazmuni bolaning asosiy faoliyati bilan bog'liq bo'lishi kerak. 5 yosh uchun qattiq o'quv (o'qish) emas, balki o'yin shakli mos keladi."
-      },
-      {
-        "t": "Psixologik yondashuv",
-        "d": "Muvofiqlashtirilgan yondashuv bola psixologiyasini hisobga oladi. Qattiq tanqid o'rniga, xatolarni bola o'zi topishi yoki yo'naltirilgan savollar orqali tuzatish tavsiya etiladi."
+        "t": "Chapaqay bolalar ergonomikasi va MTT xavf guruhi",
+        "d": "MTTda «disgrafiya» emas, «disgrafiya xavf guruhi» belgilanadi. Chapaqay bolaga o‘ngdan yorug‘lik, qulay daftar burchagi, chap yashil start nuqtasi va chap qo‘l qaychisi beriladi; o‘ng qo‘lga majburlash qat’iyan taqiqlanadi."
       }
     ],
     "mustKnow": [
-      "Disgrafiya — bu yozma nutqning qisman buzilishi bo'lib, u bog'lanmagan nuqsonlar (eshitish, intellekt) tufayli emas, balki yozuvni shakllantirish uchun zarur bo'lgan psixofiziologik va psixolingvistik mexanizmlarning yetarli darajada rivojlanmasligi sababli yuzaga keladi.",
-      "Akustik disgrafiya fonematik idrokning yetishmovchiligi, ya'ni tovushlarni eshituvda farqlash qobiliyatining buzilishi natijasida yuzaga keladi.",
-      "Disgrafiyaga xos asosiy belgi — xatolarning tasodifiy emas, balki sistematik (qoida asosida takrorlanadigan) va barqaror bo'lishidir.",
-      "Logopediyada asosiy tasnifga akustik, optik, agrammatik va artikulyator-akustik turlari kiradi.",
-      "Agrammatik disgrafiya gapning grammatik tuzilishi, so'z o'zgarishi va bog'lanish qonuniyatlarini tushunish va yozib olishdagi qiyinchiliklar bilan ifodalanadi."
+      "Perseveratsiya — oldingi harfning keyingi o‘ringa yopishib takrorlanishi; Antitsipatsiya — keyingi harfning shoshib oldinga o‘tib qolishi.",
+      "Unlilar tushishining oldini olish: qizil fishka + «nechta unli — shuncha bo‘g‘in» qoidasi.",
+      "Til tahlili tartibi: gap → so‘z (tayoqchalar) → bo‘g‘in → tovush (rangli fishkalar) → kesma alifbo.",
+      "Qalamni uch barmoqda («qushcha tumshug‘i») ushlash uchun uch qirrali yumshoq qalam va silikon nasadka eng qulay vositadir.",
+      "Ko‘rish gnozisi (shovqinli, chala va aylantirilgan harflar) oftalmologik ko‘rish o‘tkirligidan farq qiladi.",
+      "Besh-olti yoshda husnixat daftarida ko‘p yozdirish o‘rniga lego, qaychi, grafik diktant va tovush o‘yinlari samaraliroq."
     ],
-    "mistakes": [
-      "Xato: 5 yoshli bolalar bilan ishlashda qattiq o'quv (o'qish) shaklidan foydalanish. To'g'ri: 5 yosh uchun qattiq o'quv emas, balki o'yin shakli mos keladi.",
-      "Xato: 'Dinamiko-afektiv disgrafiya' atamasini disgrafiyaning asosiy turlariga kiritish. To'g'ri: Standart logopedik tasnifda bu atama uchramaydi.",
-      "Xato: Bola qilgan xatolarni qattiq tanqid qilish. To'g'ri: Qattiq tanqid o'rniga, xatolarni bola o'zi topishi yoki yo'naltirilgan savollar bilan tuzatish kerak.",
-      "Xato: Undoshlarni tushirib yuborishni fonematik eshitish buzilishi deb hisoblash. To'g'ri: Undoshlarni tushirib yuborish tovushlarni ketma-ket tahlil qilish mahorati yetarli shakllanmaganligini ko'rsatadi."
-    ],
-    "mnemonics": [
-      "Disgrafiya turlari: Akustik (eshitish), Optik (ko'rish), Agrammatik (grammatika), Artikulyator (talaffuz).",
-      "Xato turlari: Sistematik (disgrafiya), Tasodifiy (e'tiborsizlik).",
-      "Yoshga mos shakl: 5 yosh — O'yin, Maktab yoshi — O'quv."
-    ],
-    "source": "Logopediya bo'yicha standart tasnif va darslik talablari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Hali yozishni o‘rganmagan 5 yoshli MTT bolasiga rasmiy «disgrafiya» tashxisini qo‘yib yuborish.",
+      "Undoshlarni «be, em, es» deb harf nomi bilan o‘rgatib, so‘zlarda ortiqcha «e» yozish xatosini keltirib chiqarish.",
+      "Artikulyator-akustik disgrafiya xavfida og‘zaki talaffuzni tuzatmay turib faqat harf yozdirish.",
+      "O‘z tanasida o‘ng-chapni bilmaydigan bolaga qog‘ozda harf yo‘nalishini tushuntirishga urinish."
+    ]
   },
   "104": {
-    "summary": "O'qish va yozish buzilishlarini tuzatishda komplekslik, rivojlanish va ontogenetik tamoyillarning ahamiyati hamda tuzatish ishlarining tibbiy-psixologik-pedagogik xususiyati ko'zda tutiladi.",
+    "summary": "O‘qish va yozish bilan bog‘liq buzilishlar (T104): disleksiyaning 6 shakli (fonematik, semantik, agrammatik, mnestik, optik, taktil), aleksiya, analitik-sintetik savod o‘rgatishga tayyorlash, oddiy va murakkab fonematik tahlil-sintez, bo‘g‘in jadvallari, RAN tez nomlash va ongli o‘qish profilaktikasi.",
     "keyPoints": [
       {
-        "t": "Komplekslik tamoyili",
-        "d": "Tuzatish ishlari tibbiy, psixologik va pedagogik xususiyatga ega bo'lishi, shuningdek, nutq holati va sensomotor rivojlanishni tahlil qilishni talab etadi."
+        "t": "Disleksiyaning olti klinik shakli (R.I. Lalayeva)",
+        "d": "Fonematik (harfma-harf o‘qish, tovush almashishi), semantik (texnik to‘g‘ri, ma’nosini tushunmaydi), agrammatik (qo‘shimchani xato o‘zgartirish), mnestik (harf-tovush aloqasini unutish), optik (o‘xshash harf va qator yo‘qotish) va taktil (Brayl shriftida)."
       },
       {
-        "t": "Rivojlanish tamoyili",
-        "d": "Vazifalarni bolaning yaqin rivojlanish doirasida belgilash va ularni bosqichma-bosqich ajratishni ko'zda tutadi."
+        "t": "Fonematik tahlil, sintez va tasavvurlar zinapoyasi",
+        "d": "5 yoshda oddiy tahlil (bor-yo‘q, so‘z boshi va oxiri); 6–7 yoshda murakkab tahlil (tovush soni, izchil tartibi va qo‘shni o‘rni), fonematik sintez («o-n-a» → «ona») va fonematik tasavvur (xotiradan so‘z o‘ylab topish)."
       },
       {
-        "t": "Ontogenetik tamoyil",
-        "d": "Bola rivojlanishidagi qonuniyatlarni hisobga oladi, yetakchi faoliyat turlarini (o'yin, amaliy) inobatga olgan holda vazifalarni belgilaydi."
+        "t": "Tovushli analitik-sintetik usul va bo‘g‘in tartibi",
+        "d": "O‘zbek tilida asosiy ilmiy savod usuli tovushdan harfga o‘tishdir. Bo‘g‘in o‘qish qiyinligi: teskari (am, os) → cho‘ziluvchi ochiq (ma, so, lu) → portlovchi ochiq (pa, to) → yopiq va undosh birikmali (sam, stol)."
       },
       {
-        "t": "Faoliyat tamoyili",
-        "d": "Bolaning o'yin va predmetli-amaliy faoliyatini hisobga oladi, kattalar mehnati emas. 7-8 yoshli bolalar uchun o'yin muhim hisoblanadi."
+        "t": "Semantik va taxminiy o‘qish profilaktikasi",
+        "d": "Ilk o‘qish kunidanoq «Topshiriqni o‘qi va amalda bajar», rasmga juftlash va paronim ustunlari (bosh–tosh–qosh) qo‘llaniladi. Tayyorlov guruhida daqiqa sanab tezlik bosimi o‘tkazish taxminiy o‘qishni kuchaytiradi."
       },
       {
-        "t": "Tuzatish samaradorligi",
-        "d": "Tuzatish ishlari natijasida o'qish sur'ati ikki barobardan ko'proqqa, tushunish darajasi sezilarli oshadi."
+        "t": "Optik va mnestik qiyinchiliklarga qarshi vositalar",
+        "d": "Kuzatuvchi derazali xatcho‘p, yashil start harfi + o‘ngga strelka, bezaksiz yirik bosma shrift (unli qizil, undosh ko‘k), qum-zımpara multisensor harflari va RAN (5 tanish rasmni tez nomlash) jadvallari qo‘llaniladi."
       },
       {
-        "t": "Umumiy qonuniyatlar",
-        "d": "Anomal bolalar rivojlanishining umumiy qonuniyatlarini hisobga olish va ikkilamchi kamchiliklarning oldini olish shart."
+        "t": "MTTda savodga tayyorgarlikning asl maqsadi",
+        "d": "MTT bitiruvchisidan birinchi sinf tezligida kitob o‘qish emas, balki toza talaffuz, to‘liq fonematik tahlil-sintez, boy lug‘at, to‘g‘ri grammatika, fazoviy-motor baza va kitobga mehr shakllanganligi talab etiladi."
       }
     ],
     "mustKnow": [
-      "Komplekslik tamoyili tuzatish ishlarini tibbiy, psixologik va pedagogik xususiyatga ega bo'lishini nazarda tutadi.",
-      "Rivojlanish tamoyili vazifalarni bolaning yaqin rivojlanish doirasida belgilashni nazarda tutadi.",
-      "Ontogenetik tamoyil bola ontogenezidagi faoliyat turlarini (o'yin, predmetli-amaliy) hisobga olishni anglatadi.",
-      "Boshlang'ich o'qish ko'rsatkichlari 25 so'z va 30% tushunish darajasini tashkil qiladi.",
-      "Yakuniy o'qish ko'rsatkichlari 45 so'z va 80% tushunish darajasini tashkil qiladi.",
-      "7-8 yoshli bolalar uchun o'yin hali muhim yetakchi faoliyat bo'lib, uni mashg'ulotlarda qo'llash samara beradi."
+      "Aleksiya — og‘ir markaziy zararlanish tufayli o‘qish qobiliyatining to‘liq yo‘qligi.",
+      "Uch vagonli poyezd: so‘z boshi (oson) → so‘z oxiri → so‘z o‘rtasi (eng qiyin).",
+      "MTTda disleksiya xavfini erta skrining qilish sinovlari: qofiya sezish, tovush sintezi, RAN tez nomlash va ko‘rish ketma-ketligi.",
+      "Global o‘qish og‘ir alaliya va aleksiyada yordamchi vosita bo‘lib, odatiy bolalarda analitik-sintetik usul o‘rnini bosmaydi.",
+      "NURli ikki tilli bolada avval asosiy ta’lim tili alifbosi pishiriladi, ikki xil alifbo bir vaqtda aralashtirilmaydi.",
+      "O‘qishni jazo yoki ekran ko‘rish shartiga aylantirish kitobga umrbod sovuqlik uyg‘otadi."
     ],
-    "mistakes": [
-      "Faqat pedagogik vazifalarni bajarish kifoya — Noto'g'ri. To'g'risi: Tuzatish tibbiy, psixologik va pedagogik vazifalarni o'z ichiga olishi kerak.",
-      "Faqat logoped ishlashi kerak — Noto'g'ri. To'g'risi: Tuzatish ishlari kompleks bo'lib, boshqa mutaxassislar hamkorligida olib boriladi.",
-      "Vazifalar bolaning imkoniyatlaridan yuqori bo'lishi kerak — Noto'g'ri. To'g'risi: Vazifalar bolaning yaqin rivojlanish doirasida belgilanishi kerak."
-    ],
-    "mnemonics": [
-      "TPP — Tibbiy, Psixologik, Pedagogik (Komplekslik tamoyili).",
-      "OYIN — Ontogenetik tamoyil asosida 7-8 yoshlarda o'yin yetakchi faoliyat hisoblanadi.",
-      "YRD — Yaqin Rivojlanish Doirasi (Rivojlanish tamoyili)."
-    ],
-    "source": "Tasdiqlangan test izohlari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Tayyorlov guruhida daqiqa sanab o‘qish tezligi musobaqasi o‘tkazish (taxminiy va xavotirli o‘qishni chaqiradi).",
+      "Tovush tahlili va sintezini o‘rgatmasdan alifboni mexanik yodlatib harfma-harf o‘qishga olib kelish.",
+      "Bola so‘zni texnik o‘qigani bilan kifoyalanib, uning ma’nosini rasm yoki savol orqali tekshirmaslik.",
+      "Kichik zich yoki bezakli g‘alati shriftli kartochkalardan boshlang‘ich o‘qishda foydalanish."
+    ]
   },
   "105": {
-    "summary": "Logoped mutaxassisining kasb standarti talablari, faoliyatni tashkil etish va baholash mezonlari ko'rib chiqiladi. Imtihonda aniq va o'lchanadigan natijalarga asoslangan rejalashtirish, ZIT integratsiyasi hamda individual yondashuvga urg'u beriladi.",
+    "summary": "Kasb standarti (T105): MTT o‘qituvchi-logopedi kasb standarti, VM 802 Davlat talablari, «Ilk Qadam» dasturi, PMTK vakolati, logopunkt, majburiy hujjatlar (nutq xaritasi, yakka SMART reja, qatnov jurnali, aloqa daftari), baholash turlari, inklyuziya, gigiyena va kasbiy etika.",
     "keyPoints": [
       {
-        "t": "Maqsad belgilash talablari",
-        "d": "Kasb standartiga ko'ra, maqsadlar aniq, o'lchanadigan va erishiladigan bo'lishi shart. Masalan, foizdagi ifoda (90%) yoki aniq shart ('so'z boshida') kabi ko'rsatkichlar natijaning o'lchanadiganligini tasdiqlaydi."
+        "t": "Me’yoriy poydevor: VM 802, «Ilk Qadam» va Kasb standarti",
+        "d": "VM 802 0–7 yosh bolalarning 5 rivojlanish sohasini belgilaydi. «Ilk Qadam» o‘yin va rivojlantiruvchi markazlar dasturidir. Kasb standarti logopedning diagnostika, rejalash, korreksiya, baholash, hamkorlik va refleksiya kompetensiyalarini me’yorlaydi."
       },
       {
-        "t": "Rejalashtirish bosqichlari",
-        "d": "Rejalashtirish davlat standartlariga, individual ehtiyojlarga va fanlararo integratsiyaga asoslanadi. Avval umumiy reja tuziladi, ma'lumotlar tahlil qilinadi, maqsadlar belgilanadi va oxirgina usullar tanlanadi."
+        "t": "PMTK, ichki konsilium va qabul tartibi",
+        "d": "Sentyabrda barcha guruhlarda skrining o‘tkaziladi. Chuqur diagnostika va PMTKga yo‘llash faqat ota-onaning yozma roziligi bilan amalga oshiriladi. O‘rin cheklanganda tayyorlov va katta guruh bolalari ustuvor qabul qilinadi."
       },
       {
-        "t": "Dars tashkil etish",
-        "d": "Dars shakllari va usullari o'quvchilarning yosh xususiyatlari va o'zlashtirish darajasiga mos rejalashtirilishi kerak. Faqat tushuntirishga yoki passiv ma'ruzaga tayanish noto'g'ri yondashuv hisoblanadi."
+        "t": "Majburiy hujjatlar va SMART rejalashtirish",
+        "d": "Asosiy hujjatlar: bola nutq xaritasi (sentyabr/yanvar/may), yillik istiqbolli reja (5 bo‘lim), SMART mezonli yakka korreksiya rejasi, qatnov jurnali va tarbiyachi bilan aloqa daftari. Ilmiy xulosa pedagogik daraja + klinik asosdan iborat bo‘ladi."
       },
       {
-        "t": "ZIT integratsiyasi",
-        "d": "Kompyuter dasturlari, interaktiv doska va vizual vositalarni o'quv jarayoniga kiritish zamonaviy axborot texnologiyalarini integratsiyalashning bevosita namunasidir."
+        "t": "To‘rt bosqichli baholash va chiqarish mezonlari",
+        "d": "Skrining (saralash) → Diagnostik (start) → Formativ (jarayon ichida aniq qayta aloqa) → Summativ (yakuniy qiyosiy hisobot). Bola faqat kabinetda emas, guruh va oila erkin nutqida barqaror natija bergandagina chiqariladi."
       },
       {
-        "t": "Hamkorlik va maslahat",
-        "d": "Murakkab vaziyatlarda psixolog va defektolog kabi hamkasblar bilan maslahatlashish va hamkorlik qilish zarur. Yolg'iz yechishga harakat qilish samarali bo'lmaydi."
+        "t": "Kabinet gigiyenasi, AKT va xavfsizlik standarti",
+        "d": "Yorug‘ ko‘zgu, zonalangan kabinet, har bolaga bir martalik shpatel, zondlarni qat’iy sterilizatsiya qilish va shamollatish majburiy. AKT vositalari jonli muloqot o‘rnini bosmaydi (katta guruhda 5–7 daq me’yor)."
       },
       {
-        "t": "O'z-o'zini rivojlantirish",
-        "d": "Standartda o'z-o'zini rivojlantirish uchun refleksiya (o'z-o'zini tahlil qilish) va o'z kuchli-kuchsiz tomonlarini bilish zarurligi ko'rsatilgan."
+        "t": "Kasbiy etika, maxfiylik va 2026 attestatsiya mezonlari",
+        "d": "Bola tashxisi faqat o‘z ota-onasiga yakka aytiladi; logoped dori yozmaydi, klinik signalda shifokorga yo‘naltiradi. 2026 attestatsiya: 35 mutaxassislik + 5 kasb standarti + 10 pedmahorat = 50 savol (90 daq, 100 ball; Oliy toifa ≥86, Birinchi 70–85, Ikkinchi 60–69)."
       }
     ],
     "mustKnow": [
-      "Natijalar o'lchanadigan, aniq va erishiladigan bo'lishi shart.",
-      "O'z-o'zini rivojlantirish uchun refleksiya va o'z kuchli-kuchsiz tomonlarini bilish zarur.",
-      "Rejalashtirish davlat standartlariga, individual ehtiyojlarga va fanlararo integratsiyaga asoslanadi.",
-      "Maqsadsiz usul tanlab bo'lmaydi, avval maqsadlar aniq belgilanadi.",
-      "Kompyuter dasturi va vizual vositalarni kiritish ZIT integratsiyasi hisoblanadi."
+      "SMART maqsad: Aniq, O‘lchanadigan, Erishiladigan, Dolzarb, Muddatli («ikki oyda S ni so‘z boshida xatosiz aytish»).",
+      "Ota-ona bilan nizoda algoritm: alohida xonada sokin tinglash → xarita dalili → ochiq mashg‘ulotga taklif → umumiy kelishuv.",
+      "Bola huquqlari: ovoz ko‘tarish, kamsitish, nuqsoni bilan laqab qo‘yish qonun va etika bo‘yicha mutlaqo taqiqlangan.",
+      "Inklyuziv ta’limda logoped guruh muhitini moslash (vizual jadval, tinch burchak) va tarbiyachini qo‘llashda yetakchi.",
+      "Mashg‘ulot jadvali bolaning sayr, ovqatlanish va tushki dam olish gigiyenasini buzmasligi shart (yakka 15–20 daq, haftasiga 2–3 marta).",
+      "Yozgi sog‘lomlashtirish davrida og‘ir akademik yuklamasiz, ochiq havoda qum-suv va o‘yinli mustahkamlash o‘tkaziladi."
     ],
-    "mistakes": [
-      "'To'g'ri talaffuz qiladi' degan shartsiz maqsad qo'yish -> 'Mustaqil ravishda, gapda' kabi shart-sharoit va mezonlarni belgilash.",
-      "Barcha o'quvchilarga bir xil vazifa berish -> O'quvchilarning yosh xususiyatlari va o'zlashtirish darajasiga mos individual yondashuv.",
-      "Murakkab vaziyatlarni yolg'iz hal qilish -> Psixolog va defektologlar bilan maslahatlashish va hamkorlik qilish."
-    ],
-    "mnemonics": [
-      "AOM — Maqsadlar: Aniq, O'lchanadigan va Mezonli bo'lishi kerak.",
-      "ZIT — Zamonaviy axborot texnologiyalarini darsga integratsiyalash (kompyuter, interaktiv doska).",
-      "REJA — Rejalashtirish: Ehtiyojlar tahlili, Jarayon (usullar), Axborot texnologiyalari."
-    ],
-    "source": "Kasb standarti talablari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Ota-onaning yozma roziligisiz bolani PMTKga yuborish yoki guruh chatida bola tashxisini muhokama qilish.",
+      "Barcha bolalar uchun bitta shablondan ko‘chirilgan bir xil yakka reja yozish va noaniq maqsadlar qo‘yish.",
+      "Logoped vakolatidan chiqib ota-onaga tibbiy dori-darmon tavsiya qilish.",
+      "Tovush bo‘g‘inda chiqishi bilan bolani erkin nutq barqarorligini tekshirmay ro‘yxatdan chiqarib yuborish."
+    ]
   },
   "106": {
-    "summary": "Mavzu pedagogik mashg'ulotlarni tuzilishi, rejalashtirish asoslari, pedagogik takt va yosh psixologiyasini qamrab oladi. Imtihonda ta'lim standartlariga rioya qilish, individual yondashuv va didaktik usullarni bilish talab etiladi.",
+    "summary": "Pedagogik mahorat (T106): rivojlanish psixologiyasi (Vigotskiy ZBR/skaffolding, Elkonin, Piaje, Erikson), korreksion pedagogika tamoyillari, syujetli mashg‘ulot tuzilishi, didaktik o‘yin, TRIZ, qum va qo‘g‘irchoq terapiyasi, ijro funksiyalari, ekspansiya, 5 soniya qoidasi, pedagogik takt va oilaviy hamkorlik.",
     "keyPoints": [
       {
-        "t": "Mashg'ulot strukturaviy ketma-ketligi",
-        "d": "Har qanday pedagogik mashg'ulot motivatsiya (tashkiliy qism)dan boshlanadi, so'ngra asosiy maqsadga erishiladi, yakuniy qismda natija baholanadi va tahlil qilinadi."
+        "t": "Maktabgacha rivojlanish psixologiyasining 4 ustuni",
+        "d": "L. Vigotskiy (yaqin rivojlanish zonasi va skaffolding); D. Elkonin (0–1 emotsional muloqot, 1–3 predmetli harakat, 3–7 syujetli-rolli o‘yin); J. Piaje (2–7 yosh ko‘rgazmali-obrazli tafakkur); E. Erikson (1–3 mustaqillik, 3–6 tashabbuskorlik, 3 yosh inqirozi)."
       },
       {
-        "t": "Rejalashtirishning huquqiy asoslari",
-        "d": "Pedagogik faoliyatni rejalashtirish davlat ta'lim standartlari va asosiy umumta'lim dasturiga asoslanadi, shaxsiy qo'llanmalar emas."
+        "t": "Korreksion pedagogika va didaktika tamoyillari",
+        "d": "Ontogenetik (tabiiy tartib), etiopatogenetik (ildiz sababga ta’sir), tizimlilik (yaxlit til tizimi), aylanma yo‘l (kuchli analizatorga tayanish), faoliyatli, ko‘rgazmalilik, bosqichlilik va uch darajali differensial yondashuv."
       },
       {
-        "t": "Pedagogik takt va unga moslashish",
-        "d": "Pedagogik takt muloqotdagi noziklik va vaziyatga moslashishni anglatadi. Majburlash o'rnini o'yin usuli egallashi buning namunasidir."
+        "t": "Zamonaviy muloqot texnikalari va pedagogik takt",
+        "d": "Demokratik muloqot uslubi, ko‘z darajasida iliq tana tili, 5 soniya kutish pauzasi, ekspansiya (bola gapiga 1–2 so‘z qo‘shib iliq qaytarish), ochiq savollar («nega?», «qanday?»), konstruktiv aks-sado tuzatishi va «Sendvich» oilaviy suhbat usuli."
       },
       {
-        "t": "Individual yondashuv zarurligi",
-        "d": "O'quvchining kuchli tomonlari va maxsus ehtiyojlarini hisobga olgan holda vazifalar va vaqtni moslashtirish individual yondashuvdir."
+        "t": "Innovatsion va salomatlikni tejovchi texnologiyalar",
+        "d": "TRIZ («Yaxshi–yomon»), qum terapiyasi, qo‘g‘irchoq teatri, vizual jadval, PECS muqobil aloqa, ertak kubiklari, «Bilmasvoy xatosini tuzat» hamda ko‘z-nafas-harakat dinamik tanaffuslari."
       },
       {
-        "t": "Induksiya va deduksiya usullari",
-        "d": "Induksiya misollardan umumiy qoidaga o'tish, deduksiya esa umumiy qoidadan maxsus holatlarga o'tish jarayonidir."
+        "t": "Ijro funksiyalari, kognitiv yuklama va temperament",
+        "d": "Ijro funksiyalari (ishchi xotira, tormozlash, qoida moslashuvchanligi) o‘yinlarda chiniqadi. «Bitta yangilik» qoidasi: yangi so‘zni tanish o‘yinda ber. Temperament: flegmatikka vaqt, melanxolikka iliq dalda, xolerikka aniq ritmik chegara."
       },
       {
-        "t": "Yosh xususiyatlarini hisobga olish",
-        "d": "4 yoshda o'yin, 6-7 yoshda o'quv faoliyati yetakchi bo'ladi. Rejalashtirish bolalarning psixologik xususiyatlariga mos kelishi shart."
+        "t": "Syujetli mashg‘ulot tuzilishi va xolis kuzatuv",
+        "d": "Uch maqsad birligi (korreksion, ta’limiy, tarbiyaviy), har 5–7 daqiqada faoliyat almashinuvi, charchoq belgilariga sezgir moslashuv, yakuniy refleksiya va subyektiv tamg‘alarsiz («dangasa» emas!) xolis faktik kuzatuv."
       }
     ],
     "mustKnow": [
-      "3 yoshda 'Men o'zi' shiori va mustaqillik kuzatiladi.",
-      "7 yoshda o'zini boshqarish va yangi ijtimoiy rol paydo bo'ladi.",
-      "O'smirlik davrida his-tuyg'ular beqarorligi va o'ziga bo'lgan ishonchsizlik xarakterli.",
-      "4 yoshli bolalar uchun yetakchi faoliyat o'yin hisoblanadi.",
-      "6-7 yoshlilar uchun o'quv faoliyati shakllana boshlaydi.",
-      "Pedagogik takt — o'qituvchining o'quvchi bilan muloqotda noziklik, muloyimlik va vaziyatga qarab moslasha bilish qobiliyatidir.",
-      "Induksiya usuli — ayrim misollar va hodisalardan umumiy qoida yoki qonuniyatni chiqarish jarayonidir."
+      "Nutq ontogenezi: 1 yosh — 10 so‘z va ko‘rsatkich ishorasi; 2 yosh — 2 so‘zli gap; 3 yosh — keng fraza; 5 yosh — barcha tovushlar toza.",
+      "Didaktik o‘yinning 4 tarkibiy qismi: korreksion vazifa, o‘yin harakati, qoida va quvonchli natija.",
+      "Bola har doim tengdoshlari bilan emas, faqat o‘zining kechagi natijasi bilan solishtiriladi (aniq jarayon maqtovi).",
+      "3 yosh inqirozi va uyatchanlikda buyruq o‘rniga 2 ta qulay tanlov va bosimsiz parallel o‘yin qo‘llaniladi.",
+      "Adaptatsiya (ilk 2–4 hafta) davrida qat’iy sinov o‘tkazilmaydi; ko‘p tilli bolada avval ona tilidagi rivoj so‘raladi.",
+      "O‘zbek xalq og‘zaki ijodi: zanjirli ertaklar (NUR hikoya), topishmoqlar (mantiq), tez aytishlar (yuqori bosqich avtomatlashtirish)."
     ],
-    "mistakes": [
-      "Rejalashtirish shaxsiy qo'llanmalarga asoslanadi — Notog'ri. To'g'risi: Rejalashtirish davlat ta'lim standartlari va asosiy umumta'lim dasturiga asoslanadi.",
-      "Umumiy standartlar individual xususiyatlarni inobatga oladi — Notog'ri. To'g'risi: Umumiy standartlar individual xususiyatlarni inobatga olmaydi.",
-      "Deduksiya — misollardan umumiy qoida chiqarish — Notog'ri. To'g'risi: Deduksiya umumiy qoidadan maxsus holatlarga o'tishdir."
-    ],
-    "mnemonics": [
-      "MAYT: Mashg'ulot tuzilishi — Motivatsiya, Asosiy qism, Yakuniy, Tahlil.",
-      "3-4-7: 3 yoshda mustaqillik, 4 yoshda o'yin, 7 yoshda o'qish va ijtimoiy rol.",
-      "In-Ded: Induksiya (Misol -> Qoida), Deduksiya (Qoida -> Misol)."
-    ],
-    "source": "\"Ta'lim to'g'risida\"gi Qonun, Davlat ta'lim standartlari",
-    "updatedAt": "2026-07-28"
+    "commonMistakes": [
+      "Mashg‘ulot vaqtining 80% ida pedagogning o‘zi gapirib, bolaga mustaqil fikrlash va kutish pauzasi bermaslik.",
+      "Bola xato gapirganda keskin to‘xtatib uyaltirish yoki boshqa tengdoshi bilan solishtirish.",
+      "Bitta mashg‘ulotda ham yangi murakkab o‘yin qoidasi, ham o‘nta notanish so‘zni aralashtirib kognitiv zo‘riqish berish.",
+      "Kichik bolalar bilan «chaqaloqcha buzib» gapirish yoki 40 daqiqa partada o‘yinsiz quruq mashq o‘tkazish."
+    ]
   }
 }
