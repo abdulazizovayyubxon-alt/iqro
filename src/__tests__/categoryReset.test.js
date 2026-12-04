@@ -123,13 +123,14 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(stripped.stats.art.totalAnswered).toBe(90);
     expect(stripped.totalScore).toBe(4250);
 
-    // BUILTIN_CATEGORY_RESET_AT bilan chqbt, art, tarix, sport va fizika tozalanadi, hali reset bo'lmagan fan (unreset_1) saqlanadi
+    // BUILTIN_CATEGORY_RESET_AT bilan chqbt, art, tarix, sport, fizika va maktab_psixolog tozalanadi, hali reset bo'lmagan fan (unreset_1) saqlanadi
     const olderStaleLocal = {
       ...sampleState(),
       spacedCards: [
         ...sampleState().spacedCards,
         { id: 'sport_1', qHash: 'h5', topicId: 23, q: 'Sport savoli', nextReview: 5000 },
         { id: 'fizika_1', qHash: 'h6', topicId: 177, q: 'Fizika savoli', nextReview: 6000 },
+        { id: 'mp_1', qHash: 'h6b', topicId: 259, q: 'Maktab psixologi savoli', nextReview: 6500 },
         { id: 'unreset_1', qHash: 'h7', topicId: 9999, q: 'Reset bo\'lmagan fan savoli', nextReview: 7000 },
       ],
       savedAt: BUILTIN_CATEGORY_RESET_AT.chqbt - 60_000,
@@ -141,6 +142,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(strippedBoth.stats.tarix.totalAnswered).toBe(0);
     expect(strippedBoth.stats.sport.totalAnswered).toBe(0);
     expect(strippedBoth.stats.fizika.totalAnswered).toBe(0);
+    expect(strippedBoth.stats.maktab_psixolog.totalAnswered).toBe(0);
     expect(strippedBoth.totalScore).toBe(4250);
 
     // Resetdan KEYIN saqlangan lokal zaxira esa saqlanib qoladi

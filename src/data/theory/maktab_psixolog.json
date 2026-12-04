@@ -1,362 +1,355 @@
 {
   "259": {
-    "summary": "Rivojlanish psixologiyasi va umumiy qonuniyatlar: Ontogenez psixologiyasi: yosh davrlari psixologiyasining maqsad va vazifalari; psixik taraqqiyot qonuniyatlari, biologik va ijtimoiy omillar, faoliyat va muloqot yetakchiligi; psixologik tadqiqot metodlari (kuzatish, eksperiment, test, suhbat, sotsiometriya).",
+    "summary": "Rivojlanish psixologiyasi va umumiy qonuniyatlar: ontogenez qonuniyatlari (geteroxronlik, notekislik, sensitiv davrlar, integratsiya, plastiklik va kompensatsiya), L.S. Vigotskiyning madaniy-tarixiy nazariyasi (YaRZ, interiorizatsiya, oliy psixik funksiyalar), yetakchi faoliyat (A.N. Leontyev, D.B. Elkonin), biologik va ijtimoiy omillar nisbati hamda ilmiy-psixologik tadqiqot metodlari (longityud, ko'ndalang kesim, egizaklar, kuzatish, eksperiment, sotsiometriya, test validligi va ishonchliligi).",
     "keyPoints": [
       {
-        "t": "Ontogenez psixologiyasi",
-        "d": "Ontogenez psixologiyasi: yosh davrlari psixologiyasining maqsad va vazifalari. Psixologiya va psixogenetikada irsiyat (genotip) hamda muhitning shaxs va intellekt rivojlanishiga ta'sirini aniqlashda maxsus \"Egizaklar metodi\" (monozigot — bir tuxum hujayrali va dizigot — ikki tuxum hujayrali egizaklarning psixik xususiyatlarini qiyosiy taqqoslash metodi, F. Galton) qo'llaniladi. Kuzatish metodi esa umumiy psixologik metod bo'lib, u irsiyat va muhit ulushini alohida ajratib bera olmaydi."
+        "t": "Ontogenezning 5 asosiy qonuniyati",
+        "d": "Psixik taraqqiyot notekis va geteroxron (turli funksiyalar har xil tezlikda yetiladi) kechadi. Sensitiv davr — muayyan qobiliyat eng tez va yengil shakllanadigan «oltin oyna». Plastiklik va kompensatsiya bir funksiyadagi cheklovni boshqa saqlangan tizimlar orqali qoplash imkonini beradi."
       },
       {
-        "t": "psixik taraqqiyot qonuniyatlari, biologik va ijtimoiy omillar,",
-        "d": "psixik taraqqiyot qonuniyatlari, biologik va ijtimoiy omillar, faoliyat va muloqot yetakchiligi. Oliy psixik funksiyalar (OPF) dastlab tashqi ijtimoiy muloqot vositasi (interpsixik) bo'lib, keyinchalik ichki aqliy faoliyatga (intrapsixik) aylanadi (interiorizatsiya)."
+        "t": "L.S. Vigotskiy: YaRZ va Interiorizatsiya",
+        "d": "Ta'lim rivojlanishdan oldinda yurishi kerak. Yaqin rivojlanish zonasi (YaRZ) — bola bugun kattalar yordamida uddalaydigan, ertaga esa mustaqil bajara oladigan imkoniyatlar chegarasi. Oliy psixik funksiyalar (OPF) avval tashqi ijtimoiy muloqotda (interpsixik), so'ng ichki rejada (intrapsixik — interiorizatsiya) shakllanadi."
       },
       {
-        "t": "psixologik tadqiqot metodlari",
-        "d": "psixologik tadqiqot metodlari (kuzatish, eksperiment, test, suhbat, sotsiometriya). Longityud tadqiqot — ayni bir shaxslarning yillar davomidagi ontogenetik rivojlanish dinamikasini kuzatuvchi uzoq muddatli bo'ylama metoddir."
+        "t": "D.B. Elkonin: Yetakchi faoliyat va yosh davrlari",
+        "d": "Har bir yosh bosqichida yangi psixik tuzilmalarni harakatga keltiruvchi yetakchi faoliyat mavjud: maktabgacha — syujetli-rolli o'yin; kichik maktab (7–10) — o'quv faoliyati; o'smirlik (11–15) — tengdoshlar bilan intim-shaxsiy muloqot; ilk o'spirinlik (16–18) — o'quv-kasbiy faoliyat."
       },
       {
-        "t": "Rivojlanish psixologiyasi va umumiy qonuniyatlar — 4-asosiy yo'nalish",
-        "d": "Rivojlanish psixologiyasi va umumiy qonuniyatlar — 4-asosiy yo'nalish. Geteroxronlik — organizm va psixika tizimlarining turli sur'atda notekis rivojlanishidir; ayrim funksiyalar erta, boshqalari kechroq yetiladi."
+        "t": "Psixologik tadqiqot metodlari va psixometrika",
+        "d": "Longityud metod — ayni bir o'quvchilarni yillar davomida kuzatish; ko'ndalang kesim — bir vaqtda turli sinflarni solishtirish; F. Galtonning egizaklar metodi — irsiyat (monozigot) va muhit (dizigot) ulushini o'rganish. Validlik — test aynan mo'ljallangan sifatni o'lchashi; ishonchlilik — natijaning barqarorligi."
       },
       {
-        "t": "Rivojlanish psixologiyasi va umumiy qonuniyatlar — 5-asosiy yo'nalish",
-        "d": "Rivojlanish psixologiyasi va umumiy qonuniyatlar — 5-asosiy yo'nalish. Kompensatsiya — yetishmayotgan yoki buzilgan psixik va jismoniy funksiyalar o'rnini boshqa saqlangan tizimlar orqali qoplash qonuniyatidir."
+        "t": "Kognitiv va axloqiy rivojlanish (J. Piaje, L. Kolberg)",
+        "d": "J. Piaje 4 bosqichni ajratgan: sensomotor (0–2), operatsiyadan oldingi (2–7), konkret operatsiyalar (7–11, mantiqiy saqlanish qonuni) va formal operatsiyalar (11+, mavhum gipotetik tafakkur). L. Kolberg axloqiy taraqqiyotni prekonvensional, konvensional va postkonvensional darajalarda tasniflagan."
       }
     ],
     "mustKnow": [
-      "Sensitiv davr — inson hayotida ma'lum psixik funksiyalar (masalan, 1-3 yoshda nutq) jadal va oson shakllanadigan eng maqbul davrdir.",
-      "Psixologiya va psixogenetikada irsiyat (genotip) hamda muhitning shaxs va intellekt rivojlanishiga ta'sirini aniqlashda maxsus \"Egizaklar metodi\" (monozigot — bir tuxum hujayrali va dizigot — ikki tuxum hujayrali egizaklarning psixik.",
-      "Ijtimoiy-madaniy muhitda belgilar va nutq vositasida shakllangan ixtiyoriy jarayonlar — Oliy psixik funksiyalar (OPF) dastlab tashqi ijtimoiy muloqot vositasi (interpsixik) bo'lib, keyinchalik ichki aqliy faoliyatga (intrapsixik) aylanadi.",
-      "Psixologik kuzatish metodi — Kuzatish — tekshiriluvchining tabiiy faoliyatiga tashqi aralashuvsiz, ko'zlangan maqsad bo'yicha ma'lumotlarni bevosita idrok etish va tizimli qayd qilish metodidir.",
-      "Geteroxronlik — organizm va psixika tizimlarining turli sur'atda notekis rivojlanishidir; ayrim funksiyalar erta, boshqalari kechroq yetiladi.",
-      "Longityud tadqiqot — ayni bir shaxslarning yillar davomidagi ontogenetik rivojlanish dinamikasini kuzatuvchi uzoq muddatli bo'ylama metoddir."
+      "YaRZ (Vigotskiy) = bola kattalar/tengdosh ko'magida uddalaydigan keyingi o'sish chegarasi; ta'lim aynan YaRZ ga yo'naladi.",
+      "Geteroxronlik — psixik jarayonlarning bir vaqtda emas, turli muddatlarda va har xil sur'atda yetilishi.",
+      "Sensitiv davr — ma'lum funksiya uchun eng qulay muddat; o'tkazib yuborilsa keyin qiyinroq va uzoqroq tiklanadi.",
+      "Egizaklar metodi (F. Galton) — monozigot va dizigot egizaklarni qiyoslab irsiyat va muhit ta'sirini aniqlash usuli.",
+      "Triangulyatsiya — ishonchli xulosa uchun test + kuzatuv + suhbat + ota-ona/ustoz ma'lumotlarini birlashtirish.",
+      "Validlik («nimani o'lchayapti?») bilan Ishonchlilik («qanchalik barqaror o'lchayapti?») bir-birini to'ldiradi."
     ],
     "mistakes": [
-      "Xato: \"Krizisli turg'unlik davri (regressiv bosqich)\" variantini tanlash. To'g'ri: \"Sensitiv davr (muayyan ta'sirlarga o'ta sezgir bosqich)\" — Sensitiv davr — inson hayotida ma'lum psixik funksiyalar (masalan, 1-3 yoshda nutq) jadal va oson.",
-      "Xato: \"Sotsiometrik so'rovnoma va guruhiy munosabatlarni modellashtirish metodi\" variantini tanlash. To'g'ri: \"Egizaklar metodi (monozigot va dizigot egizaklarni qiyosiy taqqoslash metodi)\" — Psixologiya va psixogenetikada irsiyat (genotip) hamda.",
-      "Xato: \"Tug'ma irsiy reflekslar va biologik instinktlarning bevosita davomi bo'lgan reaksiyalar\" variantini tanlash. To'g'ri: \"Ijtimoiy-madaniy muhitda belgilar va nutq vositasida shakllangan ixtiyoriy jarayonlar\" — Oliy psixik funksiyalar (OPF)."
+      "Kuzatish metodini eksperiment bilan adashtirish: kuzatishda psixolog vaziyatga aralashmaydi, eksperimentda esa sharoitni maqsadli o'zgartiradi.",
+      "Bitta test balliga qarab yakuniy hukm chiqarish — har doim triangulyatsiya (kamida 3 manba) shart.",
+      "YaRZ ni dolzarb rivojlanish zonasi (mustaqil bajaradigan qism) bilan chalkashtirish."
     ],
     "mnemonics": [
-      "Sensitiv davr = Ta'lim va rivojlanish uchun eng sezgir oltin davr.",
-      "Irsiyat va muhit nisbatini aniqlash = Egizaklar metodi (psixogenetik qiyosiy metod).",
-      "Oliy psixik funksiyalar = Ijtimoiy muhit + Madaniy belgilar (interiorizatsiya)."
+      "YaRZ = Bugun yordam bilan → Ertaga mustaqil!",
+      "Validlik = nishon markaziga tegish; Ishonchlilik = o'qlarning bir joyga zich tushishi.",
+      "OPF yo'li = Tashqi ijtimoiy muloqot → Ichki aqliy reja (Interiorizatsiya)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Maktab psixologi attestatsiya spetsifikatsiyasi, L.S. Vigotskiy, D.B. Elkonin, J. Piaje, E. G'oziyev",
+    "updatedAt": "2026-12-03"
   },
   "260": {
-    "summary": "Oila psixologiyasi va ota-onalar bilan ishlash: Oila psixologiyasi: oilaning psixologik funksiyalari, nikoh krizislari va ularni bartaraf etish; ota-onalarning tarbiya uslublari (avtoritar, demokratik, gipoproteksiya, giperproteksiya) va uning shaxs rivojiga ta'siri; ota-onalar bilan psixologik konsultatsiya va oilaviy psixodiagnostika.",
+    "summary": "Oila psixologiyasi va ota-onalar bilan ishlash: oilaning ijtimoiy-psixologik funksiyalari, D. Baumrind va E.G. Eydemillerning tarbiya uslublari (avtoritetli/demokratik, avtoritar, liberal/gipoproteksiya, giperproteksiya, hissiy rad etish), oila tizimlari nazariyasi (M. Bouen, S. Minuxin: chegaralar, triangulyatsiya), oilaviy inqirozlar (ajrashuv, migratsiya, qayta nikoh) va maktab psixologining ota-onalar bilan hamkorlik metodikasi (45–60 daqiqa, «Sendvich», «Ask–Tell–Ask», «Ota-onalar klubi»).",
     "keyPoints": [
       {
-        "t": "Oila psixologiyasi",
-        "d": "Oila psixologiyasi: oilaning psixologik funksiyalari, nikoh krizislari va ularni bartaraf etish. Psixoterapevtik emotsional funksiya — oilada mehr, xavfsizlik, ruhiy iliqlik va tushunish muhitini yaratib berishdir."
+        "t": "Oilaning asosiy psixologik funksiyalari",
+        "d": "Psixoterapevtik-emotsional (mehr, xavfsizlik, ruhiy tayanch), tarbiyaviy-ijtimoiylashtiruvchi, kommunikativ, rekreatsion (hordiq) va iqtisodiy-maishiy funksiyalar oilaning sog'lom barqarorligini ta'minlaydi."
       },
       {
-        "t": "ota-onalarning tarbiya uslublari",
-        "d": "ota-onalarning tarbiya uslublari (avtoritar, demokratik, gipoproteksiya, giperproteksiya) va uning shaxs rivojiga ta'siri. Psixologik maorif — ota-onalarga bolalarning yosh psixologiyasi, tarbiya me'yorlari va sog'lom muloqot qoidalarini yetkazishdir."
+        "t": "D. Baumrindning 4 tarbiya uslubi",
+        "d": "Avtoritetli (demokratik — yuksak mehr + aniq adolatli chegaralar, eng sog'lom natija), Avtoritar (yuqori nazorat + past mehr → xavotir yoki yashirin isyon), Liberal/Beparvo (past talab + haddan tashqari ruxsat → o'zini nazorat sustligi) va E'tiborsiz/Loqayd (neglekt)."
       },
       {
-        "t": "ota-onalar bilan psixologik konsultatsiya va oilaviy psixodiagnostika",
-        "d": "ota-onalar bilan psixologik konsultatsiya va oilaviy psixodiagnostika. Ota-onalar uchun psixologik suhbatlar va maslahatlar 45-60 daqiqa davom etishi eng maqbul sanaladi, ortiqcha vaqt toliqishga olib keladi."
+        "t": "E.G. Eydemiller — noto'g'ri oilaviy tarbiya va ASV (DIA)",
+        "d": "Hukmron va erkalovchi giperproteksiya (bolani mustaqillikdan mahrum etish), gipoproteksiya (nazoratsizlik), hissiy rad etish, «Zolushka» va «Oila kumiri» kabi buzilishlar ASV (Oila tarbiyasi tahlili) so'rovnomasi va «Oila rasmi» testi orqali aniqlanadi."
       },
       {
-        "t": "Oila psixologiyasi va ota-onalar bilan ishlash — 4-asosiy yo'nalish",
-        "d": "Oila psixologiyasi va ota-onalar bilan ishlash — 4-asosiy yo'nalish. Xulq muammolarini yechishda sinf rahbari, fan o'qituvchilari va ota-onani jalb qilgan holda yagona pedagogik-psixologik strategiya ishlab chiqiladi."
+        "t": "Tizimli oilaviy psixologiya (S. Minuxin, M. Bouen)",
+        "d": "Sog'lom oilada kattalar va bolalar o'rtasida aniq, moslashuvchan chegaralar bo'ladi. Triangulyatsiya — er-xotin o'z nizosiga bolani vositachi yoki «hakam» qilib tortishi; parentifikatsiya — bolaga yoshiga nomunosib kattalar yukini yuklash."
       },
       {
-        "t": "Oila psixologiyasi va ota-onalar bilan ishlash — 5-asosiy yo'nalish",
-        "d": "Oila psixologiyasi va ota-onalar bilan ishlash — 5-asosiy yo'nalish. Identifikatsiya — shaxsning o'zini boshqa shaxs (ko'pincha ota-ona) bilan his-tuyg'u va qadriyatlar darajasida aynanlashtirishidir."
+        "t": "Ota-onalar bilan konsultatsiya va maorif mahorati",
+        "d": "Optimal individual maslahat — 45–60 daqiqa. Ayblov va «bolangiz yomon» degan yorliqlarsiz «Sendvich» (yutuq → muammo → hamkorlik rejasi) va «Ask–Tell–Ask» texnikalari qarshilikni sindirib, ota-onani maktabning ishonchli sherigiga aylantiradi."
       }
     ],
     "mustKnow": [
-      "Ota-onalar uchun psixologik suhbatlar va maslahatlar 45-60 daqiqa davom etishi eng maqbul sanaladi, ortiqcha vaqt toliqishga olib keladi.",
-      "'Sendvich' usulida suhbat ijobiy fikr bilan boshlanib, muammo aytiladi va yana ijobiy umid bilan yakunlanadi, bu qarshilikni yo'qotadi.",
-      "Psixologik maorif — ota-onalarga bolalarning yosh psixologiyasi, tarbiya me'yorlari va sog'lom muloqot qoidalarini yetkazishdir.",
-      "Demokratik uslubda bola shaxsi hurmat qilinadi, qoidalar tushuntiriladi va bolada mustaqillik hamda mas'uliyat shakllanadi.",
-      "Psixoterapevtik emotsional funksiya — oilada mehr, xavfsizlik, ruhiy iliqlik va tushunish muhitini yaratib berishdir.",
-      "DIA (Ota-ona tarbiyasi tahlili) so'rovnomasi — DIA (Analiz semeynogo vospitaniya) — oiladagi noto'g'ri tarbiya turlari (giperproteksiya, gipoproteksiya, rad etish) sabablarini aniqlaydigan asosiy testdir."
+      "Avtoritetli (demokratik) uslub = yuksak mehr + aniq adolatli qoidalar; u avtoritar (qattiq buyruq) uslubdan tubdan farq qiladi.",
+      "Oila ajrashuvida psixolog bolaga «Kattalar ajrashuviga sen aybdor emassan, ikkalasi ham sening ota-onang bo'lib qoladi» haqiqatini singdiradi.",
+      "Migratsiyadagi ota-onalar farzandlarida ishonchli kattalar (buvi/bobo/xola) va doimiy videoaloqa bog'lanishni asraydi.",
+      "Ota-onalar yig'ilishida umumiy yutuqlar va yosh xususiyatlari aytiladi; alohida bolaning muammosi faqat yakka tartibda muhokama qilinadi.",
+      "Oila diagnostikasi vositalari: ASV (Eydemiller), ORO (Varga–Stolin), «Oila rasmi» (Xomentauskas), «Kinetik oila rasmi»."
     ],
     "mistakes": [
-      "Xato: \"Kamida 3-4 soat uzluksiz ma'ruza tarzida\" variantini tanlash. To'g'ri: \"45-60 daqiqa (diqqat va qabul qilish chegarasida)\" — Ota-onalar uchun psixologik suhbatlar va maslahatlar 45-60 daqiqa davom etishi eng maqbul sanaladi, ortiqcha vaqt.",
-      "Xato: \"To'g'ridan-to'g'ri zarba berish texnikasi\" variantini tanlash. To'g'ri: \"'Sendvich' (ijobiy — muammo — ijobiy) usuli\" — 'Sendvich' usulida suhbat ijobiy fikr bilan boshlanib, muammo aytiladi va yana ijobiy umid bilan yakunlanadi, bu.",
-      "Xato: \"Oilaning ichki ziddiyatlarini chuqur psixoanalitik metodlar orqali to'liq bartaraf qilish va davolash\" variantini tanlash. To'g'ri: \"Ota-onalarning psixologik-pedagogik savodxonligini oshirish va yosh davrlari xususiyatlarini tushuntirish\" —."
+      "«Avtoritetli» (sog'lom obro'li demokratik) uslubni «Avtoritar» (qattiqqo'l buyruqboz) uslub bilan adashtirish.",
+      "Ota-onalar yig'ilishida past o'zlashtiruvchi yoki sho'x bolaning ismini hamma oldida aytib ota-onasini uyaltirish.",
+      "Oilaviy nizoda bir tomonga (faqat onaga yoki faqat otaga) yon bosish — psixolog faqat bola manfaati tomonida neytral turadi."
     ],
     "mnemonics": [
-      "Samarali vaqt = 45-60 daqiqa optimal muloqot.",
-      "'Sendvich' usuli = Ijobiy yondashuv orqali qarshilikni sindirish.",
-      "Psixologik maorif = Ota-onaning psixologik savodxonligini oshirish."
+      "Avtoritetli = Mehr + Qoida (oltin standart); Avtoritar = Buyruq − Mehr.",
+      "Triangulyatsiya = 2 katta nizosiga bolani 3-burchak qilib tortish (zararli!).",
+      "Ota-ona suhbati = 45–60 daqiqa + Sendvich + ayblovsiz sheriklik."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, D. Baumrind, E.G. Eydemiller, S. Minuxin, V.M. Karimova",
+    "updatedAt": "2026-12-03"
   },
   "261": {
-    "summary": "Hayotiy davrlar va ontogenez inqirozlari: Yosh inqirozlari va davrlashtirish: psixik rivojlanish bosqichlari (Vygotskiy, Elkonin, Erikson konsepsiyalari); yosh inqirozlari mohiyati (chaqaloqlik, 1 yosh, 3 yosh, 7 yosh, o'smirlik inqirozlari); barqaror va kritik davrlar munosabati hamda inqirozlarni psixologik yengish yo'llari.",
+    "summary": "Hayotiy davrlar va ontogenez inqirozlari: E. Eriksonning 8 bosqichli psixosotsial rivojlanish nazariyasi, J. Boulbi va M. Eynsvortning bog'lanish (attachment) nazariyasi, L.S. Vigotskiy va D.B. Elkoninning yosh inqirozlari (1, 3, 7, 13 va 17 yosh), 7 yosh inqirozi va maktabga psixologik tayyorgarlik (L.I. Bojovich, N.I. Gutkina), o'smirlik (13 yosh) va ilk o'spirinlik (17 yosh) identiklik inqirozlari (J. Marsiya) hamda kattalik davri va pedagoglar kasbiy rivojlanishi.",
     "keyPoints": [
       {
-        "t": "Yosh inqirozlari va davrlashtirish",
-        "d": "3 yosh inqirozida negativizm, qaysarlik, itoatsizlik, o'zboshimchalik, qo'zg'olon, qadrsizlantirish va despotizm namoyon bo'ladi; bo'ysunish esa kuzatilmaydi."
+        "t": "Erik Erikson: 8 ta psixosotsial rivojlanish bosqichi",
+        "d": "Maktab davriga to'g'ri keluvchi ikki hal qiluvchi bosqich: 4-bosqich (6–11 yosh) — Mehnatsevarlik va mahoratga qarshi to'liqsizlik hissi (Industry vs Inferiority); 5-bosqich (12–18 yosh) — Shaxsiy identiklikka qarshi rollar chalkashuvi (Identity vs Role Confusion)."
       },
       {
-        "t": "yosh inqirozlari mohiyati",
-        "d": "yosh inqirozlari mohiyati (chaqaloqlik, 1 yosh, 3 yosh, 7 yosh, o'smirlik inqirozlari). 7-11 yoshda bola amaliy, aniq ob'yektlar ustida mantiqiy amallarni bajara oladi (konkret operatsiyalar bosqichi)."
+        "t": "J. Boulbi va M. Eynsvort: Bog'lanish (Attachment) turlari",
+        "d": "Ishonchli (xavfsiz) bog'lanish sog'lom o'ziga ishonch va do'stlik poydevorini quradi; xavotirli-ambivalent, qochuvchi (avoidant) va tartibsiz (disorganized) bog'lanishlar maktabda moslashuv va ishonch qiyinchiliklarini keltirib chiqaradi."
       },
       {
-        "t": "barqaror va kritik davrlar munosabati hamda inqirozlarni psixologik",
-        "d": "barqaror va kritik davrlar munosabati hamda inqirozlarni psixologik yengish yo'llari. Inqiroz — bu taraqqiyotning burilish nuqtasi bo'lib, unda eskirgan munosabatlar o'rniga yangi shaxsiy neoplazmalar paydo bo'ladi."
+        "t": "7 yosh inqirozi va maktabga tayyorgarlik",
+        "d": "7 yoshda bolaning bolalarcha bevositaligi yo'qolib, «ichki o'quvchi pozitsiyasi» (L.I. Bojovich) va his-tuyg'ularni umumlashtirish paydo bo'ladi. Maktabga psixologik tayyorgarlik 4 ustundan iborat: motivatsion-shaxsiy, intellektual, irodaviy (ixtiyoriy) va kommunikativ-ijtimoiy."
       },
       {
-        "t": "Hayotiy davrlar va ontogenez inqirozlari — 4-asosiy yo'nalish",
-        "d": "Hayotiy davrlar va ontogenez inqirozlari — 4-asosiy yo'nalish. Ilk o'spirinlik davrida yoshlar kelajak kasbini tanlash, dunyoqarashini shakllantirish va mustaqil hayotga tayyorlanish faoliyati bilan band bo'ladi."
+        "t": "13 yosh (o'smirlik) va 17 yosh (o'spirinlik) inqirozlari",
+        "d": "13 yosh inqirozida «Kattalik hissi» (T.V. Dragunova), tengdosh guruhi nufuzi va ota-onadan psixologik ajralish (separatsiya) kuchayadi. 17 yosh inqirozida hayotiy ma'no, dunyoqarash va kasbiy o'zini belgilash (J. Marsiya 4 statusi: diffuziya, oldindan belgilangan, moratorium, erishilgan identiklik) markazga chiqadi."
       },
       {
-        "t": "Hayotiy davrlar va ontogenez inqirozlari — 5-asosiy yo'nalish",
-        "d": "Hayotiy davrlar va ontogenez inqirozlari — 5-asosiy yo'nalish. Qiliq qilish va sun'iylik — bola o'zining ichki kechinmalarini tashqi xulqidan ajrata boshlaganida yuzaga keladigan vaqtinchalik inqiroz belgisidir."
+        "t": "Inqirozning konstruktiv (rivojlantiruvchi) tabiati",
+        "d": "L.S. Vigotskiyga ko'ra yosh inqirozlari kasallik emas, balki eski ijtimoiy munosabatlar tizimidan yangi yuqori rivojlanish bosqichiga o'tishning tabiiy burilish nuqtasidir; ularning og'irligi kattalarning moslashuvchanligiga bog'liq."
       }
     ],
     "mustKnow": [
-      "Nisbatan mutlaq va so'zsiz (o'qituvchi aytgan gap ota-onadan ham ustun qo'yiladi) — 1-2 sinflarda o'qituvchi bola uchun eng oliy avtoritet bo'lib, 'Ustozim shunday dedilar' degan qoida eng muhim mezonga aylanadi.",
-      "7-11 yoshda bola amaliy, aniq ob'yektlar ustida mantiqiy amallarni bajara oladi (konkret operatsiyalar bosqichi).",
-      "3 ta topshiriq (erkak qiyofasi rasmi, yozma matndan ko'chirish, nuqtalar guruhini chizish) — Kern-Yirasek testi: 1) odam rasmini chizish; 2) yozuvdan nusxa ko'chirish;",
-      "Ota-onaga nisbatan to'liq so'zsiz itoatkorlik va qaramlik — 3 yosh inqirozida negativizm, qaysarlik, itoatsizlik, o'zboshimchalik, qo'zg'olon, qadrsizlantirish va despotizm namoyon bo'ladi; bo'ysunish esa kuzatilmaydi.",
-      "7 yoshda bolaning xulqida sun'iylik, qiliq qilish (manernichaniye) paydo bo'ladi; his-tuyg'ular aql bilan boshqarila boshlaydi va bevositalik yo'qoladi.",
-      "Tik yurish, mustaqil harakatlanish va 'avtonom nutq' paydo bo'lib, kattalar taqiqiga qarshilik ko'rsatish — 1 yoshda bola yura boshlaydi, fazoni kashf etadi, o'zining tushunarsiz avtonom nutqida talablar qo'yadi va kattalar cheklovlariga."
+      "Erikson 4-bosqich (6–11 yosh) = Mehnatsevarlik vs To'liqsizlik; 5-bosqich (12–18 yosh) = Identiklik vs Rollar chalkashuvi.",
+      "7 yosh inqirozining asosiy belgisi — bolalarcha bevositalikning yo'qolishi va ichki ijtimoiy pozitsiyaning tug'ilishi.",
+      "J. Marsiya: Moratorium — faol izlanish bosqichi (hali yakuniy tanlov yo'q); Erishilgan identiklik — izlanishdan so'ng ongli tanlov.",
+      "1-sinfga tayyorgarlikda faqat o'qish-yozishni bilish yetarli emas — eng muhimi irodaviy o'zini boshqarish va o'quv motivatsiyasidir.",
+      "3 yosh inqirozi «Men o'zim!» va negativizm bilan, 13 yosh inqirozi esa «Kattalik hissi» bilan ajralib turadi."
     ],
     "mistakes": [
-      "Xato: \"Rasmiy va hissiz (o'quvchi ustoziga nisbatan hech bir hurmat his qilmaydi)\" variantini tanlash. To'g'ri: \"Nisbatan mutlaq va so'zsiz (o'qituvchi aytgan gap ota-onadan ham ustun qo'yiladi)\" — 1-2 sinflarda o'qituvchi bola uchun eng oliy.",
-      "Xato: \"Formal operatsiyalar bosqichi (mavhum mushohada)\" variantini tanlash. To'g'ri: \"Konkret operatsiyalar bosqichi (ko'rgazmali mantiq)\" — 7-11 yoshda bola amaliy, aniq ob'yektlar ustida mantiqiy amallarni bajara oladi (konkret operatsiyalar.",
-      "Xato: \"5 ta topshiriq (so'z boyligi testi, motorika mashqlari, diqqat jadvali, raqamlar qatori va kubiklar)\" variantini tanlash. To'g'ri: \"3 ta topshiriq (erkak qiyofasi rasmi, yozma matndan ko'chirish, nuqtalar guruhini chizish)\" — Kern-Yirasek."
+      "Yosh inqirozini patologiya yoki «bolaning tarbiyasi buzilishi» deb baholash.",
+      "Maktabga tayyorgarlikni faqat harf tanish va 100 gacha sanash bilan o'lchash (irodaviy va motivatsion tayyorgarlikni unutish).",
+      "Eriksonning 4-bosqichini (kichik maktab) 5-bosqich (o'smirlik identikligi) bilan adashtirish."
     ],
     "mnemonics": [
-      "Kichik maktab = O'qituvchining so'zsiz yuksak nufuzi.",
-      "Kichik maktab tafakkuri = Konkret operatsiyalar.",
-      "Kern-Yirasek = Odam rasmi + Yozuvdan nusxa + Nuqtalar (3 topshiriq)."
+      "Erikson maktab juftligi: 6–11 = Mehnatsevarlik; 12–18 = Identiklik («Men kimman?»).",
+      "7 yosh = Bevositalik ketadi → «O'quvchi pozitsiyasi» keladi.",
+      "Marsiya 4 status: Diffuziya (yo'q/yo'q), Belgilangan (o'ylamay qabul), Moratorium (izlanish), Erishilgan (izlanib tanladi)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, E. Erikson, J. Boulbi, L.S. Vigotskiy, L.I. Bojovich, J. Marsiya",
+    "updatedAt": "2026-12-03"
   },
   "262": {
-    "summary": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar: Inklyuziv ta'lim psixologiyasi: umumta'lim maktabida inklyuziv muhit yaratish; jismoniy va aqliy imkoniyati cheklangan o'quvchilarning psixologik xususiyatlari; tengdoshlari bilan ijobiy munosabatlarni shakllantirish, autistik spektr buzilishi bor bolalar bilan ishlash va ota-onalarga tavsiyalar.",
+    "summary": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar: O'zbekiston «Ta'lim to'g'risida»gi Qonuni va PQ-4860 (2020–2025 inklyuziv konsepsiya), ijtimoiy vs tibbiy nogironlik modeli, PMPK va maktab PPK konsiliumi, Individual rivojlantirish rejasi (IRR / IEP), akkomodatsiya va modifikatsiya farqi, Universal ta'lim dizayni (UDL), ASB (autizm spektri), DEHG (diqqat yetishmasligi va giperfaollik), disleksiya/disgrafiya/diskalkuliya, sensor buzilishlar va sinfda empatiya hamda tyutorlik hamrohligi.",
     "keyPoints": [
       {
-        "t": "Inklyuziv ta'lim psixologiyasi",
-        "d": "Inklyuziv ta'lim psixologiyasi: umumta'lim maktabida inklyuziv muhit yaratish. Inklyuziya — imkoniyati cheklangan bolalarning sog'lom tengdoshlari bilan birga, moslashtirilgan umumiy sinfda teng ta'lim olishidir."
+        "t": "Ijtimoiy model va Person-First (Shaxs-birinchi) tili",
+        "d": "Inklyuziv ta'limda to'siq bolada emas, moslashtirilmagan muhitda ko'riladi (ijtimoiy model). «Nogiron bola» emas, «alohida ta'lim ehtiyojiga ega o'quvchi» degan hurmatli Person-First tili qo'llaniladi."
       },
       {
-        "t": "jismoniy va aqliy imkoniyati cheklangan o'quvchilarning psixologik",
-        "d": "jismoniy va aqliy imkoniyati cheklangan o'quvchilarning psixologik xususiyatlari. PMPK — turli mutaxassislar (shifokor, defektolog, psixolog, pedagog) birgalikda bolaning individual imkoniyatini xolis baholab, yo'l xaritasini tuzadigan organdir."
+        "t": "Akkomodatsiya vs Modifikatsiya va IRR (IEP)",
+        "d": "Akkomodatsiya — dastur standartini pasaytirmay, o'qitish va baholash usulini qulaylashtirish (qo'shimcha vaqt, katta shrift, og'zaki javob). Modifikatsiya — murakkab holatda PPK/PMPK qarori bilan o'quv dasturi hajmi va talablarini soddalashtirish."
       },
       {
-        "t": "tengdoshlari bilan ijobiy munosabatlarni shakllantirish, autistik",
-        "d": "Tengdoshlari bilan birga bo'lish maxsus ehtiyojli bolani jamiyatdan uzilib qolish va 'o'zini yarimta his qilish' majmuasidan xalos qiladi."
+        "t": "ASB (Autizm spektri) bilan maktabda ishlash",
+        "d": "Vizual kun jadvali, oldindan o'zgarishlar haqida ogohlantirish, sensor zo'riqishda tinchlanish burchagi (shovqin pasaytiruvchi quloqchin), aniq qisqa ko'rsatmalar va ijtimoiy hikoyalar (Carol Gray) eng yuqori natija beradi."
       },
       {
-        "t": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar — 4-asosiy yo'nalish",
-        "d": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar — 4-asosiy yo'nalish. Psixolog sinfda boshqa o'quvchilarda mehr, yordam berish va empatiyani shakllantirib, maxsus ehtiyojli bolaning ruhiy xotirjamligini ta'minlaydi."
+        "t": "DEHG (ADHD) va O'qish qiyinchiliklari (Disleksiya/Disgrafiya)",
+        "d": "DEHG da topshiriqlarni 10 daqiqalik qisqa bo'laklarga ajratish, 1-qator parta, harakatli tanaffus va darhol ijobiy rag'bat ishlaydi. Disleksiya — aqliy pastlik emas, fonologik kodlash xususiyati bo'lib, ko'p kanalli o'qitish, audio-matn va vaqt uzaytirish bilan mukammal kompensatsiyalanadi."
       },
       {
-        "t": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar — 5-asosiy yo'nalish",
-        "d": "Inklyuziv ta'lim psixologiyasi va maxsus ehtiyojlar — 5-asosiy yo'nalish. Sensor xonadagi yorug'lik, yumshoq tovush va taktil vositalar maxsus ehtiyojli boladagi haddan tashqari qo'zg'alishni yoki depressiv holatni muvozanatlashtiradi."
+        "t": "PMPK, Maktab PPK va Tyutor hamkorligi",
+        "d": "Hududiy PMPK kompleks tashqi baholash va ta'lim marshrutini belgilaydi; maktab PPK (psixolog, defektolog, logoped, sinf rahbari, ota-ona) har chorakda IRR ijrosini kuzatadi. Tyutor bolani mustaqillikka o'rgatadi, uning o'rniga vazifa bajarmaydi."
       }
     ],
     "mustKnow": [
-      "Ota-onaning boladagi nuqsonni inkor etishi va uni tan olmaslik bosqichi — Ota-onalar bolaning tashxisini eshitganda dastlab qattiq shok va inkor (rad etish) bosqichini boshdan kechiradilar;",
-      "Rasmlar va kartochkalar almashish orqali o'z ehtiyojlarini ifodalash va muloqot qilish tizimi — PECS (Picture Exchange Communication System) — bola kartochkani kattalarga berish orqali o'z istagini yetkazadigan muqobil muloqot usulidir.",
-      "Brayl tizimi — bo'rtma 6 nuqta kombinatsiyasiga asoslangan bo'lib, ko'zi ojiz bolalarning taktil sezgi orqali o'qish va yozish vositasidir.",
-      "Katta murakkab vazifani bir nechta kichik va oson bajariladigan bo'laklarga ajratib bosqichma-bosqich o'rgatish — Shaping (kichik qadamlar) murakkab ko'nikmani kichik elementlarga bo'lib, har birini bosqichma-bosqich mustahkamlashni.",
-      "Autizmli bolaga ijtimoiy vaziyatlarda (masalan, navbatda turish, salomlashish) o'zini qanday tutishni sodda matn va rasmda o'rgatish — Ijtimoiy hikoyalar K.Grey tomonidan yaratilgan bo'lib, ijtimoiy qoidalarni bolaga vizual va tushunarli.",
-      "Oddiy, qisqa, aniq va ketma-ket qadamlar shaklida — Qisqa va aniq bosqichma-bosqich ko'rsatmalar bolaga topshiriqni chalkashmasdan, oson tushunish va bajarish imkonini beradi."
+      "Integratsiya — bola tizimga moslashadi; Inklyuziya — maktab muhiti har bir bolaning ehtiyojiga moslashadi.",
+      "Maktab psixologi ASB yoki DEHG ga tibbiy tashxis qo'ymaydi — kuzatuv olib borib PMPK/shifokorga yo'naltiradi va sinf moslashuvini boshqaradi.",
+      "Disleksiya (o'qish), Disgrafiya (yozish), Diskalkuliya (hisoblash) — yuqori intellektli bolalarda ham uchraydigan maxsus ta'lim qiyinchiliklaridir.",
+      "UDL (Universal Design for Learning) 3 ustuni: qiziqtirish, taqdim etish va bilimni ifodalashning ko'p yo'llari.",
+      "Maktab psixologining inklyuziv sinfdagi bosh vazifalaridan biri — ota-ona va sinfdoshlarda achinish emas, teng hurmatli empatiya yaratish."
     ],
     "mistakes": [
-      "Xato: \"Bolaning yangi maktab darsliklarini xarid qilish va o'qish bosqichi\" variantini tanlash. To'g'ri: \"Ota-onaning boladagi nuqsonni inkor etishi va uni tan olmaslik bosqichi\" — Ota-onalar bolaning tashxisini eshitganda dastlab qattiq shok va.",
-      "Xato: \"Yozma testlar va diktantlar yordamida imlo savodxonligini baholashning diagnostik tizimi\" variantini tanlash. To'g'ri: \"Rasmlar va kartochkalar almashish orqali o'z ehtiyojlarini ifodalash va muloqot qilish tizimi\" — PECS (Picture Exchange.",
-      "Xato: \"ko'proq eshitishida nuqsoni bor o'quvchilar uchun\" variantini tanlash. To'g'ri: \"Ko'zi ojiz (to'liq ko'rmaydigan) o'quvchilar uchun\" — Brayl tizimi — bo'rtma 6 nuqta kombinatsiyasiga asoslangan bo'lib, ko'zi ojiz bolalarning taktil sezgi."
+      "Disleksiyali yoki DEHG li bolani «aqliy sust» yoki «tarbiyasiz» deb baholash.",
+      "Akkomodatsiyani (usulni moslashtirish, masalan +15 daqiqa) modifikatsiya (dasturni qisqartirish) bilan adashtirish.",
+      "Tyutor yoki o'qituvchining alohida ehtiyojli bola o'rniga hamma topshiriqni bajarib berib uni qaram qilib qo'yishi."
     ],
     "mnemonics": [
-      "Ota-onadagi og'ir holat = Tashxisni inkor etish va tan olmaslik.",
-      "PECS = Rasmlar almashish orqali muloqot qilish tizimi.",
-      "Brayl tizimi = Bo'rtma nuqtali taktil yozuv."
+      "Akkomodatsiya = Yo'lni qulaylashtir (maqsad o'zgarmaydi); Modifikatsiya = Dastur hajmini mosla.",
+      "ASB 3 kaliti = Vizual jadval + Sensor tinchlik + Aniq qisqa so'z.",
+      "DEHG 3 kaliti = Qisqa bo'lak (10 daq) + Harakatli pauza + Darhol maqtov."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, O'zbekiston PQ-4860, «Ta'lim to'g'risida»gi Qonun, UNESCO Inklyuziv ta'lim qo'llanmasi",
+    "updatedAt": "2026-12-03"
   },
   "263": {
-    "summary": "Maktab o'quvchilari yosh psixologiyasi va deviant xulq: Yosh psixologiyasi va deviant xulq-atvor: kichik maktab yoshida bilish jarayonlari va o'quv motivatsiyasi; o'smirlik davrida anatomik-fiziologik o'zgarishlar, aksentuatsiya turlari, 'kattalik hissi' va shaxsiy krizislar; deviant xulq, suitsidal xatti-harakatlar va zo'ravonlik profilaktikasi; ilk o'spirinlik davri.",
+    "summary": "Maktab o'quvchilari yosh psixologiyasi va deviant xulq (attestatsiyadagi eng katta blok — 16/50 savol!): kichik maktab (1–4-sinf), 5-sinf moslashuvi, o'smirlik (5–9-sinf) va ilk o'spirinlik (10–11-sinf) kognitiv-hissiy xususiyatlari, maktab psixodiagnostika batareyasi (Luskanova, Fillips, Kern-Yirasek, Raven, Shulte, Shmishek, Sotsiometriya, Kaktus/Uy-Daraxt-Odam), bulling va kiberbulling (Dan Olveus modeli), deviant va delinkvent xulq profilaktikasi, raqamli/o'yin qaramligi, suisidal xavf va self-harm inqiroz protokoli (QPR, xavfsizlik rejasi, Psixologik birinchi yordam — PFA).",
     "keyPoints": [
       {
-        "t": "Yosh psixologiyasi va deviant xulq-atvor",
-        "d": "Yosh psixologiyasi va deviant xulq-atvor: kichik maktab yoshida bilish jarayonlari va o'quv motivatsiyasi. 7-10 yoshli bolalarda diqqat hali barqaror emas; rang-barang ko'rgazmalar va harakatli o'yinlar diqqatni to'plashga ko'maklashadi."
+        "t": "1-, 5- va 10–11-sinf o'tish davrlari hamda maktab adaptatsiyasi",
+        "d": "1-sinfda yetakchi faoliyat o'yindan o'qishga o'tadi (Luskanova so'rovnomasi 25–30 ball — yuqori motivatsiya). 5-sinfda bitta ustozdan ko'p fan o'qituvchilariga o'tish xavotirni oshiradi (Fillips testi). 10–11-sinfda hayotiy o'zini belgilash va imtihon stressi boshqariladi."
       },
       {
-        "t": "o'smirlik davrida anatomik-fiziologik o'zgarishlar, aksentuatsiya",
-        "d": "o'smirlik davrida anatomik-fiziologik o'zgarishlar, aksentuatsiya turlari, 'kattalik hissi' va shaxsiy krizislar. Erikson aynan o'smirlikni shaxsning o'zligini kashf etish (identichnost) yoki rollar chalkashligi (diffuziya) bosqichi sifatida tadqiq qilgan."
+        "t": "Maktab psixodiagnostikasining oltin metodikalari",
+        "d": "Kern-Yirasek (1-sinf yetukligi), Luskanova (o'quv motivatsiyasi), Fillips (maktab xavotirligi, 8 omil), Spilberger-Xanin (situativ/shaxsiy xavotir), Raven (noverbal intellekt), Shulte jadvali va Burdon (diqqat), Luriya «10 so'z» (xotira), Ya. Moreno sotsiometriyasi (100% maxfiy!), K. Leonhard–Shmishek (xarakter aksentuatsiyalari 12+ yosh)."
       },
       {
-        "t": "deviant xulq, suitsidal xatti-harakatlar va zo'ravonlik profilaktikasi",
-        "d": "Deviant xulq — shaxsning jamiyatda o'rnatilgan qonunlar, urf-odatlar va ma'naviy qoidalarni buzuvchi xatti-harakatlaridir."
+        "t": "Bulling va kiberbulling (Dan Olveus 3 mezoni)",
+        "d": "Bulling oddiy nizodan 3 belgi bilan farq qiladi: 1) qasddan zarar yetkazish, 2) tizimli takrorlanish, 3) kuchlar tengsizligi. Bullingda ikki tomonni «yarashib oling» deb teng mediatsiyaga o'tqazish TAQIQLANADI — avval jabrlanuvchi himoyasi, so'ng tajovuzkor chegarasi va «jim guvohlar» (bystanders) faollashtiriladi."
       },
       {
-        "t": "ilk o'spirinlik davri",
-        "d": "ilk o'spirinlik davri. Kyu-bler-Ross modeli bo'yicha inson yo'qotishni boshdan kechirganda 5 ta universal bosqichni bosib o'tadi."
+        "t": "Deviant, delinkvent xulq va raqamli qaramlik",
+        "d": "Deviant xulq — ijtimoiy me'yorlardan og'ish; delinkvent xulq — qonun va huquqbuzarlik darajasiga yetgan og'ish; addiktiv xulq — gadjet, o'yin, tamaki/veyp yoki moddalarga qaramlik. Sabablar ko'p omilli (oila, bo'sh vaqt, tengdosh guruhi, past o'ziga baho) bo'lib, profilaktika ijobiy muqobil faoliyat (sport, klub, ishonchli kattalar) orqali quriladi."
       },
       {
-        "t": "Maktab o'quvchilari yosh psixologiyasi va deviant xulq — 5-asosiy",
-        "d": "Maktab o'quvchilari yosh psixologiyasi va deviant xulq — 5-asosiy yo'nalish. 1-sinf o'quvchisi yangi intizom, rejim va aqliy yuklamalarga o'rtacha 1-2 oy davomida fiziologik va psixologik moslashadi."
+        "t": "Suisidal xavf va inqiroz intervensiyasi protokoli",
+        "d": "Xavf signallarida (umidsizlik, sevimli buyumlarni tarqatish, xayrlashuv postlari, self-harm) xotirjam va to'g'ridan-to'g'ri ochiq so'rash (QPR: Question–Persuade–Refer) xavfni oshirmaydi, aksincha hayotni saqlaydi! Bolani yolg'iz qoldirmay, maxfiylik qonuniy istisnosiga ko'ra zudlik bilan ota-ona va shifokor/psixiatrga topshiriladi hamda yozma xavfsizlik rejasi tuziladi."
       }
     ],
     "mustKnow": [
-      "Inkor etish -> G'azab -> Savdolashish -> Depressiya -> Qabul qilish — Kyu-bler-Ross modeli bo'yicha inson yo'qotishni boshdan kechirganda 5 ta universal bosqichni bosib o'tadi.",
-      "Ko'rgazmali-obrazli tafakkurdan so'z-mantiqiy tafakkurga — Boshlang'ich sinfda bola narsalarning konkret obrazlarini tasavvur qilishdan asta-sekin tushunchalar, qoidalar va so'z-mantiqiy operatsiyalarga o'tadi.",
-      "O'z mustaqil fikriga ega bo'lmay, o'zini o'rab turgan guruh (muhit) fikriga ko'r-ko'rona ergashish — Konform shaxs 'Hamma nima qilsa, men ham shuni qilaman' qoidasi bilan yashaydi;",
-      "Qoidalarga qat'iy bo'ysuniladigan harakatli va didaktik o'yinlar orqali — 'Dengiz to'lqinlanadi', 'Svetofor' kabi qoidali o'yinlarda bola o'z harakatini to'xtatish va buyruqni kutish orqali irodasini mashq qildiradi.",
-      "Erik Eriksonning psixosotsial nazariyasida — Erikson aynan o'smirlikni shaxsning o'zligini kashf etish (identichnost) yoki rollar chalkashligi (diffuziya) bosqichi sifatida tadqiq qilgan.",
-      "Hayotiy maqsadlar, kasb tanlash va dunyoqarashni shakllantirish — 9-11 sinf o'quvchilari uchun 'Men kimman?', 'Kelajakda kim bo'laman?' degan hayotiy va kasbiy o'z-o'zini belgilash asosiy o'ringa chiqadi."
+      "Bulling 3 mezoni (Olveus) = Qasddanlik + Takrorlanish + Kuchlar tengsizligi; bullingda teng mediatsiya o'tkazilmaydi!",
+      "Sotsiometriya natijasi 100% maxfiy — sinfga va ota-onalarga hech qachon ro'yxat qilib e'lon qilinmaydi.",
+      "O'smir o'ziga zarar yetkazish rejasini aytsa — konfidensiallik qonunan ochiladi, bola yolg'iz qoldirilmaydi va ota-ona + shifokor xabardor qilinadi.",
+      "Psixologik birinchi yordam (PFA — JSST) 3 ustuni: Qarash (Look — xavfsizlik) → Tinglash (Listen) → Bog'lash (Link — oila/yordamga).",
+      "Xarakter aksentuatsiyasi (A.E. Lichko, K. Leonhard) — ruhiy kasallik emas, balki xarakterning ayrim qirralari keskin kuchaygan me'yor chegarasidir."
     ],
     "mistakes": [
-      "Xato: \"G'azab -> Inkor etish -> Depressiya -> Savdolashish -> Ko'nikish\" variantini tanlash. To'g'ri: \"Inkor etish -> G'azab -> Savdolashish -> Depressiya -> Qabul qilish\" — Kyu-bler-Ross modeli bo'yicha inson yo'qotishni boshdan kechirganda 5 ta.",
-      "Xato: \"ko'proq ichki intuitsiyadan tashqi mexanik harakatlarga\" variantini tanlash. To'g'ri: \"Ko'rgazmali-obrazli tafakkurdan so'z-mantiqiy tafakkurga\" — Boshlang'ich sinfda bola narsalarning konkret obrazlarini tasavvur qilishdan asta-sekin.",
-      "Xato: \"Guruh fikriga qarshi chiqib, har qanday vaziyatda o'zining individual nuqtai nazarini himoya qilish\" variantini tanlash. To'g'ri: \"O'z mustaqil fikriga ega bo'lmay, o'zini o'rab turgan guruh (muhit) fikriga ko'r-ko'rona ergashish\" — Konform."
+      "Bulling qurboni bilan tajovuzkorni bir stolga o'tqazib «qo'l berib yarashinglar» deb teng mediatsiya qilish.",
+      "Suisidal xavf haqida «so'rasam g'oya solib qo'yaman» deb sukut saqlash yoki sir saqlashga va'da berish.",
+      "Sotsiometriya «izolyatsiya» ro'yxatini sinf rahbari orqali ota-onalar guruhiga tashlash."
     ],
     "mnemonics": [
-      "G'am bosqichlari = Inkor -> G'azab -> Savdolashish -> Depressiya -> Qabul.",
-      "Kichik maktab o'tishi = Ko'rgazmali-obrazlidan so'z-mantiqiylikka.",
-      "Konform tip = Mustaqil fikrsizlik va olomonga ergashish."
+      "Bulling = Qasd + Takror + Kuch tengsizligi (oddiy urishuv ≠ bulling).",
+      "Inqiroz QPR = So'ra (Question) → Ishontir (Persuade) → Mutaxassisga topshir (Refer).",
+      "PFA (JSST) = Look (Xavfsizlik) → Listen (Tinglash) → Link (Yordamga ulash)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, D. Olveus, A.E. Lichko, JSST PFA qo'llanmasi, O'RQ-996",
+    "updatedAt": "2026-12-03"
   },
   "264": {
-    "summary": "Kasb psixologiyasi va kasbga yo'naltirish: Kasb psixologiyasi: kasb tanlashning psixologik mexanizmlari, kasbiy motivatsiya va yaroqlilik; maktabda kasbga yo'naltirish ishlari va kasbiy diagnostika metodikalari (Klimov DDO, Golland testi); kasbiy moslashuv, emotsional yonish va mehnat jamoasidagi nizolarni boshqarish.",
+    "summary": "Kasb psixologiyasi va kasbga yo'naltirish: Ye.A. Klimovning 5 kasb tipi (DDO) va «Xohlayman – Qila olaman – Kerak» formulasi, Jon Xollandning RIASEC 6 tipi, Donald Syuperning kasbiy rivojlanish bosqichlari, Ikigai modeli, 8–11-sinflarda bosqichli profdiagnostika (DDO, Xolland, Yovayshi, Golomshtok «Qiziqishlar xaritasi», Amthauer/Raven), kasb tanlashdagi 7 tipik xato (ota-ona bosimi, moda, do'stga ergashish, ustozga qarab fan tanlash), zamonaviy XXI asr kasblari va 4K/Soft Skills hamda alohida ehtiyojli bolalar kasbiy orientatsiyasi.",
     "keyPoints": [
       {
-        "t": "Kasb psixologiyasi",
-        "d": "Kasb psixologiyasi: kasb tanlashning psixologik mexanizmlari, kasbiy motivatsiya va yaroqlilik. Professiogramma — kasbning ijtimoiy-iqtisodiy, texnologik, tibbiy va psixologik xususiyatlarining to'liq tavsifidir."
+        "t": "Ye.A. Klimov: 5 kasb tipi va «Xohlayman – Qila olaman – Kerak»",
+        "d": "Inson–Tabiat (T), Inson–Texnika (Tx), Inson–Inson (O), Inson–Belgilar tizimi (B) va Inson–Badiiy obraz (BO). Ongli kasb tanlash 3 doira kesishmasida yotadi: Xohlayman (qiziqish/qadriyat) + Qila olaman (qobiliyat/salomatlik) + Kerak (mehnat bozori ehtiyoji)."
       },
       {
-        "t": "maktabda kasbga yo'naltirish ishlari va kasbiy diagnostika metodikalari",
-        "d": "maktabda kasbga yo'naltirish ishlari va kasbiy diagnostika metodikalari (Klimov DDO, Golland testi). Kasbiy yo'nalganlik — shaxsning qadriyatlari, ideallari va intilishlarining aniq bir kasbiy sohaga qaratilganligidir."
+        "t": "Jon Xollandning RIASEC olti burchagi",
+        "d": "Realistik (R — amaliy/texnik), Tadqiqotchi/Intellektual (I — ilmiy), Artistik (A — ijodiy), Ijtimoiy/Sotsial (S — yordam/ta'lim), Tadbirkor/Enterprising (E — boshqaruv/biznes) va Konvensional (C — aniq tizim/moliya). O'smirga 3 harfli shaxsiy kod (masalan, ISA) aniqlanadi."
       },
       {
-        "t": "kasbiy moslashuv, emotsional yonish va mehnat jamoasidagi nizolarni",
-        "d": "kasbiy moslashuv, emotsional yonish va mehnat jamoasidagi nizolarni boshqarish. Burnout (yonish) — kasbiy faoliyatga bo'lgan qiziqishning so'nishi, hissiy charchoq, odamlarga nisbatan beparvolik yoki nafrat shakllanishidir."
+        "t": "8–11-sinflarda bosqichli kasbga yo'naltirish tizimi",
+        "d": "7–8-sinf — qiziqish va qobiliyatlarni keng kashf etish (prof-sinovlar, kasblar yarmarkasi); 9-sinf — asosiy diagnostika va ta'lim yo'nalishi (10-sinf / akademik litsey / texnikum) tanlovi; 10–11-sinf — aniq OTM/kasb rejasi, «A va B reja» hamda imtihon stressiga tayyorlov."
       },
       {
-        "t": "Kasb psixologiyasi va kasbga yo'naltirish — 4-asosiy yo'nalish",
-        "d": "Kasb psixologiyasi va kasbga yo'naltirish — 4-asosiy yo'nalish. O'z qobiliyati va samimiy mehr bilan tanlangan kasbgina insonga haqiqiy baxt va yuksak e'tirof keltiradi."
+        "t": "Kasb tanlashdagi asosiy xatolar va ota-ona bosimi",
+        "d": "Ota-onaning ushalmagan orzusini majburlash, faqat «obro'li/moda» ga ergashish, sinfdosh bilan «birga topshirish», fan o'qituvchisini yoqtirishni kasbga ko'chirish va kasbning faqat tashqi chiroyli tomonini ko'rib kundalik mehnatini bilmaslik."
       },
       {
-        "t": "Kasb psixologiyasi va kasbga yo'naltirish — 5-asosiy yo'nalish",
-        "d": "Kasb psixologiyasi va kasbga yo'naltirish — 5-asosiy yo'nalish. Psixogramma — muvaffaqiyatli mehnat qilish uchun shaxsda qanday psixik sifatlar (masalan, uchuvchida tez reaksiya) bo'lishi shartligini belgilaydi."
+        "t": "Kasbiy sinovlar (Job Shadowing) va XXI asr ko'nikmalari",
+        "d": "Test natijasi yakuniy hukm emas, faqat kompasdir. Haqiqiy tanlov jonli kasbiy sinov (mutaxassis ish kunini kuzatish, loyiha, stajirovka) va moslashuvchan ko'nikmalar (Soft Skills, raqamli savodxonlik, umrbod o'qish — Lifelong Learning) bilan mustahkamlanadi."
       }
     ],
     "mustKnow": [
-      "E.A.Klimov tomonidan — Klimovning DDO metodikasi insonning 5 ta mehnat sohasiga (tabiat, texnika, belgi, san'at, odam) moyilligini aniqlaydi.",
-      "Artistik (Ijodiy) tip (A) — Artistik tip erkinlikni sevadi, qat'iy standartlarni yoqtirmaydi va o'zini san'at orqali ifodalaydi.",
-      "Psixogramma — muvaffaqiyatli mehnat qilish uchun shaxsda qanday psixik sifatlar (masalan, uchuvchida tez reaksiya) bo'lishi shartligini belgilaydi.",
-      "Uzoq yillik muayyan kasbiy faoliyat stereotiplarining shaxsning xarakteriga, oilaviy va kundalik hayotiga salbiy singib ketishi — Masalan, o'qituvchining uyda ham hamma a'zolarga o'quvchidek buyruq berishi yoki tergovchining hammaga.",
-      "Emotsional yonish sindromi (Burnout) — Burnout (yonish) — kasbiy faoliyatga bo'lgan qiziqishning so'nishi, hissiy charchoq, odamlarga nisbatan beparvolik yoki nafrat shakllanishidir.",
-      "Zamon talablariga mos, istiqbolli va yuqori daromadli kasb tanlash imkoniyatini oshirish uchun — Zamonaviy bilimlar o'smirga eskirgan sohalarga emas, balki kelajakda jadal rivojlanuvchi tarmoqlarga to'g'ri qadam qo'yishga yordam beradi."
+      "Klimov 3 doirasi = Xohlayman (qiziqish) + Qila olaman (qobiliyat) + Kerak (bozor talabi).",
+      "Xolland RIASEC = Realistik, Intellektual, Artistik, Sotsial, Tadbirkor (E), Konvensional (C).",
+      "DDO (Klimov) — 5 kasb tipini; Golomshtok «Qiziqishlar xaritasi» — fan va soha qiziqishlarini; Xolland — 3 harfli kasb kodini aniqlaydi.",
+      "Psixolog o'smirga «Sen albatta shifokor bo'l!» deb buyurmaydi — 3–5 mos muqobil va «A/B reja» ni tahlil qilishda hamroh bo'ladi.",
+      "Donald Syuperga ko'ra kasb tanlash bir martalik hodisa emas, balki insonning butun hayoti davomidagi rivojlanish jarayonidir."
     ],
     "mistakes": [
-      "Xato: \"A.Maslou tomonidan\" variantini tanlash. To'g'ri: \"E.A.Klimov tomonidan\" — Klimovning DDO metodikasi insonning 5 ta mehnat sohasiga (tabiat, texnika, belgi, san'at, odam) moyilligini aniqlaydi.",
-      "Xato: \"Realistik amaliy tip (R)\" variantini tanlash. To'g'ri: \"Artistik (Ijodiy) tip (A)\" — Artistik tip erkinlikni sevadi, qat'iy standartlarni yoqtirmaydi va o'zini san'at orqali ifodalaydi.",
-      "Xato: \"Kardiogramma (yurak faoliyati ko'rsatkichi)\" variantini tanlash. To'g'ri: \"Psixogramma (kasbning psixologik portreti)\" — Psixogramma — muvaffaqiyatli mehnat qilish uchun shaxsda qanday psixik sifatlar (masalan, uchuvchida tez reaksiya)."
+      "Bitta DDO testi natijasini o'smirga «taqdir hukmi» sifatida e'lon qilish.",
+      "Ota-onaning «faqat yurist/shifokor bo'lasan!» degan bosimini bolaning qobiliyat va qiziqishidan ustun qo'yish.",
+      "Kasbga yo'naltirishni faqat 11-sinf may oyida — hujjat topshirishdan bir hafta oldin boshlash."
     ],
     "mnemonics": [
-      "DDO metodikasi = E.A.Klimov.",
-      "Ijodkorlik va erkinlik = Artistik tip (A).",
-      "Psixik sifatlar talabi = Psixogramma."
+      "Klimov 5 tipi = Tabiat, Texnika, Odam, Belgi, Badiiy obraz.",
+      "RIASEC = Realist, Izlanuvchi, Artist, Sotsial, Enterprising, C-aniqlik.",
+      "Baxtli kasb = Xohlayman ∩ Qila olaman ∩ Kerak (Ikigai)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, Ye.A. Klimov, J. Xolland, D. Syuper, «Kasb.maktab.uz» metodikasi",
+    "updatedAt": "2026-12-03"
   },
   "265": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "Kasb standarti (100% Maktab psixologi huquqiy-me'yoriy va etik kontekstida): O'RQ-901 «Pedagogning maqomi to'g'risida»gi Qonun, O'RQ-996 «Bolalarni zo'ravonlikning barcha shakllaridan himoya qilish to'g'risida»gi Qonun, O'RQ-547 (shaxsiy ma'lumotlar), «Bola huquqlarining kafolatlari to'g'risida»gi Qonun va BMT Konvensiyasi («Bolaning eng ustun manfaatlari»), Maktab psixologik xizmati Nizomining 5 yo'nalishi, Etika kodeksi (Zarar yetkazma, Konfidensiallik va uning 4 qonuniy istisnosi, Ongli rozilik, Tibbiy chegara, Qo'shaloq munosabatlardan saqlanish), hujjatlar yuritish va raqamli etika, superviziya, interviziya va UKR.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik. Standart me'yor bo'yicha psixolog haftasiga 36 soat faoliyat yuritadi, bu vaqt amaliy va uslubiy ishlarga to'g'ri taqsimlanadi."
+        "t": "O'RQ-901 va O'RQ-996: Maktab psixologi huquqiy qalqoni",
+        "d": "O'RQ-901 (2024) maktab psixologining sha'ni, qadr-qimmati va kasbiy mustaqilligini himoya qilib, kasbiga zid majburiy ishlar va obunalarga jalb qilishni taqiqlaydi. O'RQ-996 (2024) zo'ravonlik, bulling, kiberbulling va neglekt holatlarida zudlik bilan xabar berish va bolani reabilitatsiya qilish burchini belgilaydi."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Amaliyotchi psixolog o'z faoliyatini davlat qonunlari, vazirlik me'yoriy hujjatlari va rasmiy Kasb standarti asosida yuritadi."
+        "t": "Maktab psixologik xizmatining 5 asosiy yo'nalishi",
+        "d": "1) Psixoprofilaktika (eng katta qamrov, muammoni oldindan to'xtatish), 2) Psixomaorif (savodxonlikni oshirish), 3) Psixodiagnostika (valid testlar), 4) Psixokorreksiya va rivojlantirish, 5) Psixologik konsultatsiya. Ma'muriy jihatdan direktorga, metodik jihatdan tuman MMTB metodistiga ulanadi."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standartiga tayangan psixolog o'z haq-huquqlarini biladi, xatolardan himoyalanadi va yuksak e'tirof qozonadi."
+        "t": "Etika kodeksi: Konfidensiallik va 4 qonuniy istisno",
+        "d": "Mijoz sirlari va test ballari 100% maxfiy (qulfli shkaf + parollangan kompyuter). Sir faqat 4 holatda ochiladi: 1) o'z hayotiga xavf, 2) boshqa inson hayotiga tahdid, 3) bolaga zo'ravonlik/jinoyat gumoni, 4) sud/tergov rasmiy talabi."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. Psixolog faoliyatining 5 yo'nalishi: maorif, profilaktika, diagnostika, konsultatsiya va korreksiyadir; tibbiy jarrohlik unga asosan kirmaydi."
+        "t": "Vakolat chegaralari (Tibbiy, intizomiy, tijoriy)",
+        "d": "Maktab psixologi tibbiy tashxis qo'ymaydi va dori yozmaydi (shifokorga yo'naltiradi); ma'muriy jazolovchi/navbatchi emas; o'z qarindoshiga rasmiy xulosa yozmaydi (qo'shaloq munosabat); davlat maktabi o'quvchilariga pullik xususiy xizmat sotmaydi (manfaatlar to'qnashuvi)."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. Qonuniy talab bo'yicha tergov va sud so'roviga xolis, kasbiy etika doirasida tayyorlangan rasmiy xulosa beriladi."
+        "t": "Hujjatlar, Raqamli etika, Superviziya va Interviziya",
+        "d": "Hisobotlar va pedkengash taqdimotlari ismsiz statistik dinamika shaklida beriladi; individual konsultatsiya kamerasiz va suratsiz o'tadi (O'RQ-547). Superviziya (tajribali ustoz bilan ismsiz keys tahlili) va Interviziya (teng hamkasblar guruhi) kasbiy yonish va xatolardan asraydi."
       }
     ],
     "mustKnow": [
-      "Standart me'yor bo'yicha psixolog haftasiga 36 soat faoliyat yuritadi, bu vaqt amaliy va uslubiy ishlarga to'g'ri taqsimlanadi.",
-      "Sud-tibbiy otopsiya va jarrohlik amaliyotini o'tkazish — Psixolog faoliyatining 5 yo'nalishi: maorif, profilaktika, diagnostika, konsultatsiya va korreksiyadir; tibbiy jarrohlik unga asosan kirmaydi.",
-      "8-12 nafar o'quvchidan (har bir bola bilan individual aloqani saqlash uchun) — Guruhli korreksion treninglar 8-12 kishidan oshmasa, psixolog guruh dinamikasini va har bir ishtirokchi hislarini to'liq nazorat qila oladi.",
-      "O'quvchining ota-onasi (yoki qonuniy vakillari) va o'quvchining o'zining ixtiyoriy roziligini — Qonunchilikka binoan voyaga yetmaganlar bilan chuqur psixologik tekshiruvlar ota-onalarning xabardorligi va roziligi asosida o'tkaziladi.",
-      "Diagnostik zona, Konsultatsiya (suhbat) zonasi va Sensor-relaksatsiya (dam olish) zonasi — Psixolog xonasi qulay va ko'p funksiyali bo'lib, unda tekshirish, shaxsiy maslahat va ruhiy tinchlanish burchaklari bo'lishi zarur.",
-      "O'zbekiston Respublikasining Ta'lim to'g'risidagi qonuni, Vazirlik nizomi va Psixolog kasb standarti bilan — Amaliyotchi psixolog o'z faoliyatini davlat qonunlari, vazirlik me'yoriy hujjatlari va rasmiy Kasb standarti asosida yuritadi."
+      "«Zarar yetkazma» va «Bolaning eng ustun manfaatlari» — har qanday maktab reytingi va rasmiyatchilikdan ustun turuvchi oliy qoida.",
+      "Voyaga yetmagan bola bilan chuqur diagnostika va korreksiya uchun ota-onaning yozma ongli roziligi (Informed Consent) shart.",
+      "«Minimal zarur axborot» qoidasi: o'qituvchiga oila sirlari emas, faqat bolaga darsda yordam beruvchi qisqa amaliy tavsiya beriladi.",
+      "Individual konsultatsiyani suratga olib ijtimoiy tarmoqqa «hisobot» sifatida joylash — qonun va etikaning qo'pol buzilishidir.",
+      "Psixolog kabineti «jazo xonasi» emas — «Yomon o'tirsang psixologga olib boraman!» deyish qat'iyan noto'g'ri."
     ],
     "mistakes": [
-      "Xato: \"Haftasiga 24 soat (pedagogik stavkaga tenglashtirilgan o'quv yuklamasi shaklida)\" variantini tanlash. To'g'ri: \"Haftasiga 36 soat (bevosita mijozlar bilan ishlash va metodik tayyorgarlik vaqtlariga bo'lingan)\" — Standart me'yor bo'yicha.",
-      "Xato: \"Psixologik maorif va ma'rifiy targ'ibot olib borish\" variantini tanlash. To'g'ri: \"Sud-tibbiy otopsiya va jarrohlik amaliyotini o'tkazish\" — Psixolog faoliyatining 5 yo'nalishi: maorif, profilaktika, diagnostika, konsultatsiya va.",
-      "Xato: \"50 nafardan ortiq o'quvchidan (katta majlislar zalida ommaviy leksiya shaklida)\" variantini tanlash. To'g'ri: \"8-12 nafar o'quvchidan (har bir bola bilan individual aloqani saqlash uchun)\" — Guruhli korreksion treninglar 8-12 kishidan."
+      "O'quvchining xom test ballari yoki sotsiometriya natijasini sinfga yoki ota-onalar chatiga tarqatish.",
+      "O'z vakolatidan chiqib «bolada shizofreniya/depressiya bor, mana bu dorini iching» deb tibbiy aralashuv qilish.",
+      "Ota-ona iltimosi bilan ajrashuv sudiga bir tomonlama xususiy ekspertiza xulosasi yozib berish (maktab psixologi sud eksperti emas!)."
     ],
     "mnemonics": [
-      "Ish yuklamasi = Haftasiga 36 soatlik me'yor.",
-      "5 yo'nalish = Maorif, Profilaktika, Diagnostika, Konsultatsiya, Korreksiya.",
-      "Guruh me'yori = 8-12 nafar optimal guruh tarkibi."
+      "4 ta maxfiylik istisnosi = O'z hayoti + Boshqa hayoti + Zo'ravonlik/Jinoyat + Sud talabi.",
+      "O'RQ-901 = Pedagog/psixolog sha'ni; O'RQ-996 = Bolani zo'ravonlikdan himoya; O'RQ-547 = Shaxsiy ma'lumot.",
+      "Superviziya = ustoz bilan; Interviziya = teng hamkasblar bilan (ikkisida ham ismsiz!)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-901 (2024), O'RQ-996 (2024), O'RQ-547, MMTV Maktab psixologik xizmati Nizomi va 2026 Kasb standarti",
+    "updatedAt": "2026-12-03"
   },
   "266": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda amaliy psixologik xizmat metodikasi va trening faoliyati.",
+    "summary": "Pedagogik mahorat, trening va konsultatsiya metodikasi (10/50 savol): didaktika tamoyillari va pedagogik qobiliyatlar (Komenskiy, Makarenko, Suxomlinskiy, Amonashvili, Avloniy, Kan-Kalik), zamonaviy ta'lim texnologiyalari (Blum taksonomiyasi, 5E modeli, UbD teskari loyihalash, Differensial ta'lim, Formativ baholash, 4K, STEAM, De Bono 6 shlyapasi, Zigzag, INSERT, FSMU, Kolb sikli, Dvek Growth Mindset, Hattie), guruh dinamikasi (Bryus Takman 5 bosqichi), ekspressiv terapiyalar (art, ertak, qum, o'yin, MAK, psixogimnastika, neyrogimnastika, relaksatsiya) hamda dalilli konsultatsiya mahorati (K. Rojers, SFBT, KBT/REBT, Motivatsion intervyu, Narativ yondashuv).",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Improvizatsiya — yuksak professionallik mevasi bo'lib, o'qituvchiga har qanday kutilmagan holatni foydali tarbiyaviy daqiqaga aylantirish imkonini beradi."
+        "t": "Blum taksonomiyasi, 5E, UbD va Differensial ta'lim",
+        "d": "Blum 6 pog'onasi: Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish (HOTS). 5E modeli: Engage → Explore → Explain → Elaborate → Evaluate (tadqiqot tushuntirishdan OLDIN keladi). UbD: avval yakuniy natija va baholash dalili, keyin dars faoliyati. Tomlinson differensial ta'limi: Mazmun, Jarayon, Mahsulot, Muhit."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. Takmen modeli: guruh dastlab tanishadi, so'ngra liderlik uchun 'bo'ron' (ziddiyat) kechadi, qoidalar o'rnatilgach yuksak faoliyat va natijaga erishiladi."
+        "t": "Formativ baholash, 4K va faol interaktiv metodlar",
+        "d": "Formativ baholash («Chiqish chiptasi», «Svetofor», «2 yulduz va 1 tilak») dars davomida ball qo'ymay o'sish yo'lini ko'rsatadi. De Bono 6 shlyapasi (Oq-fakt, Qizil-his, Qora-xavf, Sariq-foyda, Yashil-ijod, Ko'k-nazorat), Aronson Zigzag/Jigsaw, FSMU, INSERT, Fishbone, K. Dvek Growth Mindset («Hali» kuchi) va CASEL SEL 5 kompetensiyasi."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Ertak va masallar ongga bevosita tanqidsiz kiradi va har bir inson undan o'ziga kerakli ibratli darsni mustaqil xulosa qiladi."
+        "t": "Guruh dinamikasi (Bryus Takman) va Trening mahorati",
+        "d": "Takman 5 bosqichi: Forming → Storming (tabiiy qarshilik!) → Norming → Performing → Adjourning. Trening qoidalari: «Shu yerda va hozir», «Stop», «Men nomimdan», «Bitta mikrofon», «Maxfiylik». Har mashqdan so'ng 4 bosqichli refleksiya (hislar → kuzatuv → qoida → hayotga ko'chirish) va resursli yakunlash majburiy."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. Pedagog o'z ruhiy chegarasini asrashni va quvvatini tiklashni o'rgansagina, bolalarga mehr va sifatli bilim bera oladi."
+        "t": "Ekspressiv terapiya va Tezkor barqarorlashtirish",
+        "d": "Art-terapiya (baho yo'q, ma'noni bola aytadi; Mandala — K. Yung, Kollaj, Loy), Ertak-terapiya (T. Zinkevich-Yevstigneyeva — to'g'ridan-to'g'ri nasihatsiz), Qum-terapiya (Dora Kalff — qum dunyosini bola oldida buzma!), O'yin-terapiya (G. Lendret ACT chegarasi), MAK, Psixogimnastika (M. Chistyakova). Stressda: Kvadrat nafas (4-4-4-4), 4–6 nafas, Grounding (5-4-3-2-1), Jeykobson relaksatsiyasi va Kapalak quchog'i."
       },
       {
-        "t": "ta'lim texnologiyalari hamda amaliy psixologik xizmat metodikasi va",
-        "d": "ta'lim texnologiyalari hamda amaliy psixologik xizmat metodikasi va trening faoliyati. Zehinli, baxtli va ruhiy sog'lom avlod — bu millatning kelajagi va amaliyotchi psixolog mehnatining eng yuksak mevasidir."
+        "t": "Psixologik konsultatsiya: Rojers, SFBT, KBT/REBT, MI va Narativ",
+        "d": "K. Rojers 3 sharti: Shartsiz qabul, Empatiya, Kongruentlik. SFBT (S. de Shazer): Mo'jiza savoli, Shkalalash (1–10, +1 qadam), Istisno va Coping savollari. KBT (A. Bek) va REBT (A. Ellis ABCDE): avtomatik fikrlar va kognitiv buzilishlarni (katastrofizatsiya, qora-oq, fikr o'qish) dalil bilan tekshirish. Motivatsion intervyu (OARS) va Narativ eksternalizatsiya (M. Uayt: «Bola ≠ muammo»)."
       }
     ],
     "mustKnow": [
-      "Shakllanish (Forming) -> Bo'ron (Storming) -> Me'yorlashuv (Norming) -> Faoliyat (Performing) -> Yakunlash — Takmen modeli: guruh dastlab tanishadi, so'ngra liderlik uchun 'bo'ron' (ziddiyat) kechadi, qoidalar o'rnatilgach yuksak faoliyat.",
-      "O'z-o'zini ishontirish (auto suggestion) orqali tanada og'irlik va iliqlik hissini chaqirib, asab tizimini chuqur tinchlantirish — Autogen mashg'ulot — 'Mening o'ng qo'lim og'irlashyapti, butun vujudim tinchlanmoqda' kabi formulalar.",
-      "Kichik ichki guruh nizoning yechimini muhokama qiladi, tashqi halqadagi guruh esa jarayonni kuzatib tahlil beradi — 'Akvarium' metodi ishtirokchilarga o'zaro muloqotni tashqaridan xolis ko'rish va xatti-harakatlarni tahlil qilish imkonini.",
-      "O'tmishdagi xatolar yoki kelajakdagi xavotirlarga chalg'imay, ayni paytdagi tuyg'ular va muloqotga e'tibor qaratish — 'Bu yerda va hozir' qoidasi diqqatni real voqelikka, ayni soniyada sodir bo'layotgan hissiy tajribaga jamlashni talab.",
-      "45 santimetrdan 1,2 metrgacha (do'stona shaxsiy suhbat masofasi) — Edvard Xoll bo'yicha 45-120 sm masofa shaxsiy do'stona muloqot hududi bo'lib, unda qulaylik va xavfsizlik ta'minlanadi.",
-      "Barcha ishtirokchilar tomonidan birgalikda muhokama qilinadi va umumiy rozilik (konsensus) bilan qabul qilinadi — O'zlari ishlab chiqqan qoidalarga ishtirokchilar ancha mas'uliyat bilan va sidqidildan rioya qiladilar."
+      "Takman 5 bosqichi = Forming → Storming → Norming → Performing → Adjourning; Storming bosqichi xato emas, tabiiy o'sish bosqichi!",
+      "Blum piramidasining cho'qqisi (2001) = Yaratish (Creating); 5E da Explore (tadqiqot) har doim Explain (tushuntirish) dan oldin keladi.",
+      "Art-terapiya va MAK da psixolog folbindek qat'iy tashxis qo'ymaydi — ma'noni faqat mijozning o'zi ochadi; korreksion rasmlar yo'lakka ilinmaydi.",
+      "Vahima xurujida «Tinchlan!» deb koyish emas, oyoqni polga bosish + 5-4-3-2-1 yerlashuv + 4–6 sekin nafas ishlaydi.",
+      "Ota-ona konsultatsiyasida «Ask–Tell–Ask», bolalarda esa G. Lendret ACT (Hisni tan ol + Chegarani ayt + Xavfsiz muqobil ber) oltin qoidadir."
     ],
     "mistakes": [
-      "Xato: \"Bo'ron (Storming) -> Shakllanish (Forming) -> Yakunlash -> Me'yorlashuv (Norming) -> Faoliyat (Performing)\" variantini tanlash. To'g'ri: \"Shakllanish (Forming) -> Bo'ron (Storming) -> Me'yorlashuv (Norming) -> Faoliyat (Performing) ->.",
-      "Xato: \"Ishtirokchilarning jismoniy chidamliligini oshirish maqsadida tezkor gimnastik harakatlarni ketma-ket takrorlash\" variantini tanlash.",
-      "Xato: \"Ishtirokchilar alohida xonalarga bo'linib, belgilangan mavzu bo'yicha mustaqil ravishda yozma insho yozadi\" variantini tanlash. To'g'ri: \"Kichik ichki guruh nizoning yechimini muhokama qiladi, tashqi halqadagi guruh esa jarayonni kuzatib."
+      "Treningda o'yinlardan keyin refleksiya (debrifing) bosqichini tashlab ketish yoki bolani yig'lagan/ochiq yara holatida darsga chiqarish.",
+      "Konsultatsiyada mijoz hislarini qadrsizlantirish («Shunga ham xafa bo'lasanmi?») yoki uning o'rniga direktiv buyruq berish.",
+      "Art-terapiyada «Qora rang chizibsan — depressiyasan!» deb shoshilinch tamg'a bosish yoki qum dunyosini bola ko'z oldida buzish."
     ],
     "mnemonics": [
-      "Guruh dinamikasi = Shakllanish -> Bo'ron -> Me'yorlashuv -> Faoliyat.",
-      "Autogen mashg'ulot = O'z-o'zini ishontirish orqali iliqlik va chuqur tinchlik.",
-      "'Akvarium' metodi = Ichki guruh muhokama qiladi, tashqi guruh tahlil qiladi."
+      "Blum 6 = Bil → Tushun → Qo'lla → Tahlil → Bahola → Yarat.",
+      "Rojers 3 = Shartsiz qabul + Empatiya + Kongruentlik; MI = OARS; Ellis = ABCDE.",
+      "SFBT 4 savoli = Mo'jiza + Istisno + Shkala (1–10) + Engish (Coping)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV spetsifikatsiyasi, Blum, 5E, UbD, Takman, K. Rojers, A. Bek, A. Ellis, S. de Shazer, G. Lendret",
+    "updatedAt": "2026-12-03"
   }
 }
