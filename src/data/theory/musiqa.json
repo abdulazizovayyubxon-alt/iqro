@@ -1,366 +1,410 @@
 {
   "223": {
-    "summary": "Musiqa savodi: Musiqa savodi va elementar nazariya: tovush xususiyatlari, oktavalar va harfiy tizim (C, D, E, F, G, A, H); alteratsiya belgilari va engarmonizm; tovush cho'zimlari, pauzalar, ligalar; kalitlar (skripka, bas); dinamik belgilar, templar; intervallar, lad pog'onalari va parallel tonalliklar.",
+    "summary": "Musiqa savodi va elementar nazariya: tovush akustikasi va xususiyatlari, oktavalar va harfiy tizim, kalitlar, alteratsiya va engarmonizm, cho'zimlar, pauzalar, metr-o'lchov, sinkopa, dinamika, templar, shtrixlar, melizmlar, lad-tonallik va kvinta davrasi, intervallar, tritonlar, akkordlar, kadanslar, faktura va musiqa shakllari.",
     "keyPoints": [
       {
-        "t": "Musiqa savodi va elementar nazariya",
-        "d": "Musiqa savodi va elementar nazariya: tovush xususiyatlari, oktavalar va harfiy tizim (C, D, E, F, G, A, H). Musiqada registrlar 3 ga bo'linadi: pastki (subkontr, kontr, katta), o'rta (kichik, 1-, 2-oktava) va yuqori (3-, 4-, 5-oktava)."
+        "t": "Tovush xususiyatlari, oktavalar va kalitlar",
+        "d": "Musiqiy tovushning 4 xususiyati: balandlik (tebranish chastotasi, Lya1 = 440 Gts), qattiqlik (amplituda), cho'zim (davomiylik) va tembr (obertonlar bo'yog'i). Skripka kaliti 2-chiziqda Sol1 ni, bas kaliti 4-chiziqda kichik oktava Fa ni, alt (3-chiziq) va tenor (4-chiziq) Do kalitlari esa Do1 ni belgilaydi."
       },
       {
-        "t": "alteratsiya belgilari va engarmonizm",
-        "d": "alteratsiya belgilari va engarmonizm. Bas kaliti 4-chiziqdan boshlanadi va uning ikki nuqtasi 4-chiziqning tepasi va pastiga qo'yiladi. U kichik oktava 'fa' notasini belgilaydi."
+        "t": "Harfiy tizim, alteratsiya va engarmonizm",
+        "d": "Lotin harfiy tizimida Do=C, Re=D, Mi=E, Fa=F, Sol=G, Lya=A, Si=H (Si-bemol=B). Diyez (+0,5 ton), bemol (-0,5 ton), dubl-diyez (+1 ton), dubl-bemol (-1 ton) va bekar asosiy alteratsiya belgilaridir. Tasodifiy belgi bir takt va bir oktava ichida amal qiladi."
       },
       {
-        "t": "tovush cho'zimlari, pauzalar, ligalar",
-        "d": "tovush cho'zimlari, pauzalar, ligalar. O'lchovning yuqori raqami taktda nechta hissa borligini (2, 3, 4, 6), pastki raqam esa har bir hissa qanday cho'zimdaligini (4 — choraklik, 8 — sakkiztalik) bildiradi."
+        "t": "Cho'zimlar, metr, o'lchov, sinkopa va ifoda vositalari",
+        "d": "1 butun = 2 yarim = 4 chorak = 8 nimchorak = 16 o'n oltitalik. Nuqta cho'zimni o'z yarmicha uzaytiradi. O'lchov kasrida yuqori son takt ichidagi hissalar sonini, pastki son bir hissa cho'zimini bildiradi. Urg'uning kuchli hissadan kuchsiz hissaga siljishi sinkopa deyiladi."
       },
       {
-        "t": "kalitlar",
-        "d": "kalitlar (skripka, bas). Bas kalitida 1-oktava 'do' notasi birinchi yuqori qo'shimcha chiziqda joylashadi va u skripka kaliti bilan bas kalitini tutashtiruvchi markaz hisoblanadi."
+        "t": "Ladlar, gammalar va kvinta davrasi",
+        "d": "Tabiiy major (T-T-YT-T-T-T-YT) va tabiiy minor (T-YT-T-T-YT-T-T) dan tashqari garmonik (major VIb, minor VII#) va melodik shakllar mavjud. Diyezlar tartibi: Fa-Do-Sol-Re-Lya-Mi-Si (oxirgi diyez + 0,5 ton = Major); bemollar tartibi: Si-Mi-Lya-Re-Sol-Do-Fa (oxiridan oldingi bemol = Major)."
       },
       {
-        "t": "dinamik belgilar, templar",
-        "d": "dinamik belgilar, templar. '8va' (ottava alta) belgisi yozuvni osonlashtirish uchun qo'yiladi va notalarni yozilganidan bir oktava yuqorida chalishni bildiradi."
+        "t": "Oddiy, tarkibli, xarakterli intervallar va tritonlar",
+        "d": "Interval pog'ona soni (miqdor) va ton miqdori (sifat) bilan o'lchanadi. Aylanishda pog'onalar yig'indisi 9 ga, tonlar yig'indisi 6 ga teng (K↔k, s↔s, ort↔kam). Tritonlar (ort.4 va kam.5 = 3 ton) hamda garmonik ladlardagi xarakterli intervallar (ort.2, kam.7, ort.5, kam.4) keskin dissonans bo'lib tortilish bo'yicha yechiladi."
       },
       {
-        "t": "intervallar, lad pog'onalari va parallel tonalliklar",
-        "d": "intervallar, lad pog'onalari va parallel tonalliklar. Interval aylanmasida pog'onalar yig'indisi 9 ga teng bo'ladi: 2 (sekunda) + 7 (septima) = 9. Katta sekunda kichik septimaga aylanadi."
+        "t": "Akkordlar, kadanslar, faktura va musiqa shakllari",
+        "d": "To'rt uchtovushlik: Major (K.3+k.3), Minor (k.3+K.3), Orttirilgan (K.3+K.3), Kamaytirilgan (k.3+k.3); aylanishlari — sekstakkord (6) va kvartsekstakkord (6/4). D7 (V pog'ona) to'liqsiz T3 ga, D65/D43 to'liq T53 ga, D2 esa T6 ga yechiladi. Asosiy fakturalar: monofoniya, gomofoniya, polifoniya va geterofoniya; shakllar: period, AB, ABA, kuplet, variatsiya, rondo (ABACA), sonata allegrosi va fuga."
       }
     ],
     "mustKnow": [
-      "Takt ichida nechta hissa (zarb) borligini — O'lchovning yuqori raqami taktda nechta hissa borligini (2, 3, 4, 6), pastki raqam esa har bir hissa qanday cho'zimdaligini (4 — choraklik, 8 — sakkiztalik) bildiradi.",
-      "Bas kalitida 1-oktava 'do' notasi birinchi yuqori qo'shimcha chiziqda joylashadi va u skripka kaliti bilan bas kalitini tutashtiruvchi markaz hisoblanadi.",
-      "Triol ritmi — Ikki qismga bo'linishi kerak bo'lgan vaqt birligining uch qismga teng taqsimlanishi triol deyiladi (masalan, 1 choraklik o'rniga 3 ta sakkiztalik triol).",
-      "Butun nota pauzasini — Butun pauza 4-chiziq ostiga yopishtirib osiladi (og'irroq bo'lgani uchun osilib turadi deb eslab qolinadi).",
-      "To'rtinchi chiziqda — Tenor kalitida (Do kaliti oilasi) 1-oktava 'do' notasi 4-chiziqqa joylashtiriladi (violonchel, fagot va tenor trombon yuqori registrida ishlatiladi).",
-      "Major uchtovushligi (Do-Mi-Sol) ning birinchi aylanmasi (Mi-Sol-Do) da Mi-Sol kichik tersiya (k.3), Sol-Do sof kvarta (s.4) bo'ladi."
+      "Kamerton etaloni birinchi oktava Lya = 440 Gts; fortepianoda 88 klavish (52 oq + 36 qora) mavjud.",
+      "Butun pauza 4-chiziq ostiga osiladi, yarimtalik pauza 3-chiziq ustida yotadi.",
+      "Parallel minor majordan kichik tersiya (1,5 ton) pastda turadi va kalit belgilari aynan bir xil bo'ladi; nomdosh juftlar tonikasi bir xil, farqi 3 belgi.",
+      "Interval aylanish qonuni: 1↔8, 2↔7, 3↔6, 4↔5 (yig'indi 9); orttirilgan oraliqlar tashqariga, kamaytirilgan oraliqlar ichkariga yechiladi.",
+      "Avtentik kadans = D→T, plagal kadans = S→T, yarim kadans = ...→D, uzilgan kadans = D→VI.",
+      "Simfonik partitura yuqoridan pastga: yog'och puflama → mis puflama → zarbli → torli-kamonli tartibida joylashadi."
     ],
     "mistakes": [
-      "Xato: \"Kalit oldidagi belgilar sonini\" variantini tanlash. To'g'ri: \"Takt ichida nechta hissa (zarb) borligini\" — O'lchovning yuqori raqami taktda nechta hissa borligini (2, 3, 4, 6), pastki raqam esa har bir hissa qanday cho'zimdaligini (4 —.",
-      "Xato: \"Beshinchi chiziqning ustiga\" variantini tanlash. To'g'ri: \"Birinchi yuqori qo'shimcha chiziqqa\" — Bas kalitida 1-oktava 'do' notasi birinchi yuqori qo'shimcha chiziqda joylashadi va u skripka kaliti bilan bas kalitini tutashtiruvchi markaz.",
-      "Xato: \"Duol ritmi\" variantini tanlash. To'g'ri: \"Triol ritmi\" — Ikki qismga bo'linishi kerak bo'lgan vaqt birligining uch qismga teng taqsimlanishi triol deyiladi (masalan, 1 choraklik o'rniga 3 ta sakkiztalik triol)."
+      "Nota ustidagi staccato nuqtasini o'ng yondagi cho'zim uzaytiruvchi nuqta bilan adashtirish.",
+      "Si bemol notasini lotin tizimida H deb yozish (Si = H, Si-bemol = B).",
+      "Oq klavishlardagi Fa–Si (ort.4) va Si–Fa (kam.5) tritonlarini sof kvarta yoki sof kvinta deb hisoblash.",
+      "Dominantseptakkord D2 aylanishini asosiy T53 ga sakratib yechish (D2 doimo T6 sekstakkordiga yechiladi)."
     ],
     "mnemonics": [
-      "Tepadagi son = Hissalar soni; Pastdagi son = Cho'zim turi.",
-      "Bas kalitida Do = 1-yuqori qo'shimcha chiziq.",
-      "Uchlik bo'linish = Triol."
+      "Diyezlar: Fa-Do-Sol-Re-Lya-Mi-Si | Bemollar: teskari Si-Mi-Lya-Re-Sol-Do-Fa.",
+      "Major = T-T-YT-T-T-T-YT | Minor = T-YT-T-T-YT-T-T.",
+      "Aylanish = 9 qonuni (3↔6, 4↔5, 2↔7); Orttirilgan → tashqariga, Kamaytirilgan → ichkariga.",
+      "D7 (V) → to'liqsiz T3 | D65 (VII) va D43 (II) → to'liq T53 | D2 (IV) → T6."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "I. Sposobin «Musiqa elementar nazariyasi», V. Vaxromeyev va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "224": {
-    "summary": "Cholg'u asboblari: Musiqa cholg'ulari: o'zbek milliy cholg'ulari (dutor, tanbur, g'ijjak, nay, chang, karnay, doira, nog'ora); jahon simfonik orkestri cholg'ulari; cholg'ular guruhlari (torli, damli, zarbli), ularning registri va tembri.",
+    "summary": "Cholg'u asboblari: o'zbek xalq cholg'ularining to'rt oilasi (chertma, kamonli, puflama, zarbli), To'xtasin Jalilov va Ashot Petrosyansning 1938-yil xalq orkestri, jahon simfonik orkestrining to'rt oilasi, arfa va klavishli cholg'ular, tembr, registr va diapazon.",
     "keyPoints": [
       {
-        "t": "Musiqa cholg'ulari",
-        "d": "Musiqa cholg'ulari: o'zbek milliy cholg'ulari (dutor, tanbur, g'ijjak, nay, chang, karnay, doira, nog'ora). 1938-yilda tashkil topgan dastlabki O'zbek xalq cholg'ulari orkestriga To'xtasin Jalilov rahbarlik qilgan."
+        "t": "O'zbek torli-chertma va torli-urma cholg'ulari",
+        "d": "Dutor (2 ipak tor, barmoq bilan chertiladi), tanbur (metall noxun, maqom yetakchisi), Qashqar rubobi (2 qayrilma shox, teri parda, mizrob), Afg'on rubobi (keng kosa, rezonans torlar), do'mbira (2 tor, pardasiz, baxshilar sozi), qonun va ud. Chang ikki bambuk cho'pcha bilan uriladigan torli-urma cholg'udir."
       },
       {
-        "t": "jahon simfonik orkestri cholg'ulari",
-        "d": "jahon simfonik orkestri cholg'ulari. Tuba — simfonik orkestrdagi eng katta va eng past tovushli mis damli cholg'udir."
+        "t": "O'zbek torli-kamonli, puflama va zarbli cholg'ulari",
+        "d": "Kamonlilar: g'ijjak (teri sharsimon kosa, tik tizzada), sato (kamonli yog'och tanbur) va qo'biz (2 ot qilli qadimiy baxshi-jirov sozi). Puflamalar: ko'ndalang nay (6 teshik), qo'shnay, bulamon, surnay (qo'sh tilcha, uzluksiz nafas) va karnay (2 m+ teshiksiz mis). Zarblilar: doira (o'rta «bum», chet «bak»), nog'ora, qayroq va safoyil."
       },
       {
-        "t": "cholg'ular guruhlari",
-        "d": "cholg'ular guruhlari (torli, damli, zarbli), ularning registri va tembri. Valtorna (nemischadan 'o'rmon shoxi') — mis damli va yog'och damli guruhlarni bir-biriga bog'lovchi yumshoq tembrli cholg'udir."
+        "t": "1938-yil O'zbek xalq cholg'ulari orkestri",
+        "d": "To'xtasin Jalilov tashabbusi va usta Ashot Petrosyansning xromatik rekonstruksiyasi natijasida dutor, rubob, g'ijjak va changning prima, alt, bas, kontrabas oilalari yaratilib ko'p ovozli professional milliy orkestr tashkil etildi."
       },
       {
-        "t": "Cholg'u asboblari — 4-asosiy yo'nalish",
-        "d": "Cholg'u asboblari — 4-asosiy yo'nalish. Nay — qamish, jez yoki misdan yasaladigan, yoniq puflama teshigi va 6 ta pardali teshikka ega sevimli o'zbek xalq cholg'usidir."
+        "t": "Simfonik orkestr: torli-kamonli va yog'och puflamalar",
+        "d": "Torli-kamonli oila (yuqoridan pastga): skripka, alt (alt kaliti), violonchel (tizzalar orasida) va kontrabas (kvartalarga sozlanadi, 1 oktava past yangraydi). Yog'och puflamalar: fleyta (tilchasiz, hozir metalldan), goboy (qo'sh tilcha, orkestrga Lya1 = 440 Gts beradi), klarnet (yakka tilcha) va fagot (buklangan bas)."
       },
       {
-        "t": "Cholg'u asboblari — 5-asosiy yo'nalish",
-        "d": "Cholg'u asboblari — 5-asosiy yo'nalish. Qayroq — silliq qora daryo toshlaridan 4 dona (har qo'lda ikkitadan) olinib, raqsda bir-biriga urib chalinadigan cholg'udir."
+        "t": "Mis puflamalar va simfonik zarbli cholg'ular",
+        "d": "Mis puflamalar: truba (eng baland, 3 ventil), valtorna (aylana yumshoq, o'ng qo'l karnay ichida), trombon (ventilsiz surma kulisa, 7 pozitsiya) va tuba (eng katta bas). Aniq balandlikli zarblilar: litavra (pedal bilan sozlanadi), ksilofon, metallofon, chelesta; balandliksiz zarblilar: barabanlar, likopchalar, uchburchak, buben, kastanyet, gong."
+      },
+      {
+        "t": "Arfa va klavishli cholg'ular mexanizmi",
+        "d": "Konsert arfasida 47 tor (Do — qizil, Fa — ko'k) va 7 pedal bor. Fortepiano (1709-yil Bartolomeo Kristofori) kigiz bolg'achali torli-klavishli, klavesin pat bilan chertiladigan torli-klavishli, organ esa quvurlarga siqilgan havo haydaladigan klavishli-puflama cholg'udir."
       }
     ],
     "mustKnow": [
-      "1938-yilda tashkil topgan dastlabki O'zbek xalq cholg'ulari orkestriga To'xtasin Jalilov rahbarlik qilgan.",
-      "Tremolo usuli — Tremolo — bir tovush yoki intervalni juda tez takrorlab, titroq tovush hosil qilish usulidir (mandolina, chang, rubobda keng uchraydi).",
-      "Dutorda 'rez' usuli ko'rsatkich barmoqning pastga va yuqoriga uzluksiz, bir maromda tez harakati (tremolo) bilan hosil qilinadi.",
-      "Nay cholg'usi bo'lib — Nay — qamish, jez yoki misdan yasaladigan, yoniq puflama teshigi va 6 ta pardali teshikka ega sevimli o'zbek xalq cholg'usidir.",
-      "Qayroq cholg'usi — Qayroq — silliq qora daryo toshlaridan 4 dona (har qo'lda ikkitadan) olinib, raqsda bir-biriga urib chalinadigan cholg'udir.",
-      "Uch torli cholg'u — 'Se' — uch, 'tor' — tor demakdir."
+      "Konsert oldidan simfonik orkestrni aniq Lya1 (440 Gts) tovushi bilan goboy sozlaydi.",
+      "Kontrabas torli-kamonli oilada kvintalarga emas, balki sof kvartalarga (Mi-Lya-Re-Sol) sozlanadigan yagona cholg'udir.",
+      "Fleyta hozir kumush-metalldan yasalsa-da, tarixiy-akustik tasnifda yog'och puflamalar oilasiga kiradi.",
+      "S. Prokofyevning «Petya va bo'ri» ertagida: qushcha — fleyta, o'rdak — goboy, mushukcha — klarnet, bobo — fagot, bo'ri — 3 valtorna, ovchilar o'qi — litavra.",
+      "K. Sen-Sansning «Hayvonlar karnavali»da «Oqqush» violonchelda, «Fil» kontrabasda, «Qazilmalar» ksilofonda yangraydi.",
+      "P. Chaykovskiyning «Qarsildoq» baletidagi «Draje parisi raqsi» chelestada ijro etiladi."
     ],
     "mistakes": [
-      "Xato: \"Yunus Rajabiy\" variantini tanlash. To'g'ri: \"To'xtasin Jalilov\" — 1938-yilda tashkil topgan dastlabki O'zbek xalq cholg'ulari orkestriga To'xtasin Jalilov rahbarlik qilgan.",
-      "Xato: \"Arpedjio usuli\" variantini tanlash. To'g'ri: \"Tremolo usuli\" — Tremolo — bir tovush yoki intervalni juda tez takrorlab, titroq tovush hosil qilish usulidir (mandolina, chang, rubobda keng uchraydi).",
-      "Xato: \"Dutor cholg'usi kabi\" variantini tanlash. To'g'ri: \"Skripka cholg'usi kabi\" — Prima rubob A.I."
+      "Chang cholg'usini doira kabi membranali zarbli yoki chertma cholg'u deb atash (chang — 2 bambuk cho'pchali torli-urma cholg'u).",
+      "Doirada o'rta past zarbni «bak», chetki baland zarbni «bum» deb teskari yozish (o'rta = «bum», chet = «bak»).",
+      "Fleytani metall korpusi tufayli mis puflamalar oilasiga kiritish.",
+      "Trombonni ventilli cholg'u deb hisoblash (trombon surma kulisa orqali balandlik o'zgartiradi)."
     ],
     "mnemonics": [
-      "Birinchi xalq cholg'ulari orkestri rahbari = To'xtasin Jalilov.",
-      "Tez va uzluksiz titroq zarblar = Tremolo.",
-      "Prima rubob sozlanishi = Skripka kabi (kvinta)."
+      "Torli-kamonli: Skripka → Alt → Violonchel → Kontrabas (kvarta sozi!).",
+      "Yog'och puflama: Fleyta (0 tilcha) → Goboy (2) → Klarnet (1) → Fagot (2).",
+      "Mis puflama: Truba (baland) → Valtorna (aylana) → Trombon (kulisa) → Tuba (bas).",
+      "«Petya va bo'ri»: Qush=fleyta, O'rdak=goboy, Mushuk=klarnet, Bobo=fagot, Bo'ri=valtorna."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "R. Yunusov, A. Odilov «O'zbek xalq cholg'ulari», M. Chulaki va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "225": {
-    "summary": "Musiqiy janrlar: Musiqiy janrlar va shakllar: vokal va instrumental janrlar; opera, balet, simfoniya, konsert, sonata, poema, syuita, kantata, oratoriya; o'zbek an'anaviy va zamonaviy estrada musiqasi janrlari hamda ularning xususiyatlari.",
+    "summary": "Musiqiy janrlar: vokal, cholg'u va musiqiy-sahna janrlari tasnifi; opera («Bo'ron», «Maysaraning ishi», «Layli va Majnun»), balet («Oqqush ko'li», «Qarsildoq», «Paxta»), simfoniya, konsert, sonata, syuita, poema, kantata, oratoriya, rekviyem, romans, vokaliz va o'zbek xalq vokal janrlari.",
     "keyPoints": [
       {
-        "t": "Musiqiy janrlar va shakllar",
-        "d": "Musiqiy janrlar va shakllar: vokal va instrumental janrlar. Fuga (lotincha 'yugurish') — bitta musiqiy mavzuning barcha ovozlarda qat'iy polifonik qonunlar asosida rivojlanish cho'qqisidir."
+        "t": "Janr va shakl farqi hamda uch asosiy toifa",
+        "d": "Janr asarning hayotiy vazifasi va ijro tarkibiga ko'ra tarixiy turini (vokal, cholg'u, musiqiy-sahna), shakl esa uning ichki tuzilish sxemasini (ABA, rondo, variatsiya) bildiradi."
       },
       {
-        "t": "opera, balet, simfoniya, konsert, sonata, poema, syuita, kantata,",
-        "d": "opera, balet, simfoniya, konsert, sonata, poema, syuita, kantata, oratoriya. Klassik simfoniya sikli: 1-tez dramatik sonata, 2-bosiq lirik, 3-o'ynoqi menuet yoki skertso, 4-shiddatli tantanali final."
+        "t": "Opera va o'zbek milliy operalari",
+        "d": "Opera — libretto, uvertyura, ariya, rechitativ, xor va orkestrni birlashtirgan kuylanadigan teatr. Ilk o'zbek qahramonlik operasi — «Bo'ron» (1939, M. Ashrafiy va S. Vasilenko), ilk hajviy komik opera — «Maysaraning ishi» (Sulaymon Yudakov), mashhur lirik opera — «Layli va Majnun» (T. Sodiqov va R. Glier)."
       },
       {
-        "t": "o'zbek an'anaviy va zamonaviy estrada musiqasi janrlari hamda",
-        "d": "o'zbek an'anaviy va zamonaviy estrada musiqasi janrlari hamda ularning xususiyatlari. Birinchi o'zbek operasi 'Bo'ron' bo'lib, 1939-yilda Muxtor Ashrafiy va Sergey Vasilenko tomonidan yaratilgan."
+        "t": "Balet va sahna dramaturgiyasi",
+        "d": "Baletda voqea va qahramonlar kechinmasi so'zsiz ravishda raqs, pantomima va simfonik musiqa orqali ochiladi. Jahon durdonalari: P. Chaykovskiyning «Oqqush ko'li» va «Qarsildoq»; ilk o'zbek baleti — N. Roslavetsning «Paxta» (1933)."
       },
       {
-        "t": "Musiqiy janrlar — 4-asosiy yo'nalish",
-        "d": "Musiqiy janrlar — 4-asosiy yo'nalish. Balet — qahramonlar so'zsiz, faqat raqs harakatlari (xoreografiya) va musiqa orqali voqelikni aks ettiradigan sahna asaridir."
+        "t": "Yirik cholg'u janrlari: simfoniya, konsert, sonata, poema, syuita",
+        "d": "Klassik simfoniya 4 qismli (1-tez sonata, 2-sekin lirik, 3-menuet/skertso, 4-final). Konsert 3 qismli (yakkaxon va orkestr musobaqasi + kadensiya). Sonata 1–2 cholg'u uchun 3–4 qismli kamer turkumi. Simfonik poema 1 qismli dasturli (F. List), syuita esa kontrast kichik pyesalar zanjiridir («Per Gyunt», «Ko'rgazmadan suratlar»)."
       },
       {
-        "t": "Musiqiy janrlar — 5-asosiy yo'nalish",
-        "d": "Musiqiy janrlar — 5-asosiy yo'nalish. Syuita (fransuzcha 'ketma-ketlik') — mustaqil xarakterga ega turli raqs va sahna lavhalaridan tuzilgan musiqa turkumidir."
+        "t": "Vokal-simfonik va kamer vokal janrlar",
+        "d": "Oratoriya (katta epik syujet) va kantata (tantanali-lirik) xor, yakkaxonlar va orkestr uchun sahnasiz konsert ijrosida kuylanadi. Rekviyem — motam va xotira vokal-simfonik asari (Motsart «Lacrimosa»). Romans lirik she'r bilan teng huquqli fortepiano jo'rligida, vokaliz esa so'zsiz unli tovushlarda ijro etiladi."
+      },
+      {
+        "t": "O'zbek xalq vokal janrlari va estrada san'ati",
+        "d": "Lapar — yigit-qiz dialog aytishuvi; yalla — raqsli qo'shiq; katta ashula (patnis ashula) — Farg'ona vodiysiga xos jo'rsiz 2–3 hofiz janri (2009 YUNESKO); terma va doston — do'mbira jo'rligidagi baxshichilik eposi («Alpomish»). O'zbek professional estrada san'ati asoschisi — Botir Zokirov."
       }
     ],
     "mustKnow": [
-      "'Bo'ron' operasi (M. Ashrafiy va S. Vasilenko) — Birinchi o'zbek operasi 'Bo'ron' bo'lib, 1939-yilda Muxtor Ashrafiy va Sergey Vasilenko tomonidan yaratilgan.",
-      "'Paxta' baleti (A. Kozlovskiy) — Birinchi o'zbek baleti 'Paxta' bo'lib, 1939-yilda bastakor Aleksey Kozlovskiy tomonidan yozilgan.",
-      "Menuet raqsi — Menuet — XVII-XVIII asrlarda Fransiya qirollik saroyida mashhur bo'lgan kichik qadamli, ta'zimli raqs bo'lib, simfoniyalarning 3-qismiga kiritilgan.",
-      "Fuga janri — Fuga (lotincha 'yugurish') — bitta musiqiy mavzuning barcha ovozlarda qat'iy polifonik qonunlar asosida rivojlanish cho'qqisidir.",
-      "1-tez (sonata), 2-sekin (lirik), 3-raqsbop (menuet/skertso), 4-tez (final) — Klassik simfoniya sikli: 1-tez dramatik sonata, 2-bosiq lirik, 3-o'ynoqi menuet yoki skertso, 4-shiddatli tantanali final.",
-      "Sonata janri — Sonata — yakka cholg'u (masalan, fortepiano yoki skripka va fortepiano) uchun yozilgan 3 qismli kamera-cholg'u asaridir."
+      "1939-yil «Bo'ron» (M. Ashrafiy, S. Vasilenko) — birinchi o'zbek milliy operasi.",
+      "«Maysaraning ishi» (Sulaymon Yudakov) — birinchi o'zbek hajviy komik operasi.",
+      "Operadan farqli ravishda oratoriya va kantata sahna bezagi hamda aktyorlik o'yinisiz konsert zalida ijro etiladi.",
+      "Vokaliz — she'riy matnsiz, unli tovushlarda kuylanadigan maxsus vokal asar (S. Raxmaninov «Vokaliz»).",
+      "Katta ashula 2009-yilda YUNESKO nomoddiy madaniy merosi ro'yxatiga kiritilgan.",
+      "Botir Zokirov «Maftun bo'ldim», «Arab tangosi» bilan o'zbek professional estrada maktabiga asos solgan."
     ],
     "mistakes": [
-      "Xato: \"'Layli va Majnun' (R. Glier va T. Sodiqov)\" variantini tanlash. To'g'ri: \"'Bo'ron' operasi (M. Ashrafiy va S. Vasilenko)\" — Birinchi o'zbek operasi 'Bo'ron' bo'lib, 1939-yilda Muxtor Ashrafiy va Sergey Vasilenko tomonidan yaratilgan.",
-      "Xato: \"'Semurg'' baleti (B. Brovtsin)\" variantini tanlash. To'g'ri: \"'Paxta' baleti (A. Kozlovskiy)\" — Birinchi o'zbek baleti 'Paxta' bo'lib, 1939-yilda bastakor Aleksey Kozlovskiy tomonidan yozilgan.",
-      "Xato: \"Kadril raqsi\" variantini tanlash. To'g'ri: \"Menuet raqsi\" — Menuet — XVII-XVIII asrlarda Fransiya qirollik saroyida mashhur bo'lgan kichik qadamli, ta'zimli raqs bo'lib, simfoniyalarning 3-qismiga kiritilgan."
+      "Opera librettosini (adabiy matn) orkestr uvertyurasi (kirish musiqasi) bilan chalkashtirish.",
+      "Oratoriyani kostyumli teatr spektakli deb yozish.",
+      "Cholg'u konsertini 4 qismli simfoniya bilan tenglashtirish (konsert 3 qismli: tez-sekin-tez + yakkaxon kadensiyasi).",
+      "Katta ashulani simfonik orkestr jo'rligida aytiladi deb ko'rsatish (katta ashula cholg'u jo'rligisiz ijro etiladi)."
     ],
     "mnemonics": [
-      "Birinchi o'zbek operasi = 'Bo'ron' (M. Ashrafiy).",
-      "Birinchi o'zbek baleti = 'Paxta' (A. Kozlovskiy).",
-      "Kichik qadamli saroy ta'zim raqsi = Menuet."
+      "Simfoniya = 4 qism (sonata-lirik-skertso-final) | Konsert = 3 qism + yakkaxon kadensiyasi.",
+      "Opera = sahna+kuylash | Balet = sahna+raqs | Oratoriya = sahnasiz+epik xor.",
+      "Lapar = dialog | Yalla = raqs+qo'shiq | Katta ashula = jo'rsiz patnis (2009 YUNESKO).",
+      "Bo'ron (1939 Ashrafiy) | Maysara (Yudakov) | Layli va Majnun (Sodiqov) | Estrada (B. Zokirov)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "T. Popova «Musiqiy janrlar», T. G'afurbekov va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "226": {
-    "summary": "Raqs san'ati: O'zbek xalq raqs san'ati: milliy raqs maktablari (Farg'ona, Buxoro, Xorazm raqslari), ularning harakat va plastik xususiyatlari; xalq bayramlari raqslari; zamonaviy sahna va o'zbek mumtoz raqs san'ati ustalari ijodi.",
+    "summary": "Raqs san'ati: o'zbek milliy raqsining uch maktabi (Farg'ona, Buxoro, Xorazm), «Lazgi» (2019 YUNESKO), «Katta o'yin», Mukarrama Turg'unboyeva va «Bahor» (1957), Usta Olim Komilov, Tamaraxonim, Gavhar Matyoqubova, Isoxor Oqilov, Qunduz Mirkarimova hamda klassik balet atamalari.",
     "keyPoints": [
       {
-        "t": "O'zbek xalq raqs san'ati",
-        "d": "O'zbek xalq raqs san'ati: milliy raqs maktablari (Farg'ona, Buxoro, Xorazm raqslari), ularning harakat va plastik xususiyatlari. O'zbekiston xalq artisti Mukarram Turg'unboyeva 1957-yilda jahonga mashhur 'Bahor' davlat raqs ansamblini tashkil qilgan."
+        "t": "O'zbek milliy raqsining uch asosiy maktabi",
+        "d": "Farg'ona maktabi — mayin lirik, to'lqinsimon qo'llar, xonatlas libos («Tanovar», «Munojot», «Pilla»). Buxoro maktabi — shohona g'ururli qomat, charx aylanish, zardo'zi libos, bilak zanglari («Zang», «Larzon», «Mavrigi»). Xorazm maktabi — shiddatli yelka-barmoq titroqlari, yarim bukilgan tizza, qayroq va parili tahiya («Lazgi»)."
       },
       {
-        "t": "xalq bayramlari raqslari",
-        "d": "xalq bayramlari raqslari. Buxoro xalq tomoshalarida masxarabozlik raqslari, muallaqchilik va pichoq bilan chaqqonlik o'yinlari qadimdan mashhur bo'lgan."
+        "t": "«Lazgi» raqsi va 2019-yil YUNESKO e'tirofi",
+        "d": "Uch ming yillik ildizga ega Xorazm «Lazgi» raqsi tanaga hayot va quyosh harorati kirishini ifodalab sokin barmoq harakatidan shiddatli avjgacha qizib boradi. 2019-yil dekabrda YUNESKO merosiga kiritilgan va Xivada Xalqaro «Lazgi» festivali o'tkaziladi."
       },
       {
-        "t": "zamonaviy sahna va o'zbek mumtoz raqs san'ati ustalari ijodi",
-        "d": "zamonaviy sahna va o'zbek mumtoz raqs san'ati ustalari ijodi. Usta Olim Komilov o'zbek raqsining doira usullari va sahna harakatlarini mukammal tizimlashtirgan birinchi o'zbek baletmeysteri."
+        "t": "«Katta o'yin» va xalq bayram-mehnat raqslari",
+        "d": "«Katta o'yin» Farg'onada 20 dan ortiq doira usuli va harakatini jamlagan qadimiy maktab turkumi bo'lib Usta Olim Komilov tomonidan tiklangan. «Pilla» ipak tortish mehnatini poetik tasvirlaydi, «Andijon polkasi» (2/4) esa yigitlarning sho'x mardona bayram o'yinidir."
       },
       {
-        "t": "Raqs san'ati — 4-asosiy yo'nalish",
-        "d": "Gavhar Matyoqubova Xorazm raqs san'atini tadqiq etgan va 'Lazgi' ansamblini yuksak darajaga olib chiqqan ustozdir."
+        "t": "O'zbek raqs san'ati darg'alari",
+        "d": "Mukarrama Turg'unboyeva — 1957-yilda «Bahor» davlat ansambli asoschisi, «Tanovar», «Munojot», «Pilla» muallifi. Usta Olim Komilov — buyuk doira darg'asi; Tamaraxonim — 80+ xalq tilida qo'shiq va raqs ijrochisi (1935 London g'alabalari). Gavhar Matyoqubova (Xorazm), Isoxor Oqilov (Buxoro) va Qunduz Mirkarimova («Bahor» pedagogi) buyuk maktab yaratdilar."
       },
       {
-        "t": "Raqs san'ati — 5-asosiy yo'nalish",
-        "d": "Xoreografiya (yunoncha 'xoreia' — raqs, 'grafo' — yozaman) — raqs san'atini yaratish va ifodalash tizimidir."
+        "t": "Klassik balet atamalari va tuzilmalari",
+        "d": "Xoreografiya — raqs san'ati; baletmeyster — raqs yaratib sahnalashtiruvchi. Puanta — barmoq uchida turish poyabzali; piruet — bir oyoqda aylanish; fuete — 32 ta ketma-ket qamchi aylanish («Oqqush ko'li»). Pa-de-dyo (Entre → Adajio → Variatsiyalar → Koda) ikki bosh solist juftligi, kordebalet esa sinxron ommaviy fon guruhi, pantomima esa so'zsiz imo-ishora tilidir."
+      },
+      {
+        "t": "Jahon klassik raqslari va maktab ritmik harakatlari",
+        "d": "Vals (3/4 Avstriya), polka (2/4 Chexiya), polonez va mazurka (3/4 Polsha), menuet (3/4 Fransiya) hamda tarantella (6/8 o'ta tez Italiya) maktab repertuarida o'rganiladi. Maktabda ritmik harakatlar xavfsiz, yoshga mos va musiqaning kuchli hissasi hamda frazasiga uzviy bog'langan holda o'tkaziladi."
       }
     ],
     "mustKnow": [
-      "YuNESKO Nomoddiy madaniy merosi ro'yxatiga — Xorazm raqsi — 'Lazgi' 2019-yil dekabrda YuNESKOning Insoniyat nomoddiy madaniy merosi reprezentativ ro'yxatiga kiritildi.",
-      "O'zbekiston xalq artisti Mukarram Turg'unboyeva 1957-yilda jahonga mashhur 'Bahor' davlat raqs ansamblini tashkil qilgan.",
-      "Pyotr Ilyich Chaykovskiy — 'Oqqush ko'li' baleti 1876-yilda P.I.",
-      "Usta Olim Komilov o'zbek raqsining doira usullari va sahna harakatlarini mukammal tizimlashtirgan birinchi o'zbek baletmeysteri.",
-      "'Katta o'yin' — o'zbek professional raqsining poydevori bo'lib, doiraning murakkab usullariga qurilgan klassik raqs turkumidir.",
-      "Piruet (fouetté) — Piruet — bir oyoqda gavdaning to'liq aylanishi."
+      "1957-yilda Mukarrama Turg'unboyeva mashhur «Bahor» davlat raqs ansamblini tashkil etgan.",
+      "2019-yil dekabrda Xorazm «Lazgi» raqsi YUNESKO nomoddiy madaniy merosi ro'yxatiga kiritilgan; festivali Xiva shahrida o'tkaziladi.",
+      "Pa-de-dyo qismlari tartibi: Entre (kirish) → Adajio (lirik juftlik) → Variatsiyalar (solo) → Koda (virtuoz yakun).",
+      "1935-yilda Usta Olim Komilov va Tamaraxonim Londondagi Jahon xalq raqslari festivalida zafar qozonganlar.",
+      "Xorazm raqs maktabiga qayroq toshchalari va qush parili tahiya, Buxoro maktabiga esa zardo'zi libos va bilak zanglari xos.",
+      "Pantomima — sahnada so'zsiz mimika va tana imo-ishorasi orqali voqeani tushuntirish tili."
     ],
     "mistakes": [
-      "Xato: \"Xalqaro teatr ittifoqi arxiv ro'yxatiga\" variantini tanlash. To'g'ri: \"YuNESKO Nomoddiy madaniy merosi ro'yxatiga\" — Xorazm raqsi — 'Lazgi' 2019-yil dekabrda YuNESKOning Insoniyat nomoddiy madaniy merosi reprezentativ ro'yxatiga kiritildi.",
-      "Xato: \"Tamaraxonim Petrosyan\" variantini tanlash. To'g'ri: \"Mukarram Turg'unboyeva\" — O'zbekiston xalq artisti Mukarram Turg'unboyeva 1957-yilda jahonga mashhur 'Bahor' davlat raqs ansamblini tashkil qilgan.",
-      "Xato: \"Sergey Sergeyevich Prokofyev\" variantini tanlash. To'g'ri: \"Pyotr Ilyich Chaykovskiy\" — 'Oqqush ko'li' baleti 1876-yilda P.I."
+      "«Lazgi» raqsining YUNESKO sanasini (2019) Shashmaqom sanasi (2003) bilan adashtirish.",
+      "Xalqaro «Lazgi» festivalini Xiva o'rniga Shahrisabzda o'tkaziladi deb yozish (Shahrisabz/Zomin — Maqom anjumani).",
+      "Pa-de-dyo (2 bosh solist) va kordebalet (ommaviy sinxron guruh) atamalarini almashtirib qo'yish.",
+      "Baletmeysterni (raqs sahnalashtiruvchi) dirijor bilan tenglashtirish."
     ],
     "mnemonics": [
-      "Lazgi = YuNESKO Nomoddiy madaniy merosi (2019).",
-      "'Bahor' ansambli asoschisi = Mukarram Turg'unboyeva.",
-      "'Oqqush ko'li' kompozitori = P.I. Chaykovskiy."
+      "3 maktab: Farg'ona (lirik/atlas) | Buxoro (zardo'zi/zang) | Xorazm (titroq/qayroq/Lazgi).",
+      "Sanalar: 1935 London → 1957 «Bahor» → 2019 Lazgi YUNESKO (Xiva).",
+      "Pa-de-dyo = Entre → Adajio → Variatsiyalar → Koda.",
+      "Vals (3/4 Avstriya) | Polka (2/4 Chexiya) | Mazurka/Polonez (3/4 Polsha) | Tarantella (6/8 Italiya)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "L. Avdeyeva, R. Karimova «O'zbek milliy raqsi» va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "227": {
-    "summary": "Maqom san'ati: Maqom san'ati: Shashmaqom tizimi (Buzruk, Rost, Navo, Dugoh, Segoh, Iroq), uning mushkilot va nasr bo'limlari; Xorazm va Farg'ona-Toshkent maqom yo'llari; maqom sho'balari, usullari va buyuk ustoz maqomchilar merosi.",
+    "summary": "Maqom san'ati: Buxoro Shashmaqomi (6 maqom, Mushkilot va Nasr), Xorazm 6,5 maqomi va Komil Xorazmiyning 18 chiziqli «Tanbur chizig'i», Farg'ona-Toshkent maqom yo'llari, Sharq allomalari (Forobiy, Ibn Sino, al-Urmaviy, Darvish Ali), Uspenskiy (1924), Yunus Rajabiy (1959), 2003 YUNESKO va Xalqaro maqom anjumani.",
     "keyPoints": [
       {
-        "t": "Maqom san'ati",
-        "d": "O'zbek an'anaviy musiqasi va maqom san'ati ko'p asrlar davomida ota-bobolardan 'Ustoz-shogird' an'anasi orqali og'zaki o'tib kelgan."
+        "t": "Buxoro Shashmaqomining olti maqomi",
+        "d": "XVIII asrda Buxoroda shakllangan Shashmaqom qat'iy tartibda 6 maqomdan iborat: 1-Buzruk (buyuk, ulug'), 2-Rost (to'g'ri, «maqomlar onasi»), 3-Navo (kuy, chuqur lirik), 4-Dugoh (ikki parda, Chorgoh), 5-Segoh (uch parda, Navro'zi Ajam) va 6-Iroq (eng ixcham va dardli yakun)."
       },
       {
-        "t": "Xorazm va Farg'ona-Toshkent maqom yo'llari",
-        "d": "Xorazm va Farg'ona-Toshkent maqom yo'llari. Farg'ona-Toshkent maqom yo'llari: Bayot, Chorgoh, Dugoh-Husayniy, Gulyor-Shahnoz, Ushshoq kabi mustaqil turkumlardan iborat."
+        "t": "Mushkilot (cholg'u) va Nasr (ashula) tuzilishi",
+        "d": "Mushkilot (cholg'u bo'limi) Tasnif, Tarje, Gardun, Muxammas va Saqildan iborat bo'lib Xona (yangilanuvchi) va Bozgo'y (qaytuvchi refren) shaklida quriladi. Nasr (ashula bo'limi) 1-guruhi Saraxbor, Talqin, Nasr, Ufar (6/8) va 2-guruhi Savt hamda Mo'g'ulchadan tuziladi; har bir ashula Daromad → Miyonxat → Dunasr → Avj → Furovord tartibida rivojlanadi."
       },
       {
-        "t": "maqom sho'balari, usullari va buyuk ustoz maqomchilar merosi",
-        "d": "maqom sho'balari, usullari va buyuk ustoz maqomchilar merosi. 2003-yilda YuNESKO Shashmaqomni umuminsoniy madaniy meros durdonasi sifatida e'tirof etgan."
+        "t": "Xorazm 6,5 maqomi va «Tanbur chizig'i»",
+        "d": "Xorazm maqomlari Buxoro oltiligiga yettinchi «Panjgoh» cholg'u turkumini qo'shgani uchun «olti yarim maqom» deyiladi (cholg'u — Chertim yo'li, ashula — Aytim yo'li; Suvora va Feruz turkumlari mashhur). XIX asrda Komil Xorazmiy 18 chiziqli «Tanbur chizig'i» milliy nota yozuvini yaratdi."
       },
       {
-        "t": "Maqom san'ati — 4-asosiy yo'nalish",
-        "d": "O'zbekiston Respublikasi Prezidenti tashabbusi bilan Xalqaro maqom san'ati anjumani Shahrisabzda (Oqsaroy maydonida) asos solingan."
+        "t": "Farg'ona-Toshkent maqom yo'llari va ijrochilik bezaklari",
+        "d": "Farg'ona-Toshkentda Bayot, Chorgoh, Dugoh-Husayniy, besh qismli Gulyor-Shahnoz, Ushshoq hamda «Cho'li Iroq», «Yovvoyi Chorgoh» (doira usulisiz erkin bahrli) yo'llari shakllangan. Asosiy bezaklar: nola (tebranish), qochirim (tez mayda bezak), kashish (torni tortib sirg'altirish) va namud (bir maqom avjining boshqasida kelishi)."
       },
       {
-        "t": "Maqom san'ati — 5-asosiy yo'nalish",
-        "d": "O'zbekiston Respublikasi Prezidenti qarori bilan O'zbek milliy maqom san'ati markazi tashkil etilgan."
+        "t": "Buyuk Sharq musiqa allomalari",
+        "d": "Abu Nasr Forobiy («Kitob al-musiqiy al-kabir»), Abu Ali ibn Sino («Kitob ash-shifo», nabz ritmi va musiqaterapiya), XIII asrda Safiyuddin al-Urmaviy («Kitob al-advor», 17 pog'onali oktava va 12 maqom — Duvozdahmaqom tizimi) hamda XVI–XVII asrda Darvish Ali Changiy («Tuhfat us-surur») Sharq musiqashunosligi poydevorini yaratdilar."
+      },
+      {
+        "t": "XX–XXI asr maqomshunosligi va xalqaro e'tirof",
+        "d": "1924-yilda V. Uspenskiy (Ota Jalol va Ota G'iyos ijrosidan) Shashmaqomni ilk bor besh chiziqli notada nashr etdi. 1959-yilda Yunus Rajabiy Radio Maqom ansamblini tuzib 6 jildlik to'liq «Shashmaqom»ni abadiylashtirdi. 2003-yil 7-noyabrda Shashmaqom YUNESKO merosiga kiritildi; 2017-yil PQ-3391 bilan Maqom markazi va Shahrisabz (2018) / Zomin (2024) Xalqaro maqom anjumanlari yo'lga qo'yildi."
       }
     ],
     "mustKnow": [
-      "Akademik Yunus Rajabiy 1959-yilda O'zbekiston radiosida Maqom ansamblini tashkil etib, minglab kuylarni tasmaga muhrlagan.",
-      "2003-yilda YuNESKO Shashmaqomni umuminsoniy madaniy meros durdonasi sifatida e'tirof etgan.",
-      "Beshlik ma'nosini va 16 hissali doira usulini — Muhammas arabcha 'beshlik' demakdir.",
-      "O'n yetti bosqichli parda (tovushqator) tizimini va tabulaturani yaratgan — Safiyuddin al-Urmaviy 'Kitob al-advor' asarida 17 bosqichli tovushqator va maqomlarning mukammal jadvalini yaratgan.",
-      "Gardun (falak, aylanuvchi osmon gumbazi) — 8 hissalik doira usulida doiraviy aylanma harakatni ifodalovchi qismdir.",
-      "Besh qismdan iborat turkum — 'Gulyor-Shahnoz' 5 qismdan: Gulyor, Shahnoz, Chapandozi Gulyor, Ushshoq va Qashqarchai Gulyordan tashkil topgan."
+      "Shashmaqomning qat'iy 6 talik tartibi: Buzruk, Rost, Navo, Dugoh, Segoh, Iroq.",
+      "Mushkilot — cholg'u (Xona + Bozgo'y), Nasr — aruz g'azalli ashula bo'limi (Navoiy, Bobur, Fuzuliy, Mashrab).",
+      "Komil Xorazmiyning «Tanbur chizig'i» 18 ta gorizontal parda chizig'idan iborat ilk o'zbek milliy nota tizimidir.",
+      "Safiyuddin al-Urmaviy «Kitob al-advor» asarida oktavani 17 pog'onaga bo'lgan va Duvozdahmaqomni tizimlashtirgan.",
+      "YUNESKO sanalari: 2003 Shashmaqom → 2009 Katta ashula → 2019 Lazgi → 2021 Baxshichilik.",
+      "Turg'un Alimatov tanbur, dutor va unutilayozgan qadimiy sato cholg'usini qayta tiriltirgan buyuk sozandadir."
     ],
     "mistakes": [
-      "Xato: \"Vasiliy Aleksandrovich Zolotaryov\" variantini tanlash. To'g'ri: \"Viktor Aleksandrovich Uspenskiy\" — V.A.",
-      "Xato: \"Ma'murjon Uzoqov\" variantini tanlash. To'g'ri: \"Yunus Rajabiy\" — Akademik Yunus Rajabiy 1959-yilda O'zbekiston radiosida Maqom ansamblini tashkil etib, minglab kuylarni tasmaga muhrlagan.",
-      "Xato: \"1980-yilda e'lon qilingan\" variantini tanlash. To'g'ri: \"2003-yilda e'lon qilingan\" — 2003-yilda YuNESKO Shashmaqomni umuminsoniy madaniy meros durdonasi sifatida e'tirof etgan."
+      "Bayot yoki Gulyor-Shahnozni Buxoro Shashmaqomining 6 bosh maqomi qatoriga qo'shib yuborish (ular Farg'ona-Toshkent yo'llari).",
+      "Mushkilot (cholg'u) va Nasr (ashula) bo'limlari vazifasini almashtirib qo'yish.",
+      "1924-yilgi V. Uspenskiy ilk nashrini Yunus Rajabiyning 1959-yil ansambli va 6 jildlik nashri bilan chalkashtirish.",
+      "«Yovvoyi Chorgoh»dagi «yovvoyi» so'zini tartibsiz shovqin deb tushunish (aslida doira usulisiz erkin bahrli ijro)."
     ],
     "mnemonics": [
-      "Shashmaqomni birinchi notaga olgan = V.A. Uspenskiy (1924).",
-      "Radio qoshidagi Maqom ansambli asoschisi = Yunus Rajabiy.",
-      "Shashmaqom = YuNESKO durdonasi (2003)."
+      "6 maqom: Bu-Ro-Na-Du-Se-I (Buzruk, Rost, Navo, Dugoh, Segoh, Iroq).",
+      "Ashula kamari: Daromad → Miyonxat → Dunasr → Avj → Furovord.",
+      "Allomalar: Forobiy (Kabir) → Ibn Sino (Shifo) → Urmaviy (Advor/17) → Darvish Ali (Tuhfat).",
+      "Sanalar: 1924 Uspenskiy → 1959 Rajabiy → 2003 YUNESKO → 2017 PQ-3391 → 2018 Shahrisabz → 2024 Zomin."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "I. Rajabov «Maqomlar», O. Matyoqubov, Y. Rajabiy va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "228": {
-    "summary": "Dirijorlik va xor san'ati: Dirijorlik texnikasi va xor san'ati: dirijorlik sxemalari (2/4, 3/4, 4/4, 6/8 o'lchovlar), boshlash va to'xtatish usullari; xor turlari, xordagi ovoz diapazonlari (soprano, alt, tenor, bas), xor partiturasini o'qish va tahlil qilish.",
+    "summary": "Dirijorlik va xor san'ati: dirijor apparati va o'ng-chap qo'l vazifasi, auf-takt, 2/4, 3/4, 4/4, 6/8 sxemalari, fermata va snyatiye; xor turlari (bir jinsli va aralash SATB), minimal son mezoni, xor sozi va ansambli, a kapella, zanjirli nafas, kamerton 440 Gts hamda maktab o'quvchilari ovoz gigiyenasi va mutatsiya.",
     "keyPoints": [
       {
-        "t": "Dirijorlik texnikasi va xor san'ati",
-        "d": "Dirijorlik texnikasi va xor san'ati: dirijorlik sxemalari (2/4, 3/4, 4/4, 6/8 o'lchovlar), boshlash va to'xtatish usullari. Dirijorlik (fransuzcha 'diriger' — boshqarish, yo'naltirish) musiqiy ijrochilar jamoasiga rahbarlik qilish san'atidir."
+        "t": "Dirijor apparati, o'ng-chap qo'l va auf-takt",
+        "d": "Dirijor erkin tik qomatda, qo'llarini ko'krak balandligida barcha ijrochilarga ko'rinadigan qilib tutadi. O'ng qo'l metrik sxema va sur'atni, chap qo'l esa dinamika, kirish va ifodani boshqaradi. Auf-takt — kirishdan 1 hissa oldingi tayyorlov bo'lib temp, dinamika va umumiy nafasni bir lahzada bildiradi."
       },
       {
-        "t": "xor turlari, xordagi ovoz diapazonlari",
-        "d": "xor turlari, xordagi ovoz diapazonlari (soprano, alt, tenor, bas), xor partiturasini o'qish va tahlil qilish. Tenor — erkaklarning yuqori registrli ovozi bo'lib, lirik tenor va dramatik tenor turlariga bo'linadi."
+        "t": "Asosiy dirijorlik sxemalari, fermata va snyatiye",
+        "d": "2/4 = pastga-yuqoriga; 3/4 = pastga-o'ngga-yuqoriga; 4/4 = pastga-chapga-o'ngga-yuqoriga; 6/8 sekin 6 ga, tez 2 yirik hissaga dirijorlik qilinadi. Fermatada qo'l qotib qolmay sekin harakatda tovushni tutib turadi, snyatiye esa aniq aylana bilan barcha ovozlarni baravar uzadi."
       },
       {
-        "t": "Dirijorlik va xor san'ati — 3-asosiy yo'nalish",
-        "d": "Dirijorlik va xor san'ati — 3-asosiy yo'nalish. 3 hissalik setka: 1-hissa pastga, 2-hissa o'ngga (tashqariga), 3-hissa yuqoriga (tayyorgarlik) yo'naladi."
+        "t": "Xor turlari, SATB va minimal tarkib qoidasi",
+        "d": "Xor bir jinsli (bolalar, ayollar, erkaklar) va aralash (Soprano, Alt, Tenor, Bas — SATB) turlarga bo'linadi. Haqiqiy xor unisoni uchun har bir partiyada kamida 3 kishi bo'lishi shart (to'rt ovozli aralash xorda kamida 12 kishi). Bolalar xorida o'g'il bolalar yuqori ovozi «diskant» deyiladi."
       },
       {
-        "t": "Dirijorlik va xor san'ati — 4-asosiy yo'nalish",
-        "d": "Dirijorlik va xor san'ati — 4-asosiy yo'nalish. Xor vokal san'ati bo'lganligi sababli qo'l kaftining mayin harakatlari xonandalar nafasini, diksiyasini va ovoz elastikligini yaxshiroq ifodalaydi."
+        "t": "Xor sozi va xor ansambli farqi",
+        "d": "Xor sozi — tovush balandligining sof intonatsiyaviy aniqligi (gorizontal melodik va vertikal garmonik). Xor ansambli — ovoz kuchi, ritm, talaffuz va tembrning o'zaro muvozanati (partiya ichida xususiy, partiyalararo umumiy)."
       },
       {
-        "t": "Dirijorlik va xor san'ati — 5-asosiy yo'nalish",
-        "d": "Dirijorlik va xor san'ati — 5-asosiy yo'nalish. Dirijorlik tayoqchasi o'ng qo'lda tutilib, ulkan orkestr sozandalariga qo'l harakatini aniqroq ko'rsatish uchun xizmat qiladi."
+        "t": "A kapella, kamerton va zanjirli nafas",
+        "d": "A kapella — cholg'u jo'rligisiz sof vokal xor ijrosi bo'lib oliy mahorat mezonidir; sahnada kamerton (Lya1 = 440 Gts) orqali ichki eshituv bilan soz beriladi. Zanjirli nafasda xonandalar navbatma-navbat sezdirmay nafas olib uzun frazani uzmasdan davom ettiradilar."
+      },
+      {
+        "t": "Maktab o'quvchilari ovoz gigiyenasi, raspevka va mutatsiya",
+        "d": "Har mashg'ulot boshida 5–7 daqiqa o'rta registrda yumshoq raspevka o'tkaziladi; diksiyada unlilar cho'ziq yumaloq, undoshlar qisqa aniq aytiladi. 12–16 yoshli o'smirlarda (ayniqsa o'g'il bolalarda) ovoz mutatsiyasi davrida ovoz 1 oktavagacha pasayib xirillashi mumkin — bu davrda qattiq ehtiyotkor avaylash rejimi shart."
       }
     ],
     "mustKnow": [
-      "Akustika qoidasiga ko'ra, 2 ta ovoz bir-biri bilan kurashadi; kamida 3 nafar xonanda bo'lgandagina xor unsoni vujudga keladi.",
-      "12 yoshdan 15-16 yoshgacha — O'smirlik davrida (12-16 yosh) bolalarning hiqildoq va ovoz apparati o'sib, bolalar ovozidan kattalar ovoziga o'tadi (mutatsiya).",
-      "1-pastga, 2-chapga, 3-o'ngga, 4-yuqoriga — 4 hissalik setka: 1-hissa pastga, 2-hissa chapga (ichkariga), 3-hissa o'ngga (tashqariga), 4-hissa yuqoriga harakatlanadi.",
-      "Kamerton asbobi — Kamerton — ikki shoxli po'lat asbob bo'lib, xor va sozandalarni sozlash uchun sof 440 Gertsli 'Lya' notasini chiqaradi.",
-      "1-pastga, 2-o'ngga, 3-yuqoriga — 3 hissalik setka: 1-hissa pastga, 2-hissa o'ngga (tashqariga), 3-hissa yuqoriga (tayyorgarlik) yo'naladi.",
-      "4 partiya (SATB) x 3 kishi = kamida 12 nafar xonandadan to'laqonli aralash xor shakllanadi."
+      "Minimal xor me'yori: 1 partiyada kamida 3 kishi; 4 ovozli aralash xor >= 12 kishi (4 kishi — vokal kvartet).",
+      "4/4 dirijorlik sxemasi: 1-pastga, 2-chapga (ichkariga), 3-o'ngga (tashqariga), 4-yuqoriga.",
+      "Xor partiturasida skripka kalitida yozilgan tenor partiyasi yozilganidan bir oktava past kuylanadi.",
+      "O'ng qo'l — metr va sur'at, chap qo'l — dinamika (kaft yuqoriga crescendo, pastga diminuendo) va ifoda.",
+      "Mutatsiya davrida (12–16 yosh) ovozi bo'g'ilayotgan o'g'il bolani baland registrda kuylashga majburlash qat'iyan taqiqlanadi.",
+      "Har qanday qo'shiqdan oldin 5–7 daqiqa sokin o'rta registrda ovoz isitish (raspevka) gigiyenik talabdir."
     ],
     "mistakes": [
-      "Xato: \"Kamida 10 nafar xonanda\" variantini tanlash. To'g'ri: \"Kamida 3 nafar xonanda\" — Akustika qoidasiga ko'ra, 2 ta ovoz bir-biri bilan kurashadi; kamida 3 nafar xonanda bo'lgandagina xor unsoni vujudga keladi.",
-      "Xato: \"25 yoshdan 30 yoshgacha\" variantini tanlash. To'g'ri: \"12 yoshdan 15-16 yoshgacha\" — O'smirlik davrida (12-16 yosh) bolalarning hiqildoq va ovoz apparati o'sib, bolalar ovozidan kattalar ovoziga o'tadi (mutatsiya).",
-      "Xato: \"1-pastga, 2-o'ngga, 3-chapga, 4-yuqoriga\" variantini tanlash. To'g'ri: \"1-pastga, 2-chapga, 3-o'ngga, 4-yuqoriga\" — 4 hissalik setka: 1-hissa pastga, 2-hissa chapga (ichkariga), 3-hissa o'ngga (tashqariga), 4-hissa yuqoriga harakatlanadi."
+      "4/4 sxemasida 2-hissani o'ngga, 3-hissani chapga ko'rsatish (to'g'ri: 2-chap, 3-o'ng).",
+      "Xor sozini (sof balandlik intonatsiyasi) xor ansambli (kuch-ritm-tembr muvozanati) bilan chalkashtirish.",
+      "4 nafar xonandadan iborat kvartetni to'liq aralash xor deb nomlash.",
+      "Fermata paytida qo'llarni tushirib yoki qotib qolish (tovush tayanchi pasayib ketadi)."
     ],
     "mnemonics": [
-      "Partiyada minimal xor unsoni = Kamida 3 kishi.",
-      "Ovoz mutatsiyasi davri = 12-16 yosh.",
-      "4 hissalik: Pastga - Chapga - O'ngga - Yuqoriga."
+      "4/4 sxemasi: 1-Past → 2-Chap → 3-O'ng → 4-Yuqori.",
+      "SATB (yuqoridan pastga): Soprano (ayol↑) → Alt (ayol↓) → Tenor (erkak↑) → Bas (erkak↓).",
+      "Soz = sof balandlik | Ansambl = kuch + ritm + diksiya + tembr muvozanati.",
+      "Minimal xor = 3 kishi × 4 partiya = 12 kishi; Kamerton = 440 Gts."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "P. Chesnokov, S. Kazachkov, Sh. Ro'ziyev «Xorshunoslik» va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "229": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "O'qituvchining kasb standarti: besh asosiy faoliyat sohasi, O'RQ-637 «Ta'lim to'g'risida» va O'RQ-901 «Pedagogning maqomi to'g'risida»gi Qonunlar, PQ-112 milliy cholg'u qarori, Milliy o'quv dasturi, KMR va 3 maqsadli dars ishlanmasi, musiqa xonasi gigiyenasi, attestatsiya, etika, konfidensiallik va hamkorlik.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik. Attestatsiyada o'qituvchining fan nazariyasi (mutaxassislik), pedagogika, o'qitish metodikasi va psixologik kompetensiyasi tekshiriladi."
+        "t": "Kasb standarti va uning besh faoliyat sohasi",
+        "d": "Umumta'lim maktabi o'qituvchisining kasb standarti 5 asosiy sohani qamrab oladi: 1) o'quv jarayonini rejalashtirish; 2) ta'lim samaradorligini ta'minlash; 3) baholash va qayta aloqa; 4) tarbiyaviy hamda xavfsiz muhit yaratish; 5) uzluksiz kasbiy rivojlanish."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Kasb standarti — 2-asosiy yo'nalish. Milliy o'quv dasturi tayanch kompetensiyalarni (axborot, muloqot, o'z-o'zini rivojlantirish, madaniy savodxonlik) shakllantirishga yo'naltirilgan."
+        "t": "Asosiy qonunlar va PQ-112 davlat qarori",
+        "d": "O'RQ-637 (23.09.2020) — majburiy 11 yillik umumiy o'rta ta'lim, inklyuziv, dual va masofaviy ta'limni belgilaydi. O'RQ-901 (01.02.2024) — pedagog sha'ni, kasbiy daxlsizligi va begona majburiy ishlarga jalb etish taqiqini kafolatlaydi. PQ-112 (02.02.2022) — maktab bitiruvchisining kamida bitta o'zbek milliy cholg'usini chalishini ustuvor qiladi."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standarti — 3-asosiy yo'nalish. O'qituvchining uzluksiz kasbiy rivojlanishi yangi repertuarlar o'rganish, AKT vositalarini tatbiq etish va tajriba almashishni talab qiladi."
+        "t": "KMR, kundalik dars ishlanmasi va 45 daqiqa taqsimoti",
+        "d": "34 haftalik KMR metod birlashmada muhokama qilinib maktab direktori tomonidan tasdiqlanadi. Har bir dars ishlanmasida ta'limiy, tarbiyaviy va rivojlantiruvchi maqsadlar SMART mezonida yoziladi. 45 daqiqalik taqsimot: ~7' isitish, ~12' kuylash, ~10' musiqa savodi, ~11' tinglash, ~5' refleksiya-baholash."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. Kalendar-mavzuviy reja fan metod birlashmasida ko'rib chiqilib, maktab rahbariyati (o'quv ishlari bo'yicha direktor o'rinbosari/direktor) tomonidan tasdiqlanadi."
+        "t": "Musiqa xonasi gigiyenasi, xavfsizlik va moddiy baza",
+        "d": "Musiqa xonasida harorat 18–22°C, nisbiy namlik 50–60%, yorug'lik chapdan tushishi, tanaffusda shamollatish, akustik balandlik 65–75 dB dan oshmasligi va fortepianoning yiliga 2 marta sozlanishi shart. Milliy cholg'ular isitish batareyasidan uzoqda, g'ilofda va inventar hisobda saqlanadi."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. PQ-112-son qarorga ko'ra, umumta'lim maktablarida o'quvchilar maktabni bitirguniga qadar kamida bitta milliy cholg'uni chalishni o'rganishi belgilangan."
+        "t": "Pedagogik etika, konfidensiallik va adolatli baholash",
+        "d": "O'qituvchi bolaning shaxsiy-oilaviy va tibbiy ma'lumotini (masalan, mutatsiya yoki o'zlashtirish qiyinchiligini) ommaga oshkor qilmaydi, mualliflik huquqiga rioya etadi, Davlat madhiyasi (10.12.1992, A. Oripov, M. Burhonov) odobini o'rgatadi hamda tug'ma vokalga emas, aniq rubrika va mehnatga qarab xolis baholaydi."
+      },
+      {
+        "t": "Attestatsiya, kasbiy rivojlanish va ijtimoiy hamkorlik",
+        "d": "Malaka toifalari (Mutaxassis → II → I → Oliy) majburiy 5 yilda yoki navbatdan tashqari oshiriladi; kredit-modul tizimi, portfolio, ochiq dars va tajribani ommalashtirish kasbiy o'sishni ta'minlaydi. Ota-onalar, metod birlashma, BMSM va maktab psixologi bilan hamkorlik iqtidorli hamda inklyuziv bolalarni qo'llab-quvvatlaydi."
       }
     ],
     "mustKnow": [
-      "Maktab direktori yoki o'quv ishlari bo'yicha direktor o'rinbosari — Kalendar-mavzuviy reja fan metod birlashmasida ko'rib chiqilib, maktab rahbariyati (o'quv ishlari bo'yicha direktor o'rinbosari/direktor) tomonidan tasdiqlanadi.",
-      "PQ-112-son qarorga ko'ra, umumta'lim maktablarida o'quvchilar maktabni bitirguniga qadar kamida bitta milliy cholg'uni chalishni o'rganishi belgilangan.",
-      "Ta'limiy, tarbiyaviy va rivojlantiruvchi maqsadlar — Har qanday namunali dars ishlanmasida maqsad: 1) Ta'limiy (bilim berish), 2) Tarbiyaviy (axloq-estetika), 3) Rivojlantiruvchi (qobiliyatni o'stirish).",
-      "Doimiy mo'tadil harorat (18-22°C) va qulay havo namligi (50-60%) — Fortepiano yog'och va qolipining yorilmasligi uchun xonada 18-22°C harorat va 50-60% namlik saqlanishi kerak, isitkichlardan uzoqda turishi lozim.",
-      "Ilg'or tajribalarni o'rganish, ochiq darslar o'tkazish va o'zaro tajriba almashish — Metod birlashma fan o'qituvchilarining o'zaro hamkorligi, ochiq darslar, mahorat saboqlari va yangi metodlarni muhokama qilish maydonidir.",
-      "O'quv-tarbiyaviy ishlar, ilmiy-metodik faoliyat va darsdan tashqari to'garaklar — O'qituvchining shaxsiy ish rejasi: o'quv mashg'ulotlari, metodik izlanishlar, to'garaklar va ma'naviy-ma'rifiy ishlarni o'z ichiga oladi."
+      "O'RQ-637 (23.09.2020) — «Ta'lim to'g'risida»gi Qonun; O'RQ-901 (01.02.2024) — «Pedagogning maqomi to'g'risida»gi Qonun.",
+      "PQ-112 (02.02.2022) — umumta'lim maktabi bitiruvchisi kamida 1 ta o'zbek milliy cholg'usini chala olishi maqsad qilingan.",
+      "Musiqa xonasi gigiyenasi: 18–22°C harorat, 50–60% namlik, <=75 dB ovoz, fortepiano yiliga 2 marta sozlanadi.",
+      "O'zbekiston Davlat madhiyasi: 1992-yil 10-dekabr, she'ri Abdulla Oripov, musiqasi Mutal Burhonov (tik turib, o'ng qo'l ko'krak chapida).",
+      "Musiqa fanida baho tug'ma baland ovozga emas, tinglash tahlili, ritm, nazariya va faollik rubrikasiga qarab adolatli qo'yiladi.",
+      "KMR metod birlashma muhokamasidan o'tib maktab direktori tomonidan tasdiqlanadi."
     ],
     "mistakes": [
-      "Xato: \"Maktabning yoshlar yetakchisi va sinf sardorlari\" variantini tanlash. To'g'ri: \"Maktab direktori yoki o'quv ishlari bo'yicha direktor o'rinbosari\" — Kalendar-mavzuviy reja fan metod birlashmasida ko'rib chiqilib, maktab rahbariyati (o'quv.",
-      "Xato: \"Xor jamoasiga professional dirijorlik qilishni\" variantini tanlash. To'g'ri: \"Kamida bitta milliy cholg'u asbobini chalishni\" — PQ-112-son qarorga ko'ra, umumta'lim maktablarida o'quvchilar maktabni bitirguniga qadar kamida bitta milliy.",
-      "Xato: \"Moddiy, texnikaviy va iqtisodiy maqsadlar tizimi\" variantini tanlash. To'g'ri: \"Ta'limiy, tarbiyaviy va rivojlantiruvchi maqsadlar\" — Har qanday namunali dars ishlanmasida maqsad: 1) Ta'limiy (bilim berish), 2) Tarbiyaviy (axloq-estetika),."
+      "Bolaning oilaviy muammosi yoki past bahosini umumiy ota-onalar chatida oshkor qilish (konfidensiallik buzilishi).",
+      "Alohida ehtiyojli inklyuziv o'quvchini musiqa darsidan chiqarib yuborish (O'RQ-637 ga zid).",
+      "Ochiq darsdan bir kun oldin bolalarga savol-javobni yodlatib soxta sahnalashtirish.",
+      "Tug'ma ovozi kuchsiz lekin nazariya va tahlilda a'lo o'quvchiga past baho qo'yish."
     ],
     "mnemonics": [
-      "KMR tasdiqlovchisi = Maktab ma'muriyati (direktor/zavuch).",
-      "PQ-112 qarori = Kamida bitta milliy cholg'uni o'rganish.",
-      "Darsning 3 maqsadi = Ta'limiy, tarbiyaviy, rivojlantiruvchi."
+      "Qonunlar: 637 = Ta'lim (2020) | 901 = Pedagog maqomi (2024) | PQ-112 = Milliy cholg'u (2022).",
+      "Xona me'yori: 18–22°C | 50–60% | <=75 dB | 2x/yil sozlash.",
+      "45 daqiqa = 7' isitish + 12' kuylash + 10' savod + 11' tinglash + 5' yakun.",
+      "Madhiya: 10.12.1992 | A. Oripov | M. Burhonov."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-637, O'RQ-901, PQ-112, O'qituvchi kasb standarti va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "230": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda musiqa madaniyatini o'qitish metodikasi.",
+    "summary": "Pedagogik mahorat va musiqa o'qitish metodikasi: didaktik tamoyillar, Kabalevskiy/Koday/Orf/Jak-Dalkroz tizimlari, 4 faoliyat turi, Teplov qobiliyatlari, Vigotskiy ZBR, qo'shiq o'rgatish bosqichlari, Blum taksonomiyasi, interaktiv metodlar, formativ-summativ baholash, Sendvich, Men-xabar, nizolarni yechish va refleksiya.",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Pedagogik mahorat har qanday noqulay vaziyatni bosiqlik, samimiy muloqot va san'atning tarbiyaviy kuchi bilan bartaraf etishni talab qiladi."
+        "t": "Jahon musiqa pedagogikasining to'rt buyuk tizimi",
+        "d": "Dmitriy Kabalevskiy — tematik dastur va «uch ustun» (qo'shiq, raqs, marsh). Zoltan Koday — ona xalq qo'shig'i, pentatonika, nisbiy solmizatsiya va qo'l ishoralari (xironomiya). Karl Orf («Shulverk») — so'z ritmi, tana perkussiyasi, bolalar zarblilari va improvizatsiya. Emil Jak-Dalkroz — evritmika (ritm va dinamikani tana harakatida his qilish)."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. D.B. Kabalevskiy tizimidagi tematik tamoyil chorakdagi har bir darsning yaxlit yagona musiqiy g'oya atrofida qurilishini bildiradi."
+        "t": "Musiqa darsining to'rt faoliyat turi va qo'shiq o'rgatish",
+        "d": "Har bir dars 4 faoliyat turini uyg'unlashtiradi: jamoaviy kuylash, musiqa tinglash (kirish → sukutda tinglash → tahlil → takror), jonli musiqa ichida musiqa savodi hamda ritmik harakat-cholg'u. Qo'shiq 5 bosqichda o'rgatiladi: kirish → ifodali namoyish → frazalab o'rganish → pishitish → badiiy yaxlit ijro."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Musiqa darsi harakatchan san'at darsidir: tinglash, kuylash, harakat va savodning me'yorida almashinishi darsni qiziqarli qiladi."
+        "t": "Musiqa va ta'lim psixologiyasi (Teplov, Vigotskiy, yosh xususiyatlari)",
+        "d": "Boris Teplovning 3 asosiy musiqiy qobiliyati: lad hissi, eshitish tasavvuri va musiqiy-ritmik his. Lev Vigotskiy yaqin rivojlanish zonasi (ZBR) — mustaqil daraja va ko'mak bilan uddalanadigan keyingi qadam (skaffolding). G'o'ng'illab aytuvchi bola bilan ishlashda qulay primar ton topilib 0,5 tonlab kengaytiriladi va sof kuylovchi qo'shnilar orasiga o'tqaziladi."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. Musiqa darsining 4 uzviy faoliyat turi: 1) Musiqa tinglash, 2) Jamoa bo'lib kuylash, 3) Musiqa savodi, 4) Ritmik harakatlar va jo'r bo'lish."
+        "t": "Blum taksonomiyasi, SMART va interaktiv metodlar",
+        "d": "Blum 6 pog'onasi: Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish. Interaktiv metodlar: Klaster (tarmoq xarita), Venn diagrammasi (farq va o'rta umumiylik), Sinkveyn (1 ot, 2 sifat, 3 fe'l, 4 so'zli gap, 1 sinonim), Aqliy hujum (tanqidsiz yig'ish → saralash), BBB, Insert, PRES, loyiha va Teskari sinf."
       },
       {
-        "t": "ta'lim texnologiyalari hamda musiqa madaniyatini o'qitish metodikasi",
-        "d": "ta'lim texnologiyalari hamda musiqa madaniyatini o'qitish metodikasi. 'Kuy aks-sadosi' (exomashq) metodida o'qituvchi chalgan qisqa iborani o'quvchilar eshitib, xotirada saqlab darhol takrorlaydilar."
+        "t": "Formativ-summativ baholash va «Sendvich» qayta aloqa",
+        "d": "Formativ baholash dars jarayonida yo'naltiradi va xatoni tuzatishga yordam beradi; summativ baholash bob/chorak yakunida aniq rubrika bilan natijani qayd etadi. «Sendvich» = aniq maqtov (+) → 1–2 yaxshilash tavsiyasi (→) → ishonchli dalda (+); o'zaro baholashda «Ikki yulduz, bir istak» qo'llanadi."
+      },
+      {
+        "t": "Sinfni boshqarish, pedagogik takt, «Men-xabar» va refleksiya",
+        "d": "Eng samarali muloqot uslubi — demokratik hamkorlik. Shovqinni baqirmasdan musiqiy signal (qarsak aks-sadosi/sokin akkord) to'xtatadi. «Men-xabar» (fakt + mening hissim + ijobiy taklif), faol tinglash, sahna qo'rquvini bosqichma-bosqich yengish va pedagogik refleksiya sikli (Harakat → Kuzatuv → Tahlil → Yangi reja) yuksak mahorat belgisidir."
       }
     ],
     "mustKnow": [
-      "Nisbiy solmizatsiya, qo'l harakatlari (relyatsion xironomiya) va milliy qo'shiqlar — Koday metodikasi: 1) Har bir bola kuylashi mumkin, 2) Xalq qo'shiqlari poydevor, 3) Notalarni qo'l harakatlari (imo-ishora) bilan ko'rsatish.",
-      "Video-lavhalar orqali jonli sahna jarayonini ko'rsatish va qahramonlarni tahlil qilish — Musiqali teatr janrlarini tushunish uchun teatr dekoratsiyalari, aktyorlar ijrosi va simfonik orkestrni video orqali ko'rish eng ta'sirchan usuldir.",
-      "Yakka mashq qildirish, qulay tonallik tanlash va toza kuylaydigan o'quvchi yoniga o'tqazish — G'o'ldiruvchi (intonatsiyasi toza bo'lmagan) bolalarni toza aytadigan o'quvchilar yoniga qo'yish va qulay diapazonda sozlash eng yaxshi metoddir.",
-      "Musiqa darsining 4 uzviy faoliyat turi: 1) Musiqa tinglash, 2) Jamoa bo'lib kuylash, 3) Musiqa savodi, 4) Ritmik harakatlar va jo'r bo'lish.",
-      "1-ot, 2-sifat, 3-fe'l, 4-to'rt so'zli jumla, 5-sinonim xulosa — Sinkveyn: 1) Ot (Musiqa), 2) Ikki sifat (Sehrli, jarangdor), 3) Uch fe'l (Yangraydi, kuylaydi, quvontiradi), 4) Jumla, 5) Sinonim (San'at).",
-      "Qo'shiq o'rgatishning birinchi oltin qoidasi — o'qituvchining uni yuksak badiiy va hissiy mahorat bilan namunali ijro etib berishidir."
+      "B. Teplovning 3 asosiy musiqiy qobiliyati: Lad hissi + Eshitish tasavvuri + Musiqiy-ritmik his.",
+      "Ikki ovozli xorga o'tish izchilligi: Sof unison → Burdon → Ostinato → Kanon → Parallel tersiya/seksta.",
+      "To'g'ri vokal nafas — yelkani ko'tarmasdan pastki qovurg'alarni kengaytiruvchi qovurg'a-diafragma nafasi; me'yor — yumshoq ovoz hujumi.",
+      "4K zamonaviy ko'nikmalari: Kommunikatsiya, Kollaboratsiya, Kreativlik va Kritik (tanqidiy) fikrlash.",
+      "«Aqliy hujum»ning 1-bosqichida har qanday g'oyani tanqid qilish qat'iyan taqiqlanadi.",
+      "VAK qabul kanallari (Vizual + Audial + Kinestetik) bir darsda birga qo'llanganda o'zlashtirish eng yuqori bo'ladi."
     ],
     "mistakes": [
-      "Xato: \"Asosan elektron sintezatorlar va kompyuter dasturlaridan foydalanish\" variantini tanlash. To'g'ri: \"Nisbiy solmizatsiya, qo'l harakatlari (relyatsion xironomiya) va milliy qo'shiqlar\" — Koday metodikasi: 1) Har bir bola kuylashi mumkin, 2).",
-      "Xato: \"Asosan qalin darslikdagi qoidalarni yodlatib birma-bir so'rab chiqish\" variantini tanlash. To'g'ri: \"Video-lavhalar orqali jonli sahna jarayonini ko'rsatish va qahramonlarni tahlil qilish\" — Musiqali teatr janrlarini tushunish uchun teatr.",
-      "Xato: \"O'quvchini eshitish qobiliyati deyarli yo'q deb xulosa chiqarish shaklida\" variantini tanlash. To'g'ri: \"Yakka mashq qildirish, qulay tonallik tanlash va toza kuylaydigan o'quvchi yoniga o'tqazish\" — G'o'ldiruvchi (intonatsiyasi toza."
+      "Musiqa tinglanayotgan paytda o'qituvchining ustidan baland izoh berib bolalar diqqatini bo'lishi.",
+      "«Sen doim darsni buzasan!» kabi «Sen-xabar» ayblovi bilan nizoni keskinlashtirish («Men-xabar» o'rniga).",
+      "Boshlang'ich sinfda bitta faoliyat turini 25–30 daqiqa cho'zish (har 7–10 daqiqada faoliyat almashuvi shart).",
+      "Musiqiy qobiliyatni tug'ma o'zgarmas omad deb qarab gudoshnik bolani xordan chetlatib qo'yish."
     ],
     "mnemonics": [
-      "Zoltan Koday = Nisbiy solfedjio va qo'l ishoralari (xironomiya).",
-      "Teatr janrlarini o'rganish = Video-lavha va sahna tahlili.",
-      "Intonatsiyani to'g'rilash = Qulay tonallik + Toza kuylaydigan bola yoniga o'tqazish."
+      "4 jahon tizimi: Kabalevskiy (3 ustun) | Koday (xironomiya) | Orf (zarbli/improv) | Dalkroz (evritmika).",
+      "Blum = Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish.",
+      "Sendvich = Maqtov (+) → Tavsiya (→) → Dalda (+) | Men-xabar = Fakt + His + Taklif.",
+      "Sinkveyn = 1 ot, 2 sifat, 3 fe'l, 4 so'zli gap, 1 sinonim."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "D. Kabalevskiy, E. Abdullin, D. Soipova, B. Teplov, J. Yo'ldoshev va 2026 MMTV spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   }
 }
