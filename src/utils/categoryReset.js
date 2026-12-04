@@ -34,6 +34,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   texnologiya_dizayn: 1796380200000, // 2026-12-04 — Texnologiya (Dizayn) 3 560 talik «Oliy Toifa+» yangi bazasi
   mtt_logoped: 1796389500000, // 2026-12-04 — MTT Logopedi 3 521 talik «Oliy Toifa+» yangi bazasi
   mtt_jismoniy: 1796394000000, // 2026-12-04 — MTT Jismoniy tarbiya 3 564 talik «Oliy Toifa+» yangi bazasi
+  mtt_musiqa: 1796401100000, // 2026-12-04 — MTT Musiqa rahbari 3 690 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**

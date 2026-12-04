@@ -1,231 +1,257 @@
 {
   "254": {
-    "summary": "Musiqa elementar nazariyasi va garmoniya: Elementar musiqa nazariyasi: tovushqator, pog'onalar, oktavali tizim, alteratsiya va engarmonizm; nota yozuvi, skripka va bas kalitlari, cho'zim va pauzalar; metr va ritm, musiqiy templar, major va minor ladlari, tonalliklarning kvinta davrasi, interval va akkordlar tuzilishi.",
+    "summary": "Musiqa elementar nazariyasi va garmoniya: musiqiy tovushning to'rt xususiyati, oktavali tizim va alteratsiya; skripka va bas kalitlari, cho'zim va pauzalar, nuqtali nota va liga; metr, ritm, o'lchov, sinkopa va temp atamalari; major-minor ladlari, parallel va nomdosh tonalliklar, kvinta davrasi; intervallar va ularning aylanishi; uchtovushliklar, D7 va uning yechilishi, asosiy garmonik funksiyalar (T, S, D), kadanslar hamda musiqa shakllari.",
     "keyPoints": [
       {
-        "t": "Elementar musiqa nazariyasi",
-        "d": "Elementar musiqa nazariyasi: tovushqator, pog'onalar, oktavali tizim, alteratsiya va engarmonizm. Simfoniya — orkestr musiqasining eng yirik shakli bo'lib, klassik an'anada odatda 4 qismdan iborat bo'ladi."
+        "t": "Musiqiy tovush xususiyatlari va oktavali tizim",
+        "d": "Musiqiy tovush to'rt asosiy xususiyatga ega: balandlik (tebranish chastotasi), davomiylik (cho'zim), kuch (dinamika) va tembr (bo'yoq). Standart 88 klavishli fortepianoda 7 ta to'liq oktava (kontr, katta, kichik, 1-, 2-, 3-, 4-oktavalar) hamda ikki chetda to'liq bo'lmagan subkontroktava va 5-oktava joylashgan. Kamerton (lya1) tebranishi 440 Gts ga teng."
       },
       {
-        "t": "nota yozuvi, skripka va bas kalitlari, cho'zim va pauzalar",
-        "d": "nota yozuvi, skripka va bas kalitlari, cho'zim va pauzalar. Skripka kaliti 2-chiziqdan boshlanadi va u yerdagi nota 1-oktava Sol deb belgilanadi."
+        "t": "Nota yozuvi, kalitlar va alteratsiya belgilari",
+        "d": "Nota besh chiziqli tizimda pastdan yuqoriga sanaladi. Skripka (Sol) kaliti 2-chiziqdan boshlanib 1-oktava Sol notasini, bas (Fa) kaliti esa 4-chiziqdan boshlanib kichik oktava Fa notasini ko'rsatadi. Alteratsiya belgilari: diyez (+0.5 ton), bemol (-0.5 ton), dubl-diyez (+1 ton), dubl-bemol (-1 ton) va bekar (bekor qiladi). Engarmonik teng tovushlar har xil yozilib, bir xil eshitiladi (masalan, fa-diyez = sol-bemol)."
       },
       {
-        "t": "metr va ritm, musiqiy templar, major va minor ladlari,",
-        "d": "metr va ritm, musiqiy templar, major va minor ladlari, tonalliklarning kvinta davrasi, interval va akkordlar tuzilishi. Parallel tonalliklar bir xil tovush tarkibiga ega: major tonikasidan 1.5 ton pastda uning parallel minori joylashadi."
+        "t": "Ritm, metr, o'lchov va temp atamalari",
+        "d": "Cho'zimlar 1:2 nisbatda bo'linadi (butun = 2 yarimtalik = 4 chorak = 8 nimchorak = 16 o'n oltitalik). Nota o'ngidagi nuqta cho'zimni o'z yarimiga uzaytiradi. Oddiy o'lchovlar bitta kuchli hissaga (2/4, 3/4), murakkab o'lchovlar esa bir nechta bir xil oddiy o'lchovlar yig'indisiga (4/4, 6/8) ega. Sinkopa — urg'uning kuchli hissadan kuchsiz hissaga ko'chishi. Asosiy templar: Largo, Adagio (sekin), Andante, Moderato (o'rtacha), Allegro, Presto (tez)."
       },
       {
-        "t": "Musiqa elementar nazariyasi va garmoniya — 4-asosiy yo'nalish",
-        "d": "Musiqa elementar nazariyasi va garmoniya — 4-asosiy yo'nalish. Kadans — nutqdagi nuqta yoki vergul kabi musiqiy jumlani mantiqan yakunlovchi garmonik formuladir."
+        "t": "Major va minor ladlari hamda kvinta davrasi",
+        "d": "Tabiiy major formulasi: Ton-Ton-Yarim-Ton-Ton-Ton-Yarim; tabiiy minor formulasi: Ton-Yarim-Ton-Ton-Yarim-Ton-Ton. Garmonik minorda VII pog'ona +0.5 ton ko'tarilib VI–VII orasida orttirilgan sekunda (1.5 ton) hosil bo'ladi; melodik minorda yuqoriga harakatda VI va VII pog'onalar ko'tariladi. Parallel tonalliklar bir xil kalit belgilariga ega (minor majordan kichik tersiya — 1.5 ton pastda). Diyezlar tartibi: Fa-Do-Sol-Re-Lya-Mi-Si; bemollar tartibi teskari: Si-Mi-Lya-Re-Sol-Do-Fa."
       },
       {
-        "t": "Musiqa elementar nazariyasi va garmoniya — 5-asosiy yo'nalish",
-        "d": "Musiqa elementar nazariyasi va garmoniya — 5-asosiy yo'nalish. Garmonik minorda VII pog'ona ko'tariladi, natijada VI va VII pog'onalar orasida orttirilgan sekunda (1.5 ton) hosil bo'ladi."
+        "t": "Intervallar va ularning aylanishi",
+        "d": "Ikki tovush orasidagi masofa interval deyiladi: prima (1), sekunda (2), tersiya (3), kvarta (4), kvinta (5), seksta (6), septima (7), oktava (8). Konsonanslar (sof prima/oktava, kvarta/kvinta, katta-kichik tersiya va sekstalar) hamohang, dissonanslar (sekunda, septima, triton) keskin yangraydi. Interval aylantirilganda raqamlar yig'indisi 9 ga teng bo'ladi: sof → sof, katta ↔ kichik, orttirilgan ↔ kamaytirilgan (masalan, katta tersiya ↔ kichik seksta)."
+      },
+      {
+        "t": "Akkordlar, garmonik funksiyalar va musiqa shakllari",
+        "d": "Uchtovushlik tersiyalar bo'ylab joylashgan 3 tovushdan iborat (katta/major = k.3+m.3; kichik/minor = m.3+k.3; orttirilgan = k.3+k.3; kamaytirilgan = m.3+m.3). Uchtovushlik aylanishlari: sekstakkord (6) va kvartsekstakkord (6/4). Asosiy funksiyalar: Tonika (I), Subdominanta (IV), Dominanta (V). Dominantseptakkord (D7) V pog'onada tuzilib to'liqsiz tonika uchtovushligiga (uchlangan tonika + tersiya) yechiladi. Asosiy shakllar: period, 2- va 3-qismli shakl, kuplet, variatsiya, rondo (ABACA) hamda sonata shakli."
       }
     ],
     "mustKnow": [
-      "7 ta to'liq oktava (va chekkalarida to'liq bo'lmagan 2 ta oktava) — Standart 88 klavishli fortepianoda: Subkontroktava (chala), Kontroktava, Katta, Kichik, 1-, 2-, 3-, 4-oktavalar va 5-oktava (1 ta nota).",
-      "Qoida: Katta interval kichikka, kichik interval esa kattaga aylanadi (raqamlar yig'indisi 9 bo'ladi).",
-      "Ton — Ton — Yarimton — Ton — Ton — Ton — Yarimton — Major formulasi: 2 ton, 1 yarim ton, 3 ton, 1 yarim ton (Do-Re-Mi-Fa-Sol-Lya-Si-Do).",
-      "Klassik sonata shakli 3 bo'limdan iborat: Ekspozitsiyada mavzular tanishtiriladi, Ishlanmada to'qnashadi, Reprizada umumiy yechim topadi.",
-      "Uch hissali tonika tovushi va bitta uchinchi pog'onadan iborat to'liqsiz tonika uchtovushligi — D7 ning yetakchi VII pog'onasi I ga, IV pog'ona III ga, II pog'ona I ga va V pog'ona I ga o'tadi; natijada 3 ta tonika tovushi chiqadi.",
-      "Yettinchi (VII) pog'onasi yarim tonga ko'tariladi — Garmonik minorda VII pog'ona ko'tariladi, natijada VI va VII pog'onalar orasida orttirilgan sekunda (1.5 ton) hosil bo'ladi."
+      "Kamerton (lya1) = 440 Gts; standart fortepiano = 88 klavish, 7 ta to'liq va 2 ta to'liqsiz oktava.",
+      "Major formulasi: 2 ton + 1 yarim + 3 ton + 1 yarim; Minor formulasi: 1 ton + 1 yarim + 2 ton + 1 yarim + 2 ton.",
+      "Parallel tonalliklar bir xil kalit belgilariga ega; parallel minor majordan 1.5 ton (kichik tersiya) pastda joylashadi (masalan, Do major — lya minor, Sol major — mi minor).",
+      "Interval aylanishi qoidasi: bosqichlar yig'indisi = 9 (1↔8, 2↔7, 3↔6, 4↔5); sifat: katta↔kichik, sof→sof, orttirilgan↔kamaytirilgan.",
+      "D7 (dominantseptakkord) V pog'onadan tuzilib (k.3+m.3+m.3), tonikaga yechilganda uchlangan I pog'ona va bitta III pog'onali to'liqsiz tonika uchtovushligini beradi.",
+      "Rondo formulasi ABACA (refren va epizodlar almashinuvi); klassik sonata shakli 3 bo'limli: Ekspozitsiya — Ishlanma — Repriza."
     ],
     "mistakes": [
-      "Xato: \"6 ta to'liq oktava (va chekkalarida to'liq bo'lmagan 3 ta oktava)\" variantini tanlash. To'g'ri: \"7 ta to'liq oktava (va chekkalarida to'liq bo'lmagan 2 ta oktava)\" — Standart 88 klavishli fortepianoda: Subkontroktava (chala), Kontroktava,.",
-      "Xato: \"Orttirilgan intervallarga aylanadi\" variantini tanlash. To'g'ri: \"Kichik intervallarga aylanadi\" — Qoida: Katta interval kichikka, kichik interval esa kattaga aylanadi (raqamlar yig'indisi 9 bo'ladi).",
-      "Xato: \"Yarimton — Ton — Ton — Ton — Yarimton — Ton — Ton\" variantini tanlash. To'g'ri: \"Ton — Ton — Yarimton — Ton — Ton — Ton — Yarimton\" — Major formulasi: 2 ton, 1 yarim ton, 3 ton, 1 yarim ton (Do-Re-Mi-Fa-Sol-Lya-Si-Do)."
+      "Garmonik minorda ko'tariladigan pog'onani VI deb adashtirish — aslida faqat VII pog'ona +0.5 ton ko'tariladi (VI va VII esa melodik minorda yuqoriga ko'tariladi).",
+      "Parallel va nomdosh tonalliklarni chalkashtirish — parallel tonalliklarning kalit belgilari bir xil (Do major / lya minor), nomdosh tonalliklarning esa tonikasi bir xil, kalit belgilari 3 taga farq qiladi (Do major / do minor).",
+      "Nuqtali chorak notani 2 hissaga teng deb o'ylash — nuqta notani o'z yarimiga uzaytiradi, shuning uchun nuqtali chorak = 1.5 chorak (3 ta nimchorak).",
+      "6/8 o'lchovni oddiy o'lchov deb belgilash — 6/8 ikkita 3/8 oddiy o'lchovdan tarkib topgan murakkab ikki hissali o'lchovdir."
     ],
     "mnemonics": [
-      "Fortepiano = 7 ta to'liq oktava.",
-      "Aylanish: Katta -> Kichikka aylanadi.",
-      "Major formulasi = Ton-Ton-Yarim-Ton-Ton-Ton-Yarim."
+      "Diyezlar: Fa-Do-Sol-Re-Lya-Mi-Si; Bemollar teskari: Si-Mi-Lya-Re-Sol-Do-Fa.",
+      "Interval aylanishi = «To'qqizlik qoidasi» (3+6=9, 4+5=9, 2+7=9; Katta ↔ Kichik).",
+      "Skripka kaliti = 2-chiziq Sol; Bas kaliti = 4-chiziq Fa.",
+      "Asosiy funksiyalar = T (I — tayanch), S (IV — kengayish), D (V — tonikaga tortilish)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "I. Sposobin «Musiqa elementar nazariyasi», V. Vaxromeyev va 2026-yilgi MMTV attestatsiya spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "255": {
-    "summary": "O'zbek va jahon musiqa tarixi, folklor: Musiqa tarixi va folklor: o'zbek xalq musiqa ijodi, bolalar folklor qo'shiqlari (\"Alla\", \"Lola\", \"Boychechak\"), milliy cholg'ular; o'zbek maqom san'ati va hududiy an'analari; o'zbek va jahon bolalar kompozitorlari (M.Leviyev, S.Yudakov, D.Omonullayeva, Chaykovskiy, Motsart).",
+    "summary": "O'zbek va jahon musiqa tarixi, folklor: o'zbek bolalar folklori («Alla», «Boychechak», «Yomg'ir yog'aloq», «Oq terakmi, ko'k terak», sanamalar), lapar va yalla, baxshichilik va Katta ashula; Shashmaqom va hududiy maqom maktablari; o'zbek milliy cholg'ulari tasnifi (g'ijjak, dutor, rubob, chang, tanbur, nay, karnay, surnay, doira, nog'ora, qayroq); o'zbek va jahon bolalar kompozitorlari hamda tarixiy uslublar (Barokko, Klassitsizm, Romantizm).",
     "keyPoints": [
       {
-        "t": "Musiqa tarixi va folklor",
-        "d": "Musiqa tarixi va folklor: o'zbek xalq musiqa ijodi, bolalar folklor qo'shiqlari (\"Alla\", \"Lola\", \"Boychechak\"), milliy cholg'ular. Doira — o'zbek musiqasining ritmik yuragi bo'lib, 'bak' va 'bum' zarblari orqali usul beradi."
+        "t": "O'zbek bolalar folklori va xalq o'yin aytimlari",
+        "d": "O'zbek bolalar folklori og'zaki va jamoaviy xalq ijodi bo'lib, bolaning nutqi, ritmi va milliy qadriyatlarini tabiiy o'stiradi. «Alla» — onaning go'dakni beshikda mehr bilan uxlatish aytimi; «Boychechak» va «Laylak keldi» — bahor xushxabari; «Yomg'ir yog'aloq» — tabiat aytimi; «Oq terakmi, ko'k terak» — dialogli harakatli o'yin; sanamalar va tez aytishlar esa artikulyatsiya hamda bo'g'in ritmini shakllantiradi."
       },
       {
-        "t": "o'zbek maqom san'ati va hududiy an'analari",
-        "d": "o'zbek maqom san'ati va hududiy an'analari. O'zbekiston xalq artisti Mukarrama Turg'unboyeva milliy raqs maktabiga va 'Bahor' ansambliga asos solgan buyuk san'atkordir."
+        "t": "Mumtoz maqom san'ati va YUNESKO merosi",
+        "d": "Buxoro Shashmaqomi 6 yirik maqomdan iborat: Buzruk, Rost, Navo, Dugoh, Segoh va Iroq (har biri mushkilot — cholg'u va nasr — ashula bo'limlaridan tuziladi). Shuningdek, Xorazm olti yarim maqomi va Farg'ona-Toshkent maqom yo'llari mavjud. O'zbekistonning Shashmaqom, Katta ashula (Farg'ona vodiysining jo'rsiz patnisli ijrosi), Xorazm lazgisi va Baxshichilik san'ati YUNESKO insoniyat nomoddiy madaniy merosi ro'yxatiga kiritilgan."
       },
       {
-        "t": "o'zbek va jahon bolalar kompozitorlari",
-        "d": "o'zbek va jahon bolalar kompozitorlari (M. Nadim Norxo'jayev — o'zbek bolalar qo'shiqlari janrida eng ko'p va sevimli asarlar yaratgan kompozitordir."
+        "t": "O'zbek milliy cholg'ulari tasnifi va ijro usullari",
+        "d": "Milliy cholg'ular 4 guruhga bo'linadi: torli-kamonli (g'ijjak — vertikal tizzada kamon bilan), torli-chertma (dutor — 2 torli barmoq chertishi; Qashqar rubobi — mezrob bilan; tanbur — noxun bilan; chang — 2 bambuk cho'pcha bilan urib chalinadi), damli (nay — ko'ndalang mayin; surnay — yorqin bayram; karnay — 2–3 m mis chorlov) va zarbli (doira — bum-bak; qo'shnog'ora — 2 cho'pcha; qayroq — yassi toshlar; safoyil — halqali tayoq)."
       },
       {
-        "t": "Leviyev, S",
-        "d": "Karnay — uzunligi 2-3 metrga yetadigan mis cholg'u bo'lib, uning sadolari uzoq-uzoqlarga yetib boradi."
+        "t": "O'zbek kompozitorlari va bolalar musiqasi ustalari",
+        "d": "Muxtor Ashrafiy (S. Vasilenko bilan 1-o'zbek operasi «Bo'ron», 1939), Tolibjon Sodiqov (R. Glier bilan «Layli va Majnun», «Gulsara»), Sulaymon Yudakov (1-o'zbek komik operasi «Maysaraning ishi», «Xorazmcha bayram yurishi»), Mutal Burhonov (O'zR Davlat madhiyasi musiqasi va jo'rsiz xorlar), Manas Leviyev («Toshbolta oshiq», «Mahallada duv-duv gap»), To'xtasin Jalilov («Tohir va Zuhra», xalq cholg'ulari orkestri). Bolalar musiqasida Nadim Norxo'jayev, Dilorom Omonullayeva va «Bulbulcha» bolalar xori asoschisi Shermat Yormatov yetakchidir."
       },
       {
-        "t": "Yudakov, D",
-        "d": "Sulaymon Yudakov quvnoq, xalqona va jo'shqin musiqalar ustasi; 'Maysaraning ishi' operasi dunyo sahnalarida qo'yilgan."
+        "t": "O'zbek sahna raqsi va hududiy maktablar",
+        "d": "O'zbekiston xalq artisti Mukarrama Turg'unboyeva milliy sahna raqsi maktabi va «Bahor» davlat raqs ansambliga asos solgan («Tanovar», «Munojot», «Pilla»). O'zbek raqsining uch yirik hududiy maktabi bor: Farg'ona (mayin lirik qo'l plastikasi), Buxoro (tantanavor zardo'zi) va Xorazm (chaqqon jo'shqin lazgi). MTT bolalar raqslarida ushbu nafis elementlar yoshga mos soddalashtirilib o'rgatiladi."
       },
       {
-        "t": "Omonullayeva, Chaykovskiy, Motsart)",
-        "d": "Omonullayeva, Chaykovskiy, Motsart). P.I.Chaykovskiy jiyani Volodya Davidovga bag'ishlab 'Bolalar albomi'ni yaratgan ('Ertalabki duo', 'Yog'och askarchalar marshi', 'Kasal qo'g'irchoq')."
+        "t": "Jahon klassik musiqasi davrlari va bolalar repertuari",
+        "d": "Barokko (XVII–XVIII asr): I.S. Bax (polifoniya, «Hazil», Menuetlar) va A. Vivaldi («Fasllar» 4 skripka konserti). Klassitsizm — Vena klassiklari: Y. Gaydn (simfoniya va kvartet otasi, «Syurpriz»), V.A. Motsart («Turkcha marsh», «Kichik tungi serenada»), L. van Betxoven («Elizega», «Quvnoq va g'amgin», 9-simfoniya). Romantizm va bolalar durdonalari: R. Shuman («Yoshlik albomi»), F. Shopen (fortepiano shoiri), E. Grig («Per Gyunt» — «Tong», «Tog' qiroli g'orida»), P.I. Chaykovskiy (24 pyesali «Bolalar albomi», «Qarsildoq», «Oqqush ko'li»), K. Sen-Sans («Hayvonlar karnavali»), S. Prokofyev («Petya va bo'ri» simfonik ertagi) hamda D. Kabalevskiy («Masxarabozlar», uch asosiy janr)."
       }
     ],
     "mustKnow": [
-      "Karnay — uzunligi 2-3 metrga yetadigan mis cholg'u bo'lib, uning sadolari uzoq-uzoqlarga yetib boradi.",
-      "Doira (childirma) — Doira — o'zbek musiqasining ritmik yuragi bo'lib, 'bak' va 'bum' zarblari orqali usul beradi.",
-      "Pyotr Ilich Chaykovskiy — P.I.Chaykovskiy jiyani Volodya Davidovga bag'ishlab 'Bolalar albomi'ni yaratgan ('Ertalabki duo', 'Yog'och askarchalar marshi', 'Kasal qo'g'irchoq').",
-      "Baxshi (yoki jirov, shoir) — Baxshilar (Surxondaryo, Qashqadaryo, Xorazm, Qoraqalpog'iston) xalq dostonlarini o'ziga xos tomoq tovushi (bo'g'iz sadosi) bilan ijro etadilar.",
-      "O'zbekiston xalq artisti Shermat Yormatov yarim asrdan ortiq vaqt davomida 'Bulbulcha' xorida minglab bolalarga qo'shiq kuylashni o'rgatdi.",
-      "Kamil Sen-Sans — Fransuz kompozitori K.Sen-Sans o'zining mashhur syuitasida 'Fil', 'Oqqush', 'Toshbaqalar', 'Kenguru' kabi hayvonlarni ajoyib tasvirlagan."
+      "Shashmaqom = 6 maqom: Buzruk, Rost, Navo, Dugoh, Segoh, Iroq; har biri mushkilot (cholg'u) va nasr (ashula) bo'limiga ega.",
+      "O'zbekiston Davlat madhiyasi: musiqa muallifi — Mutal Burhonov, matn muallifi — Abdulla Oripov.",
+      "1-o'zbek operasi — «Bo'ron» (M. Ashrafiy, S. Vasilenko, 1939); 1-o'zbek komik operasi — «Maysaraning ishi» (S. Yudakov).",
+      "Vena klassiklari uchligi: Yozef Gaydn, Volfgang Amadey Motsart, Lyudvig van Betxoven.",
+      "«Petya va bo'ri» (S. Prokofyev) leytmotivlari: Petya — torlilar, Qushcha — fleyta, O'rdak — goboy, Mushuk — klarnet, Bobo — fagot, Bo'ri — valtorna, Ovchilar — litavra.",
+      "«Bolalar albomi» (24 pyesa) — P.I. Chaykovskiy; «Yoshlik albomi» (43 pyesa) — R. Shuman; «Hayvonlar karnavali» (14 qism) — K. Sen-Sans."
     ],
     "mistakes": [
-      "Xato: \"Truba\" variantini tanlash. To'g'ri: \"Karnay\" — Karnay — uzunligi 2-3 metrga yetadigan mis cholg'u bo'lib, uning sadolari uzoq-uzoqlarga yetib boradi.",
-      "Xato: \"Safoyil (halqali soz)\" variantini tanlash. To'g'ri: \"Doira (childirma)\" — Doira — o'zbek musiqasining ritmik yuragi bo'lib, 'bak' va 'bum' zarblari orqali usul beradi.",
-      "Xato: \"Mixail Ivanovich Glinka\" variantini tanlash. To'g'ri: \"Pyotr Ilich Chaykovskiy\" — P.I.Chaykovskiy jiyani Volodya Davidovga bag'ishlab 'Bolalar albomi'ni yaratgan ('Ertalabki duo', 'Yog'och askarchalar marshi', 'Kasal qo'g'irchoq')."
+      "Chaykovskiyning «Bolalar albomi» bilan Shumanning «Yoshlik albomi»ni yoki Sen-Sansning «Hayvonlar karnavali»ni Prokofyev ertagi bilan aralashtirib yuborish.",
+      "G'ijjakni torli-chertma yoki changni damli cholg'u deb belgilash — g'ijjak torli-kamonli, chang esa ikki bambuk cho'pcha bilan chalinuvchi torli-urma cholg'udir.",
+      "Katta ashulani doira-karnay jo'rligidagi raqs janri deb tushunish — Katta ashula Farg'ona vodiysiga xos cholg'u jo'rligisiz, patnis tutib kuylanadigan mumtoz ashula san'atidir.",
+      "I.S. Baxni romantizm davriga kiritish — Bax va Vivaldi Barokko davri vakillari, Shuman, Shopen va Chaykovskiy esa XIX asr Romantizm vakillaridir."
     ],
     "mnemonics": [
-      "Karnay = Bayram va tantanalarning buyuk sado darakchisi.",
-      "Doira = Halqachali, terili asosiy zarbli soz.",
-      "P.I.Chaykovskiy = 'Bolalar albomi' asari muallifi."
+      "Shashmaqom = Bu-Ro-Na-Du-Se-Ir (Buzruk, Rost, Navo, Dugoh, Segoh, Iroq).",
+      "Vena klassiklari = Gaydn + Motsart + Betxoven; Barokko = Bax + Vivaldi.",
+      "Cholg'u vositasi: G'ijjak=kamon, Rubob=mezrob, Tanbur=noxun, Chang=2 cho'pcha, Dutor=barmoq.",
+      "Petya=torli, Qush=fleyta, O'rdak=goboy, Mushuk=klarnet, Bobo=fagot, Bo'ri=valtorna."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zbekiston musiqa tarixi, O'zbek xalq musiqa ijodi va 2026-yilgi MMTV attestatsiya spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   },
   "256": {
-    "summary": "Maktabgacha musiqa ta'limi metodikasi (\"Ilk qadam\"): \"Ilk qadam\" davlat dasturi va MTTda musiqa o'qitish metodikasi: musiqiy idrok va tinglash; bolalar ovoz apparati gigiyenasi va kuylash malakalari; musiqali-ritmik harakatlar va sahnalashtirish; bolalar cholg'u asboblarida jo'r bo'lish; bayram tadbirlarini rejalashtirish va o'tkazish.",
+    "summary": "Maktabgacha musiqa ta'limi metodikasi («Ilk qadam»): rasmiy 5 yosh guruhi va mashg'ulot davomiyligi; 5 asosiy musiqiy faoliyat turi; musiqa tinglash bosqichlari; bolalar ovoz apparati gigiyenasi, diapazonlari, prima zonasi va qo'shiq o'rgatish bosqichlari; mashg'ulot turlari (tipoviy, dominant, mavzuli, kompleks); musiqali-ritmik harakatlar (Jak-Dalkroz, Orf, ko'zgu tamoyili), bolalar cholg'u orkestri va bayram ertaliklarini tashkil etish qoidalari.",
     "keyPoints": [
       {
-        "t": "\"Ilk qadam\" davlat dasturi va MTTda musiqa o'qitish metodikasi",
-        "d": "\"Ilk qadam\" bolaga yo'naltirilgan shaxsiy yondashuv bo'lib, har bir bolaning betakror iqtidorini mehr bilan o'stirishga qaratilgan."
+        "t": "«Ilk qadam» dasturi, yosh guruhlari va mashg'ulot me'yorlari",
+        "d": "«Ilk qadam» davlat o'quv dasturi bolaga yo'naltirilgan 5 rivojlanish sohasi (jumladan, «Ijodiy rivojlanish») va haftalik mavzular integratsiyasiga asoslanadi. O'zbekiston MTT rasmiy 5 yosh guruhi va mashg'ulot davomiyligi: Ilk yosh (1–3 yosh) — 8–10 daqiqa; Kichik guruh (3–4 yosh) — 15 daqiqa; O'rta guruh (4–5 yosh) — 20 daqiqa; Katta guruh (5–6 yosh) — 25 daqiqa; Tayyorlov guruhi (6–7 yosh) — 30 daqiqa. Har guruhda haftasiga 2 marta ertalab o'tkaziladi."
       },
       {
-        "t": "bolalar ovoz apparati gigiyenasi va kuylash malakalari",
-        "d": "bolalar ovoz apparati gigiyenasi va kuylash malakalari. Tayyorlov guruhida vokal apparat kuchayib, bolalar do1 dan re2 gacha toza va jarangdor kuylay oladilar."
+        "t": "Musiqiy faoliyatning 5 turi va mashg'ulot shakllari",
+        "d": "MTTda musiqiy faoliyat 5 yo'nalishni qamraydi: 1) musiqa tinglash; 2) kuylash; 3) musiqali-ritmik harakatlar; 4) bolalar cholg'u asboblarida chalish; 5) bolalar musiqiy ijodkorligi. Mashg'ulotlar mazmuniga ko'ra 4 asosiy turga bo'linadi: tipoviy (barcha faoliyatlar muvozanatli), dominant (1 ta orqada qolayotgan ko'nikmaga ustuvor vaqt), mavzuli (yagona ertak syujeti) va kompleks (musiqa + adabiyot + tasviriy san'at integratsiyasi)."
       },
       {
-        "t": "musiqali-ritmik harakatlar va sahnalashtirish",
-        "d": "musiqali-ritmik harakatlar va sahnalashtirish. Lad tuyg'usi musiqaning hissiy kayfiyatini his qiladi; eshituv tasavvuri ichki ohangni ushlaydi; ritm esa harakatni boshqaradi."
+        "t": "Musiqa tinglash va sensor eshituv metodikasi",
+        "d": "Musiqa tinglash 2–3 jumlali qisqa kirish suhbati bilan boshlanadi; birinchi tinglashda yaxlit hissiy obraz qabul qilinadi, takroriy tinglashda temp, dinamika, registr va tembr tahlil etiladi. Kontrast pyesalarni yonma-yon qo'yish (qiyoslash metodi) idrokni tezlashtiradi. Tovush balandligi («Musiqiy zinapoya»), tembr (shirma ortidan tanish), dinamika va ritm («ta–ti» bo'g'inlari) musiqiy-didaktik o'yinlarda o'stiriladi."
       },
       {
-        "t": "bolalar cholg'u asboblarida jo'r bo'lish",
-        "d": "bolalar cholg'u asboblarida jo'r bo'lish. Marakas ritm beruvchi juda qulay soz bo'lib, jajji bolalar ham uni zavq bilan silkitib ritmga jo'r bo'la oladilar."
+        "t": "Bolalar ovoz gigiyenasi, diapazonlar va kuylash metodikasi",
+        "d": "Maktabgacha bolaning ovoz boylamlari qisqa va nozik bo'lib, yengil bosh rezonatori ustunlik qiladi (qichqirib kuylash taqiqlanadi). Diapazonlar: Kichik (3–4) = re1–lya1; O'rta (4–5) = re1–si1; Katta (5–6) = do1–do2; Tayyorlov (6–7) = do1–re2. Prima zonasi — mi1–sol1 (eng qulay tabiiy tovushlar). Vokal qomat: tik bel, yelka ko'tarilmaydi, shovqinsiz nafas, yumshoq ataka. Qo'shiq 3 bosqichda (tanishtirish → qiyin joylarni o'zlashtirish → ifodali ijro) 4–6 mashg'ulotda pishiriladi."
       },
       {
-        "t": "bayram tadbirlarini rejalashtirish va o'tkazish",
-        "d": "bayram tadbirlarini rejalashtirish va o'tkazish. Dominant dars ma'lum bir ko'nikma (masalan, qo'shiq aytish yoki bayram raqsi) orqada qolayotganda uni chuqurlashtirib o'stirish uchun o'tkaziladi."
+        "t": "Musiqali-ritmik harakatlar va bolalar cholg'u orkestri",
+        "d": "E. Jak-Dalkroz evritmikasi (ritmni butun tana harakatida his etish) va K. Orf tizimi (so'z, tana zarblari va zarbli-plastinkali cholg'ular) zamonaviy ritmika asosidir. Harakatlar bolalarga yuzma-yuz turib «ko'zgu tamoyili»da ko'rsatiladi; bolalar yengil kiyim va sirpanmaydigan cheshka kiyadilar. Bolalar cholg'ulari 2 guruhga bo'linadi: kuy chaluvchi (metallofon, ksilofon) va shovqinli ritm (marakas, uchburchak — ipchasidan ushlab, doira, yog'och tayoqchalar). Katta guruhda rangli grafik partitura qo'llanadi."
+      },
+      {
+        "t": "Bayram ertaliklari va ko'ngilochar tadbirlar",
+        "d": "Bayram ertaligi — kundalik mashg'ulotlarda o'rganilgan repertuarning bolalar uchun quvonchli namoyishidir (ortiqcha mashaqqatli repetitsiyalar SanQvaNga zid). Davomiyligi: kichik guruhda 20–25 daqiqa, o'rta guruhda 30–35 daqiqa, katta va tayyorlov guruhlarida 40–45 daqiqa. Ssenariy 1 oy oldin tuziladi, barcha bolalarning teng ishtiroki, kattalar qahramon rollari va kutilmagan syurpriz lahzasi kiritiladi. Ko'ngilochar tadbirlar (qo'g'irchoq teatri, viktorina) oyda 1–2 marta kunning ikkinchi yarmida o'tkaziladi."
       }
     ],
     "mustKnow": [
-      "Relativ solmizatsiya (qo'l panjalari belgilari bilan pog'onalarni ko'rsatish) va ritmik bo'g'inlar ('ta-ti') — Koday metodida har bir parda (Do, Re, Mi...) qo'lning turli ishoralari bilan ko'rsatiladi, bu esa ko'rish va mushak xotirasini.",
-      "Bog'cha bilan samimiy xayrlashuv, tarbiyachilarga minnatdorchilik va maktabga intilish quvonchini tantanali ifodalash — Bitiruv ertaligi bolaning hayotidagi muhim bosqich bo'lib, unga yangi maktab ostonasiga ishonch va faxr bilan qadam.",
-      "Har bir guruh uchun haftasiga 2 marta — Haftada 2 martalik mashg'ulot bolalarda musiqiy ko'nikmalarning uzluksiz mustahkamlanishi va asab tizimi toliqmasligini ta'minlaydi.",
-      "Bu tovushlar bolaning tabiiy biologik rezonatorlariga eng qulay tushadi va bo'g'izni zo'riqtirmaydi — Mi1 — Sol1 oraliqdagi tovushlar (prima zonalari) bolaning tabiiy so'zlashuv ohangiga yaqin bo'lib, toza boshlashga yordam beradi.",
-      "30 daqiqadan 35 daqiqagacha — Tayyorlov guruhida bolalarning irodasi, diqqati va vokal kuchi rivojlangan bo'lib, mashg'ulot 30-35 daqiqa davom etadi.",
-      "1 daqiqadan 1.5 daqiqagacha (qisqa, yorqin va tushunarli obrazli) — Kichik yoshli bolaning ixtiyoriy diqqat sig'imi cheklangan bo'lib, 1-1.5 daqiqalik asar eng qulay hisoblanadi."
+      "Mashg'ulot davomiyligi: Ilk yosh 8–10, Kichik 15, O'rta 20, Katta 25, Tayyorlov 30 daqiqa; haftasiga 2 marta.",
+      "Kuylash diapazonlari: Kichik re1–lya1; O'rta re1–si1; Katta do1–do2; Tayyorlov do1–re2; Prima zonasi = mi1–sol1.",
+      "Bayram ertaligi vaqti: Kichik 20–25 daqiqa, O'rta 30–35 daqiqa, Katta va Tayyorlov 40–45 daqiqa.",
+      "Ko'zgu tamoyili: rahbar bolalarga yuzma-yuz turib o'z chap qo'lini ko'tarishi orqali bolalarning o'ng qo'lini to'g'ri yo'naltiradi.",
+      "Metallofon/ksilofon chalishda bolg'acha plastinka qoq o'rtasiga yengil urilib darhol sakratiladi; uchburchak faqat maxsus ipchasidan ushlanadi.",
+      "Sust (monoton) kuylovchi bolalar xordan chetlatilmaydi, balki rahbarga yaqin va sof kuylovchi tengdoshlar yoniga o'tqazilib o'yin mashqlari bilan rivojlantiriladi."
     ],
     "mistakes": [
-      "Xato: \"Klassik garmoniya qoidalariga binoan akkordlar ketma-ketligini doskada yozma ravishda tahlil qilish\" variantini tanlash. To'g'ri: \"Relativ solmizatsiya (qo'l panjalari belgilari bilan pog'onalarni ko'rsatish) va ritmik bo'g'inlar ('ta-ti')\".",
-      "Xato: \"Yangi yil bayramini nishonlash, qish fasli go'zalligini madh etish va sovg'alar ulashish quvonchi\" variantini tanlash. To'g'ri: \"Bog'cha bilan samimiy xayrlashuv, tarbiyachilarga minnatdorchilik va maktabga intilish quvonchini tantanali.",
-      "Xato: \"Har bir guruh uchun haftasiga 1 marta\" variantini tanlash. To'g'ri: \"Har bir guruh uchun haftasiga 2 marta\" — Haftada 2 martalik mashg'ulot bolalarda musiqiy ko'nikmalarning uzluksiz mustahkamlanishi va asab tizimi toliqmasligini ta'minlaydi."
+      "Qo'shiq matnini musiqadan ajratib quruq she'r sifatida oldindan yodlatish — kuy va so'z birligi buziladi; yangi qo'shiq avvalo rahbarning jonli sof ijrosida tanishtiriladi.",
+      "Bayram oldidan har kuni 1–2 soat majburiy repetitsiya o'tkazib sayr va o'yin vaqtini qisqartirish — repertuar kundalik mashg'ulotlarda tabiiy o'zlashtirilishi shart.",
+      "Kuylashda bolalarga «chuqur nafas ol» deb yelkalarni ko'tartirish yoki zal orqasigacha eshitilsin deb qichqirib ayttirish — bu ovoz boylamlarida tugunchalar hosil qiladi.",
+      "Cholg'ularni tushuntirishdan avval barcha bolalarga tarqatib qo'yish — nazoratsiz shovqin yuzaga kelib rahbar ko'rsatmasi eshitilmay qoladi."
     ],
     "mnemonics": [
-      "Zoltan Koday tizimi = Qo'l ishoralari bilan nisbiy solmizatsiya.",
-      "Bitiruv ertaligi = Bog'chaga minnatdorchilik va maktabga quvonchli qadam.",
-      "Musiqa darsi me'yori = Haftasiga 2 marta."
+      "Vaqtlar: 10 — 15 — 20 — 25 — 30 daqiqa (Ilk → Tayyorlov, +5 daqiqa qadam).",
+      "Diapazon: Kichik re1–lya1, O'rta re1–si1, Katta do1–do2, Tayyorlov do1–re2; Prima = mi1–sol1.",
+      "5 faoliyat = Tinglash + Kuylash + Ritmika + Cholg'u + Ijodkorlik.",
+      "Ertalik vaqti = 20–25 / 30–35 / 40–45 daqiqa."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zR MTT «Ilk qadam» davlat o'quv dasturi, N.A. Vetlugina, K. Orf va E. Jak-Dalkroz metodikalari",
+    "updatedAt": "2026-12-04"
   },
   "257": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "Kasb standarti: O'RQ-595 «Maktabgacha ta'lim va tarbiya to'g'risida»gi Qonun, VM 802-son Davlat standarti va MTT musiqa rahbari kasb standarti; mehnat funksiyalari va 1 stavka (24 soat / 4 guruh) yuklamasi; asosiy ish hujjatlari (yillik, taqvim-mavzuli reja, konspekt, kuzatuv xaritasi, hisobot); SanQvaN zal va cholg'u gigiyenasi; jamoa va ota-onalar bilan hamkorlik; kasbiy etika, konfidensiallik, attestatsiya va portfolio.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik. Kasb standartiga ko'ra musiqa rahbari maxsus musiqiy va pedagogik ma'lumotga ega bo'lishi qat'iy talab etiladi."
+        "t": "Me'yoriy-huquqiy asoslar va kasb standarti",
+        "d": "Musiqa rahbari faoliyati O'RQ-595 (2019) «Maktabgacha ta'lim va tarbiya to'g'risida»gi Qonun, VM 802-son (2020) Davlat standarti qarori, «Ilk qadam» davlat o'quv dasturi, Bola huquqlari konvensiyasi va Kasb standarti bilan tartibga solinadi. Kasb standarti 5 asosiy kompetensiyani belgilaydi: ijroviy-badiiy, metodik-pedagogik, kommunikativ, tashkilotchilik va raqamli-AKT."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Kasb standarti — mutaxassisning malakasi, vazifalari va ta'lim sifatiga qo'yiladigan asosiy rasmiy me'yoriy hujjatdir."
+        "t": "Ish yuklamasi va asosiy ish hujjatlari tizimi",
+        "d": "MTT musiqa rahbarining 1 stavka ish yuklamasi haftasiga 24 soat pedagogik ish (har 4 yosh guruhiga 1 stavka) etib belgilangan. Asosiy ish hujjatlari: 1) yillik istiqbolli reja (pedkengashda tasdiqlanadi); 2) oylik-haftalik taqvim-mavzuli repertuar rejasi; 3) mashg'ulot konspektlari; 4) bolalarning musiqiy rivojlanish kuzatuv xaritasi (sentabr–may); 5) bayram ssenariylari va yillik tahliliy hisobot."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standarti — 3-asosiy yo'nalish. Attestatsiya mutaxassisning uzluksiz kasbiy rivojlanishini, yangi innovatsion metodlarni qo'llashini va malaka darajasini baholaydi."
+        "t": "SanQvaN zal gigiyenasi va texnika xavfsizligi",
+        "d": "Musiqa zalida qulay harorat 19–21°C, namlik 50–60% (fortepiano va tomoq gigiyenasi uchun), tekis yorug'lik ta'minlanadi. Har bir mashg'ulotdan so'ng zal 10 daqiqa yelvizak shamollatiladi va nam tozalanadi. Bolalar cholg'ulari muntazam dezinfeksiya qilinadi; umumiy foydalanishdagi puflama asboblar (hushtak, trubochka) taqiqlanadi. Elektr simlari yopiq, evakuatsiya chiqishlari ochiq va fortepiano yiliga 2 marta sozlanishi shart."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. Portfolio mutaxassisning yillar davomida erishgan ijodiy cho'qqilari va kasbiy salohiyatini tasdiqlovchi rasmiy to'plamdir."
+        "t": "Tashkilot ichidagi jamoaviy hamkorlik",
+        "d": "Musiqiy tarbiya jamoada amalga oshiriladi: guruh tarbiyachisi zalda faol sherik (harakat ko'rsatadi, qomatni to'g'rilaydi, guruhda mustahkamlaydi); metodist rejalar va ochiq mashg'ulotlarni muvofiqlashtiradi; tibbiyot hamshirasi kasallikdan qaytgan bolalar ovoz va harakat yuklamasini cheklash bo'yicha ma'lumot beradi; logoped va psixolog logoritmika hamda tinchlantiruvchi mashqlarda, jismoniy tarbiya yo'riqchisi esa badantarbiya va sport bayramlarida hamkorlik qiladi."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. Pedagogik tahlil (refleksiya) kelajakdagi xatolarning oldini oladi va jamoaning kasbiy mahoratini doimiy yuksaltiradi."
+        "t": "Ota-onalar bilan hamkorlik va kasbiy etika",
+        "d": "Oila bilan ishlash ochiq mashg'ulotlar, mavsumiy yangilanuvchi maslahat burchagi, maxfiy individual suhbatlar va oilaviy musiqali kechalar orqali olib boriladi. Kasbiy etika qoidalari: adolatli rol taqsimoti, kamsitishga mutlaq yo'l qo'ymaslik, pedagogik konfidensiallik (bola suratini ota-ona roziligisiz tarmoqqa joylamaslik) hamda mualliflik huquqiga halol rioya etish."
+      },
+      {
+        "t": "Attestatsiya, malaka oshirish va kasbiy portfolio",
+        "d": "Malaka toifalari: mutaxassis → 2-toifa → 1-toifa → oliy toifa. Uzluksiz kasbiy rivojlanish malaka oshirish kurslari, tuman metodik birlashmasi, ustozlik tizimi va har mashg'ulotdan keyingi o'z-o'zini tahlil orqali ta'minlanadi. Kasbiy portfolioda mualliflik ishlanmalari, didaktik o'yinlar, bolalar rivojlanish dinamikasi va sertifikatlar saqlanadi. Yozgi sog'lomlashtirish davrida (iyun–avgust) mashg'ulotlar ertalabki salqin soatlarda ochiq havoda, soya maydonchada o'tkaziladi."
       }
     ],
     "mustKnow": [
-      "50 foizdan 60 foizgacha (me'yordagi namlik) — Pianinoning yog'och korpusi va mexanizmi quruq havoda yorilib ketadi, o'ta nam havoda esa klavishlari qisilib qoladi; 50-60% eng maqbuldir.",
-      "Har bir bolaning o'z ijodiy va musiqiy qobiliyatlarini erkin rivojlantirish hamda madaniy hayotda teng ishtirok etish huquqini — Qonun barcha bolalarning erta yoshdan boshlab ijodiy salohiyatini ochish va madaniy boyliklardan teng.",
-      "Zalning evakuatsiya chiqish eshiklari ochiq va to'siqsiz bo'lishi, yong'in o'chirgichning sozligi va elektr jihozlarini qarovsiz qoldirmaslik — Ommaviy bayramlar o'tadigan musiqa zalida yong'in xavfsizligi qoidalariga rioya qilish bolalar.",
-      "Pedagogning kasbiy bilimi, amaliy ijrochilik mahorati, mashg'ulotlar sifati va tarbiyalanuvchilarining erishgan yutuqlari monitoringiga — Attestatsiya mutaxassisning uzluksiz kasbiy rivojlanishini, yangi innovatsion metodlarni qo'llashini.",
-      "Malaka oshirish kurslari, mahorat darslari (master-klass), ilg'or tajribalarni o'rganish va yangi metodik adabiyotlarni mutolaa qilish — Zamonaviy musiqa rahbari doimo izlanishda bo'lishi, bolalarga yangi qiziqarli qo'shiqlar va ijodiy.",
-      "Haftasiga 24 yoki 36 soat (amaldagi qonunchilik va me'yoriy hujjatlarga asosan) — Musiqa rahbarining stavka yuklamasi bevosita bolalar bilan mashg'ulotlar, tayyorgarlik va metodik ishlarni o'z ichiga oladi."
+      "1 stavka = haftasiga 24 soat pedagogik ish = 4 ta yosh guruhi (har guruhda haftasiga 2 mashg'ulot).",
+      "SanQvaN me'yorlari: zal harorati 19–21°C, namlik 50–60%, mashg'ulotlararo 10 daqiqa shamollatish, umumiy puflama cholg'ular taqiqlangan.",
+      "Guruh tarbiyachisi musiqa mashg'ulotida passiv kuzatuvchi emas, balki bolalar orasida harakat ko'rsatuvchi va yordam beruvchi faol sherikdir.",
+      "Kuzatuv xaritasi bolalarga maktab bahosi qo'yish uchun emas, balki sentabr–may oralig'idagi individual rivojlanish dinamikasini qo'llab-quvvatlash uchun yuritiladi.",
+      "Konfidensiallik: bolaning rivojlanish ma'lumotlari maxfiy saqlanadi; foto/video faqat ota-ona yoki qonuniy vakil roziligi bilan e'lon qilinadi.",
+      "Fortepiano bolalarga orqa o'girilmaydigan, rahbar barcha bolalarni bemalol ko'ra oladigan holatda joylashtiriladi va yiliga kamida 2 marta sozlanadi."
     ],
     "mistakes": [
-      "Xato: \"10 foizlik haddan tashqari quruq havo\" variantini tanlash. To'g'ri: \"50 foizdan 60 foizgacha (me'yordagi namlik)\" — Pianinoning yog'och korpusi va mexanizmi quruq havoda yorilib ketadi, o'ta nam havoda esa klavishlari qisilib qoladi;",
-      "Xato: \"Bolalarning kelgusida san'at sohasidagi oliy ta'lim muassasalariga imtiyozli asosda qabul qilinishini kafolatlash huquqini\" variantini tanlash.",
-      "Xato: \"Tadbir vaqtida bolalar tartibsiz chiqib ketmasligi uchun zaldagi barcha evakuatsiya eshiklarini qulflab qo'yish\" variantini tanlash."
+      "Musiqa rahbari 1 stavkasini tarbiyachining 36 soatlik yuklamasi bilan adashtirish — musiqa rahbari uchun 1 stavka haftasiga 24 soat (4 guruh).",
+      "Bitta puflama hushtak yoki naychani bir necha bolaga navbatma-navbat og'izga solib chaldirish — bu SanQvaN va infeksiya profilaktikasini qo'pol buzishdir.",
+      "Ochiq mashg'ulotda xato chiqmasin deb bir hafta bolalarga barcha javoblarni yodlatib sahnalashtirish — ochiq mashg'ulot jonli tabiiy jarayonni ko'rsatishi shart.",
+      "Tomog'i og'riyotgan yoki shamollashdan yangi qaytgan bolani bayram repetitsiyasida baland kuylatish — hamshira tavsiyasi bilan bola vaqtincha kuylashdan ozod qilinib tinglash/tinch cholg'uga jalb etiladi."
     ],
     "mnemonics": [
-      "Namlik me'yori = 50-60% namlik cholg'uni soz saqlaydi.",
-      "Qonuniy asos = Madaniy hayotda teng ishtirok va ijodiy erkinlik kafolati.",
-      "Yong'in xavfsizligi = Ochiq chiqish yo'llari, soz o't o'chirgich va xavfsiz simlar."
+      "1 stavka = 24 soat = 4 guruh; har guruh = haftada 2 marta.",
+      "Zal SanQvaN = 19–21°C + 50–60% namlik + 10 daqiqa shamollatish.",
+      "Huquqiy zanjir: O'RQ-595 (Qonun) → VM 802 (Standart) → «Ilk qadam» (Dastur) → Kasb standarti.",
+      "Maxfiylik = ota-ona roziligisiz foto/video joylamaslik + shaxsiy sirlarni saqlash."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-595, VM 802-son qaror, MTT musiqa rahbari kasb standarti va SanQvaN me'yorlari",
+    "updatedAt": "2026-12-04"
   },
   "258": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda maktabgacha ta'limda musiqa tarbiyasi va pedagogik mahorat.",
+    "summary": "Pedagogik mahorat: B.M. Teplov musiqiy qobiliyatlar psixologiyasi (lad tuyg'usi, musiqiy-eshituv tasavvuri, ritm hissi); L.S. Vigotskiy yaqin rivojlanish zonasi, o'yin yetakchiligi, obrazli tafakkur va temperament; didaktik tamoyillar va 4 o'qitish metodi; demokratik boshqaruv va pedagogik takt; inklyuziv musiqa tarbiyasi, sahna qo'rquvi va nizolarni yechish; «Men-xabar», «Sendvich», formativ kuzatuv, refleksiya sikli va STEAM/loyiha texnologiyalari.",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Musiqa rahbari — shunchaki muallim emas, u bolalikning beg'ubor osmoniga ohanglar quyoshini, sevinch gullarini va baxt nurlarini ulashuvchi buyuk bog'bondir."
+        "t": "B.M. Teplov musiqiy qobiliyatlar psixologiyasi",
+        "d": "B.M. Teplovga ko'ra musiqiy qobiliyatlarning yadrosi emotsional ta'sirchanlik bo'lib, uch asosiy maxsus qobiliyatdan iborat: 1) lad tuyg'usi (kayfiyat va tonika yakunini hissiy sezish); 2) musiqiy-eshituv tasavvuri (ichki eshituv va kuy balandligini xotiradan sof tiklash); 3) musiqiy-ritmik his (ritmni tana harakati bilan faol his qilish). Qobiliyatlar tug'ma o'zgarmas emas, balki faol faoliyatda har bir bolada rivojlanadi."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. Suzuki metodi isbotladi: barcha bolalar qobiliyatli tug'iladi; mehrli muhit va erta musiqiy taassurot har qanday bolada iqtidorni ochadi."
+        "t": "Maktabgacha yosh psixologiyasi va didaktik tamoyillar",
+        "d": "3–7 yoshda yetakchi faoliyat — o'yin, tafakkur turi — ko'rgazmali-obrazli, diqqat esa kichiklarda ixtiyorsiz, kattalarda ixtiyoriy barqarorlashib boradi. L.S. Vigotskiyning «yaqin rivojlanish zonasi» bo'yicha ta'lim bugun pedagog ko'magida bajariladigan, ertaga mustaqil bo'ladigan vazifaga tayanadi. Bosh tamoyillar: ko'rgazmalilik, tizimlilik-izchillik, yoshga moslik, onglilik-faollik va individual yondashuv."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Refleksiya bolaga o'z hissiyotlarini tushunishni, erishgan yutug'idan quvonishni va keyingi darsni intiqlik bilan kutishni o'rgatadi."
+        "t": "Musiqa o'qitish metodlari va zamonaviy texnologiyalar",
+        "d": "To'rt asosiy metod: ko'rgazmali-eshituv (rahbarning jonli ifodali ijrosi — №1 metod), ko'rgazmali-ko'rish (harakat namunasi, maket, ishora), og'zaki (qisqa obrazli suhbat, ochiq savollar, 3–5 soniya kutish pauzasi) va amaliy (o'yinli mashq, ijodiy topshiriq). Zamonaviy texnologiyalar: muammoli-izlanuvchan metod, STEAM akustik tajribalar, 2–4 haftalik ijodiy loyihalar, musiqali kvestlar va 5–7 daqiqadan oshmaydigan me'yoriy multimediya ko'rgazmasi."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. So'lg'in pedagog san'atni sevdirolmaydi; ko'zlarida o't yongan, jozibali muallimgina bolaning qalbida san'at mash'alasini yoqadi."
+        "t": "Inklyuziv musiqa tarbiyasi va alohida ehtiyojli bolalar",
+        "d": "Inklyuziyaning bosh tamoyili — alohida ehtiyojli bolani ajratmasdan moslashtirilgan vositalar bilan teng ishtirokka qo'shish. Eshitish nuqsonida old qator, aniq lab harakati va cholg'u vibratsiyasi; ko'rish cheklovida aniq og'zaki mo'ljal va taktil tanishuv; harakat cheklovida qo'l plastikasi va orkestr; autizm spektrida sokin shovqinsiz muhit va vizual jadval; giperfaollikda esa energiyani mas'ul yordamchi rolga yo'naltirish qo'llanadi."
       },
       {
-        "t": "ta'lim texnologiyalari hamda maktabgacha ta'limda musiqa tarbiyasi",
-        "d": "ta'lim texnologiyalari hamda maktabgacha ta'limda musiqa tarbiyasi va pedagogik mahorat. Musiqa to'lqinlari insonning yurak urishi va nafasini me'yorga soladi; u qalb jarohatlarini mehr bilan davolovchi eng yaxshi vositadir."
+        "t": "Pedagogik takt, muloqot va nizolarni boshqarish",
+        "d": "Eng samarali boshqaruv uslubi — demokratik hamkorlik (baqirmasdan qarsak aks-sadosi, qo'ng'iroqcha yoki mayin akkord signali). «Men-xabar» shaxsni ayblamasdan ijobiy kutishni bildiradi; «Sendvich» usuli avval aniq yutuq, o'rtada bitta yumshoq tavsiya va yakunda dalda beradi. Sahna qo'rquvi bosqichma-bosqich (umumiy guruh → qo'g'irchoq orti → juftlik → ixtiyoriy kichik solo) yengiladi; bolalar nizosi adolatli navbat, ota-ona kelishmovchiligi esa xoli joyda faol tinglash bilan hal etiladi."
+      },
+      {
+        "t": "Formativ kuzatuv, shaxsiy progress va pedagogik refleksiya",
+        "d": "Maktabgacha baholash bolani tengdoshlari bilan solishtirib reyting tuzish emas, balki uning bugungi yutug'ini o'z kechagi darajasi bilan qiyoslash (shaxsiy progress mezoni) va jarayonda formativ qayta aloqa berishdir. Pedagogik refleksiya 4 savol siklidan iborat: 1) Nima yaxshi chiqdi? 2) Nima qiyinchilik tug'dirdi? 3) Asl sababi nimada? 4) Keyingi safar nimani o'zgartiraman? Mahoratning oliy mezoni — tashqi bezak emas, har bir bolaning san'atga mehri va real o'sishi."
       }
     ],
     "mustKnow": [
-      "Har bir bola ona tilini tabiiy o'rganganidek, erta go'daklikdan sifatli musiqani tinglab o'ssa, unda yuksak musiqiy iqtidor rivojlanadi — Suzuki metodi isbotladi: barcha bolalar qobiliyatli tug'iladi;",
-      "Ko'zgu orqali yoki bolalarga qarab 'ko'zgudek akslantirish' (o'ng qo'lni ko'rsatganda bolaning o'ng qo'li bo'lishi) usulida — Ko'zgu usulida (aynan akslantirish) bola o'qituvchining qaysi qo'li yoki oyog'i harakat qilayotganini.",
-      "Halollik, do'stlariga yon berish, g'alabani xotirjam va mag'lubiyatni mardonavor qabul qilish madaniyatini — O'yin qoidasiga rioya qilgan bola kelajakda jamiyat qonunlariga va axloqiy me'yorlarga hurmat bilan yondashadigan shaxs bo'ladi.",
-      "Qoshiqlarni barmoqlar orasida to'g'ri qisib ushlash va bitta kaftga yoki tizzaga urib oddiy zarblarni hosil qilish — Avval bitta ritmik zarb mustahkamlanadi, so'ngra tizzaga va kaftga navbatma-navbat urish usullari qo'shiladi.",
-      "Har bir bolaning jajji qalbida ezgulik, go'zallik, vatanparvarlik va insoniylik bog'ini yaratib, uni baxtli shaxs sifatida kamolga yetkazish — Musiqa rahbari — shunchaki muallim emas, u bolalikning beg'ubor osmoniga ohanglar quyoshini,.",
-      "Tetik, quvnoq, ritmik va jo'shqin musiqiy kuylar hamda faol harakatli o'yinlar — Jo'shqin ritm va quvnoq ohanglar uyatchan bolaning qon aylanishini va kayfiyatini ko'tarib, uni do'stlari bilan birga sakrashga chorlaydi."
+      "B.M. Teplov uchligi: lad tuyg'usi + musiqiy-eshituv tasavvuri + musiqiy-ritmik his (markazda — emotsional ta'sirchanlik).",
+      "Musiqa ta'limining №1 bosh metodi — ko'rgazmali-eshituv (rahbarning jonli, sof va ifodali ijrosi).",
+      "Kutish pauzasi qoidasi: ochiq savoldan so'ng 3–5 soniya sabrli sukunat saqlash tortinchoq bolalarga ham fikr topish imkonini beradi.",
+      "«Sendvich» qayta aloqa: 1) aniq samimiy maqtov + 2) bitta yumshoq tavsiya + 3) ishonchli dalda.",
+      "Sahna qo'rquvini yengish zanjiri: umumiy guruh → qo'g'irchoq orti → ishonchli juftlik → ixtiyoriy qisqa yakka chiqish.",
+      "Multimediyali ekran me'yori: kichik guruhda cheklanadi; katta va tayyorlov guruhlarida 5–7 daqiqadan oshirmay, so'ng ko'z mashqi va jonli faoliyatga o'tiladi."
     ],
     "mistakes": [
-      "Xato: \"Bolalarni go'daklikdan qat'iy nota savodi va solfedjio darslariga majburlab, soatlab mashq qildirish orqali natijaga erishiladi\" variantini tanlash.",
-      "Xato: \"Mashg'ulot davomida pianino chalgan holda bolalarga qaramasdan nota daftarga tikilib turishi\" variantini tanlash. To'g'ri: \"Ko'zgu orqali yoki bolalarga qarab 'ko'zgudek akslantirish' (o'ng qo'lni ko'rsatganda bolaning o'ng qo'li bo'lishi).",
-      "Xato: \"Mag'lubiyatga uchraganda agressiya ko'rsatish va o'yin jarayonini buzish orqali guruhdan ajralib qolishni\" variantini tanlash. To'g'ri: \"Halollik, do'stlariga yon berish, g'alabani xotirjam va mag'lubiyatni mardonavor qabul qilish."
+      "Bolani boshqa chaqqon tengdoshlari bilan taqqoslab uyaltirish — baholash faqat bolaning o'z kechagi natijasi (shaxsiy progress) bilan solishtirilishi shart.",
+      "Giperfaol bolani mashg'ulot davomida qimirlamay o'tirishga majburlash yoki autizm spektrli bolani qo'lidan tortib shovqinli davraga olib kirish — har ikkalasi keskin qarshilik va stress tug'diradi.",
+      "Shovqin ko'tarilganda ovozni ko'tarib baqirish — samarali pedagogik texnika shivir, qarsak aks-sadosi yoki fortepianoda mayin akkord bilan diqqatni jamlaydi.",
+      "Yig'lab uyalayotgan bolani ota-onasi oldida majburan sahna o'rtasiga chiqarish — bu umrbod sahna qo'rquvi va san'atdan bezish hissini keltirib chiqaradi."
     ],
     "mnemonics": [
-      "Suzuki metodi = Ona tili kabi tabiiy muhit va erta musiqiy taassurot.",
-      "Ko'zgu usuli = Harakatlarni bolaga qulay ko'zgu tarzida ko'rsatish.",
-      "O'yin madaniyati = Halollik, sabr, o'zaro hurmat va do'stona munosabat."
+      "Teplov = Lad (his) + Tasavvur (ichki eshituv) + Ritm (harakat).",
+      "Sendvich = Maqtov + Bitta yumshoq tavsiya + Dalda.",
+      "Refleksiya 4 savoli = Nima chiqdi? + Nima qiyin? + Sabab? + Keyingi o'zgarish?",
+      "Intizom signali = baqirmasdan qarsak aks-sadosi, qo'ng'iroqcha yoki mayin akkord."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "B.M. Teplov, L.S. Vigotskiy, inklyuziv maktabgacha pedagogika va 2026-yilgi MMTV pedagogik mahorat spetsifikatsiyasi",
+    "updatedAt": "2026-12-04"
   }
 }

@@ -172,6 +172,9 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(BUILTIN_CATEGORY_RESET_AT.sport).toBeGreaterThan(1700000000000);
     expect(BUILTIN_CATEGORY_RESET_AT.huquq).toBeGreaterThan(1700000000000);
     expect(BUILTIN_CATEGORY_RESET_AT.info).toBeGreaterThan(1700000000000);
+    expect(BUILTIN_CATEGORY_RESET_AT.mtt_musiqa).toBeGreaterThan(1700000000000);
+    const mttMusiqaIds = getCategoryTopicIds('mtt_musiqa');
+    expect([...mttMusiqaIds].sort((a, b) => a - b)).toEqual([254, 255, 256, 257, 258]);
     const infoIds = getCategoryTopicIds('info');
     expect([...infoIds].sort((a, b) => a - b)).toEqual([39, 40, 41, 42, 43, 44, 45, 46]);
     const sportIds = getCategoryTopicIds('sport');
