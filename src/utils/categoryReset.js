@@ -30,6 +30,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   texnologiya_servis: 1796294000000, // 2026-12-03 — Texnologiya (Servis) 3 572 talik «Oliy Toifa+» yangi bazasi
   fizika: 1796307300000, // 2026-12-03 — Fizika 3 565 talik «Oliy Toifa+» yangi bazasi
   maktab_psixolog: 1796351000000, // 2026-12-04 — Maktab psixologi 3 730 talik «Oliy Toifa+» yangi bazasi
+  mtt_rahbar: 1796369100000, // 2026-12-04 — MTT Direktor o'rinbosari 3 553 talik «Oliy Toifa+» yangi bazasi
 };
 
 /**

@@ -1,393 +1,396 @@
 {
   "63": {
-    "summary": "Maktabgacha pedagogika va bolaning yosh/individual rivojlanish bosqichlari, 1-2 yoshdagi buyumlar bilan faoliyat, sensor rivojlanish tartibi va o'yin muhitining shakllanishiga oid asosiy tamoyillar.",
+    "summary": "Ilk va maktabgacha yoshdagi (0–7 yosh) bolalarning jismoniy, kognitiv, nutqiy, ijtimoiy-hissiy va ijodiy rivojlanish qonuniyatlari, yetakchi faoliyatlar almashinuvi, L. Vigotskiy, J. Piaje, E. Erikson, D. Elkonin nazariyalari hamda VM 802 Davlat talablari.",
     "keyPoints": [
       {
-        "t": "Rivojlanish omillari",
-        "d": "Hayotning dastlabki yillarida rivojlanish irsiy zamin va taqlid qilishga bog'liq. Tarbiyachining yo'l-yo'rikli tadqiqot faoliyati va ko'rsatmalari muhim ahamiyatga ega."
+        "t": "Yetakchi faoliyatlar evolyutsiyasi (D. Elkonin)",
+        "d": "Go'daklikda (0–1 yosh) kattalar bilan emotsional muloqot; ilk yoshda (1–3 yosh) predmetli-manipulyativ faoliyat; maktabgacha yoshda (3–7 yosh) syujetli-rolli o'yin yetakchi faoliyat hisoblanadi. O'quv faoliyati esa 7 yoshdan (1-sinfdan) yetakchi o'ringa chiqadi."
       },
       {
-        "t": "1-2 yosh faoliyati",
-        "d": "1-2 yoshda asosiy faoliyat buyumlar bilan bog'liq faoliyat va kattalar bilan tadqiqotdir. Bu faoliyat orqali bilish jarayonlari, maqsadlar va xulq-atvor sabablari rivojlanadi."
+        "t": "Yaqin rivojlanish zonasi va skaffolding (L. Vigotskiy)",
+        "d": "Ta'lim rivojlanishdan oldinda yurishi kerak: bola bugun kattalar ko'magi (skaffolding) bilan bajara olgan vazifani ertaga mustaqil bajaradi. Bolaning o'rniga ishni qilib qo'yish emas, me'yoriy tayanch berib asta chekinish asosiy qoidadir."
       },
       {
-        "t": "2.5 yosh o'tishi",
-        "d": "2.5 yoshga kelib buyumlar bilan bog'liq faoliyat yuqori darajaga chiqadi. Bu o'yin va tasviriy faoliyatga o'tish uchun zamin yaratadi."
+        "t": "Kognitiv rivojlanish bosqichlari (J. Piaje)",
+        "d": "0–2 yosh — sensomotor davr (buyum doimiyligi); 2–7 yosh — operatsiyalargacha bo'lgan davr (ramziy tafakkur, egosentrizm, animizm, ko'rgazmali-obrazli fikrlash). 3–7 yoshli bola abstrakt ma'ruza orqali emas, jonli ko'rib-ushlab va o'ynab o'rganadi."
       },
       {
-        "t": "Sensor rivojlanish",
-        "d": "Sensor rivojlanish kattalikni solishtirishdan boshlanib, asosiy ranglar va shakllarni o'zlashtirish, shakl o'zgarishi va oxirida nuanslarni farqlash bilan davom etadi."
+        "t": "Psixosotsial rivojlanish va 3 yosh inqirozi (E. Erikson)",
+        "d": "0–1 yosh: ishonch–ishonchsizlik; 1–3 yosh: mustaqillik («Men o'zim!»)–uyat; 3–6 yosh: tashabbuskorlik–aybdorlik. 3 yosh inqirozi («o'jarlik», «men o'zim») buzilish emas, balki shaxsiy «Men» tug'ilishining sog'lom belgisidir."
       },
       {
-        "t": "O'yin vujudga kelishi",
-        "d": "O'yin faoliyati odamlar hayotida ishtirok etish ehtiyoji bilan bu intilishni amalga oshirish imkoniyatlari o'rtasidagi ziddiyatdan vujudga keladi."
+        "t": "Sensor rivojlanish va mayda motorika",
+        "d": "Sensor etalonlar kattalikni taqqoslashdan boshlanib, asosiy rang va geometrik shakllar, keyin esa nozik tus va nyuanslarni farqlashgacha o'sadi. Qo'l barmoqlari motorika hududi miyada nutq markazi (Broke zonasi) bilan yonma-yon joylashgan."
       },
       {
-        "t": "Nutq va ehtiyoj",
-        "d": "Nutq rivojlanishi muomalada va faoliyatda sodir bo'ladi. Buyumlar bilan faoliyat bola uchun zarur ehtiyojga aylanadi."
+        "t": "VM 802-son Davlat standartining 5 rivojlanish sohasi",
+        "d": "1) Jismoniy rivojlanish va sog'lom turmush tarzi; 2) Ijtimoiy-hissiy rivojlanish; 3) Nutq, muloqot, o'qish va yozish malakalari; 4) Bilish jarayoni rivojlanishi; 5) Ijodiy rivojlanish. Baholash faqat imtihonsiz tabiiy kuzatuv xaritasi orqali yiliga 3 marta olib boriladi."
+      },
+      {
+        "t": "Maktabga psixologik tayyorgarlik va ijro funksiyalari",
+        "d": "6–7 yoshli bitiruvchining maktabga haqiqiy tayyorgarligi erta yozish emas, balki uchta ijro funksiyasi (ishchi xotira, o'zini tiyish, moslashuvchanlik), o'qishga ichki qiziqish, mustaqillik va ijtimoiy muloqot yetukligidir."
       }
     ],
     "mustKnow": [
-      "1-2 yoshda asosiy faoliyat — buyumlar bilan bog'liq faoliyat va kattalar bilan tadqiqot",
-      "2.5 yoshda buyumlar bilan bog'liq faoliyat yuqori darajaga chiqadi",
-      "1,5-2 yoshda bola predmetning rang va shakl kabi xususiyatlarini o'rganishi muhim",
-      "Mustaqil ixtiro 1.5 yoshda xarakterli emas",
-      "O'quv faoliyati maktab yoshidan boshlab yetakchi o'rin tutadi",
-      "Sensor rivojlanish kattalikni solishtirish bilan boshlanadi"
+      "1–3 yosh yetakchi faoliyati — predmetli faoliyat; 3–7 yosh yetakchi faoliyati — syujetli-rolli o'yin.",
+      "L. Vigotskiy: «Ta'lim rivojlanishdan oldinda yuradi» (Yaqin rivojlanish zonasi + skaffolding).",
+      "VM 802 bo'yicha 5 rivojlanish sohasi va «Ilk qadam»ning 4 tayanch kompetensiyasi (kommunikativ, o'yin, ijtimoiy, bilish).",
+      "Maktabgacha bolada yozma imtihon va ball qo'yish qat'iyan taqiqlangan; yagona baholash vositasi — tabiiy kuzatuv xaritasi (yiliga 3 marta: boshlang'ich, oraliq, yakuniy).",
+      "Bolani hech qachon boshqa bola bilan emas, faqat uning o'zining oldingi natijasi (ipsativ dinamika) bilan taqqoslash kerak.",
+      "Adaptatsiya bosqichma-bosqich (1–2 soat → yarim kun → to'liq kun) va «o'tish obyekti» (sevimli o'yinchoq) yordamida yumshoq o'tkaziladi."
     ],
     "mistakes": [
-      "Mustaqil ixtiro 1.5 yoshda xarakterli — noto'g'ri; to'g'risi: mustaqil ixtiro 1.5 yoshda xarakterli emas",
-      "Buyumlar bilan bog'liq faoliyat katta yoshlarga xos — noto'g'ri; to'g'risi: hayotning dastlabki yillarida (0-2 yosh) asosiy hisoblanadi",
-      "Rivojlanish faqat biologik qonuniyatlarga bo'ysunadi — noto'g'ri; to'g'risi: rivojlanish faqat biologik qonuniyatlarga bo'ysunmaydi"
+      "«Maktabga tayyorlovda 6 yoshli bolaga kuniga 2 soat yozma daftar to'ldirtirish kerak» — noto'g'ri; erta zo'riqish qo'l suyaklariga zarar yetkazadi va o'qishdan bezdiradi.",
+      "«3 yoshli bolaning 'Men o'zim!' deb o'jarlik qilishi tarbiyasizlik» — noto'g'ri; bu sog'lom mustaqillik inqirozi bo'lib, xavfsiz tanlov berish orqali qo'llab-quvvatlanadi.",
+      "«Rivojlanish faqat irsiyatga bog'liq» — noto'g'ri; irsiyat zamin yaratadi, ijtimoiy muhit, mehr va o'yinli ta'lim esa salohiyatni ro'yobga chiqaradi."
     ],
     "mnemonics": [
-      "Sensor rivojlanish tartibi: Kattalik (solishtirish) -> Asosiy ranglar/shakllar -> Shakl o'zgarishi -> Nuanslar",
-      "Faoliyat evolyutsiyasi: 1-2 yosh (buyumlar) -> 2.5 yosh (yuqori daraja) -> O'yin/Tasviriy"
+      "Yetakchi faoliyat zanjiri: 0–1 Emotsional muloqot → 1–3 Predmetli faoliyat → 3–7 Syujetli-rolli o'yin → 7+ O'quv faoliyati.",
+      "5 rivojlanish sohasi: Jismoniy + Ijtimoiy-hissiy + Nutq + Bilish + Ijodiy (JINBI).",
+      "3 ijro funksiyasi: Ishchi xotira + O'zini tiyish + Kognitiv moslashuvchanlik."
     ],
-    "source": "Mavzu bo'yicha manbalar",
-    "updatedAt": "2026-07-28"
+    "source": "VM 802-son Davlat standarti (2020), «Ilk qadam» (2022), L. Vigotskiy, J. Piaje, E. Erikson, D. Elkonin",
+    "updatedAt": "2026-12-04"
   },
   "64": {
-    "summary": "Tarbiyaviy yo'nalishlar (iqtisodiy, huquqiy, ekologik, estetik) mazmuni va kun tartibi elementlarining mantiqiy ketma-ketligi, shuningdek 5-6 yoshli bolalar uchun fiziologik ehtiyoj — uyqu rejimini o'rganish.",
+    "summary": "Maktabgacha ta'limda ma'naviy-axloqiy, jismoniy, ekologik, estetik, mehnat va iqtisodiy tarbiya yo'nalishlari, SanPiN 0016-21 bo'yicha to'g'ri kun tartibi ketma-ketligi, uyqu va sayr fiziologiyasi hamda oila bilan hamkorlik.",
     "keyPoints": [
       {
-        "t": "Iqtisodiy tarbiya vazifalari",
-        "d": "Moddiy boyliklarga ehtiyotkorlik, iste'mol madaniyatini o'rgatish va muassasa jihozlarining iqtisodiy jihatlarini anglashni o'z ichiga oladi."
+        "t": "SanPiN 0016-21 bo'yicha to'g'ri kun tartibi ketma-ketligi",
+        "d": "Ertalabki qabul va tibbiy filtr → erkin o'yin va badantarbiya → qo'l yuvish (gigiyena) → NONUSHTA → uyushgan rivojlantiruvchi mashg'ulotlar va 5 markaz → ertalabki sayr → tushlik → kunduzgi uyqu → uyg'onish gimnastikasi va ikkinchi tushlik → o'yin/sayr → uyga kuzatish."
       },
       {
-        "t": "Huquqiy va ekologik tarbiya",
-        "d": "Huquqiy tarbiya qonunlarni o'rgatishga, ekologik tarbiya esa tabiatni muhofaza qilishga vijdonan munosabatni shakllantirishga qaratilgan."
+        "t": "Kunduzgi uyqu va sayr me'yorlari",
+        "d": "3–7 yoshli bolalar uchun kunduzgi uyqu 2,0–2,5 soat (5–6/6–7 yoshda kamida 1,5–2,0 soat) bo'lib, asab tizimini tiklaydi. Kunlik ochiq havoda sayr ikki marta (ertalab va kechqurun), jami 3–4 soatgacha (ob-havo qulay bo'lganda) tashkil etiladi."
       },
       {
-        "t": "Kun tartibi ketma-ketligi",
-        "d": "Bolalar kelgach avval qabul qilish va o'yin, keyin gigiyena, so'ng mashg'ulotlar va nonushta o'tkazilishi maqbul hisoblanadi."
+        "t": "Ekologik va iqtisodiy tarbiya asoslari",
+        "d": "Ekologik tarbiya quruq nasihat emas, gul ekish, qushlarga yem qo'yish, suv va qog'ozni asrash orqali amalga oshadi. Iqtisodiy tarbiya esa suv-elektrni tejash, o'yinchoqlarni avaylash, nonni e'zozlash va «o'yin do'koni» orqali ilk moliyaviy savodxonlikni shakllantiradi."
       },
       {
-        "t": "Estetik va jismoniy tarbiya",
-        "d": "Estetik tarbiya go'zallikni his etish va didni tarbiyalashga, jismoniy tarbiya esa sog'lom hayot tarziga xizmat qiladi."
+        "t": "Ma'naviy-axloqiy va vatanparvarlik tarbiyasi",
+        "d": "Bolada Vatan mehri, kattalarga hurmat, do'stlik va halollik milliy ertaklar, xalq harakatli o'yinlari («Oq terakmi, ko'k terak»), oila shajarasi va kattalarning har kungi ijobiy shaxsiy namunasi orqali tabiiy singdiriladi."
       },
       {
-        "t": "5-6 yoshlilar uchun uyqu",
-        "d": "Tushlikdan keyin 1,5-2,0 soatlik uyqu nerv sistemasini tiklash va organizm rivojlanishi uchun fiziologik jihatdan zarurdir."
+        "t": "Mehnat va estetik tarbiya",
+        "d": "Mehnat tarbiyasi o'z-o'ziga xizmat (kiyinish, o'yinchoq yig'ish), dasturxon va tabiat burchagi navbatchiligidan boshlanadi. Estetik tarbiya faqat rasm chizish emas, musiqa, tabiat go'zalligi, ozoda muhit va badiiy didni tarbiyalaydi."
       },
       {
-        "t": "Mehnat va siyosiy tarbiya",
-        "d": "Mehnat tarbiyasi mehnat ko'nikmalarini, siyosiy tarbiya esa jamiyat hayotidagi hodisalarga munosabatni shakllantirish bilan bog'liq."
+        "t": "Jismoniy tarbiya va chiniqtirish qoidalari",
+        "d": "Chiniqtirish (havo vannasi, quyosh, massaj yo'lakchasi, salqin suv) uch oltin qoidaga bo'ysunadi: bosqichma-bosqichlik, muntazamlik va har bir bolaning tibbiy salomatlik guruhiga individual moslashtirish."
       }
     ],
     "mustKnow": [
-      "5-6 yoshli bolalar uchun tushlikdan keyingi uyqu muddati 1,5-2,0 soatni tashkil etadi.",
-      "Iqtisodiy tarbiya muassasa faoliyatini yo'lga qo'yish, binolar qurish va ularni zamonaviy texnologiyalar bilan jihozlashning iqtisodiy jihatlarini anglashga xizmat qiladi.",
-      "Estetik tarbiya shaxs tomonidan go'zallikni his etishi, unga intilishi va estetik didining tarbiyalashiga qaratilgan jarayondir.",
-      "Ekologik tarbiya atrof-muhitni muhofaza qilish va tabiatga vijdonan munosabatda bo'lishni tarbiyalash mazmunini ifodalaydi.",
-      "Kun tartibida mantiqiy ketma-ketlik: kelish -> gigiyena -> mashg'ulot -> nonushta yoki kelish -> nonushta -> mashg'ulot."
+      "SanPiN 0016-21 bo'yicha to'g'ri tonggi ketma-ketlik: Qabul/filtr → Badantarbiya → Gigiyena → Nonushta → Mashg'ulotlar → Sayr (bolalar hech qachon och qoringa mashg'ulot o'tmaydi!).",
+      "Sayrning 5 ta majburiy elementi: tabiat kuzatuvi, harakatli jamoaviy o'yin, kichik mehnat, individual suhbat va erkin o'yin.",
+      "5–7 yoshli bolalar uchun tushlikdan keyingi uyqu kamida 1,5–2,0 soat; yotoqxona harorati +18...+20°C.",
+      "Ijobiy intizom (Positive discipline) 3 ustuni: aniq xavfsiz qoidalar + empatiya + jazo o'rniga tabiiy-mantiqiy yechim.",
+      "Bayramlar kattalar uchun stressli repetitsiya shousi emas, sayr va uyquni buzmaydigan 30–45 daqiqalik bolalar quvonchi bo'lishi shart."
     ],
     "mistakes": [
-      "Estetik tarbiya faqat rasm chizish bilan cheklanadi deb hisoblash. To'g'ri shakli: Estetik tarbiya go'zallikni his etish, unga intilish va didni tarbiyalashni o'z ichiga oladi.",
-      "5-6 yoshli bolalar uchun tushlikdan keyingi uyqu muhim emas deb qarash. To'g'ri shakli: Uyqu muddati qisqartirilganda bolalar tez charchaydi va xulqi o'zgaradi, chunki bu nerv sistemasini tiklash uchun zarur."
+      "«Avval mashg'ulotlar, keyin nonushta o'tkaziladi» — QO'POL XATO! SanPiN 0016-21 bo'yicha avval nonushta, so'ngra soat 9:00 dan asosiy mashg'ulotlar boshlanadi.",
+      "«Sayrni bayram repetitsiyasi yoki qo'shimcha yozma mashg'ulot uchun bekor qilish mumkin» — noto'g'ri; ochiq havoda sayr bola salomatligi uchun daxlsiz rejim nuqtasidir.",
+      "«Bolani burchakka turg'azib jazolash intizomni yaxshilaydi» — noto'g'ri; bu O'RQ-996 bo'yicha ruhiy tazyiqqa yaqin bo'lib, uning o'rniga «Tinchlik burchagi» va ijobiy qoidalar qo'llanadi."
     ],
     "mnemonics": [
-      "Iqtisodiy tarbiya: 'Resurslar va jihozlar' — suv, elektrni tejash va muassasa jihozlarining iqtisodiy jihatlarini anglash.",
-      "Kun tartibi: 'KGMN' — Kelish -> Gigiyena -> Mashg'ulot -> Nonushta (mantiqiy ketma-ketlik)."
+      "Tonggi SanPiN zanjiri: Qabul → Badantarbiya → Gigiyena → Nonushta → Mashg'ulot → Sayr (QBG-NMS).",
+      "Chiniqtirish 3 qoidasi: Bosqichli + Muntazam + Individual (BMI).",
+      "Sayr 5 elementi: Kuzatuv + Harakat + Mehnat + Individual + Erkin o'yin."
     ],
-    "source": "Manba ma'lumotlari",
-    "updatedAt": "2026-07-28"
+    "source": "SanPiN 0016-21, «Ilk qadam» davlat o'quv dasturi (2022), O'RQ-595",
+    "updatedAt": "2026-12-04"
   },
   "65": {
-    "summary": "MTTda ta'lim-tarbiya jarayonlariga metodik rahbarlik, monitoring va diagnostika tizimlari, shuningdek, pedagoglarning faoliyatini nazorat qilish va baholash usullari ko'rib chiqiladi.",
+    "summary": "MTT direktor o'rinbosarining metodik rahbarlik tizimi: Pedagogik kengash, metodik kabinet, ichki nazorat turlari (tematik, frontal, operativ, qiyosiy), ochiq mashg'ulot tahlili, ustoz-shogird maktabi va ilg'or tajribani ommalashtirish.",
     "keyPoints": [
       {
-        "t": "Muqobil ta'lim shakllari",
-        "d": "Qisqa muddatli guruhlar ota-onalar ehtiyojini qondirishga qaratilgan bo'lib, ular maktabgacha ta'limning moslashuvchan muqobil shakllaridir."
+        "t": "Direktor o'rinbosarining asosiy metodik funksiyasi",
+        "d": "Ta'lim-tarbiya jarayoni sifatini ta'minlash, «Ilk qadam» va VM 802 ijrosini muvofiqlashtirish, pedagoglar kasbiy mahoratini kouching va metodik ko'mak orqali uzluksiz oshirish — jazolovchi nazoratchi emas, rivojlantiruvchi lider bo'lishdir."
       },
       {
-        "t": "Amaliy faoliyat ustunligi",
-        "d": "3-4 yoshli bolalar bilan ishlashda amaliy faoliyat (kuylash, harakat) nazariy tushuntirishdan ustun turadi, chunki ko'p so'z diqqatni yo'qotadi."
+        "t": "Ichki pedagogik nazoratning asosiy turlari",
+        "d": "Frontal (kompleks) nazorat — bir guruh yoki muassasa faoliyatini har tomonlama chuqur o'rganish; Tematik nazorat — bitta aniq yo'nalishni (masalan, nutq markazi yoki sayr) barcha guruhlarda tekshirish; Operativ (tezkor) nazorat — kundalik rejim, filtr va xavfsizlikni qisqa tekshirish; Qiyosiy nazorat — ikki parallel guruh tajribasini solishtirish."
       },
       {
-        "t": "Monitoring tizimi",
-        "d": "Monitoring pedagogik faoliyat mazmunini uzluksiz kuzatish, tahlil qilish va uning rivojlanish istiqbollarini oldindan aytib beruvchi mexanizmdir."
+        "t": "Pedagogik kengash — bosh kollegial metodik organ",
+        "d": "Yiliga odatda 4–5 marta (kirish/tashkiliy, 2–3 ta mavzuli-tahliliy va yakuniy) o'tkaziladi. Ma'ruza o'qish maydoni emas, balki aniq tahlil, amaliy muhokama, muassasa ta'lim dasturini ma'qullash va ijrosi nazorat qilinadigan qarorlar qabul qilish organidir."
       },
       {
-        "t": "Ochiq mashg'ulot tahlili",
-        "d": "Ochiq mashg'ulotlarni jamoa tarzida ko'rish pedagogni baholash emas, balki uning faoliyatidagi ijobiy va salbiy tomonlarni metodik jihatdan tahlil qilishdir."
+        "t": "Ochiq mashg'ulot va dars tahlili madaniyati",
+        "d": "Ochiq mashg'ulot «tekshiruv imtihoni» emas, ilg'or tajriba almashish maydonidir. Tahlil avvalo pedagogning o'z-o'zini tahlilidan (refleksiyadan) boshlanib, kuchli jihatlarni aniq dalil bilan e'tirof etish va 1–2 o'sish tavsiyasini berish bilan yakunlanadi."
       },
       {
-        "t": "Maqsadli kirish shakli",
-        "d": "Guruhlarga maqsadli kirish rahbarning hujjatlarni emas, balki pedagogik jarayonni tabiatda to'g'ridan-to'g'ri o'rganish va amaliy vaziyatni baholash shaklidir."
+        "t": "Yosh kadrlar maktabi va ustoz-shogird tizimi",
+        "d": "Ishga yangi kirgan tarbiyachiga dastlabki 90 kundan 1 yilgacha tajribali ustoz biriktiriladi; moslashuv rejasi, o'zaro dars kuzatuvi va xavfsiz maslahat soatlari orqali kadr qo'nimsizligi keskin kamaytiriladi."
       },
       {
-        "t": "Pedagogik diagnostika",
-        "d": "Diagnostika bolaning individual xususiyatlari va rivojlanish istiqbollarini aniqlashga, shuningdek, individual ta'lim jarayonini belgilashga xizmat qiladi."
+        "t": "Metodik kabinet — zamonaviy resurs markazi",
+        "d": "Metodik kabinet chang bosgan arxiv emas, balki 2022-yilgi «Ilk qadam», elektron metodik fond, didaktik o'yinlar katalogi, ota-onalar uchun eslatmalar va pedagoglar jamoaviy ishlaydigan jonli ijod laboratoriyasidir."
       }
     ],
     "mustKnow": [
-      "Diagnostika davlat talablariga muvofiq o'quv yilining o'rtasida va oxirida amalga oshiriladi.",
-      "Monitoring tizimi pedagogik faoliyat mazmunini uzluksiz kuzatib borish va rivojlantirishni oldindan bilishni ta'minlovchi pedagogik tizim sifatida ta'riflanadi.",
-      "Diagnostika yunoncha 'bilish, aniqlash' degan ma'noni anglatadi.",
-      "Qiyosiy nazorat pedagoglarning ishini bir-biri bilan solishtirish va bir xil mavzular bo'yicha o'tkazilgan mashg'ulotlar sifatini taqqoslash orqali baholashni nazarda tutadi.",
-      "Kundalik nazorat kundalik ishlarning tartibga solinishiga qaratilgan bo'lib, chuqur tahlilni talab qilmaydi.",
-      "Tematik nazorat ma'lum bir mavzu yoki masala bo'yicha pedagoglarni chuqurroq o'rganishni o'z ichiga oladi."
+      "Ichki nazorat 4 asosiy shakli: Frontal (kompleks), Tematik (1 mavzu), Operativ (kunlik tezkor), Qiyosiy (parallel guruhlar).",
+      "Kuzatuv tahlili tartibi: 1) Pedagogning o'z-o'zini tahlili → 2) Aniq kuchli tomonlar e'tirofi → 3) 1–2 amaliy o'sish nuqtasi → 4) Metodik ko'mak va qayta kuzatuv sanasi.",
+      "Pedagogik kengash bayonnomasida har bir qarorda «Nima? Kim mas'ul? Qachongacha?» aniq yozilishi va keyingi kengashda ijrosi tekshirilishi shart.",
+      "Guruh ichida amaliy kouching (Practice-based coaching) bir martalik nazariy ma'ruzadan 5–8 barobar yuqori amaliy samara beradi.",
+      "Maqtov jamoat oldida, tanqidiy rivojlantiruvchi tahlil esa faqat yakkama-yakka va SBI (Vaziyat–Harakat–Ta'sir) qoidasi bilan aytiladi."
     ],
     "mistakes": [
-      "Xato: Monitoring faqat chorak oxirida amalga oshiriladi. To'g'ri: Monitoring uzluksiz kuzatuv tizimi bo'lib, chorak oxirida bilan cheklanmaydi.",
-      "Xato: Ochiq mashg'ulotlarda pedagogning mehnatini baholash vazifasi turadi. To'g'ri: Ochiq mashg'ulotlarda pedagogning faoliyatidagi ijobiy va salbiy tomonlarni metodik jihatdan tahlil qilish vazifasi turadi.",
-      "Xato: Diagnostika o'quv yilining boshida amalga oshiriladi. To'g'ri: Diagnostika o'quv yilining o'rtasida va oxirida amalga oshiriladi."
+      "«Direktor o'rinbosari guruhga faqat xato topib hayfsan berish uchun kiradi» — noto'g'ri; bunday yondashuv soxta ko'zbo'yamachilik va psixologik qo'rquv yaratadi.",
+      "«Mashg'ulot tahlilini rahbarning tanqididan boshlash kerak» — noto'g'ri; avval tarbiyachining o'z-o'zini tahlili va ijobiy yutuqlari eshitiladi.",
+      "«Metodik ish faqat qog'oz konspekt tekshirishdan iborat» — noto'g'ri; asosiy e'tibor bolalarning jonli faolligi, o'yini va rivojlanish dinamikasidadir."
     ],
     "mnemonics": [
-      "MONITORING: M — Mavjud holatni uzluksiz kuzatish, O — Oldindan prognozlash, N — Natijalarni tahlil qilish.",
-      "DIAGNOSTIKA: D — Davlat talablariga muvofiq (o'rtasi va oxiri), I — Individual xususiyatlarni aniqlash.",
-      "KONTROL TURLARI: K — Kundalik (rejim), T — Tematik (chuqur tahlil), Q — Qiyosiy (solishtirish)."
+      "4 nazorat turi: Frontal (hamma tomon) · Tematik (1 mavzu) · Operativ (tezkor kunlik) · Qiyosiy (solishtirish) — FTOQ.",
+      "Tahlil qoidasi: O'z tahlili → Yutuq e'tirofi → 1–2 o'sish nuqtasi → Yordam.",
+      "Pedkengash qarori: Nima? + Kim? + Qachon? + Keyingi kengashda ijro hisoboti."
     ],
-    "source": "Metodik qo'llanma va tavsiyalar",
-    "updatedAt": "2026-07-28"
+    "source": "MMTV metodik rahbarlik yo'riqnomalari, «Ilk qadam» (2022), Pedkengash nizomi",
+    "updatedAt": "2026-12-04"
   },
   "66": {
-    "summary": "Mazkur mavzu pedagog kadrlar malakasini oshirish, kasbiy standartlarni joriy etish, shuningdek turli yoshdagi bolalar guruhlari uchun pedagogik va tibbiy yig'ilishlarni tashkil etish muddatlari va tartibiga bag'ishlangan.",
+    "summary": "MTT xodimlarini boshqarish, O'zbekiston Respublikasi Mehnat kodeksi (2023), O'RQ-901 pedagog maqomi kafolatlari, kadrlar attestatsiyasi va uzluksiz malaka oshirish, shtat intizomi, ustama va kasbiy yonish profilaktikasi.",
     "keyPoints": [
       {
-        "t": "1-2 yosh guruhlari yig'ilishlari",
-        "d": "1 yoshdan 2 yoshgacha bo'lgan guruhlarda pedagogik va tibbiy-pedagogik yig'ilishlar har oyda o'tkazilishi shart."
+        "t": "O'RQ-901-son Qonun — Pedagog maqomi kafolatlari (01.02.2024)",
+        "d": "Pedagoglarni lavozim majburiyatiga kirmaydigan ishlarga (hudud tozalash, hashar, majburiy obuna, naqd yig'im) jalb qilish hamda ularning kasbiy faoliyatiga noqonuniy aralashish va sha'nini kamsitish qonun bilan qat'iyan taqiqlanib ma'muriy javobgarlik belgilangan."
       },
       {
-        "t": "2-3 yosh guruhlari yig'ilishlari",
-        "d": "2 yoshdan 3 yoshgacha bo'lgan guruhlarda yig'ilishlar bolalar rivojlanishining dinamikasi va o'ziga xos xususiyatlariga ko'ra har chorakda 1 marta tashkil etiladi."
+        "t": "Mehnat kodeksi asosiy kafolatlari",
+        "d": "Tarbiyachi uchun qisqartirilgan 36 soatlik ish haftasi, mehnat shartnomasi va imzoli lavozim yo'riqnomasi, sinov muddati tartibi, yillik uzaytirilgan mehnat ta'tili, hamda intizomiy jazodan oldin albatta yozma tushuntirish xati olish majburiydir."
       },
       {
-        "t": "Tibbiyot xodimlari ishtiroki",
-        "d": "1-2 yosh guruhlari yig'ilishlarida bolalar rivojlanishining jismoniy-fiziologik va ruhiy jihatlarini muhokama qilish uchun shifokor va katta hamshira ham ishtirok etadi."
+        "t": "Majburiy tibbiy ko'rik va kadrlar cheklovlari",
+        "d": "MTTning barcha xodimlari ishga kirishda va davriy ravishda tibbiy daftarcha bo'yicha bepul ko'rikdan o'tishi shart; muddati o'tgan xodim bolalar guruhiga qo'yilmaydi. Bolalarga qarshi jinoyat sodir etgan shaxslar MTTda ishlashi mutlaqo taqiqlanadi."
       },
       {
-        "t": "Innovatsiyalarni joriy etish",
-        "d": "Innovatsiyani joriy etish standart tartibda amalga oshadi: avval axborot tahlil qilinadi, so'ng mos texnologiya tanlanadi, keyin amaliyotga joriy etiladi va nihoyat, natijalar umumlashtiriladi."
+        "t": "Attestatsiya va uzluksiz malaka oshirish",
+        "d": "Pedagoglar har 5 yilda (yoki o'z xohishiga ko'ra navbatdan tashqari) malaka toifasi attestatsiyasidan o'tadi hamda «Uzluksiz kasbiy ta'lim» platformasi va malaka oshirish markazlarida muntazam o'qitiladi. Direktor o'rinbosari har xodim uchun shaxsiy kasbiy rivojlanish xaritasini yuritadi."
       },
       {
-        "t": "Xorijiy o'qituvchilar bilan seminarlar",
-        "d": "Xorijiy o'qituvchilar bilan o'tkaziladigan seminarlar qisqa muddatli tarzda tashkil etiladi."
+        "t": "Adolatli rag'batlantirish va ustamalar (Adams/Gersberg)",
+        "d": "Moddiy ustamalar shaxsiy yoqtirish emas, ochiq va oldindan ma'lum dalilli mezonlar (bola rivoji, xavfsizlik, metodik yangilik, ota-ona mamnunligi) asosida komissiya orqali belgilanadi. Nomoddiy rag'bat (e'tirof, ustozlik, ommalashtirish) ichki motivatsiyani kuchaytiradi."
       },
       {
-        "t": "Kompetentlikning mazmuni",
-        "d": "Kompetentlik nazariyada emas, balki amaliyotda namoyon bo'ladi. Standartlarni hayotga tatbiq etish va mahoratni oshirish to'g'ri mulohazalardir."
+        "t": "Kasbiy yonish (Burnout) profilaktikasi",
+        "d": "Haddan tashqari yuklama, tungi ish xabarlari va e'tirofsizlik pedagogda kasbiy yonishni keltirib chiqarib bolalar bilan muomalaga salbiy ta'sir qiladi. Adolatli smena jadvali, psixologik xavfsizlik, jamoaviy tadbirlar va dam olish chegarasi yonishni oldini oladi."
       }
     ],
     "mustKnow": [
-      "1 yoshdan 2 yoshgacha bo'lgan guruhlarda yig'ilishlar muddati: har oyda.",
-      "2 yoshdan 3 yoshgacha bo'lgan guruhlarda yig'ilishlar muddati: har chorakda 1 marta.",
-      "1-2 yosh guruhlari yig'ilishlarida majburiy ishtirokchilar: shifokor va katta hamshira.",
-      "Innovatsiyalarni joriy etish bosqichlari ketma-ketligi: axborot tahlili (2), texnologiya tanlash (4), joriy etish (1), umumlashtirish (3).",
-      "Xorijiy o'qituvchilar bilan seminarlar turi: qisqa muddatli."
+      "O'RQ-901 (2024-yil 1-fevral): pedagog sha'ni, bepul tibbiy ko'rik, majburiy begona ishlarga va obunaga jalb etishga mutlaq taqiq.",
+      "Tarbiyachining qonuniy ish haftasi — 36 soat (qisqartirilgan ish vaqti).",
+      "Intizomiy jazo turlari (Mehnat kodeksi): hayfsan, o'rtacha oylik ish haqining 30% dan ortiq bo'lmagan (ichki qoidada 50% gacha) jarima, mehnat shartnomasini bekor qilish — jazodan oldin yozma tushuntirish olish MAJBURIY.",
+      "Tibbiy ko'rik muddati o'tgan xodim ko'rikdan o'tmaguncha guruhga qo'yilmaydi.",
+      "Kadrlar shaxsiy hujjatlari (pasport, diplom, tibbiy karta) O'RQ-547 bo'yicha qulflangan shkafda/parollangan bazada maxfiy saqlanadi.",
+      "Smena almashinuvi varaqasi ikki smena tarbiyachilari o'rtasida uzluksiz xabardorlik va bola xavfsizligini ta'minlaydi."
     ],
     "mistakes": [
-      "Xato: 1-2 yosh guruhlari uchun yig'ilishlarni chorakda bir marta o'tkazish rejasini tuzish. To'g'ri: bu guruh uchun har oyda o'tkazish belgilangan.",
-      "Xato: Kompetentlikni faqat nazariy bilimlar bilan cheklash. To'g'ri: kompetentlik amaliyotda namoyon bo'ladi."
+      "«Xodimdan tushuntirish xati olmasdan to'g'ridan-to'g'ri hayfsan buyrug'i chiqarish mumkin» — QO'POL XATO! Bunday jazo Mehnat kodeksiga zid va sudda bekor qilinadi.",
+      "«Kechasi soat 23:00 da ish Telegram guruhiga topshiriq yuborish normal holat» — noto'g'ri; xodimning dam olish huquqini buzadi va kasbiy yonishni tezlashtiradi.",
+      "«Ustama va mukofotni rahbar yopiq tarzda o'zi istagan xodimga beradi» — noto'g'ri; komissiya va shaffof mezonlarsiz rag'bat jamoani parchalaydi."
     ],
     "mnemonics": [
-      "\"Kichiklar tez-tez, kattalar kamroq\": 1-2 yosh (har oyda), 2-3 yosh (har chorakda).",
-      "\"Tashkil etish tartibi\": Tahlil -> Tanlash -> Tatbiq -> Umumlashtirish."
+      "O'RQ-901 = 01.02.2024: Begona ish yo'q + Majburiy obuna yo'q + Aralashuvga jarima.",
+      "Intizomiy tartib: Dalil → Yozma tushuntirish → Xolis tahlil → Qonuniy chora (1 oydan kechiktirmay).",
+      "Tarbiyachi haftasi = 36 soat | Tibbiy ko'rik muddati o'tdi = guruhga kirish taqiq."
     ],
-    "source": "Manba va normalarga ko'ra",
-    "updatedAt": "2026-07-28"
+    "source": "O'RQ-901 (2024), O'zbekiston Respublikasi Mehnat kodeksi (2023), MMTV kadrlar attestatsiyasi nizomi",
+    "updatedAt": "2026-12-04"
   },
   "67": {
-    "summary": "Mavzu maktabgacha ta'lim sohasidagi asosiy me'yoriy-huquqiy hujjatlarning qabul qilinish sanalari va funksiyalarini o'z ichiga oladi. Imtihonda qonunlar, konsepsiya, nizom va 'Ilkqadam' dasturining tarixiy rivojlanish bosqichlari hamda ularning huquqiy ahamiyati kuzatiladi.",
+    "summary": "Maktabgacha ta'limning 2026-yilgi me'yoriy-huquqiy poydevori: O'RQ-595, O'RQ-901, O'RQ-996 (bolalarni zo'ravonlikdan himoyalash), O'RQ-547 (shaxsga doir ma'lumotlar), VM 802 Davlat standarti, SanPiN 0016-21, BMT Bola huquqlari konvensiyasi va Konstitutsiya 52-modda.",
     "keyPoints": [
       {
-        "t": "Ta'lim to'g'risida qonun",
-        "d": "1997 yilda qabul qilingan bo'lib, ta'lim tizimidagi umumiy qoidalarni belgilaydi va Kadrlar tayyorlash milliy dasturi bilan bir yilga to'g'ri keladi."
+        "t": "O'RQ-595-son Qonun (16.12.2019) — MTT bosh qonuni",
+        "d": "Maktabgacha ta'lim va tarbiya tizimi, 4 asosiy MTT turi (umumiy, ko'p tarmoqli ixtisoslashtirilgan, inklyuziv guruhli, qo'shma tip), 6 yoshli bolalarning bepul majburiy bir yillik tayyorlovi hamda davlat-nodavlat MTTlar uchun yagona standart majburiyligini belgilaydi."
       },
       {
-        "t": "Maktabgacha ta'lim konsepsiyasi",
-        "d": "2008 yilda qabul qilingan, 2011 yilda tahrir qilingan. U ta'lim tizimini tubdan o'zgartirishga yo'naltirilgan nazariy asos bo'lib xizmat qiladi."
+        "t": "O'RQ-996-son Qonun (14.11.2024) — Zo'ravonlikdan himoya",
+        "d": "Bolalarga nisbatan zo'ravonlikning 6 shakli (jismoniy, jinsiy, ruhiy, beparvolik/g'amxo'rlik ko'rsatmaslik, ekspluatatsiya va bulling)ga mutlaq nol toqat va shubha tug'ilganda zudlik bilan ichki ishlar hamda Ijtimoiy himoya milliy agentligi («Inson» markazi)ga xabar berish majburiyatini belgilaydi."
       },
       {
-        "t": "Muassasalar to'g'risida nizom",
-        "d": "2017 yilda qabul qilingan. Bu hujjat muassasaning maqomi, tuzilishi, huquq va majburiyatlari hamda ishlash tartibi kabi tashkiliy-huquqiy masalalarni tartibga soladi."
+        "t": "O'RQ-547-son Qonun (02.07.2019) — Shaxsiy ma'lumotlar",
+        "d": "Bolalar fotosuratlari va videolarini ijtimoiy tarmoqqa faqat ota-onaning yozma roziligi bilan joylash, tibbiy va oilaviy kontaktlarni koridorda ochiq osmasdan yopiq papkada saqlash hamda rozilik qaytarilsa darhol o'chirish shart."
       },
       {
-        "t": "Ilkqadam dasturi va talablar",
-        "d": "2018 yilda qabul qilingan. 'Ilkqadam' o'quv dasturi mazmuniy yondashuvni ifodalaydi, Davlat talablari esa bolalar rivojlanishiga qo'yiladigan talablarni belgilaydi."
+        "t": "VM 802-son Davlat standarti (22.12.2020) va «Ilk qadam» (2022)",
+        "d": "Mulkchilik shaklidan (davlat, xususiy, DXSh, oilaviy) qat'i nazar barcha MTTlar uchun majburiy: kamida 80% tayanch davlat qismi + 20% gacha variativ qism; 5 rivojlanish sohasi; 5 markaz; yozma imtihon va ball qo'yish qat'iyan taqiqlanadi."
       },
       {
-        "t": "Hujjatlarning rivojlanish bosqichlari",
-        "d": "Me'yoriy hujjatlar 1997, 2008, 2017 va 2018 yillarda ketma-ket qabul qilingan bo'lib, bu sohadagi huquqiy normalarning rivojlanish bosqichlarini aks ettiradi."
+        "t": "SanPiN 0016-21 — Sanitariya va xavfsizlik me'yorlari",
+        "d": "O'yin xonasi maydoni har bolaga >=2,0 m² (ilk yoshda >=2,5 m²); havo namligi 40–60%; o'yin xonasi +20...+22°C, yotoqxona +18...+20°C; ichimlik suvi har 3 soatda yangilanadi; sutkalik taom namunasi +2...+6°C da 48 soat; mashg'ulotlar 15/20/25/30 daqiqa, tanaffus >=10 daqiqa; ko'rpa choyshabi haftada >=1 marta."
+      },
+      {
+        "t": "BMT Bola huquqlari konvensiyasi (1989 / O'zR 1992)",
+        "d": "To'rt bosh tamoyil: 1) Kamsitmaslik (2-modda); 2) Bola manfaatining ustuvorligi (3-modda); 3) Yashash va rivojlanish huquqi (6-modda); 4) Bola fikrini hurmat qilish (12-modda); shuningdek 31-modda — bolaning o'ynash va dam olish huquqi."
       }
     ],
     "mustKnow": [
-      "\"Ta'lim to'g'risida\"gi Qonun 1997 yilda qabul qilingan.",
-      "\"Maktabgacha ta'lim to'g'risida\"gi Konsepsiya 2008 yilda qabul qilingan va 2011 yilda tahrir qilingan.",
-      "\"Maktabgacha ta'lim muassasalari to'g'risida\"gi Nizom 2017 yilda qabul qilingan.",
-      "\"Ilkqadam\" o'quv dasturi va Davlat talablari 2018 yilda qabul qilingan.",
-      "Kadrlar tayyorlash milliy dasturi 1997 yilga tegishli.",
-      "Nizom muassasa tuzilmasi, huquq va majburiyatlarini belgilaydigan asosiy me'yoriy-huquqiy hujjatdir."
+      "Asosiy sanalar: O'RQ-547 (02.07.2019) · O'RQ-595 (16.12.2019) · VM 802 (22.12.2020) · «Ilk qadam» 2-tahrir (2022) · O'RQ-901 (01.02.2024) · O'RQ-996 (14.11.2024).",
+      "Konstitutsiya 52-modda: o'qituvchi (pedagog) mehnati jamiyat va davlat rivojining asosi bo'lib, davlat himoyasidadir.",
+      "Murojaatlar to'g'risidagi qonun: oddiy murojaatni ko'rib chiqish — 15 kungacha, qo'shimcha o'rganishda — 1 oygacha.",
+      "3 kundan ortiq betob bo'lib kelmagan bola guruhga faqat shifokor (pediatr) ma'lumotnomasi bilan qabul qilinadi; guruhda harorat ko'tarilsa — darhol izolyator + ota-onaga xabar + zaruratda 103.",
+      "Yuqumli kasallik qayd etilganda darhol SES va tuman bo'limi xabardor qilinadi; karantin guruhi umumiy zalga chiqmaydi.",
+      "Davlat MTTda naqd pul yig'ish mutlaqo taqiqlangan — barcha to'lovlar faqat bank/elektron hisob raqam orqali."
     ],
     "mistakes": [
-      "Xato: 'Ilkqadam' dasturi 2017 yilda qabul qilingan. To'g'ri: 'Ilkqadam' dasturi 2018 yilda qabul qilingan.",
-      "Xato: Konsepsiya muassasa ishlash tartibini tartibga soladi. To'g'ri: Konsepsiya nazariy asos bo'lib xizmat qiladi, ishlash tartibini Nizom belgilaydi."
+      "«Xususiy yoki oilaviy MTTda VM 802 va SanPiN majburiy emas» — QO'POL XATO! O'RQ-595 bo'yicha standart va xavfsizlik barcha MTTlar uchun birdek majburiy.",
+      "«Bolalarning fotosuratini ota-ona ruxsatisiz bog'cha Telegram kanaliga joylash mumkin» — noto'g'ri; O'RQ-547 bo'yicha yozma rozilik shart.",
+      "«Bola yiqilib peshonasini yorsa, ota-onadan qo'rqib plastir yopishtirib yashirsa bo'ladi» — og'ir jinoyatga teng qo'pol xato; darhol hamshira, ota-ona va dalolatnoma shart."
     ],
     "mnemonics": [
-      "97-08-17-18: Qonun (97), Konsepsiya (08), Nizom (17), Ilkqadam (18) sanalarini eslash uchun.",
-      "QKNM: Qonun (Qoida), Konsepsiya (Nazariy), Nizom (Nizom/Tartib), Mazmun (Ilkqadam)."
+      "4 asosiy O'RQ: 547 (Shaxsiy ma'lumot) · 595 (MTT) · 901 (Pedagog maqomi) · 996 (Zo'ravonlikdan himoya).",
+      "SanPiN oltin raqamlari: 48 soat namuna (+2..+6°C) · 3 soat suv · 40–60% namlik · 15/20/25/30 daq · >=2,0 m².",
+      "BMT 4 tamoyil: Kamsitmaslik (2) + Bola manfaati (3) + Rivojlanish (6) + Bola fikri (12)."
     ],
-    "source": "\"Ta'lim to'g'risida\"gi Qonun, \"Maktabgacha ta'lim to'g'risida\"gi Konsepsiya, \"Maktabgacha ta'lim muassasalari to'g'risida\"gi Nizom, \"Ilkqadam\" dasturi",
-    "updatedAt": "2026-07-28"
+    "source": "O'RQ-595, O'RQ-901, O'RQ-996, O'RQ-547, VM 802, SanPiN 0016-21, BMT Konvensiyasi, Konstitutsiya",
+    "updatedAt": "2026-12-04"
   },
   "68": {
-    "summary": "MTTda jamoatchilik boshqaruvi, Kuzatuv kengashi faoliyati va uning vakolatlari, shuningdek ma'muriy xo'jalik ishlarini tashkil etish va maktab bilan hamkorlik qilish mavzusi bo'yicha imtihonga tayyorlov.",
+    "summary": "Davlat MTT Kuzatuv kengashining huquqiy maqomi, tarkibi (kamida 9 kishi), vakolatlari, direktor nomzodini tanlash va hisobotini tinglash tartibi, moliyaviy-ovqatlanish jamoatchilik nazorati hamda Pedagogik kengash bilan vakolat chegarasi.",
     "keyPoints": [
       {
-        "t": "Kengash vakolatlari manbai",
-        "d": "Kuzatuv kengashi va Pedagoglar kengashi a'zolarini saylash tartibi hamda vakolatlari faqat maktabgacha ta'lim muassasasining Ustavida belgilanadi."
+        "t": "Kuzatuv kengashining maqomi va tarkibi",
+        "d": "Kuzatuv kengashi — davlat MTTni boshqarishda ota-onalar va jamoatchilik ishtirokini ta'minlovchi kollegial jamoat organi. Tarkibi odatda kamida 9 nafar a'zodan (har bir guruhdan ota-onalar vakillari, pedagoglar, mahalla va homiy vakillari) ochiq ovoz berish yo'li bilan shakllantiriladi."
       },
       {
-        "t": "Ma'muriy xo'jalik faoliyati",
-        "d": "Bolalarni ovqatlantirish, sog'lomlashtirish mezonlarini tashkil etish, xodimlarni joylashtirish va xarajatlarni o'z vaqtida ishlatish ma'muriy xo'jalik faoliyatiga kiradi."
+        "t": "Direktorni tanlash va faoliyatini baholash vakolati",
+        "d": "Kuzatuv kengashi tuman MMTV bo'limi tavsiya etgan nomzodlar orasidan MTT direktorini tanlab saylaydi, direktorning moliyaviy-xo'jalik va sifat hisobotlarini muntazam tinglaydi hamda zaruratda uni lavozimidan ozod etish bo'yicha taklif kiritadi."
       },
       {
-        "t": "Ovqatlanish sifatini nazorat",
-        "d": "Kuzatuv kengashi ota-onalar vakillarini kiritib, ovqatlanish sifatini ochiq-oshkora kuzatishni tashkil etadi, bu esa ishonchni tiklaydi."
+        "t": "Kuzatuv kengashi va Pedagogik kengash chegarasi",
+        "d": "Kuzatuv kengashi strategik rivojlanish, byudjet-homiylik shaffofligi, ovqatlanish va moddiy sharoit bo'yicha jamoatchilik nazoratini olib boradi; mashg'ulot konspekti va o'quv metodikasiga esa aralashmaydi (bu Pedagogik kengash va direktor o'rinbosari vakolatidir)."
       },
       {
-        "t": "Maktab bilan bir yillik reja",
-        "d": "Kuzatuv kengashi qo'shni maktab bilan bir yillik reja asosida ish ko'radi, bu reja bolani maktabga tayyorlash va lotin alifbosini o'rganishni o'z ichiga oladi."
+        "t": "Homiylik va qo'shimcha mablag'lar shaffofligi",
+        "d": "Ixtiyoriy homiylik mablag'lari va qo'shimcha pullik ta'lim xizmatlaridan tushgan byudjetdan tashqari mablag'lar faqat rasmiy g'azna hisob raqami orqali qabul qilinib, Kuzatuv kengashi roziligi bilan ochiq sarflanadi."
       },
       {
-        "t": "Vazifalarning taqsimlanishi",
-        "d": "O'quv-metodik boshqaruv Pedagoglar kengashiga, ma'muriy xo'jalik va moliyaviy nazorat esa Kuzatuv kengashiga tegishli."
+        "t": "Oziq-ovqat va xavfsizlik ustidan jamoatchilik nazorati",
+        "d": "Tibbiy ko'rik ruxsatiga ega Kuzatuv kengashi a'zolari brakeraj va ota-onalar nazorati doirasida taomnoma bajarilishi, oziq-ovqat sifati va xavfsiz muhit holatini xolis tekshirib tavsiyalar berishi mumkin."
       },
       {
-        "t": "Metodika kabineti vazifasi",
-        "d": "Metodika kabineti 'yasli', aralash guruhlar va bolalar soni kam bo'lgan muassasalar faoliyatini ilmiy-uslubiy jihatdan tashkil etishga javob beradi."
+        "t": "Direktor o'rinbosarining Kuzatuv kengashi bilan hamkorligi",
+        "d": "Direktor o'rinbosari kengash yig'ilishlarida ta'lim sifati dinamikasi, «Ilk qadam» natijalari, markazlarni jihozlash ehtiyojlari va ota-onalar murojaatlari bo'yicha ochiq vizual hisobot taqdim etib strategik hamkorlik qiladi."
       }
     ],
     "mustKnow": [
-      "MTT ichidagi ovqatlantirish, xodimlarni joylashtirish va sog'lomlashtirish mezonlari tashkilotning Ustavi va ichki nizomlari bilan tartibga solinadi.",
-      "Ma'muriy xo'jalik faoliyatiga bolalarni joylashtirish, xarajatlarni o'z vaqtida ishlatish, ovqatlantirish, sog'lomlashtirish mezonlarini tashkil etish kiradi.",
-      "Kuzatuv kengashi qo'shni maktab bilan bir yillik reja asosida ish ko'radi.",
-      "Bir yillik hamkorlik rejasida bolani maktab ta'limiga tayyorlash va lotin alifbosida o'qish va yozishni o'rganish vazifalari bajariladi.",
-      "Metodika kabineti 'yasli va aralash guruhlarda, shuningdek, bolalar soni kam bo'lgan muassasalar faoliyatini ilmiy-uslubiy jihatdan tashkil etish' masalalariga javob beradi."
+      "Kuzatuv kengashi a'zolari jamoatchilik asosida (bepul) ishlaydi; yig'ilishlari chorakda kamida bir marta o'tkazilib bayonnomalashtiriladi.",
+      "Yig'ilish a'zolarning kamida uchdan ikki qismi (kvorum) qatnashganda vakolatli hisoblanadi; qarorlar oddiy ko'pchilik ovozi bilan qabul qilinadi.",
+      "MTT direktori va uning yaqin qarindoshlari Kuzatuv kengashi raisi etib saylanishi mumkin emas (manfaatlar to'qnashuvi taqiqi).",
+      "Kuzatuv kengashi ta'lim metodikasiga, mashg'ulot konspektiga va guruhdagi pedagogik usullarga bevosita buyruq bera olmaydi.",
+      "Kuzatuv kengashi ota-onalardan majburiy naqd pul yig'ish to'g'risida qaror chiqarishga mutlaqo haqli emas."
     ],
     "mistakes": [
-      "Xato: Mehnat va Fuqarolik kodekslari MTTdagi ovqatlantirish va joylashtirish mezonlarini batafsil tartibga soladi. To'g'ri: Bu mezonlar tashkilotning Ustavi va ichki nizomlari bilan tartibga solinadi.",
-      "Xato: Ovqatlantirish va sog'lomlashtirish ixtiyoriy yoki ota-onalar mablag'isiz olib borilishi mumkin. To'g'ri: Bu jarayonlar belgilangan mezonlar asosida standartga muvofiq olib borilishi kerak.",
-      "Xato: Kuzatuv kengashi tuman metodika kabinetining 5 yillik rejasini tasdiqlaydi. To'g'ri: Kengash qo'shni maktab bilan bir yillik hamkorlik rejasini tuzadi.",
-      "Xato: Pedagoglar kengashi ma'muriy xo'jalik faoliyatini boshqaradi. To'g'ri: Pedagoglar kengashi o'quv-metodik ishlar bilan shug'ullanadi."
+      "«Kuzatuv kengashi raisi tarbiyachiga ertangi mashg'ulot mavzusini o'zgartirishni buyura oladi» — noto'g'ri; metodik jarayon Pedkengash va direktor o'rinbosari vakolatidir.",
+      "«Kuzatuv kengashi qarori bilan har ota-onadan bayramga majburiy naqd pul yig'ish qonuniy» — QO'POL XATO! Majburiy naqd yig'im har qanday shaklda taqiqlangan.",
+      "«MTT direktori o'zi Kuzatuv kengashiga raislik qiladi» — noto'g'ri; rais ota-onalar yoki jamoatchilik vakillari orasidan saylanadi."
     ],
     "mnemonics": [
-      "Ustav - Asos: Kengashlar uchun asosiy qonun — bu muassasa Ustavi.",
-      "Kuzatuv - Pul-Ovqat: Kuzatuv kengashi pul va ovqatni, Pedagoglar kengashi esa dars va tarbiyani nazorat qiladi."
+      "2 kollegial organ chegarasi: Pedkengash = Ta'lim va metodika | Kuzatuv kengashi = Strategiya, moliya va jamoatchilik nazorati.",
+      "Kuzatuv kengashi 4 ustuni: Direktor tanlash + Hisobot tinglash + Ovqat/sharoit nazorati + Shaffof homiylik.",
+      "Direktor rais bo'lolmaydi · Naqd yig'im taqiq · Chorakda >=1 yig'ilish."
     ],
-    "source": "MTT Ustavi va ichki nizomlari",
-    "updatedAt": "2026-07-28"
+    "source": "O'RQ-595, Davlat MTT Kuzatuv kengashi to'g'risidagi nizom (MMTV)",
+    "updatedAt": "2026-12-04"
   },
   "69": {
-    "summary": "Mavzu pedagoglarning ish hujjatlarini yuritish, diagnostika o'tkazish va rivojlantiruvchi muhitni oqilona tashkil qilishni o'z ichiga oladi. Imtihonda hujjatlar o'zaro mosligi va muhit talablariga urg'u beriladi.",
+    "summary": "MTT ta'lim-tarbiya va metodik hujjatlar nomenklaturasi (qog'ozbozlikni qisqartirish, NMTT/EMIS elektron tizimi), «Ilk qadam» 5 ta rivojlantiruvchi markazi, SanPiN xavfsiz jismoniy-predmetli muhiti, mebel markirovkasi va yong'in-zilzila xavfsizligi.",
     "keyPoints": [
       {
-        "t": "Hujjatlar vazifasi",
-        "d": "Guruh davomat daftari kelib-ketishni, ish jurnali bajarilgan ishni, kalendar reja ta'lim mazmunini aks ettiradi."
+        "t": "Direktor o'rinbosari va tarbiyachining asosiy hujjatlari",
+        "d": "Direktor o'rinbosarida: yillik ish rejasi, ta'lim dasturi, mashg'ulotlar va kun tartibi jadvali, Pedkengash bayonnomalari, ichki nazorat-tahlil daftari, kadrlar malaka va ustoz-shogird hujjatlari. Tarbiyachida faqat majburiy minimal hujjatlar: haftalik/kunlik ishchi reja, davomat-filtr jurnali, bola rivojlanish kuzatuv xaritasi va ota-onalar bilan ishlash qaydnomasi."
       },
       {
-        "t": "Ish jurnali talabi",
-        "d": "Kalendar rejadagi tadbirlar o'tkazilgach, ularning natijalari ish jurnalida qayd etilishi va tahlil qilinishi shart."
+        "t": "Elektron boshqaruv (NMTT / EMIS) va ma'lumotlar aniqligi",
+        "d": "Bolalar davomati, guruh ro'yxati va kadrlar ma'lumotlari har kuni o'z vaqtida haqqoniy kiritiladi; davomatni sun'iy oshirish moliyaviy va huquqiy qonunbuzarlik sanaladi."
       },
       {
-        "t": "Diagnostika maqsadi",
-        "d": "Diagnostika yil o'rtasi va oxirida o'tkazilib, bolaning individual xususiyatlari va istiqbollarini aniqlashga xizmat qiladi."
+        "t": "5 ta rivojlantiruvchi markaz va akustik zonalash",
+        "d": "Qurish-matematika, Syujetli-rolli o'yinlar, Til-nutq, Fan-tabiat va San'at markazlari. Shovqinli zonalar (Qurish, Syujet) birga; sokin zonalar (Til, Fan, San'at) yorug' va suv manbaiga yaqin hududda joylashtiriladi."
       },
       {
-        "t": "Ichki nazorat",
-        "d": "Asosiy maqsad kamchiliklarni aniqlash va ularni bartaraf etish yo'llarini topish, pedagogik kengashda metodik muhokama qilishdir."
+        "t": "Mebel ergonomikasi va rangli markirovka (SanPiN)",
+        "d": "Stol va stullar bolalarning aniq bo'yiga mos tanlanib (oyoqlari polga to'liq tegib, tizzalar 90° burchakda), yon qismiga tegishli rangli markirovka qo'yiladi. Krovatlar isitish batareyasi va yelvizakdan uzoq, keng o'tish yo'lagi bilan joylashadi."
       },
       {
-        "t": "Muhit tashkili",
-        "d": "Muhit bolalar uchun qulay, xavfsiz bo'lishi hamda materiallar ortiqcha yoki kam bo'lmasligi kerak."
+        "t": "Bino, elektr, kimyo va maydoncha xavfsizligi",
+        "d": "Derazalarda mustahkam bolalar blokiratorlari (oddiy chivin to'ri bola vaznini ko'tarmaydi!); rozetkalar 1,8 m balandlikda yoki himoya qulfli; kimyoviy tozalash vositalari bolalar kira olmaydigan qulflangan shkafda; evakuatsiya eshiklari doimo 100% to'siqsiz; qumdon tunda yopiq."
       },
       {
-        "t": "Polifunksionallik",
-        "d": "Material va jihozlar turli vazifalarda ishlatilishi, faqat bitta maqsad uchun xizmat qilmasligi lozim."
-      },
-      {
-        "t": "Reja asosi",
-        "d": "Kalendar reja davlat talablari va dastur asosida tuziladi, ozod tarzda emas."
+        "t": "Favqulodda holatlar protokoli (Yong'in va Zilzila)",
+        "d": "Yiliga 2 marta amaliy evakuatsiya mashqi o'tkaziladi. Yong'inda: signal → davomat jurnali bilan eng yaqin tutunsiz chiqish → ochiq maydonda qayta sanoq. Zilzilada: zinaga yugurmasdan ichki xavfsiz devor/stol yonida kutish → silkinish tingach davomat ro'yxati bilan ochiq maydonga chiqish."
       }
     ],
     "mustKnow": [
-      "Diagnostika yil o'rtasi va oxirida o'tkaziladi.",
-      "Davomat daftari bolalarning muassasaga kelib-ketishini kundalik hisobga olish uchun mo'ljallangan asosiy hujjatdir.",
-      "Ish jurnali pedagogik faoliyatning kundalik hisobi bo'lib, kalendar rejada belgilangan barcha tadbirlar natijalari qayd etiladi.",
-      "Diagnostikaning asosiy vazifasi bolaning individual xususiyatlari va istiqbollarini aniqlashdan iborat.",
-      "Polifunksionallik deganda material va jihozlarning turli vazifalarda ishlatilishi nazarda tutiladi.",
-      "Hisobotlar pedagogik jarayonning barcha tomonlarini qamrab olishi kerak.",
-      "Oqilona tashkil etish talabi muhitning bolalar uchun qulay va xavfsiz bo'lishini taqozo etadi."
+      "Hujjatbozlik taqiqi: MMTV tasdiqlagan ro'yxatdan tashqari ortiqcha dublikat daftar va hisobotlar talab qilish taqiqlanadi — pedagog vaqti bolalarga qaratiladi.",
+      "Deraza xavfsizligi = faqat mustahkam metall blokirator; oddiy chivin to'ri himoya qilmaydi.",
+      "Ilk yosh guruhida (1–3 yosh) tukli yumshoq o'yinchoqlar va diametri 3–4 sm dan kichik yutiladigan buyumlar qat'iyan taqiqlanadi.",
+      "Har bir guruh o'z alohida yacheykasiga (kiyinish, o'yin, yotoq, yuvinish-hojatxona) ega bo'lishi; sochiqlar bir-biriga tegmaydigan individual belgilangan katakchalarda osilishi shart.",
+      "Oshxonaga begonalar va guruh tarbiyachilari kirishi taqiqlanadi; tayyor taom yopiq markirovkalangan idishda razdatkadan olinadi va qaynoq idish bolalar boshidan uzatilmaydi.",
+      "Tashqariga ekskursiyaga chiqish = direktor buyrug'i + har ota-ona yozma roziligi + hamrohlar ro'yxati + birinchi yordam qutichasi."
     ],
     "mistakes": [
-      "Xato: Kalendar reja o'qituvchining xohishiga ko'ra ozod tarzda tuziladi. To'g'ri: Kalendar reja davlat talablari va dastur asosida tuziladi.",
-      "Xato: Diagnostika faqat bilimni baholash uchun o'tkaziladi. To'g'ri: Diagnostika rivojlanishni qamrab oladi va individual xususiyatlarni aniqlashga xizmat qiladi.",
-      "Xato: Ichki nazorat natijasida birinchi navbatda intizomiy choralar ko'riladi. To'g'ri: Kamchiliklarni bartaraf etish yo'llarini topish va metodik muhokama qilish talab etiladi."
+      "«Derazada chivin to'ri borligi bolani tushib ketishdan saqlaydi» — O'TA XAVFLI XATO! Faqat metall blokirator himoyalaydi.",
+      "«Zilzila boshlanishi bilan bolalarni darhol zinapoyadan pastga yugurtirish kerak» — XATO! Silkinish paytida ichki xavfsiz joyda kutib, tingandan so'ng ro'yxat bilan ochiq maydonga chiqiladi.",
+      "«Guruhdagi qimmat o'yinchoqlar yuqori yopiq shkafda turishi tartibliroq» — noto'g'ri; barcha o'yin materiallari bola bo'yi darajasidagi rasmli yorliqli ochiq tokchalarda bo'lishi shart."
     ],
     "mnemonics": [
-      "Hujjatlar: Davomat (kelish-ketish), Kalendar reja (mazmun), Ish jurnali (natija).",
-      "Muhit: Oqilona (qulaylik), Polifunksional (ko'p vazifa), Xavfsizlik."
+      "Xavfsizlik 5 qulfi: Deraza blokiratori + Rozetka qopqog'i + Kimyo qulfli shkaf + To'siqsiz evakuatsiya + Tunda yopiq qumdon.",
+      "Evakuatsiya oltin qoidasi: Davomat filtr jurnalini qo'lga ol → Tashqarida nomma-nom qayta sana!",
+      "Mebel ergonomikasi: Oyoq polga tegsin + Rangli markirovka + Keng yo'lak."
     ],
-    "source": "MTT va ta'lim dasturi talablari",
-    "updatedAt": "2026-07-28"
+    "source": "MMTV hujjatlar nomenklaturasi, SanPiN 0016-21, «Ilk qadam» (2022), FVV yong'in va zilzila protokollari",
+    "updatedAt": "2026-12-04"
   },
   "70": {
-    "summary": "Pedagogik mahorat imtihonida o'qituvchining rejalashtirish, baholash, o'z-o'zini rivojlantirish va bolalar huquqlariga oid bilimlari hamda zamonaviy dars tashkil etish ko'nikmalari tekshiriladi.",
+    "summary": "Eng katta blok (15/50 savol): Boshqaruv uslublari va zamonaviy liderlik, strategik menejment va vaqt boshqaruvi, boshqaruv etikasi, pedagogik konfliktologiya va mediatsiya, «Ilk qadam» pedagogik dizayni, zamonaviy maktabgacha texnologiyalar (Montessori, Rejio, Valdorf, STEAM, TRIZ) hamda xalqaro ta'lim sifati menejmenti (ECERS, CLASS, TQM).",
     "keyPoints": [
       {
-        "t": "Rejalashtirish va baholash",
-        "d": "Baholash natijalari asosida rejalarni muvozanatlashtirish shart. Nutq kamchiliklari uchun reja tarkibiga tegishli tadbirlar kiritiladi."
+        "t": "Boshqaruv uslublari va zamonaviy liderlik",
+        "d": "K. Levin (demokratik — eng barqaror, avtoritar — faqat favqulodda, liberal — sust); Hersey-Blanchard situatsion liderlik (S1 yo'naltiruvchi → S2 murabbiy → S3 qo'llovchi → S4 delegatsiyalovchi); D. Goleman EQ va 6 uslubi; Transformatsion, Tranzaksion va Servant (xizmatkor) liderlik; French-Raven ekspert va referent obro'si."
       },
       {
-        "t": "Bolalar huquqlari",
-        "d": "O'qituvchi uchun 'Bola huquqlari to'g'risidagi xalqaro konvensiya nizomlarini' bilish zarur. Bu hujjatda bola huquqlarining to'liq nizomlari jamlangan."
+        "t": "Strategik menejment, o'zgarishlar va vaqt boshqaruvi",
+        "d": "SWOT/PESTEL, SMART maqsadlar, OKR/KPI, PDCA (Deming) sikli, RACI mas'uliyat matritsasi (har vazifada aynan 1 ta Accountable), K. Levin (Eritish–O'zgartirish–Muzlatish), ADKAR va J. Kotter 8 qadami, Eyzenxauer matritsasi (2-kvadrant ustuvor), Time-blocking, Pareto 80/20 va 20–25% bufer vaqt."
       },
       {
-        "t": "Mantiqiy usullar",
-        "d": "Induksiya — yakka hodisalardan umumiy qoida chiqarish. Deduksiya esa avval qoida, keyin misol keltirishdan iborat."
+        "t": "Boshqaruv etikasi, konfliktologiya va mediatsiya",
+        "d": "Tomas-Kilmann 5 strategiyasi (Hamkorlik Win-Win, Murosa, Raqobat, Chetlanish, Moslashish); Garvard muzokara usuli (Insonni muammodan ajratish, Pozitsiya emas Manfaatga diqqat); M. Rozenberg NVC (Kuzatuv → Hissiyot → Ehtiyoj → Iltimos); «Men-bayonot», faol tinglash, deeskalatsiya, korrupsiyaga nol toqat va manfaatlar to'qnashuvini oldindan oshkor qilish."
       },
       {
-        "t": "O'z-o'zini rivojlantirish",
-        "d": "Refleksiya qilish hamda kuchli va kuchsiz tomonlarni aniqlash 'Zarur bilimlar' sifatida talab etiladi. Tashqi omillarga bog'liqlik noto'g'ri yondashuv."
+        "t": "Pedagogik dizayn va «Ilk qadam» tematik rejalashtirish",
+        "d": "Backward design (Natija → Kuzatuv dalili → O'yin faoliyati), spiral 9 oylik kalendar, 80% tayanch + 20% variativ qism, 5 markaz va 5 soha integratsiyasi, o'yinli o'tishlar (Transitions), UDL inklyuziv muhit va IRT, ochiq materiallar (Loose parts), loyihaviy o'qitish (PBL) va pedagogik dokumentatsiya."
       },
       {
-        "t": "Dasturni moslashtirish",
-        "d": "Rejalashtirishning asosi — dasturni o'quvchilarning individual ehtiyojlari va qiziqishlariga moslashtirishdan iborat."
+        "t": "Zamonaviy maktabgacha texnologiyalar",
+        "d": "Montessori («O'zim bajarishimga yordam ber», senzitiv davrlar, o'z-o'zini nazorat materiali); Rejio-Emiliya («100 til», atelye, uchinchi ustoz, yorug'lik stoli); Valdorf (tabiiy materiallar, fasl ritmi, ekransiz); STEAM muhandislik sikli (O'yla–Yasa–Sina–Yaxshila); TRIZ («Yaxshi-Yomon», Kichik odamchalar, Morfologik jadval, Danetka); Dyenesh 48 bloki, Kyuizener tayoqchalari, Voskobovich, Nikitin, mnemojadval, intellekt-xarita, neyro-o'yinlar va ekransiz Bee-Bot."
       },
       {
-        "t": "Metodik bilimlar",
-        "d": "Metodik bilimlar va standartlar ta'lim jarayonini sifatli tashkil etish imkonini beradi, bu esa bilim natijadorligiga ta'sir qiladi."
-      },
-      {
-        "t": "Samarali dars rejas",
-        "d": "Maqsadlar aniq va o'lchamli bo'lishi, shuningdek, zamonaviy texnologiyalar (AKT) integratsiyasi zarur."
-      },
-      {
-        "t": "Xavfsiz muhit",
-        "d": "Mojarolarni qonuniy va odob-axloqqa mos hal qilish, tenglik va xavfsizlikni ta'minlash orqali qo'llab-quvvatlovchi muhit yaratiladi."
+        "t": "Xalqaro ta'lim sifati menejmenti (ECERS, CLASS, TQM)",
+        "d": "ECERS-R/3 (3–7 yosh, 7 kichik shkala, 1–7 ball); ITERS (0–3 yosh); MELQO (MODEL+MELE); CLASS — R. Pianta (3 domen: Emotsional qo'llov, Guruhni tashkil etish, Ta'limiy qo'llov — Tushuncha rivoji, Qayta aloqa sifati, Til modellashtirish + 5–7 soniya kutish vaqti); Sifatning 3 o'lchovi (Tarkibiy, Jarayon, Natija); TQM, Kayzen, PDSA pilot, triangulyatsiya, kalibratsiya, NPS va QIP."
       }
     ],
     "mustKnow": [
-      "Induksiya — bu yakka (partikulyar) hodisalarni kuzatish asosida umumiy qoida yoki qonuniyatni chiqarish jarayoni.",
-      "Deduksiya — bu avval qoida aytilib, keyin misollar keltiriladigan jarayon.",
-      "O'qituvchining zarur bilimlari uning o'z fanini o'qitish metodikasi, nazariyalari, samarali usullari va standartlarini o'z ichiga oladi.",
-      "Tushunarlilik tamoyili ma'lumotlarni bolalar yoshi va bilim darajasiga mos tarzda yetkazishni talab qiladi.",
-      "O'quv jarayonini rejalashtirishning asosiy qismi o'quv dasturini o'quvchilarning individual ehtiyojlari va qiziqishlariga moslashtirishdan iborat.",
-      "Bola huquqlari to'g'risidagi xalqaro konvensiya nizomlarini bilish pedagog uchun zarur hisoblanadi."
+      "Hersey-Blanchard: S1 (yangi kadr→aniq yo'riq), S2 (murabbiy), S3 (sheriklik), S4 (yetuk ustoz→delegatsiya).",
+      "CLASS 3 domen: Emotsional qo'llov (Salbiy iqlim = 0!) · Guruhni tashkil etish · Ta'limiy qo'llov (eng katta o'sish zaxirasi: ochiq savollar + 5–7 soniya kutish vaqti).",
+      "Sifatning 3 o'lchovi ichida bola rivojiga eng hal qiluvchi ta'sir — «Jarayon sifati» (jonli iliq muloqot va o'yin).",
+      "Garvard usuli: Pozitsiya (tashqi talab) ortidan asl Manfaatni (bola xavfsizligi/ehtiyoji) top; «Insonga muloyim, qoidaga qat'iy».",
+      "ECERS ballari: 1 qoniqarsiz · 3 minimal · 5 yaxshi · 7 a'lo; 7 ta kichik shkala.",
+      "Zamonaviy texnologiyalar «Ilk qadam»ni almashtirmaydi, balki uni boyitadi; AKT ekrani 4–7 yoshda max 10–15 daq oflayn + ko'z mashqi."
     ],
     "mistakes": [
-      "4-5 yoshli bolalarga murakkab terminlar yetkazish -> Tushunarlilik tamoyiliga rioya qilib, ma'lumotni yoshi va bilim darajasiga mos yetkazish",
-      "Faqat taqdimot va tarqatma materiallardan foydalanish -> O'quvchilarning faol ishtirokini ta'minlaydigan metodlar (muhokama, loyiha, o'yin)ni qo'llash",
-      "Rejalashtirishda faqat dasturga rioya qilish -> Dasturni o'quvchilarning individual ehtiyojlari va qiziqishlariga moslashtirish",
-      "O'z-o'zini rivojlantirishni attestatsiyani kutish deb tushunish -> Refleksiya qilish hamda kuchli va kuchsiz tomonlarni aniqlash"
+      "«Tajribali oliy toifali tarbiyachini har soatda tekshirish sifatni oshiradi» — noto'g'ri; mikromenejment yetuk kadr motivatsiyasini so'ndiradi (S4 delegatsiya kerak).",
+      "«Bino yangi ta'mirlangan va qimmat mebelli bo'lsa, ta'lim sifati avtomatik a'lo» — noto'g'ri; tarkibiy sifat jarayon sifatisiz natija bermaydi.",
+      "«Nizoda tarbiyachi xato qilgan bo'lsa, ota-ona ko'z o'ngida darhol koyish adolatli» — QO'POL XATO! Tahlil yakkama-yakka o'tkaziladi, ota-ona oldida pedagog sha'ni himoya qilinadi."
     ],
     "mnemonics": [
-      "Induksiya: Individualdan umumiyga (misollar -> qoida)",
-      "Dars reja elementlari: MAQT (Maqsadlar aniq, AKT integratsiyasi, Qiziqishlar moslash, Tenglik)",
-      "Pedagog bilimlar: MNS (Metodika, Nazariyalar, Standartlar)"
+      "CLASS 3 domen: Emotsional (qalb) + Tashkil etish (tartib) + Ta'limiy (aql va til).",
+      "NVC 4 qadam: Kuzatuv (fakt) → Hissiyot → Ehtiyoj → Aniq iltimos.",
+      "GROW kouching: Goal (maqsad) → Reality (holat) → Options (variant) → Will (1-qadam).",
+      "TQM sifat sikli: Audit (3 manba) → Tahlil → QIP → Kouching (PBC) → Qayta audit."
     ],
-    "source": "Kasb standarti, Bola huquqlari to'g'risidagi xalqaro konvensiya, O'qituvchilik faoliyati spetsifikatsiyasi",
-    "updatedAt": "2026-07-28"
+    "source": "K. Levin, Hersey-Blanchard, D. Goleman, Tomas-Kilmann, M. Rozenberg, Montessori, Rejio, STEAM, TRIZ, ECERS-3, CLASS, TQM",
+    "updatedAt": "2026-12-04"
   }
 }
