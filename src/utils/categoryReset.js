@@ -35,7 +35,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   mtt_logoped: 1796389500000, // 2026-12-04 — MTT Logopedi 3 521 talik «Oliy Toifa+» yangi bazasi
   mtt_jismoniy: 1796394000000, // 2026-12-04 — MTT Jismoniy tarbiya 3 564 talik «Oliy Toifa+» yangi bazasi
   mtt_musiqa: 1796401100000, // 2026-12-04 — MTT Musiqa rahbari 3 690 talik «Oliy Toifa+» yangi bazasi
-  musiqa: 1796406000000, // 2026-12-04 — Musiqa madaniyati 3 744 talik «Oliy Toifa+» yangi bazasi
+  musiqa: 1796488200000, // 2026-12-05 — Musiqa madaniyati v3 3 744 talik «Haqiqiy Imtihon Standarti» bazasi
 };
 
 /**
