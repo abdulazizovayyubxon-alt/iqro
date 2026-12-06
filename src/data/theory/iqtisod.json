@@ -1,362 +1,418 @@
 {
   "231": {
-    "summary": "Iqtisodiyotga kirish va bozor munosabatlari: Iqtisodiyot asoslari: cheklangan resurslar va cheksiz ehtiyojlar, tanlov va muqobil qiymat; ishlab chiqarish omillari (yer, mehnat, kapital, tadbirkorlik); iqtisodiy tizimlar (an'anaviy, ma'muriy, bozor, aralash); pulning mohiyati, turlari va funksiyalari; bozor turlari.",
+    "summary": "Iqtisodiyotga kirish va bozor munosabatlari: cheklangan resurslar va cheksiz ehtiyojlar, tanlov hamda muqobil qiymat, ishlab chiqarish imkoniyatlari chizig'i (PPF), to'rtta ishlab chiqarish omili va ularning daromadlari, iqtisodiy tizimlar, mulk shakllari (Yangi Konstitutsiya 65–68-moddalari), pulning beshta vazifasi hamda zamonaviy bozor infratuzilmasi.",
     "keyPoints": [
       {
-        "t": "Iqtisodiyot asoslari",
-        "d": "Iqtisodiyot asoslari: cheklangan resurslar va cheksiz ehtiyojlar, tanlov va muqobil qiymat. O'zbekiston Konstitutsiyasining 65-moddasiga ko'ra, O'zbekiston iqtisodiyoti negizini xilma-xil shakllardagi mulk tashkil etadi va xususiy mulk daxlsizdir."
+        "t": "Asosiy iqtisodiy muammo va muqobil qiymat",
+        "d": "Inson ehtiyojlari cheksiz, iqtisodiy resurslar esa cheklangan. Har qanday tanlovda voz kechilgan eng yaxshi ikkinchi muqobilning qiymati muqobil qiymat (opportunity cost) deyiladi. Ishlab chiqarish imkoniyatlari chizig'i (PPF) ustidagi nuqtalar — samarali, ichidagi — bo'sh resursli samarasiz, tashqarisidagi esa joriy texnologiya bilan imkonsiz holatdir."
       },
       {
-        "t": "ishlab chiqarish omillari",
-        "d": "Ishlab chiqarishning 4 omili: Yer (tabiat in'omi), Mehnat (insoniy resurs), Kapital (ishlab chiqarish vositalari) va Tadbirkorlik (tashkilotchilik va risk)."
+        "t": "Ishlab chiqarishning 4 omili va omil daromadlari",
+        "d": "1) Yer (tabiiy resurslar) → Renta (ijara haqi); 2) Mehnat (insoniy resurs) → Ish haqi; 3) Kapital (dastgoh, bino, texnologiya) → Foiz; 4) Tadbirkorlik qobiliyati (tashkilotchilik va risk) → Foyda. Zamonaviy iqtisodiyotda 5-omil sifatida axborot-bilim ham alohida ajratiladi."
       },
       {
-        "t": "iqtisodiy tizimlar",
-        "d": "Har qanday iqtisodiy tizim javob berishi shart bo'lgan uchta klassik savol: 1. Nima? 2. Qanday? 3. Kim uchun?"
+        "t": "Iqtisodiyotning 3 bosh savoli va 4 tizimi",
+        "d": "Har qanday jamiyat «Nima? Qanday? Kim uchun?» savollarini hal qiladi. 4 tizim: An'anaviy (urf-odat), Ma'muriy-buyruqbozlik (davlat rejasi), Sof bozor (xususiy mulk va erkin narx) hamda Aralash iqtisodiyot (bozor raqobati + davlat qonunchiligi va ijtimoiy himoya — bugungi yetakchi model)."
       },
       {
-        "t": "pulning mohiyati, turlari va funksiyalari",
-        "d": "pulning mohiyati, turlari va funksiyalari. Sanatsiya (sog'lomlashtirish) funksiyasi samarasiz va zaif korxonalarni tozalab, resurslarni kuchli va ilg'or ishlab chiqaruvchilarga o'tkazadi."
+        "t": "Yangi Konstitutsiya (2023) va mulk kafolatlari",
+        "d": "65-modda: O'zbekiston iqtisodiyoti negizini xilma-xil mulk tashkil etadi, xususiy mulk daxlsizdir. 66-modda: mulkdor mulkidan atrof-muhitga zarar yetkazmay foydalanadi. 67-modda: davlat qulay ishbilarmonlik muhiti va halol raqobatni kafolatlab, monopoliyani cheklaydi. 68-modda: yer va tabiiy boyliklar umummilliy boylikdir."
       },
       {
-        "t": "bozor turlari",
-        "d": "Bugungi kunda dunyodagi deyarli barcha rivojlangan davlatlar aralash iqtisodiyotga ega bo'lib, bozor erkinligi davlat qonunchiligi va ijtimoiy himoyasi bilan uyg'unlashadi."
+        "t": "Pulning 5 vazifasi va milliy valyuta tarixi",
+        "d": "Pulning 5 klassik funksiyasi: 1) Qiymat o'lchovi; 2) Muomala vositasi; 3) Jamg'arish vositasi; 4) To'lov vositasi (kredit, soliq); 5) Jahon puli. O'zbekistonda 1993-yil 15-noyabrda muvaqqat so'm-kupon, 1994-yil 1-iyulda doimiy milliy valyuta so'm kiritilgan, 2017-yil sentabrda erkin valyuta konvertatsiyasi ochilgan."
+      },
+      {
+        "t": "Bozor infratuzilmasi va fond birjasi",
+        "d": "Bozorning uzluksiz ishlashini tijorat banklari, tovar-xomashyo birjasi (O'zRTXB), valyuta birjasi (O'zRVB), fond birjasi («Toshkent» RFB), sug'urta va audit kompaniyalari ta'minlaydi. Oddiy aksiya — mulk ulushi (dividend + ovoz); obligatsiya — qarz qog'ozi (qat'iy foiz)."
       }
     ],
     "mustKnow": [
-      "O'zbekiston Respublikasining milliy valyutasi bo'lgan so'm 1994-yil 1-iyuldan to'laqonli qonuniy to'lov vositasi sifatida muomalaga kiritilgan.",
-      "O'zbekiston Konstitutsiyasining 65-moddasiga ko'ra, O'zbekiston iqtisodiyoti negizini xilma-xil shakllardagi mulk tashkil etadi va xususiy mulk daxlsizdir.",
-      "Kamayib boruvchi chekli nafllilik qonuni (Gossen 1-qonuni) — Gossenning 1-qonuniga ko'ra, inson chanqaganda ichgan 1-stakan suvi eng yuqori naf beradi, 2- va 3-stakan suvning nafi esa asta-sekin pasayadi.",
-      "Iqtisodiyotning siyosatdan ustunligi (iqtisodiyot mafkuradan xoli bo'lishi) — I.A.",
-      "Bugungi kunda dunyodagi deyarli barcha rivojlangan davlatlar aralash iqtisodiyotga ega bo'lib, bozor erkinligi davlat qonunchiligi va ijtimoiy himoyasi bilan uyg'unlashadi.",
-      "Pozitiv — 'nima mavjud'ligini (faktlarni), normativ — 'nima bo'lishi kerak'ligini (mulohazani) bildiradi — Pozitiv iqtisodiyot faktlar va ilmiy qonuniyatlarga tayanadi (mavjud holat)."
+      "O'zbekiston milliy valyutasi so'm 1994-yil 1-iyulda muomalaga kiritilgan (so'm-kupon 1993-yil 15-noyabrda).",
+      "Yangi Konstitutsiya: 65-modda — xilma-xil mulk va xususiy mulk daxlsizligi; 67-modda — halol raqobat va antimonopol kafolat.",
+      "Gossenning 1-qonuni: iste'mol ko'paygani sari har keyingi birlikdan olinadigan chekli naflilik (MU) pasayib boradi.",
+      "Pozitiv iqtisodiyot faktlarni («nima bor?»), normativ iqtisodiyot esa qadriyatli bahoni («qanday bo'lishi kerak?») o'rganadi.",
+      "Yer bahosi formulasi: Yer narxi = (Yillik renta / Foiz stavkasi) × 100%.",
+      "Doiraviy oqim modeli: uy xo'jaliklari resurs bozorida sotuvchi, tovarlar bozorida esa xaridor bo'ladi; firmalar — aksincha."
     ],
     "mistakes": [
-      "Xato: \"1992-yil 8-dekabr sanasida\" variantini tanlash. To'g'ri: \"1994-yil 1-iyul sanasida\" — O'zbekiston Respublikasining milliy valyutasi bo'lgan so'm 1994-yil 1-iyuldan to'laqonli qonuniy to'lov vositasi sifatida muomalaga kiritilgan.",
-      "Xato: \"Asosan davlatning mutlaq yakka hokimlikdagi umumxalq mulki\" variantini tanlash. To'g'ri: \"Xilma-xil shakllardagi mulk (xususiy mulk daxlsizligi kafolatlangan)\" — O'zbekiston Konstitutsiyasining 65-moddasiga ko'ra, O'zbekiston iqtisodiyoti.",
-      "Xato: \"Oshib boruvchi talab va taklif muvozanat qonuni\" variantini tanlash. To'g'ri: \"Kamayib boruvchi chekli nafllilik qonuni (Gossen 1-qonuni)\" — Gossenning 1-qonuniga ko'ra, inson chanqaganda ichgan 1-stakan suvi eng yuqori naf beradi, 2- va."
+      "Xato: «So'm 1993-yil 15-noyabrda kiritilgan» deyish. To'g'ri: 1993-yil 15-noyabrda vaqtinchalik so'm-kupon, 1994-yil 1-iyulda esa doimiy milliy valyuta so'm kiritilgan.",
+      "Xato: Muqobil qiymatni faqat sarflangan naqd pul deb hisoblash. To'g'ri: muqobil qiymat pul xarajatidan tashqari boy berilgan eng yaxshi muqobil daromad va vaqtni ham o'z ichiga oladi.",
+      "Xato: Aksiya bilan obligatsiyani aralashtirish. To'g'ri: aksiya egasi kompaniya sherigi (dividend oladi), obligatsiya egasi esa qarz beruvchi kreditor (qat'iy foiz oladi).",
+      "Xato: Bo'sh resurslarni ishga tushirishni PPF chizig'ining o'ngga kengayishi deb o'ylash. To'g'ri: bo'sh resursni ishlatish PPF ichidagi nuqtadan chiziq ustiga chiqishdir; PPF ning o'zi yangi texnologiya yoki resurs bilan kengayadi."
     ],
     "mnemonics": [
-      "Milliy so'm = 1994-yil 1-iyul.",
-      "O'zbekiston iqtisodiyoti = Xilma-xil shakldagi mulk va xususiy mulk daxlsizligi.",
-      "Iste'mol oshsa, naf pasayadi = Kamayib boruvchi chekli nafllilik."
+      "4 omil → 4 daromad: Yer→Renta, Mehnat→Ish haqi, Kapital→Foiz, Tadbirkorlik→Foyda.",
+      "1993-noyabr = so'm-kupon; 1994-iyul = so'm; 2017-sentabr = erkin konvertatsiya.",
+      "Pozitiv = Fakt («nima bor?»); Normativ = Fikr/Tavsiya («qanday bo'lsin?»).",
+      "Buqa (Bull) = birja kurslari ↑; Ayiq (Bear) = birja kurslari ↓.",
+      "Konstitutsiya 65 = Mulk daxlsizligi; 67 = Halol raqobat; 68 = Yer va tabiiy boylik."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV fan spetsifikatsiyasi, Yangi tahrirdagi O'zbekiston Konstitutsiyasi va 8–9-sinf darsliklari",
+    "updatedAt": "2026-12-06"
   },
   "232": {
-    "summary": "Oila va uy xo'jaliklari iqtisodiyoti: Oila iqtisodiyoti: oila byudjeti, nominal va real daromadlar; iste'mol xarajatlari; jamg'arma va investitsiya; mulk va xususiylashtirish; sug'urta tizimi hamda iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilik.",
+    "summary": "Oila va uy xo'jaliklari iqtisodiyoti: oila byudjeti daromad va xarajatlari, nominal hamda real daromad, 50/30/20 qoidasi, Engel qonuni, favqulodda xavfsizlik yostiqchasi, oddiy va murakkab foiz, kredit turlari (annuitet vs differensial, DSTI chegarasi), sug'urta va iste'molchilar huquqlari hamda moliyaviy xavfsizlik.",
     "keyPoints": [
       {
-        "t": "Oila iqtisodiyoti",
-        "d": "Oila iqtisodiyoti: oila byudjeti, nominal va real daromadlar. Moliyaviy savodxonlik qoidasiga ko'ra, har bir oila kamida 3-6 oylik xarajatlarini qoplaydigan favqulodda zaxira jamg'armasiga ega bo'lishi kerak."
+        "t": "Oila byudjeti va 50/30/20 taqsimot qoidasi",
+        "d": "Oila byudjeti daromadlar (ish haqi, tadbirkorlik, pensiya, omonat foizi, ijara) va xarajatlar balansidir. 50/30/20 qoidasi: 50% zaruriy ehtiyojlar (oziq-ovqat, kommunal, transport), 30% istaklar (dam olish, hordiq), 20% jamg'arma va investitsiya. «Avval o'zingga to'la» tamoyili bo'yicha jamg'arma daromad kelishi bilanoq ajratiladi."
       },
       {
-        "t": "iste'mol xarajatlari",
-        "d": "iste'mol xarajatlari. Qonunchilikka binoan iste'molchi kiyilmagan, yorlig'i saqlangan maqbul sifatdagi nooziq-ovqat tovarini 10 kun ichida almashtirish yoki pulini qaytarib olish huquqiga ega."
+        "t": "Nominal va real daromad, Engel qonuni",
+        "d": "Nominal daromad — pul birliklaridagi summa; real daromad — inflyatsiyani hisobga olganda sotib olish mumkin bo'lgan tovar-xizmat hajmi (Real o'sish ≈ Nominal o'sish − Inflyatsiya). Engel qonuni: oila daromadi oshgani sari oziq-ovqatga ketadigan foiz ulushi kamayib, ta'lim, sog'liq va madaniyat ulushi ortadi."
       },
       {
-        "t": "jamg'arma va investitsiya",
-        "d": "jamg'arma va investitsiya. Klassik 50/30/20 qoidasi: 50% asosiy ehtiyojlar (ovqat, ijara, kommunal), 30% orzular/xohishlar, 20% kelajak jamg'armasi va investitsiya."
+        "t": "Favqulodda zaxira va oddiy/murakkab foiz",
+        "d": "Har bir oila kamida 3–6 oylik majburiy xarajatlarini qoplaydigan likvid xavfsizlik yostiqchasiga ega bo'lishi kerak. Oddiy foiz: S = P × (1 + r × t). Murakkab foiz (foizga foiz): S = P × (1 + r)ⁿ. 72 qoidasi: kapital yillik r% murakkab foizda taxminan 72 / r yilda 2 barobar oshadi."
       },
       {
-        "t": "mulk va xususiylashtirish",
-        "d": "mulk va xususiylashtirish. Ipoteka — ko'chmas mulk (uy-joy) garovi evaziga uzoq muddatga (15-20 yilgacha) beriladigan maxsus maqsadli kreditdir."
+        "t": "Kredit, ipoteka va qarz yuki (DSTI) xavfsizligi",
+        "d": "Annuitet jadvalda har oylik to'lov bir xil, differensial jadvalda asosiy qarz teng bo'lib foiz har oy kamayib boradi (jami to'lov kamroq chiqadi). Xavfsiz qarz yuki (DSTI): barcha oylik kredit to'lovlari oila oylik daromadining 50% idan (ideal 30–35% dan) oshmasligi shart."
       },
       {
-        "t": "sug'urta tizimi hamda iste'molchilarning huquqlarini himoya qilish",
-        "d": "sug'urta tizimi hamda iste'molchilarning huquqlarini himoya qilish to'g'risidagi qonunchilik. Kassa cheki xarid qilingan joy, vaqt va narxni tasdiqlaydi; u iste'molchi huquqlarini himoya qilishda bosh dalil hisoblanadi."
+        "t": "Iste'molchilar huquqlari va QR-chek keshbeki",
+        "d": "O'zbekiston «Iste'molchilarning huquqlarini himoya qilish to'g'risida»gi qonuniga ko'ra: foydalanilmagan, yorlig'i saqlangan maqbul sifatli nooziq tovarni 10 kun ichida almashtirish mumkin; nuqsonli tovarni ta'mirlatish, almashtirish yoki pulni qaytarish huquqi bor; iste'molchi sud da'volari davlat bojidan ozod; onlayn-NKM QR-cheki Soliq ilovasida 1% keshbek beradi."
+      },
+      {
+        "t": "Sug'urta va moliyaviy firibgarlikdan himoya",
+        "d": "Jamg'arma mayda kutilmagan zarbani, sug'urta (OSAGO, KASKO, tibbiy, mulk) esa oila byudjeti ko'tara olmaydigan yirik falokatni qoplaydi. Moliyaviy piramida belgilari: litsenziyasizlik, «kafolatlangan 30–50% oylik foyda» va yangi odam olib kelishdan bonus. SMS-kod va CVV raqami hech kimga aytilmaydi."
       }
     ],
     "mustKnow": [
-      "Qonunchilikka binoan iste'molchi kiyilmagan, yorlig'i saqlangan maqbul sifatdagi nooziq-ovqat tovarini 10 kun ichida almashtirish yoki pulini qaytarib olish huquqiga ega.",
-      "Moliyaviy savodxonlik qoidasiga ko'ra, har bir oila kamida 3-6 oylik xarajatlarini qoplaydigan favqulodda zaxira jamg'armasiga ega bo'lishi kerak.",
-      "50% majburiy ehtiyojlar, 30% xohish-istaklar (ixtiyoriy), 20% jamg'arma va qarz to'lashga — Klassik 50/30/20 qoidasi: 50% asosiy ehtiyojlar (ovqat, ijara, kommunal), 30% orzular/xohishlar, 20% kelajak jamg'armasi va investitsiya.",
-      "Har oy olingan daromadning kamida 10-20 foizini muntazam jamg'arib borish — Moliyaviy erkinlik qoidasi: 'Avval o'zingga to'la' — har qanday oylik daromaddan kamida 10-20% jamg'armaga ajratilishi lozim.",
-      "Engel qonuni: Oila daromadi qanchalik yuqori bo'lsa, byudjetda oziq-ovqatga sarflanadigan xarajatlar ulushi shunchalik kamayadi, ma'naviy-madaniy xarajatlar ulushi esa ortadi.",
-      "Oylik kredit to'lovlari oilaning jami daromadining 50 foizidan oshib ketmasligi — Qarz yuki xavfsizligi bo'yicha oylik barcha kredit to'lovlari oilaning umumiy oylik daromadining 50 foizidan (tavsiya etilgani 30-40%) oshmasligi shart."
+      "Maqbul sifatli nooziq-ovqat tovarni almashtirish muddati — 10 kun (chek va tovar ko'rinishi saqlangan bo'lsa).",
+      "Xavfsizlik yostiqchasi = kamida 3–6 oylik zaruriy oila xarajati.",
+      "Murakkab foiz formulasi: S = P × (1 + r)ⁿ; 72 qoidasi: ikki barobarga oshish ≈ 72 / r yil.",
+      "O'zbekistonda aholi bank omonatlari foiz daromadlari JShODS dan ozod (0%) va Fuqarolar omonatlarini kafolatlash fondi himoyasida.",
+      "Soliq ilovasida onlayn-NKM chekidagi QR-kodni skanerlash xarid summasining 1% keshbekini qaytaradi.",
+      "Moliya uchburchagi: bir aktiv bir vaqtda maksimal daromadli, nol riskli va mutlaq likvid bo'la olmaydi — doim diversifikatsiya zarur."
     ],
     "mistakes": [
-      "Xato: \"Asosan xarid qilingan kunning o'zida almashtirish\" variantini tanlash. To'g'ri: \"10 kun ichida almashtirish huquqiga ega\" — Qonunchilikka binoan iste'molchi kiyilmagan, yorlig'i saqlangan maqbul sifatdagi nooziq-ovqat tovarini 10 kun ichida.",
-      "Xato: \"Kompaniyaning ustav kapitali mablag'i\" variantini tanlash. To'g'ri: \"Favqulodda (xavfsizlik) jamg'arma fondi\" — Moliyaviy savodxonlik qoidasiga ko'ra, har bir oila kamida 3-6 oylik xarajatlarini qoplaydigan favqulodda zaxira jamg'armasiga.",
-      "Xato: \"50% investitsiyalarga, 30% uy-joy xaridiga, 20% kundalik oziq-ovqat va kommunal to'lovlarga\" variantini tanlash. To'g'ri: \"50% majburiy ehtiyojlar, 30% xohish-istaklar (ixtiyoriy), 20% jamg'arma va qarz to'lashga\" — Klassik 50/30/20 qoidasi:."
+      "Xato: Nominal ish haqi 15% oshib, inflyatsiya ham 15% bo'lganda «oila boyidi» deyish. To'g'ri: real daromad 0% o'zgargan (xarid quvvati avvalgidek qolgan).",
+      "Xato: Kredit olishda faqat yillik reklama foiziga qarash. To'g'ri: to'liq kredit qiymati (TKQ), komissiya, sug'urta va jami qaytariladigan summani birga solishtirish shart.",
+      "Xato: Kredit kartasidan bankomat orqali naqd pul yechishni bepul deb o'ylash. To'g'ri: odatda 2–5% komissiya olinadi va foizsiz imtiyozli davr (grace period) bekor bo'ladi.",
+      "Xato: «Oila daromadi oshsa oziq-ovqatga foiz ulushi ham oshadi» deyish. To'g'ri: Engel qonuniga ko'ra oziq-ovqat summasi biroz oshsa ham, uning umumiy byudjetdagi FOIZ ULUSHI pasayadi."
     ],
     "mnemonics": [
-      "Tovarni almashtirish qonuniy muddati = 10 kun.",
-      "Kutilmagan vaziyatlar zaxirasi = Favqulodda jamg'arma fondi.",
-      "50/30/20 qoidasi = 50% ehtiyoj, 30% xohish, 20% jamg'arma."
+      "50/30/20 = 50% zarurat + 30% istak + 20% jamg'arma.",
+      "Nooziq tovar almashtirish = 10 kun; QR-chek keshbek = 1%.",
+      "Engel qonuni: Daromad ↑ → oziq-ovqat foiz ulushi ↓.",
+      "72 qoidasi: 12% murakkab foizda 72/12 = 6 yilda pul 2× oshadi!",
+      "Jamg'arma = kichik zarba; Sug'urta = yirik falokat; SMS-kod = hech kimga aytilmaydi."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV spetsifikatsiyasi, «Iste'molchilarning huquqlarini himoya qilish to'g'risida»gi Qonun va Markaziy bank moliyaviy savodxonlik dasturi",
+    "updatedAt": "2026-12-06"
   },
   "233": {
-    "summary": "Talab, taklif va bozor raqobati: Bozor mexanizmi: talab va taklif qonunlari, ularga ta'sir etuvchi narxli va narxsiz omillar; bozor muvozanati va muvozanat narxi; talab va taklifning narx bo'yicha elastikligi; bozor raqobati turlari (mukammal, monopolistik, oligopoliya, toza monopoliya).",
+    "summary": "Talab, taklif va bozor raqobati: talab va taklif qonunlari, chiziq bo'ylab harakat va siljish farqi, bozor muvozanati (P*, Q*), taqchillik va ortiqchalik, narx shifti va narx poli, talab-taklif elastikligi (Ed, Es, EI, Exy), iste'molchi va ishlab chiqaruvchi ortiqchaligi (CS, PS, DWL), to'rt raqobat shakli, HHI indeksi hamda 2023-yilgi «Raqobat to'g'risida»gi Qonun.",
     "keyPoints": [
       {
-        "t": "Bozor mexanizmi",
-        "d": "Bozor mexanizmi: talab va taklif qonunlari, ularga ta'sir etuvchi narxli va narxsiz omillar. Kartel — oligopol firmalarning narxni oshirish va bozor kvotalarini bo'lib olish maqsadida o'zaro til biriktirishi (odatda antimonopol qonunchilik bilan taqiqlanadi)."
+        "t": "Talab (D) va Taklif (S) qonunlari, siljish omillari",
+        "d": "Talab qonuni: boshqa sharoitlar o'zgarmaganda (ceteris paribus) narx ↑ → talab hajmi ↓ (teskari bog'liqlik). Taklif qonuni: narx ↑ → taklif hajmi ↑ (to'g'ri bog'liqlik). Tovarning O'Z NARXI o'zgarsa nuqta chiziq bo'ylab harakatlanadi; daromad, did, o'rinbosar/to'ldiruvchi narxi (D uchun) yoki xomashyo, texnologiya, soliq-subsidiya (S uchun) o'zgarsa butun chiziq o'ng/chapga siljiydi."
       },
       {
-        "t": "bozor muvozanati va muvozanat narxi",
-        "d": "Bozor muvozanat narxida talab qilingan barcha hajm sotiladi va omborda ortiqcha mahsulot qolmaydi, bu holat bozorning tozalanishi (Market clearing) deyiladi."
+        "t": "Bozor muvozanati, narx shifti va narx poli",
+        "d": "Muvozanat nuqtasida Qd = Qs (P*, Q*). Agar P > P* bo'lsa Qs > Qd (ortiqchalik → narx tushishga moyil); P < P* bo'lsa Qd > Qs (taqchillik → narx ko'tarilishga moyil). Muvozanatdan past sun'iy narx shifti (ceiling) — surunkali taqchillik va qora bozor yaratadi; yuqori narx poli (floor) — sotilmagan ortiqchalik keltirib chiqaradi."
       },
       {
-        "t": "talab va taklifning narx bo'yicha elastikligi",
-        "d": "talab va taklifning narx bo'yicha elastikligi. Talabning narx bo'yicha egiluvchanligi (Price Elasticity of Demand - Ed) tovar narxi 1% ga o'zgarganda talab hajmi necha foizga o'zgarishini bildiradi."
+        "t": "Elastiklik turlari va umumiy tushum (TR) qoidasi",
+        "d": "Narx elastikligi: |Ed| = |%ΔQ / %ΔP|. Agar |Ed| > 1 (elastik) bo'lsa narxni tushirish tushumni (TR = P × Q) oshiradi; |Ed| < 1 (noelastik — tuz, dori, non) bo'lsa narxni oshirish TR ni oshiradi; |Ed| = 1 da TR maksimal. Kesishma elastiklik: Exy > 0 o'rinbosarlar, Exy < 0 to'ldiruvchilar (komplement). Daromad elastikligi: EI > 0 normal, EI < 0 inferior (past toifali)."
       },
       {
-        "t": "bozor raqobati turlari",
-        "d": "bozor raqobati turlari (mukammal, monopolistik, oligopoliya, toza monopoliya). Qishloq xo'jaligi bozorlarida sotuvchilar va xaridorlar ko'p, tovar deyarli bir xil standartda, bozorga kirish erkin bo'lib, mukammal raqobatga eng yaqin modeldir."
+        "t": "Iste'molchi/ishlab chiqaruvchi ortiqchaligi va soliq yuki",
+        "d": "CS — xaridor to'lashga tayyor narx bilan bozor narxi farqi; PS — bozor narxi bilan sotuvchi minimal xarajati farqi. Erkin muvozanatda CS + PS maksimal (DWL = 0). Aksiz solig'i kiritilganda uning real yukini talabi yoki taklifi NOELASTIKROQ tomon ko'proq ko'taradi va bozorda sof yo'qotish (DWL = ½ × t × ΔQ) paydo bo'ladi."
       },
       {
-        "t": "Talab, taklif va bozor raqobati — 5-asosiy yo'nalish",
-        "d": "Talab, taklif va bozor raqobati — 5-asosiy yo'nalish. Narx oshsa, qonunga ko'ra xaridorlar kamroq sotib oladi (talab pasayadi), ishlab chiqaruvchilar ko'proq taklif qiladi, natijada bozorda ortiqchalik yuzaga keladi."
+        "t": "To'rtta asosiy raqobat tuzilmasi",
+        "d": "1) Mukammal raqobat: minglab firma, bir xil tovar, P = MR = MC, kirish erkin. 2) Monopolistik raqobat: ko'p firma, brend/tabaqalashgan tovar, reklama faol, uzoq muddatda iqtisodiy foyda = 0. 3) Oligopoliya: 2–5 gigant (o'zaro strategik bog'liqlik, kartel, siniq talab, Kurno/Bertran). 4) Sof monopoliya: yagona sotuvchi, yuqori to'siq, MR < P, Lerner indeksi L = (P − MC)/P."
+      },
+      {
+        "t": "Antimonopol tartibga solish va HHI indeksi",
+        "d": "Gerfindal–Xirshman indeksi: HHI = s₁² + s₂² + ... + sₙ² (< 1 500 raqobatli, 1 500–2 500 o'rtacha, > 2 500 yuqori konsentratsiya; sof monopoliya = 10 000). O'zbekistonning 2023-yilgi «Raqobat to'g'risida»gi Qonuniga ko'ra bozor ulushi 40%+ bo'lgan xo'jalik yurituvchi subyekt (shuningdek yirik raqamli platformalar) ustun mavqega ega hisoblanadi va Raqobat qo'mitasi nazoratida bo'ladi."
       }
     ],
     "mustKnow": [
-      "Gossenning 1-qonuniga ko'ra, ehtiyoj qonib borgan sari tovarning har bir keyingi porsiyasidan olinadigan qoniqish kamayib boradi (masalan, 1-stakan suv eng mazali, 5-stakan esa qiziq emas).",
-      "MUa / Pa = MUb / Pb (Har bir sarflangan so'mga to'g'ri keladigan so'nggi nafliliklar tengligi) — Iste'molchi o'z byudjetini shunday taqsimlaydiki, har bir tovar uchun sarflangan so'nggi pul birligi beradigan naflilik o'zaro teng bo'ladi.",
-      "Kartel kelishuvi (yashirin til biriktirish) — Kartel — oligopol firmalarning narxni oshirish va bozor kvotalarini bo'lib olish maqsadida o'zaro til biriktirishi (odatda antimonopol qonunchilik bilan taqiqlanadi).",
-      "Agar ishlab chiqaruvchi mahsulotini kamida 40 ming so'mga sotishga rozi bo'lsa-yu, bozor narxi 60 ming so'm bo'lsa, 20 ming so'm ishlab chiqaruvchi ortiqchaligidir.",
-      "Qishloq xo'jaligi bozorlarida sotuvchilar va xaridorlar ko'p, tovar deyarli bir xil standartda, bozorga kirish erkin bo'lib, mukammal raqobatga eng yaqin modeldir.",
-      "Talab hajmi kamayadi, taklif hajmi oshadi va tovar ortiqchaligi yuzaga keladi — Narx oshsa, qonunga ko'ra xaridorlar kamroq sotib oladi (talab pasayadi), ishlab chiqaruvchilar ko'proq taklif qiladi, natijada bozorda ortiqchalik yuzaga."
+      "Tovarning o'z narxi o'zgarsa — chiziq BO'YLAB harakat; no-narx omillar o'zgarsa — butun chiziq SILJISHI.",
+      "Elastik talabda (|Ed| > 1): P ↓ → TR ↑; Noelastik talabda (|Ed| < 1): P ↑ → TR ↑.",
+      "Kesishma elastiklik: Exy > 0 = o'rinbosar (choy/qahva); Exy < 0 = to'ldiruvchi (benzin/avto).",
+      "Soliq yukini doimo NOELASTIKROQ tomon ko'proq to'laydi; soliq 2× oshsa sof yo'qotish DWL 4× oshadi.",
+      "O'zbekiston 2023-yilgi «Raqobat to'g'risida»gi Qonuni: ustun mavqe chegarasi 40%+, raqamli platformalar ham qamrab olingan.",
+      "Tabiiy monopoliya (elektr/suv tarmog'i) mayda bo'laklarga bo'linmaydi — uning tariflari tartibga solinadi."
     ],
     "mistakes": [
-      "Xato: \"Daromad oshishi bilan oziq-ovqat xarajati ulushi kamayishi (Engel qonuni)\" variantini tanlash. To'g'ri: \"Kamayib boruvchi so'nggi naflilik qonuni (Gossenning birinchi qonuni)\" — Gossenning 1-qonuniga ko'ra, ehtiyoj qonib borgan sari.",
-      "Xato: \"MUa Pa = MUb Pb (Narxlar va so'nggi nafliliklar ko'paytmasining tengligi)\" variantini tanlash. To'g'ri: \"MUa / Pa = MUb / Pb (Har bir sarflangan so'mga to'g'ri keladigan so'nggi nafliliklar tengligi)\" — Iste'molchi o'z byudjetini shunday.",
-      "Xato: \"Davlat tomonidan belgilangan proteksionizm\" variantini tanlash. To'g'ri: \"Kartel kelishuvi (yashirin til biriktirish)\" — Kartel — oligopol firmalarning narxni oshirish va bozor kvotalarini bo'lib olish maqsadida o'zaro til biriktirishi."
+      "Xato: Narx oshganda «talab chizig'i chapga siljiydi» deyish. To'g'ri: o'z narxi oshganda talab chizig'i siljimaydi, balki chiziq bo'ylab yuqoriga-chapga talab HAJMI (Qd) qisqaradi.",
+      "Xato: Narx shiftini muvozanatdan yuqorida deb chizish. To'g'ri: ta'sirchan narx shifti (ceiling) muvozanatdan PASTDA qo'yiladi va taqchillik yaratadi; narx poli (floor) esa YUQORIDA qo'yiladi va ortiqchalik yaratadi.",
+      "Xato: Elastik talabda narxni oshirib tushumni oshirish mumkin deb o'ylash. To'g'ri: |Ed| > 1 da narx oshsa mijozlar tez ketib qolib TR KAMAYADI.",
+      "Xato: HHI hisobida ulushlarni o'nlik kasrda (0,5) olish. To'g'ri: foiz butun sonlar kvadratlari yig'indisi olinadi (masalan, 50² + 50² = 5 000)."
     ],
     "mnemonics": [
-      "Har keyingi qultum kamroq huzur beradi = Kamayuvchi so'nggi naflilik.",
-      "MU1 / P1 = MU2 / P2 = Iste'molchi muvozanati.",
-      "Narxni kelishib olish = Kartel."
+      "Shift (Ceiling) pastda → Taqchillik; Pol (Floor) yuqorida → Ortiqchalik.",
+      "Exy (+) = O'rinbosar; Exy (−) = Komplement; EI (−) = Inferior (past toifa).",
+      "Elastik (|Ed|>1) → P ↓ da TR ↑; Noelastik (|Ed|<1) → P ↑ da TR ↑.",
+      "HHI: < 1 500 raqobatli | 1 500–2 500 o'rtacha | > 2 500 oligopoliya/monopoliya (10 000 = sof).",
+      "Uzoq muddatda iqtisodiy foyda = 0: mukammal + monopolistik raqobatda."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV spetsifikatsiyasi, O'zbekistonning 2023-yilgi «Raqobat to'g'risida»gi Qonuni va mikroiqtisodiyot nazariyasi",
+    "updatedAt": "2026-12-06"
   },
   "234": {
-    "summary": "Soliq tizimi, byudjet va tadbirkorlik faoliyati: Tadbirkorlik va soliqlar: tadbirkorlik shakllari (YATT, MCHJ, AJ), biznes reja tuzish; firmaning doimiy va o'zgaruvchan xarajatlari, yalpi daromad va sof foyda; soliq tizimi va soliq turlari (to'g'ridan-to'g'ri, egri soliqlar); bank kreditlari va innovatsion faoliyat.",
+    "summary": "Soliq tizimi, byudjet va tadbirkorlik: korxona xarajatlari (FC, VC, TC, ATC, MC), buxgalteriya va iqtisodiy foyda, zararsizlik nuqtasi (BEP), miqyos samarasi, tadbirkorlikning tashkiliy-huquqiy shakllari (YaTT, MChJ, AJ, XK, fermer), biznes-reja, SWOT va 4P marketing, hamda 2026-yilgi O'zbekiston Soliq kodeksi stavkalari va byudjet jarayoni.",
     "keyPoints": [
       {
-        "t": "Tadbirkorlik va soliqlar",
-        "d": "Tadbirkorlik va soliqlar: tadbirkorlik shakllari (YATT, MCHJ, AJ), biznes reja tuzish. Artur Laffer ko'rsatganidek, soliq stavkasi ma'lum chegaradan (masalan 40-50%) oshsa, tadbirkorlar yashirin iqtisodiyotga o'tadi yoki ishlashni to'xtatadi, byudjet tushumi pasayadi."
+        "t": "Korxona xarajatlari va zararsizlik nuqtasi (BEP)",
+        "d": "TC = FC + VC; ATC = TC / Q = AFC + AVC; MC = ΔTC / ΔQ (MC har doim ATC va AVC ni ularning minimumida kesib o'tadi). Zararsizlik nuqtasi: Q_BEP = FC / (P − AVC). Foyda maksimumi sharti: MR = MC. Qisqa muddatda P < AVC bo'lsa yopilish (shut-down), AVC < P < ATC bo'lsa zararni kamaytirish uchun ishlash foydaliroq."
       },
       {
-        "t": "firmaning doimiy va o'zgaruvchan xarajatlari, yalpi daromad va sof foyda",
-        "d": "firmaning doimiy va o'zgaruvchan xarajatlari, yalpi daromad va sof foyda. Iqtisodiy foyda = Umumiy tushum - (Tashqi xarajatlar + Ichki muqobil xarajatlar). Tadbirkor o'z mulkini yoki mehnatini boshqa joyga sarflasa qancha daromad topishi mumkinligi ham chegiriladi."
+        "t": "Buxgalteriya foydasi, iqtisodiy foyda va rentabellik",
+        "d": "Buxgalteriya foydasi = TR − tashqi xarajatlar. Iqtisodiy foyda = TR − (tashqi + yashirin muqobil xarajatlar). Iqtisodiy foyda = 0 bo'lganda korxona normal foyda olmoqda. Ustama (markup) = Foyda / Tannarx; sotuv marjasi (ROS) = Foyda / Tushum; kapital rentabelligi (ROE) = Sof foyda / Xususiy kapital. Balans: Aktivlar = Majburiyatlar + Xususiy kapital."
       },
       {
-        "t": "soliq tizimi va soliq turlari",
-        "d": "soliq tizimi va soliq turlari (to'g'ridan-to'g'ri, egri soliqlar). O'zbekistonda Soliq kodeksiga binoan jismoniy shaxslarning daromad solig'i proporsional tizim bo'yicha 12 foiz etib belgilangan."
+        "t": "Tadbirkorlik shakllari va zamonaviy biznes vositalari",
+        "d": "YaTT — yuridik shaxssiz, shaxsiy mulki bilan to'liq javobgar. MChJ — 1–50 ta'sischi, ulush doirasida cheklangan javobgarlik. AJ — aksiyalar chiqaruvchi yirik korporatsiya (oliy organ — Aksiyadorlar umumiy yig'ilishi). XK — 1 jismoniy shaxs. Zamonaviy vositalar: franchayzing (royalti), lizing (moliyaviy ijara), faktoring, venchur, MVP startap, SWOT (S/W ichki, O/T tashqi) va 4P marketing."
       },
       {
-        "t": "bank kreditlari va innovatsion faoliyat",
-        "d": "bank kreditlari va innovatsion faoliyat. Bankrotlik — qarzlarini to'lay olmagan korxonaning qonuniy tartibda to'lovga qobiliyatsiz deb e'tirof etilishi va tugatilishi yoki sanatsiyalanishidir."
+        "t": "2026-yilgi O'zbekiston Soliq kodeksi asosiy stavkalari",
+        "d": "QQS = 12% (eksportda 0% va xarid QQS qaytariladi); JShODS = 12% yagona proporsional stavka (ta'lim kontrakti, bank omonati foizi va talabaga uy ijarasi ozod; IT-Park rezidenti 7,5%); Foyda solig'i = 15% bazaviy; Aylanmadan soliq (1 mlrd so'mgacha kichik biznes) = 4%; Ijtimoiy soliq = 12% nodavlat (25% byudjet); Dividend (rezident) = 5% (norezident 10%)."
       },
       {
-        "t": "Soliq tizimi, byudjet va tadbirkorlik faoliyati — 5-asosiy yo'nalish",
-        "d": "Soliq tizimi, byudjet va tadbirkorlik faoliyati — 5-asosiy yo'nalish. Tadbirkorlik — qonun doirasida foyda ko'rishga qaratilgan, fuqarolar va korxonalarning o'z tavakkali bilan yuritadigan faoliyatidir."
+        "t": "Soliq turlari, shkalalari va Adam Smit tamoyillari",
+        "d": "To'g'ridan-to'g'ri soliqlar (JShODS, foyda, yer, mol-mulk — oxirgi ikkisi mahalliy byudjet tayanchi) va egri soliqlar (QQS, aksiz, bojxona boji — narx ichida, regressiv ta'sirli). Shkalalar: progressiv, proporsional, regressiv. Laffer egri chizig'i: haddan yuqori stavka tushumni kamaytiradi. A. Smit 4 tamoyili: adolat, aniqlik, qulaylik, tejamkorlik."
+      },
+      {
+        "t": "Raqamli soliq, byudjet jarayoni va tadbirkor kafolatlari",
+        "d": "Byudjet 4 bosqichi: Tuzish (Vazirlik) → Qabul qilish (Oliy Majlis) → Ijro (G'aznachilik) → Nazorat (Hisob palatasi). 1 yillik byudjet + 2 yillik prognoz; Open Budget («Tashabbusli byudjet»), my3.soliq.uz, fo.birdarcha.uz (30 daqiqada ro'yxatdan o'tish), Biznes-ombudsman, AAA barqarorlik reytingi (1 kunda QQS qaytarish) va soliq to'lovchining aybsizlik prezumpsiyasi."
       }
     ],
     "mustKnow": [
-      "2023-yil 1-yanvardan boshlab O'zbekiston Respublikasida QQS stavkasi 15 foizdan 12 foizga tushirilgan.",
-      "Laffer egri chizig'i (Laffer curve) — Artur Laffer ko'rsatganidek, soliq stavkasi ma'lum chegaradan (masalan 40-50%) oshsa, tadbirkorlar yashirin iqtisodiyotga o'tadi yoki ishlashni to'xtatadi, byudjet tushumi pasayadi.",
-      "Sof joriy qiymat (NPV - Net Present Value) — NPV kelgusi barcha daromadlarni diskontlab bugungi qiymatini topadi va boshlang'ich investitsiyani ayiradi.",
-      "Bankrotlik — qarzlarini to'lay olmagan korxonaning qonuniy tartibda to'lovga qobiliyatsiz deb e'tirof etilishi va tugatilishi yoki sanatsiyalanishidir.",
-      "Qayta taqsimlash funksiyasi jamiyatdagi ijtimoiy tabaqalanishni kamaytirish va aholining muhtoj qatlamlarini qo'llab-quvvatlashga xizmat qiladi.",
-      "Patent (Patent guvohnomasi) — Patent muallifga yoki firmaga o'z ixtirosidan ma'lum muddat (odatda 20 yil) davomida yakka tartibda foydalanish va sotish huquqini kafolatlaydi."
+      "2026 O'zbekiston stavkalari: QQS = 12%, JShODS = 12%, Foyda solig'i = 15%, Aylanmadan = 4% (1 mlrd gacha), Ijtimoiy = 12% (byudjet 25%), Rezident dividend = 5%.",
+      "Ichki QQS (12%) topish: Chek summasi × 12 / 112 (masalan, 112 000 so'm chekda 12 000 so'm QQS bor).",
+      "OTM ta'lim kontraktiga yo'naltirilgan ish haqidan 12% JShODS qaytarib beriladi; bank omonati foizi JShODS dan ozod.",
+      "Zararsizlik nuqtasi: Q_BEP = FC / (P − AVC); Q = 0 bo'lganda ham doimiy xarajat (FC) saqlanadi.",
+      "Soliq rezidenti chegarasi: kalendar yilda kamida 183 kun yashash; O'zini o'zi band qilganlarda staj uchun yiliga 1 BHM ijtimoiy soliq.",
+      "SWOT: S (kuch) va W (zaiflik) — korxona ichki omili; O (imkoniyat) va T (tahdid) — tashqi bozor/qonun muhiti."
     ],
     "mistakes": [
-      "Xato: \"15 foiz\" variantini tanlash. To'g'ri: \"12 foiz\" — 2023-yil 1-yanvardan boshlab O'zbekiston Respublikasida QQS stavkasi 15 foizdan 12 foizga tushirilgan.",
-      "Xato: \"Lorens egri chizig'i (Lorenz curve)\" variantini tanlash. To'g'ri: \"Laffer egri chizig'i (Laffer curve)\" — Artur Laffer ko'rsatganidek, soliq stavkasi ma'lum chegaradan (masalan 40-50%) oshsa, tadbirkorlar yashirin iqtisodiyotga o'tadi yoki.",
-      "Xato: \"Ichki daromadlilik me'yori (IRR me'yori)\" variantini tanlash. To'g'ri: \"Sof joriy qiymat (NPV - Net Present Value)\" — NPV kelgusi barcha daromadlarni diskontlab bugungi qiymatini topadi va boshlang'ich investitsiyani ayiradi."
+      "Xato: QQS stavkasini eski darslik bo'yicha 15% deb belgilash. To'g'ri: 2023-yil 1-yanvardan O'zbekistonda QQS 12% etib belgilangan va 2026-yilda ham 12% amal qiladi.",
+      "Xato: 112 000 so'm chekdan 12% QQS ni 112 000 × 0,12 = 13 440 deb topish. To'g'ri: QQS narx ichida bo'lgani uchun 112 000 / 1,12 = 100 000 → QQS = 12 000 so'm.",
+      "Xato: Iqtisodiy foyda nolga teng bo'lsa «korxona bankrot» deyish. To'g'ri: iqtisodiy foyda = 0 normal foydani anglatadi (tadbirkor muqobil daromadini to'liq olayotgan bo'ladi).",
+      "Xato: Ustama (markup = Foyda/Tannarx) bilan sotuv marjasini (margin = Foyda/Narx) teng deb hisoblash. To'g'ri: 200 ga olib 250 ga sotganda ustama 25%, lekin sotuv marjasi 20%!"
     ],
     "mnemonics": [
-      "O'zbekistonda QQS stavkasi = 12%.",
-      "Yuqori soliq stavkasi tushumni kamaytiradi = Laffer egri chizig'i.",
-      "Diskontlangan daromadlar - Boshlang'ich sarf = Sof joriy qiymat (NPV)."
+      "2026 Soliq qatori: QQS 12% | JShODS 12% | Ijtimoiy 12% (byudjet 25%) | Foyda 15% | Aylanma 4% | Dividend 5%.",
+      "Q_BEP = FC / (P − AVC); Aktivlar = Majburiyatlar + Xususiy kapital.",
+      "MC har doim ATC va AVC ni ularning MINIMUMIDA kesib o'tadi.",
+      "A. Smit 4 soliq qoidasi: Adolat + Aniqlik + Qulaylik + Tejamkorlik.",
+      "Dotatsiya = umumiy yordam; Subvensiya = aniq maqsadli (ishlatilmasa qaytadi)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'zbekiston Respublikasi Soliq kodeksi (2026 tahrir), Byudjet kodeksi, 9- va 11-sinf darsliklari",
+    "updatedAt": "2026-12-06"
   },
   "235": {
-    "summary": "Davlat va iqtisodiyot, iqtisodiy o'sish: Davlatning iqtisodiy roli: davlat byudjeti daromadlari va xarajatlari, byudjet profitsiti va taqchilligi; Markaziy bank va monetar-kredit siyosati; makroiqtisodiy ko'rsatkichlar (YaIM, YaMH, milliy daromad); iqtisodiy o'sish omillari va O'zbekiston iqtisodiy salohiyati.",
+    "summary": "Davlat va iqtisodiyot, bank-moliya tizimi va iqtisodiy o'sish: davlatning iqtisodiy roli, byudjet taqchilligi va davlat qarzi (3% va 60% qoidalari), fiskal siyosat va multiplikator, ikki pog'onali bank tizimi va Markaziy bankning 3 monetar vositasi, YaIM (xarajat/daromad, nominal/real, deflyator), iqtisodiy o'sish (ekstensiv vs intensiv, 70 qoidasi), sikllar va «O'zbekiston — 2030» drayverlari.",
     "keyPoints": [
       {
-        "t": "Davlatning iqtisodiy roli",
-        "d": "Davlatning iqtisodiy roli: davlat byudjeti daromadlari va xarajatlari, byudjet profitsiti va taqchilligi. Yashirin iqtisodiyot — daromadlarni yashirish, noqonuniy savdo va soliq to'lashdan qochish bilan bog'liq faoliyat bo'lib, byudjetga katta zarar keltiradi."
+        "t": "Davlat byudjeti, fiskal siyosat va fiskal qoidalar",
+        "d": "Daromad > Xarajat = profitsit; Daromad < Xarajat = taqchillik. Inqirozda rag'batlantiruvchi fiskal siyosat (G ↑, T ↓); qizishda cheklovchi (G ↓, T ↑). Fiskal multiplikator: k = 1 / (1 − MPC) = 1 / MPS. O'zbekistonda konsolidatsiyalashgan taqchillik chegarasi ≤ 3% YaIM, davlat qarzi qonuniy limiti ≤ 60% YaIM. Pul chop etib taqchillik yopish qonunan taqiqlangan."
       },
       {
-        "t": "Markaziy bank va monetar-kredit siyosati",
-        "d": "M2 = M1 + Muddatli omonatlar. Bu ko'rsatkich Markaziy banklar tomonidan pul massasini tahlil qilishda eng ko'p qo'llaniladi."
+        "t": "Ikki pog'onali bank tizimi va Markaziy bank 3 vositasi",
+        "d": "1-pog'ona — mustaqil Markaziy bank (emissiya monopoliyasi, inflyatsion targetlash 5%, bank nazorati); 2-pog'ona — tijorat banklari (depozit = passiv, kredit = aktiv). 3 monetar vosita: 1) Asosiy stavka; 2) Majburiy zaxira me'yori rr (bank multiplikatori m = 1 / rr); 3) Ochiq bozor operatsiyalari (inflyatsiyada obligatsiya SOTADI, resessiyada SOTIB OLADI)."
       },
       {
-        "t": "makroiqtisodiy ko'rsatkichlar",
-        "d": "makroiqtisodiy ko'rsatkichlar (YaIM, YaMH, milliy daromad). Aholi jon boshiga YaIM = YaIM / Aholi soni. U har bir fuqaroga o'rtacha qancha ishlab chiqarish to'g'ri kelishini va farovonlikni ko'rsatadi."
+        "t": "YaIM (GDP), Real YaIM, Deflyator va YaMD (GNI)",
+        "d": "Xarajatlar usuli: YaIM = C + I + G + (X − M). Oraliq mahsulotlar, eski uy/mashina, transfertlar (pensiya, nafaqa, stipendiya) va uy mehnati YaIM ga KIRMAYDI. Real YaIM = (Nominal YaIM / Deflyator) × 100. YaMD (GNI) = YaIM + fuqarolarning xorijdan sof omil daromadi. Farovonlik HDI (umr + ta'lim + XQP YaMD) bilan to'ldiriladi."
       },
       {
-        "t": "iqtisodiy o'sish omillari va O'zbekiston iqtisodiy salohiyati",
-        "d": "iqtisodiy o'sish omillari va O'zbekiston iqtisodiy salohiyati. Iqtisodiy sikl to'rtta asosiy fazadan iborat bo'lib, iqtisodiyotning ko'tarilish va inqiroz bosqichlarini qamrab oladi."
+        "t": "Pulning miqdoriy nazariyasi (Fisher) va AD–AS modeli",
+        "d": "Fisher tenglamasi: M × V = P × Y (pul massasi × aylanish tezligi = Nominal YaIM). Yalpi talab (AD) boylik, foiz va NX samaralari sabab pastga qiya; qisqa taklif (SRAS) yuqoriga qiya; uzoq taklif (LRAS) potensial YaIM da tik vertikal. Texnologiya va ta'lim LRAS ni o'ngga siljitadi."
       },
       {
-        "t": "Davlat va iqtisodiyot, iqtisodiy o'sish — 5-asosiy yo'nalish",
-        "d": "Davlat va iqtisodiyot, iqtisodiy o'sish — 5-asosiy yo'nalish. Avtarkiya — yopiq iqtisodiyot bo'lib, xalqaro savdo aloqalaridan voz kechib o'zini-o'zi ta'minlash siyosatidir (samarasiz va qashshoqlikka yetaklaydi)."
+        "t": "Iqtisodiy o'sish, 70 qoidasi va iqtisodiy sikllar",
+        "d": "Ekstensiv o'sish — resurs miqdorini ko'paytirish; intensiv o'sish — texnologiya, malaka va resurs tejash (uzoq muddatli barqaror asos: Solou va P. Romer modellari). 70 qoidasi: YaIM yillik g% o'sishda ≈ 70 / g yilda 2 barobar oshadi. Sikl 4 fazasi: Yuksalish → Cho'qqi (Bum) → Resessiya (2+ chorak pasayish) → Tub nuqta. Tarixiy sikllar: Kitchin (3–4 y), Juglar (7–11 y), Kondratyev (45–60 y)."
+      },
+      {
+        "t": "«O'zbekiston — 2030» strategik drayverlari",
+        "d": "Yashil energetika (quyosh/shamol 40%+ ulush, gazni gaz-kimyoga tejash), paxta-to'qimachilik va mis klasterlari (xomashyodan tayyor mahsulotga), IT-Park eksporti (dengiz yo'lisiz 0 transport xarajati), turizm, tranzit temir yo'l koridorlari, tomchilatib sug'orish, Xalq IPO va demografik dividend."
       }
     ],
     "mustKnow": [
-      "O'zbekiston Respublikasi milliy valyutasi — so'm 1994-yil 1-iyuldan boshlab to'laqonli qonuniy to'lov vositasi sifatida muomalaga chiqarilgan.",
-      "Xalqaro valyuta jamg'armasi (XVJ / IMF) — XVJ (IMF) 1944-yil Bretton-Vuds konferensiyasida tashkil etilgan bo'lib, jahon moliyaviy barqarorligini ta'minlash va kredit berish bilan shug'ullanadi.",
-      "Denominatsiyada (masalan, 1000 so'm = 1 so'm deb qabul qilinishi) pullarning nominal masshtabi o'zgaradi, biroq tovarlarning real qiymati o'zgarmaydi.",
-      "Yalpi ichki mahsulot (YaIM / GDP) — YaIM (GDP) geografik hudud tamoyiliga asoslanadi: mamlakat ichida kim ishlab chiqarganidan qat'i nazar (mahalliy yoki chet el kompaniyasi) barcha yakuniy tovarlar qiymatidir.",
-      "Yashirin (norasmiy / soya) iqtisodiyot — Yashirin iqtisodiyot — daromadlarni yashirish, noqonuniy savdo va soliq to'lashdan qochish bilan bog'liq faoliyat bo'lib, byudjetga katta zarar keltiradi.",
-      "Bank (pul / depozit) multiplikatori — Pul multiplikatori: m = 1 / r (bu yerda r — majburiy zaxira me'yori)."
+      "YaIM = C + I + G + (X − M); Pensiya, nafaqa va stipendiya (transfertlar) hamda eski tovarlar YaIM ga KIRMAYDI!",
+      "Real YaIM = (Nominal YaIM / Deflyator) × 100; Jon boshiga real o'sish ≈ Real YaIM o'sishi − Aholi o'sishi.",
+      "Fiskal multiplikator = 1 / (1 − MPC); Bank multiplikatori = 1 / rr; Fisher tenglamasi: M × V = P × Y.",
+      "Inflyatsiyada Markaziy bank asosiy stavkani OSHIRADI va ochiq bozorda obligatsiya SOTADI (pulni tortib oladi).",
+      "O'zbekiston fiskal-monetar mo'ljallari: inflyatsiya targeti 5%, byudjet taqchilligi ≤ 3% YaIM, davlat qarzi ≤ 60% YaIM, bank CAR ≥ 13%.",
+      "70 qoidasi: yillik 7% o'sishda iqtisodiyot taxminan 10 yilda 2 barobar kattalashadi."
     ],
     "mistakes": [
-      "Xato: \"1992-yil 8-dekabrda\" variantini tanlash. To'g'ri: \"1994-yil 1-iyulda\" — O'zbekiston Respublikasi milliy valyutasi — so'm 1994-yil 1-iyuldan boshlab to'laqonli qonuniy to'lov vositasi sifatida muomalaga chiqarilgan.",
-      "Xato: \"Butunjahon savdo tashkiloti (BST / WTO)\" variantini tanlash. To'g'ri: \"Xalqaro valyuta jamg'armasi (XVJ / IMF)\" — XVJ (IMF) 1944-yil Bretton-Vuds konferensiyasida tashkil etilgan bo'lib, jahon moliyaviy barqarorligini ta'minlash va kredit.",
-      "Xato: \"Devalvatsiya (Devaluation)\" variantini tanlash. To'g'ri: \"Denominatsiya (Denomination)\" — Denominatsiyada (masalan, 1000 so'm = 1 so'm deb qabul qilinishi) pullarning nominal masshtabi o'zgaradi, biroq tovarlarning real qiymati o'zgarmaydi."
+      "Xato: Pensiya va nafaqalarni YaIM ning «G — davlat xaridlari» qismiga qo'shish. To'g'ri: transfertlar evaziga joriy ishlab chiqarish yaratilmaydi — G ga faqat davlat qurilishi, tovar xaridi va xodimlar maoshi kiradi.",
+      "Xato: Inflyatsiyani jilovlash uchun Markaziy bank obligatsiya «sotib oladi» deyish. To'g'ri: obligatsiya SOTGANDA pul muomaladan Markaziy bankka qaytadi va inflyatsiya tushadi.",
+      "Xato: Tijorat bankida omonatlarni aktiv, kreditlarni passiv deb adashtirish. To'g'ri: omonat — bankning mijoz oldidagi majburiyati (passiv), berilgan kredit — daromad keltiruvchi aktiv!",
+      "Xato: Iqtisodiy o'sish va iqtisodiy rivojlanishni bir xil deyish. To'g'ri: o'sish — miqdor (YaIM ↑), rivojlanish — sifat (ta'lim, tibbiyot, ekologiya, HDI ↑)."
     ],
     "mnemonics": [
-      "O'zbek so'mi = 1994-yil 1-iyul.",
-      "Valyuta tizimi va xalqaro kreditlar = XVJ (IMF).",
-      "Ortiqcha nollarni qisqartirish = Denominatsiya."
+      "YaIM = C + I + G + (X − M) | Transfertlar (pensiya) va eski tovar KIRMAYDI!",
+      "Inflyatsiyada MB: Stavka ↑ + Zaxira ↑ + Obligatsiya SOTISH (Sotib pulni tortib oladi!).",
+      "O'zbekiston xavfsiz qoidalari: Target 5% | Taqchillik ≤ 3% | Davlat qarzi ≤ 60% | CAR ≥ 13%.",
+      "Sikllar: Kitchin 3–4 y (zaxira) | Juglar 7–11 y (uskuna) | Kondratyev 45–60 y (texno-inqilob).",
+      "70 qoidasi: 70 / 7% = 10 yil | 70 / 5% = 14 yil."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV spetsifikatsiyasi, «Markaziy bank to'g'risida», «Davlat qarzi to'g'risida»gi Qonunlar va «O'zbekiston — 2030» strategiyasi",
+    "updatedAt": "2026-12-06"
   },
   "236": {
-    "summary": "Inflyatsiya, mehnat bozori va jahon iqtisodiyoti: Makroiqtisodiy muammolar va xalqaro munosabatlar: inflyatsiya turlari va sabablari; mehnat bozori, ishchi kuchi va ishsizlik turlari (friksion, tarkibiy, siklik); xalqaro savdo, proteksionizm, eksport va import; valyuta kursi va jahon iqtisodiyoti muammolari.",
+    "summary": "Inflyatsiya, mehnat bozori va jahon iqtisodiyoti: inflyatsiya hisobi (CPI, bazaviy inflyatsiya), turlari va sabablari (talab/xarajat/stagflyatsiya), Fisher tenglamasi, ishsizlik turlari va hisobi (XMT mezonlari, Ouken qonuni, Fillips chizig'i), Jini koeffitsiyenti, A. Smit va D. Rikardo savdo nazariyalari, proteksionizm va JST, valyuta kursi (devalvatsiya/revalvatsiya), to'lov balansi hamda global muammolar.",
     "keyPoints": [
       {
-        "t": "Makroiqtisodiy muammolar va xalqaro munosabatlar",
-        "d": "Makroiqtisodiy muammolar va xalqaro munosabatlar: inflyatsiya turlari va sabablari. MFN tartibi (Eng ko'p qulaylik berish) xalqaro savdoda kamsitmaslik tamoyilini kafolatlaydi: bir davlatga berilgan boj imtiyozi barcha a'zolarga ham tatbiq etiladi."
+        "t": "Inflyatsiya o'lchovi, turlari va Fisher tenglamasi",
+        "d": "Yillik inflyatsiya: π = (CPI₁ − CPI₀) / CPI₀ × 100%. Turlari: mo'tadil (<10%), shiddatli (20–200%), giperinflyatsiya (>50%/oy). Sabablari: talab inflyatsiyasi (AD o'ngga) va xarajat inflyatsiyasi (SRAS chapga → stagflyatsiya xavfi). Dezinflatsiya — sur'at sekinlashishi (+14%→+9%); deflyatsiya — narxlar pasayishi (<0%). Fisher: real foiz r ≈ i − π. Kutilmagan inflyatsiyada qat'iy foizli qarzdor yutadi, kreditor va qat'iy maoshli yutqazadi."
       },
       {
-        "t": "mehnat bozori, ishchi kuchi va ishsizlik turlari",
-        "d": "mehnat bozori, ishchi kuchi va ishsizlik turlari (friksion, tarkibiy, siklik). Mehnat migratsiyasi — yaxshiroq ish haqi va mehnat sharoitiga ega bo'lish uchun ishchi kuchining chegaralar aro harakatlanishidir."
+        "t": "Mehnat bozori, ishsizlik turlari va Ouken/Fillips",
+        "d": "Ishchi kuchi: L = Bandlar (E) + Faol ishsizlar (U). Ishsizlik darajasi = (U / L) × 100%. Ish izlamaydigan kunduzgi talaba va pensioner L ga kirmaydi. 4 tur: friksion (qisqa ish izlash), tarkibiy (texnologiya kasbni o'zgartirdi → yechim: qayta o'qitish), siklik (resessiya), mavsumiy. Tabiiy ishsizlik = Friksion + Tarkibiy (siklik = 0). Ouken qonuni: 1% siklik ishsizlik ≈ 2–2,5% YaIM yo'qotishi. Fillips: qisqa muddatda pastga qiya, uzoq muddatda vertikal."
       },
       {
-        "t": "xalqaro savdo, proteksionizm, eksport va import",
-        "d": "xalqaro savdo, proteksionizm, eksport va import. Bojxona boji fiskal (byudjetni to'ldirish) va proteksionistik (mahalliy tarmoqlarni himoya qilish) funksiyalarni bajaradi."
+        "t": "Daromad tengsizligi (Lorens/Jini) va ijtimoiy himoya",
+        "d": "Lorens egri chizig'i 45° mutlaq tenglik diagonalidan qancha uzoqlashsa tengsizlik shuncha katta. Jini koeffitsiyenti: 0 (mutlaq tenglik) dan 1 (mutlaq tengsizlik) gacha. O'zbekistonda mutlaq kambag'allik chegarasi MIX (minimal iste'mol xarajatlari) bilan o'lchanib, «Ijtimoiy himoya yagona reyestri» va Monomarkaz kasb vaucherlari orqali qisqartirilmoqda."
       },
       {
-        "t": "valyuta kursi va jahon iqtisodiyoti muammolari",
-        "d": "valyuta kursi va jahon iqtisodiyoti muammolari. Sirkulyar iqtisodiyot 'ishlab chiqar - ishlat - qayta ishla' tamoyiliga tayanib, chiqindilarni ikkilamchi xomashyoga aylantiradi."
+        "t": "Xalqaro savdo: Mutlaq (Smit) va Qiyosiy ustunlik (Rikardo)",
+        "d": "Adam Smit: kamroq resursda chiqaruvchi davlat mutlaq ustun. Devid Rikardo: hatto hamma tovarda kuchsiz davlat ham PASTROQ MUQOBIL QIYMATLI sohasiga ixtisoslashsa savdodan ikkala davlat yutadi (win-win). Proteksionizm qurollari: import boji (byudjetga tushum bor), kvota (renta importchida qoladi), embargo, eksport subsidiyasi. O'zbekiston GSP+ (6 200+ tovar Yevropaga 0% boj) va JST (WTO) integratsiyasini kengaytirmoqda."
       },
       {
-        "t": "Inflyatsiya, mehnat bozori va jahon iqtisodiyoti — 5-asosiy yo'nalish",
-        "d": "Inflyatsiya, mehnat bozori va jahon iqtisodiyoti — 5-asosiy yo'nalish. Sudraluvchi inflyatsiya (yiliga 3-5%) iqtisodiyot uchun xavfli emas, aksincha u ishlab chiqaruvchilarni rag'batlantiradi."
+        "t": "Valyuta kursi, devalvatsiya va to'lov balansi",
+        "d": "Devalvatsiya (1 $ = 12 000 → 13 200 so'm): eksportyor tushumi va kiruvchi turizm yutadi, import qimmatlashadi. Revalvatsiya (so'm kuchaysa): zamonaviy uskuna importi va xorijiy safar arzonlashadi. To'lov balansi = Joriy hisob (tovar + xizmat + pul o'tkazmalari) + Kapital va moliya hisobi. Xalqaro tashkilotlar: XVJ (qisqa valyuta barqarorligi), Jahon banki (uzoq taraqqiyot), OTB (Osiyo infratuzilmasi)."
+      },
+      {
+        "t": "Integratsiya bosqichlari va global muammolar",
+        "d": "Integratsiya 4 zinasi: 1) Erkin savdo hududi → 2) Bojxona ittifoqi (yagona tashqi boj) → 3) Umumiy bozor (mehnat+kapital erkin) → 4) Valyuta ittifoqi. Global muammolar: iqlim o'zgarishi va Yevropa CBAM uglerod mexanizmi, Orolbo'yi va suv tanqisligi, oziq-ovqat xavfsizligi, «Shimol–Janub» tafovuti, rivojlanganlarda qarish ↔ yosh davlatlarda ish o'rni yaratish (BRM / SDG 2030)."
       }
     ],
     "mustKnow": [
-      "Daromadi o'rtachadan yuqori bo'lgan davlatlar qatoriga kirish va YaIMni 160 milliard dollarga yetkazish — 'O'zbekiston — 2030' strategiyasining bosh maqsadi — aholi farovonligini oshirish, YaIMni 160 mlrd dollarga va aholi jon boshiga.",
-      "Birlashgan Millatlar Tashkiloti (BMT / UN) — BMT Bosh Assambleyasi 2015-yilda 2030-yilgacha mo'ljallangan 17 ta Barqaror rivojlanish maqsadini (SDGs) qabul qilgan.",
-      "Potensial YaIM darajasidan taxminan 2-2.5% ga orqada qoladi (YaIM yo'qotilishi) — Ouken qonuni ishsizlik va YaIM orqada qolishi o'rtasidagi miqdoriy bog'liqlikni ifodalaydi: 1% ortiqcha ishsizlik = ~2-2.5% boy berilgan YaIM.",
-      "Ularning olingan daromadlari jismoniy shaxslar daromad solig'idan (JShODS) to'liq ozod qilingan — O'zbekiston qonunchiligiga binoan o'zini o'zi band qilgan fuqarolar daromad solig'i to'lamaydilar, Asosan ixtiyoriy ravishda pensiya staji.",
-      "Inflyatsion targetlash (Inflation targeting) rejimida Markaziy bank asosiy stavkani o'zgartirish orqali inflyatsiyani 5% li maqsadli ko'rsatkichga tushirishga intiladi.",
-      "MFN tartibi (Eng ko'p qulaylik berish) xalqaro savdoda kamsitmaslik tamoyilini kafolatlaydi: bir davlatga berilgan boj imtiyozi barcha a'zolarga ham tatbiq etiladi."
+      "CPI 125 dan 135 ga chiqqanda inflyatsiya = (135 − 125) / 125 = 8,0% (oddiy 135 − 125 = 10% deb ayirish XATO!).",
+      "XMT (ILO) ishsiz 3 sharti: ishi yo'q + faol qidirmoqda + darhol ishlashga tayyor (kunduzgi talaba ishchi kuchiga kirmaydi).",
+      "Tabiiy ishsizlik = Friksion + Tarkibiy (Siklik = 0); Ouken qonuni: har +1% siklik ishsizlik ≈ −2% Real YaIM.",
+      "Devalvatsiya → eksportyor yutadi, import qimmatlashadi; Revalvatsiya → import uskuna arzonlashadi.",
+      "GSP+ maqomi: 6 200+ o'zbek mahsuloti Yevropa Ittifoqiga 0% bojxona boji bilan kiradi; 2017-yil sentabr — erkin valyuta konvertatsiyasi.",
+      "Bretton-Vuds (1944): XVJ (valyuta barqarorligi) va Jahon banki (uzoq infratuzilma/taraqqiyot) ta'sis etilgan."
     ],
     "mistakes": [
-      "Xato: \"Tashqi savdo aylanmasini to'xtatib, yopiq avtarkiya modeliga asoslangan iqtisodiyotni barpo etish\" variantini tanlash. To'g'ri: \"Daromadi o'rtachadan yuqori bo'lgan davlatlar qatoriga kirish va YaIMni 160 milliard dollarga yetkazish\" —.",
-      "Xato: \"Jahon banki direktorlar kengashi\" variantini tanlash. To'g'ri: \"Birlashgan Millatlar Tashkiloti (BMT / UN)\" — BMT Bosh Assambleyasi 2015-yilda 2030-yilgacha mo'ljallangan 17 ta Barqaror rivojlanish maqsadini (SDGs) qabul qilgan.",
-      "Xato: \"Potensial YaIM ko'rsatkichi avtomatik tarzda 5-6% ga tezlashib o'sadi\" variantini tanlash. To'g'ri: \"Potensial YaIM darajasidan taxminan 2-2.5% ga orqada qoladi (YaIM yo'qotilishi)\" — Ouken qonuni ishsizlik va YaIM orqada qolishi o'rtasidagi."
+      "Xato: Inflyatsiyaning 12% dan 8% ga tushishini «deflyatsiya» deyish. To'g'ri: bu DEZINFLATSIYA (sur'at pasayishi); deflyatsiya faqat narxlar 0% dan pastga (manfiy) tushganda bo'ladi.",
+      "Xato: Ishsizlik darajasini hisoblashda umumiy aholiga yoki pensioner-talabalarga bo'lish. To'g'ri: faqat ishchi kuchiga L = E + U bo'linadi.",
+      "Xato: Rikardo qiyosiy ustunligida mutlaq ustun davlat savdodan yutmaydi deb o'ylash. To'g'ri: pastroq muqobil qiymat bo'yicha ixtisoslashuv har ikkala davlat farovonligini oshiradi.",
+      "Xato: Jini koeffitsiyenti 1 bo'lsa «hamma teng» deyish. To'g'ri: Jini 0 = mutlaq tenglik, Jini 1 = mutlaq tengsizlik!"
     ],
     "mnemonics": [
-      "O'zbekiston-2030 = YaIM 160 mlrd dollar, daromadi o'rtachadan yuqori davlat.",
-      "17 ta Barqaror rivojlanish maqsadi = BMT (UN).",
-      "1% ishsizlik ortishi = 2-2.5% YaIM yo'qotilishi (Ouken qonuni)."
+      "Inflyatsiya: 14%→9% = Dezinflatsiya; < 0% = Deflyatsiya; > 50%/oy = Giperinflyatsiya.",
+      "Kutilmagan inflyatsiya: Qarzdor yutadi, Kreditor va qat'iy maoshli yutqazadi.",
+      "Tabiiy ishsizlik = Friksion + Tarkibiy (Siklik = 0) | Jini: 0=teng, 1=noteng.",
+      "Devalvatsiya → Eksport ↑, Import qimmat; Revalvatsiya → Import arzon.",
+      "Integratsiya 4 zinasi: Erkin savdo → Bojxona → Umumiy bozor → Valyuta ittifoqi."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV spetsifikatsiyasi, XMT (ILO) metodikasi, Statistika agentligi va JST/XVJ manbalari",
+    "updatedAt": "2026-12-06"
   },
   "237": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "O'qituvchining kasb standarti: 7 ta asosiy kompetensiya sohasi (rejalash, ta'lim samaradorligi, baholash va qayta aloqa, tarbiya, xavfsiz inklyuziv muhit, uzluksiz kasbiy o'sish, ota-ona va hamkasblar hamkorligi), 2024-yilgi «Pedagogning maqomi to'g'risida»gi Qonun, 2026-yilgi ikki bosqichli attestatsiya va 70% ustama me'yorlari hamda pedagogik etika.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik. Qonunga ko'ra pedagog o'z sha'ni va qadr-qimmati himoya qilinishi, xavfsiz mehnat sharoitlari va kasbiy erkinlikka ega."
+        "t": "Kasb standartining 7 ta kompetensiya sohasi",
+        "d": "1) O'quv jarayonini rejalashtirish (SMART maqsad, KMR, teskari loyihalash, 3 darajali differensiatsiya); 2) Ta'lim samaradorligi (faol metodlar, skaffolding, kutish vaqti 3–5 soniya); 3) Baholash va qayta aloqa (formativ, BSB/ChSB, rubrika, Sendvich izoh, Exit Ticket); 4) Tarbiyaviy faoliyat; 5) Xavfsiz va inklyuziv muhit; 6) Kasbiy rivojlanish; 7) Hamkorlik va etika."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Kasb standarti — 2-asosiy yo'nalish. Iqtidorli bolalar kreativ, tahliliy va nostandart topshiriqlarni yechish orqali o'z salohiyatlarini maksimal namoyon qiladilar."
+        "t": "«Pedagogning maqomi to'g'risida»gi Qonun (2024-yil 1-fevral)",
+        "d": "O'RQ-901 Qonuni ustoz sha'ni va huquqlarini qonunan himoyalaydi: pedagoglarni kasbiy vazifasiga aloqasiz majburiy mehnatga (obodonlashtirish va b.) jalb etish hamda MMTV minimal ro'yxatidan ortiqcha qog'oz/foto-hisobot talab qilish qat'iyan taqiqlanadi; DTS doirasida zamonaviy metod tanlash avtonomiyasi kafolatlanadi."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standarti — 3-asosiy yo'nalish. Milliy o'quv dasturi barcha maktablarda bir xil sifatli ta'lim berilishini va standartlarga erishilishini kafolatlaydi."
+        "t": "2026-yilgi malaka toifasi (attestatsiya) me'yorlari",
+        "d": "Ikki bosqichli test: 1-bosqich 40 savol (35 fan + 5 kasb standarti/metodika, 80 ball) va 2-bosqich 10 savol (pedagogik mahorat, 20 ball) = jami 50 savol, 90 daqiqa, 100 ball. Oliy toifa ≥ 80 ball, 1-toifa 70–79, 2-toifa 60–69. 86+ ball olgan oliy/1-toifali ustozlarga 2 yilga 70% qo'shimcha ustama beriladi. Majburiy attestatsiya har 5 yilda (15+ yil uzluksiz staj + Oliy toifa — umrbod ozod!)."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. Dars kuzatish va hamkasblar o'rtasidagi do'stona kasbiy muhokama yangi usullarni o'rganishga katta yordam beradi."
+        "t": "Xavfsiz, inklyuziv va ijtimoiy-iqtisodiy sezgir sinf",
+        "d": "Iqtisodiyot darsida «Oila byudjeti» mavzusini o'tayotganda o'quvchilardan shaxsiy oila maoshini oshkor qilish talab etilmaydi — namunaviy xayoliy oila keysi beriladi. Bulling va kiberbulling darhol to'xtatiladi; eshitishi/ko'rishi past o'quvchiga oldingi parta, vizual tayanch va qo'shimcha vaqt yaratiladi; past baholar ota-onalar umumiy chatiga tashlanmaydi (maxfiylik!)."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. Pedagog xodimlarni kasbiy majburiyatidan tashqari ishlarga majburlash qat'iyan taqiqlangan va ma'muriy javobgarlikka sabab bo'ladi."
+        "t": "Pedagogik etika va manfaatlar to'qnashuvi",
+        "d": "O'zi dars beradigan o'quvchiga pullik repetitorlik qilib yuqori baho kafolatlash — manfaatlar to'qnashuvi va etikaning qo'pol buzilishidir. Bayramda qimmat sovg'a yig'ish, ochiq darsda javoblarni oldindan yodlatish va mualliflik huquqini buzish taqiqlanadi. Muloqotda «Men-xabar» (ayblovsiz fakt + hamkorlik taklifi) va «Sendvich» qayta aloqa qo'llanadi."
+      },
+      {
+        "t": "Uzluksiz kasbiy o'sish (6-soha)",
+        "d": "2024/2025-o'quv yilidan «Kasbiy rivojlanish kuni» va «Kasbiy rivojlanish soati», LMS onlayn kurslari, «Lesson Study» (hamkasblar bilan darsni o'quvchi o'rganishi nuqtayi nazaridan kuzatish), «Action Research» va shaxsiy rivojlanish rejasi (PDP) zamonaviy ustoz o'sishining asosidir."
       }
     ],
     "mustKnow": [
-      "Vaqtni boshqarish (Taym-menejment / Time management) — Taym-menejment 45 daqiqalik darsni bosqichlarga (kirish, yangi mavzu, mustahkamlash, baholash, uyga vazifa) aniq taqsimlashdir.",
-      "Maktab o'qituvchilariga toifalar bosqichma-bosqich beriladi: Mutaxassis -> 2-toifa -> 1-toifa -> Oliy toifa.",
-      "birmuncha mumkin emas, bu inson huquqlariga va qonunchilikka zid qat'iy jinoyatdir — Bolalarga nisbatan har qanday zo'ravonlik, ruhiy tazyiq yoki jismoniy jazo qat'iyan taqiqlangan va qonun bilan javobgarlikka tortiladi.",
-      "Murakkab loyihalar, tadqiqot ishlari va fan olimpiadalariga tayyorlash — Iqtidorli bolalar kreativ, tahliliy va nostandart topshiriqlarni yechish orqali o'z salohiyatlarini maksimal namoyon qiladilar.",
-      "Nazariya va amaliyotning (hayotiylik) bog'liqligi tamoyiliga — Hayotiylik tamoyili iqtisodiy bilimlarni (oila byudjeti, xaridlar, jamg'arma) bolaning shaxsiy tajribasi bilan mustahkamlaydi.",
-      "Texnologik xarita (dars ishlanmasi) har bir bosqichning vaqt taqsimoti, metodlari va o'quvchi harakatlarini tizimlashtiradi."
+      "Kasb standarti = 7 ta kompetensiya sohasi; «Pedagogning maqomi to'g'risida»gi Qonun = 2024-yil 1-fevral (O'RQ-901).",
+      "2026 attestatsiya: 50 savol (40 + 10), 90 daqiqa, 100 ball; Oliy ≥ 80 ball; 70% ustama ≥ 86 ball; 15+ yil staj va Oliy toifa — majburiydan umrbod ozod.",
+      "«Ta'lim to'g'risida»gi Qonun (O'RQ-637) — 2020-yil 23-sentabr; Kasbiy rivojlanish kuni/soati — 2024/2025-o'quv yilidan.",
+      "Lesson Study da asosiy fokus o'qituvchini tanqid qilish emas, tanlangan o'quvchilar mavzuni qanday tushunayotganini kuzatishdir.",
+      "SMART dars maqsadi = Aniq + O'lchanadigan + Erishiladigan + Dolzarb + Vaqtga bog'langan.",
+      "Baholash mezonlari (rubrika) loyiha boshlanishidan OLDIN o'quvchilarga ochiq e'lon qilinadi."
     ],
     "mistakes": [
-      "Xato: \"Strategik rejalashtirish (Dars dizayni va ssenariysi)\" variantini tanlash. To'g'ri: \"Vaqtni boshqarish (Taym-menejment / Time management)\" — Taym-menejment 45 daqiqalik darsni bosqichlarga (kirish, yangi mavzu, mustahkamlash, baholash, uyga.",
-      "Xato: \"Bosh mutaxassis, Katta xodim, Yetakchi muhandis, Akademik\" variantini tanlash. To'g'ri: \"Mutaxassis, Ikkinchi toifa, Birinchi toifa, Oliy toifa\" — Maktab o'qituvchilariga toifalar bosqichma-bosqich beriladi: Mutaxassis -> 2-toifa -> 1-toifa.",
-      "Xato: \"Sinfda to'liq intizom o'rnatish uchun zaruriy pedagogik chora hisoblanadi\" variantini tanlash. To'g'ri: \"birmuncha mumkin emas, bu inson huquqlariga va qonunchilikka zid qat'iy jinoyatdir\" — Bolalarga nisbatan har qanday zo'ravonlik, ruhiy."
+      "Xato: Oila byudjeti darsida har bir o'quvchidan ota-onasining real maoshini so'rash. To'g'ri: ijtimoiy-iqtisodiy sezgirlik va maxfiylik uchun namunaviy oila raqami beriladi.",
+      "Xato: Ochiq dars chiroyli chiqishi uchun savol-javoblarni oldindan yodlatish. To'g'ri: ochiq dars sun'iy spektakl emas, jonli real o'rganish jarayoni bo'lishi shart.",
+      "Xato: Past baho olgan o'quvchilarni ota-onalar umumiy telegram guruhida nomma-nom tanqid qilish. To'g'ri: har bir o'quvchining natijasi maxfiy va shaxsan ota-onasiga «Men-xabar» bilan yetkaziladi.",
+      "Xato: BSB da sinfning yarmi yiqilganda aybni bolalarga to'nkab keyingi bobga o'tish. To'g'ri: tipik xatolar tahlil qilinib boshqa vizual metod bilan qayta mustahkamlanadi."
     ],
     "mnemonics": [
-      "Dars vaqtini oqilona taqsimlash = Taym-menejment.",
-      "Toifalar: Mutaxassis -> 2-toifa -> 1-toifa -> Oliy toifa.",
-      "Zo'ravonlikka birmuncha yo'l yo'q!"
+      "Pedagog maqomi (2024.02.01) = Majburiy mehnat YO'Q + Qog'ozbozlik YO'Q + Metodik erkinlik.",
+      "Attestatsiya 2026: 50 savol (40+10) | 90 daq | Oliy ≥ 80 | 70% ustama ≥ 86.",
+      "Sendvich qayta aloqa = Yutuq + Aniq tuzatish nuqtasi + Ishonch.",
+      "Lesson Study fokusi = Ustozni tekshirish emas, O'QUVCHI O'RGANISHINI kuzatish!",
+      "SMART = Aniq + O'lchanadigan + Real + Dolzarb + Vaqtli."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-901 «Pedagogning maqomi to'g'risida»gi Qonun, VMQ-572/692, MMTV Kasb standarti va 2026 attestatsiya nizomi",
+    "updatedAt": "2026-12-06"
   },
   "238": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda iqtisodiy bilim asoslarini o'qitish metodikasi.",
+    "summary": "Pedagogik mahorat (70%) va iqtisodiy bilim asoslarini o'qitish metodikasi (30%): didaktika tamoyillari, Blum (2001) va SOLO taksonomiyalari, yosh psixologiyasi (Vygotskiy ZPD, Piaje, Erikson, Dvek, Gardner, Maslou), interfaol metodlar (Keys-stadi, PBL, Teskari sinf, Jigsaw, 6 shlyapa, FSMU, INSERT, Baliq skeleti), konfliktologiya (Tomas–Kilmann), klassik pedagoglar hamda 8–9- va 11-sinf iqtisodiyot metodikasi va PISA moliyaviy savodxonlik.",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Pedagog muloqot qoidalarini (navbat bilan so'zlash, tinglash, bo'lmaslik) o'rgatadi va har bir fikrga imkon yaratadi."
+        "t": "Didaktika qonuniyatlari, Blum (2001) va SOLO taksonomiyalari",
+        "d": "Ya.A. Komenskiy («Buyuk didaktika», sinf-dars tizimi, ko'rgazmalilik «oltin qoidasi»). Yangilangan Blum (Anderson–Krathwohl, 2001): Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish (yuqori 3 pog'ona = HOTS). SOLO (Biggs & Kollis): Prestruktural → Unistruktural → Multistruktural → Relatsion (bog'lovchi) → Kengaytirilgan abstrakt."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. Jigsaw metodida dastlabki guruh a'zolari ekspert guruhlariga tarqalib mavzuni o'rganadilar, so'ng o'z guruhlariga qaytib boshqalarga o'rgatadilar."
+        "t": "Yosh va pedagogik psixologiya (8–11-sinf o'smirlari)",
+        "d": "L. Vygotskiy — Yaqin rivojlanish zonasi (ZPD) va skaffolding; J. Piaje — 11+ yoshda formal operatsiyalar (mavhum tahlil); D. Elkonin — o'smirlikda tengdoshlar muloqoti, o'spirinlikda kasb tanlash; K. Dvek — O'sish tafakkuri («hali emas» kuchi); H. Gardner — Ko'p intellekt; A. Maslou — ehtiyojlar piramidasi; R. Rozental — Pigmalion effekti; G. Ebbingauz — unutish egri chizig'i va intervalli takrorlash."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Deyl piramidasiga ko'ra, amaliyotda qo'llash va boshqaga tushuntirib berish 90% eslab qolish samaradorligini beradi."
+        "t": "Zamonaviy interfaol metodlar va ta'lim modellari",
+        "d": "Keys-stadi, Loyiha metodi (PBL — J. Dyui «Learning by Doing»), Teskari sinf (uyda video → sinfda masala/tahlil), Jigsaw (Arra — ekspert guruh), E. de Bono 6 shlyapasi (Oq-fakt, Qizil-his, Qora-xavf, Sariq-foyda, Yashil-ijod, Ko'k-boshqaruv), A. Osborn Aqliy hujumi (1-bosqichda tanqid taqiqlanadi!), K. Ishikava Baliq skeleti, INSERT (V, +, −, ?), FSMU, Sinkveyn, Venn, B-B-B va Devis Kolb tajribaviy sikli."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. Pedagog doimo nostandart vaziyatlarga tayyor bo'lishi va muqobil reja (Plan B) orqali maqsadga erishishi lozim."
+        "t": "Sinf boshqaruvi, konfliktologiya va buyuk pedagoglar",
+        "d": "K. Levin 3 uslubi: Demokratik (eng samarali — ustozsiz ham intizom ishlaydi), Avtoritar, Liberal. Tomas–Kilmann 5 strategiyasi (eng yaxshisi — Hamkorlik Win-Win). N. Kuzmina qobiliyatlari (didaktik, perseptiv, kommunikativ, tashkilotchilik). Milliy va jahon allomalari: A. Avloniy («Turkiy guliston»), M. Behbudiy («4 til»), Forobiy, Ibn Sino (jamoa va hunar), Makarenko (jamoa, hurmat+talab), Suxomlinskiy (muvaffaqiyat quvonchi), Ushinskiy."
       },
       {
-        "t": "ta'lim texnologiyalari hamda iqtisodiy bilim asoslarini o'qitish",
-        "d": "ta'lim texnologiyalari hamda iqtisodiy bilim asoslarini o'qitish metodikasi. Bilim va qoidalarni yangi amaliy vaziyatlarda muammo yechish uchun ishlatish 'Qo'llash' (Apply) darajasidir."
+        "t": "Iqtisodiy bilim asoslarini o'qitish maxsus metodikasi",
+        "d": "8-sinf (mikroiqtisodiyot, oila byudjeti), 9-sinf (soliq, byudjet, bank, YaIM, jahon iqtisodiyoti — E. Sarikov, B. Xaydarov), 11-sinf («Tadbirkorlik asoslari» — biznes-reja, Lean Canvas, SWOT, 4P). Grafik o'qitish: O'yin/misol → Jadval → Grafik chizish → 2 rangda harakat vs siljishni farqlash. Masalaning 5-oltin qadami — olingan sonning IQTISODIY TALQINI!"
+      },
+      {
+        "t": "Amaliy simulyatsiyalar va PISA moliyaviy savodxonlik",
+        "d": "Mini-bozor simulyatsiyasi, 4 bosqichli QQS (12%) chek o'yini, 2 raundli qalam auksioni (pul 2× → narx 2× inflyatsiya), «Syurpriz kartochkali» oila byudjeti, «Maktab mini-firmasi», 60 soniyalik Elevator Pitch, Frayer modeli va «Xatolarni ovlash». PISA 4 moliya sohasi: Pul/bitimlar, Rejalash/boshqarish, Risk/mukofot, Moliyaviy landshaft (real chek, «0% reklama» ustamasi, kiber-fishing tahlili). O'yin yakunida majburiy debrefing!"
       }
     ],
     "mustKnow": [
-      "'Zigzag' (Jigsaw / Qismlardan butun hosil qilish) metodi — Jigsaw metodida dastlabki guruh a'zolari ekspert guruhlariga tarqalib mavzuni o'rganadilar, so'ng o'z guruhlariga qaytib boshqalarga o'rgatadilar.",
-      "Mnemotexnika murakkab qoidalar va atamalarni esda oson qoladigan obrazlar, so'z o'yinlari yoki qisqartmalar orqali eslab qolish san'atidir.",
-      "Darsning 20-25 daqiqalaridan so'ng — Inson miyasi bir xil faoliyatda 20-25 daqiqadan so'ng charchaydi.",
-      "Kritik fikrlash, Kreativlik, Kommunikatsiya, Kooperatsiya — 4C ko'nikmalari: Critical thinking (tanqidiy fikrlash), Creativity (ijodkorlik), Communication (muloqot), Collaboration (hamkorlik).",
-      "Mavzuni qisqa, aniq va obrazli so'zlar bilan umumlashtirish mahoratini — Sinkveyn: 1-qator ot, 2-qator 2 ta sifat, 3-qator 3 ta fe'l, 4-qator 4 so'zdan iborat fikr, 5-qator mavzuning sinonimi.",
-      "Boshqalarni ham tinglash madaniyatini eslatib, navbat bilan fikr bildirish qoidasini o'rnatish — Pedagog muloqot qoidalarini (navbat bilan so'zlash, tinglash, bo'lmaslik) o'rgatadi va har bir fikrga imkon yaratadi."
+      "Yangilangan Blum (2001) eng oliy pog'onasi — YARATISH (Create); HOTS = Tahlil + Baholash + Yaratish.",
+      "SOLO (Biggs & Kollis): Prestruktural → Unistruktural → Multistruktural (ko'p fakt, bog'liqlik yo'q) → Relatsion (tizimli bog'lash) → Kengaytirilgan abstrakt.",
+      "Olti shlyapa (E. de Bono): Oq=fakt, Qizil=his, Qora=xavf/tanqid, Sariq=foyda, Yashil=ijod, Ko'k=boshqaruv.",
+      "45 daqiqalik darsda o'smir diqqatini saqlash uchun har 12–15 daqiqada faoliyat turini almashtirish tavsiya etiladi.",
+      "Iqtisodiy masalada 5-qadam — raqam chiqarish bilan to'xtamay, uning amaliy iqtisodiy xulosasini yozish; ishbilarmonlik o'yinida eng muhim yakun — Debrefing!",
+      "PISA moliyaviy savodxonlik 4 sohasi: Pul va bitimlar, Moliyani rejalash, Risk va mukofot, Moliyaviy landshaft."
     ],
     "mistakes": [
-      "Xato: \"'Aylanma guruhlar' (Karusel / Station rotation) usuli\" variantini tanlash. To'g'ri: \"'Zigzag' (Jigsaw / Qismlardan butun hosil qilish) metodi\" — Jigsaw metodida dastlabki guruh a'zolari ekspert guruhlariga tarqalib mavzuni o'rganadilar,.",
-      "Xato: \"Formal matematik aksiomalar\" variantini tanlash. To'g'ri: \"Mnemotexnika (Mnemonic usullari)\" — Mnemotexnika murakkab qoidalar va atamalarni esda oson qoladigan obrazlar, so'z o'yinlari yoki qisqartmalar orqali eslab qolish san'atidir.",
-      "Xato: \"Darsning Asosan eng so'nggi 10 soniyasida\" variantini tanlash. To'g'ri: \"Darsning 20-25 daqiqalaridan so'ng\" — Inson miyasi bir xil faoliyatda 20-25 daqiqadan so'ng charchaydi."
+      "Xato: Aqliy hujumning g'oya yig'ish bosqichida xato g'oyalarni darhol tanqid qilish. To'g'ri: 1-bosqichda tanqid qat'iyan taqiqlanadi — saralash 2-bosqichda o'tkaziladi.",
+      "Xato: Blumning 2001-yilgi versiyasida eng yuqori pog'ona «Baholash» deb o'ylash. To'g'ri: 1956-yilda Baholash edi, 2001-yilda Anderson–Krathwohl «Yaratish» (Create) ni 6-oliy pog'onaga ko'targan.",
+      "Xato: Iqtisodiyot darsida o'yin o'ynatib, xulosasiz qo'ng'iroqda tugatish. To'g'ri: debrefingsiz (ilmiy tahlil va nazariyaga bog'lashsiz) o'yin oddiy ko'ngilochar vaqt o'tkazishga aylanib qoladi.",
+      "Xato: Teskari sinfda (Flipped Classroom) darsda video ma'ruzani qayta aytib berish. To'g'ri: nazariya uyda ko'riladi, sinfdagi 45 daqiqa to'liq amaliy masala, keys va ustoz ko'magiga bag'ishlanadi."
     ],
     "mnemonics": [
-      "Ekspertlar bo'lib o'rganish = Zigzag (Jigsaw).",
-      "Eslab qolish kaliti = Mnemotexnika.",
-      "20-25 daqiqada faoliyat turini o'zgartirish shart."
+      "Blum 2001: Bil → Tushun → Qo'lla → Tahlil → Bahola → YARAT (eng yuqorisi!).",
+      "6 Shlyapa: Oq=Fakt | Qizil=His | Qora=Xavf | Sariq=Foyda | Yashil=Ijod | Ko'k=Boshqaruv.",
+      "FSMU = Fikr → Sabab → Misol → Umumlashtirish | INSERT: V bilardim, + yangi, − zid, ? savol.",
+      "Kolb sikli = Tajriba → Refleksiya → Nazariya → Sinov.",
+      "Iqtisodiy grafik metodikasi: O'yin/Misol → Jadval → Grafik → 2 rangli Harakat vs Siljish!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yilgi MMTV spetsifikatsiyasi, X.T. Jumanov, E. Sarikov, B. Xaydarov, PISA Financial Literacy Framework va klassik pedagogika manbalari",
+    "updatedAt": "2026-12-06"
   }
 }

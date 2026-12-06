@@ -136,6 +136,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
         { id: 'ml_1', qHash: 'h6e', topicId: 97, q: 'MTT Logopedi savoli', nextReview: 6950 },
         { id: 'mj_1', qHash: 'h6f', topicId: 137, q: 'MTT Jismoniy tarbiya savoli', nextReview: 6980 },
         { id: 'mus_1', qHash: 'h6g', topicId: 223, q: 'Musiqa madaniyati savoli', nextReview: 6990 },
+        { id: 'iqt_1', qHash: 'h6h', topicId: 231, q: 'Iqtisodiy bilim asoslari savoli', nextReview: 6995 },
         { id: 'unreset_1', qHash: 'h7', topicId: 9999, q: 'Reset bo\'lmagan fan savoli', nextReview: 7000 },
       ],
       savedAt: BUILTIN_CATEGORY_RESET_AT.chqbt - 60_000,
@@ -153,6 +154,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(strippedBoth.stats.mtt_logoped.totalAnswered).toBe(0);
     expect(strippedBoth.stats.mtt_jismoniy.totalAnswered).toBe(0);
     expect(strippedBoth.stats.musiqa.totalAnswered).toBe(0);
+    expect(strippedBoth.stats.iqtisod.totalAnswered).toBe(0);
     expect(strippedBoth.totalScore).toBe(4250);
 
     // Resetdan KEYIN saqlangan lokal zaxira esa saqlanib qoladi
@@ -180,6 +182,9 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(BUILTIN_CATEGORY_RESET_AT.musiqa).toBeGreaterThan(1700000000000);
     const musiqaIds = getCategoryTopicIds('musiqa');
     expect([...musiqaIds].sort((a, b) => a - b)).toEqual([223, 224, 225, 226, 227, 228, 229, 230]);
+    expect(BUILTIN_CATEGORY_RESET_AT.iqtisod).toBeGreaterThan(1700000000000);
+    const iqtisodIds = getCategoryTopicIds('iqtisod');
+    expect([...iqtisodIds].sort((a, b) => a - b)).toEqual([231, 232, 233, 234, 235, 236, 237, 238]);
     const infoIds = getCategoryTopicIds('info');
     expect([...infoIds].sort((a, b) => a - b)).toEqual([39, 40, 41, 42, 43, 44, 45, 46]);
     const sportIds = getCategoryTopicIds('sport');
