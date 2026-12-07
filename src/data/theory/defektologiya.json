@@ -1,362 +1,378 @@
 {
   "246": {
-    "summary": "Defektologiya nazariyasi va rivojlanish anomaliyalari: Maxsus pedagogika nazariyasi: defektologiyaning predmeti, maqsadi va tamoyillari; L.S.Vygotskiyning rivojlanish anomaliyalari nazariyasi (birlamchi va ikkilamchi nuqson); biologik va ijtimoiy omillar; kompensatsiya va reabilitatsiya mexanizmlari.",
+    "summary": "Defektologiya (maxsus pedagogika) nazariyasi: predmeti, 4 klassik tarmog'i (oligofreno-, surdo-, tiflo-, logopediya), L.S. Vigotskiyning nuqsonning murakkab tuzilishi (birlamchi biologik va ikkilamchi ijtimoiy nuqson), Yaqin rivojlanish zonasi (YaRZ), V.V. Lebedinskiyning 6 ta dizontogenez turi, kompensatsiya, neyroplastiklik va 1–8-tur maxsus ta'lim tizimi.",
     "keyPoints": [
       {
-        "t": "Maxsus pedagogika nazariyasi",
-        "d": "Maxsus pedagogika klassik to'rt ustuni: intellekt (oligofreno), eshitish (surdo), ko'rish (tiflo) va nutq (logo) sohalaridir."
+        "t": "Defektologiya tarmoqlari va 1–8-tur maktablar tizimi",
+        "d": "Klassik tarmoqlar: oligofrenopedagogika (aqliy zaiflik, 8-tur), surdopedagogika (eshitish, 1–2-tur), tiflopedagogika (ko'rish, 3–4-tur) va logopediya (nutq, 5-tur). Shuningdek tayanch-harakat (BSF, 6-tur), RRK (7-tur), autizm va ko'p nuqsonli bolalar pedagogikasi zamonaviy defektologiyani tashkil etadi."
       },
       {
-        "t": "Vygotskiyning rivojlanish anomaliyalari nazariyasi",
-        "d": "Vygotskiyning rivojlanish anomaliyalari nazariyasi (birlamchi va ikkilamchi nuqson). Heteroxroniya — normada ham, patologiyada ham kuzatiladi; anomal rivojlanishda funksiyalararo nomutanosiblik keskin chuqurlashadi."
+        "t": "L.S. Vigotskiy: birlamchi va ikkilamchi nuqson",
+        "d": "Birlamchi nuqson — biologik organik buzilish (eshitish nervi, ko'z to'r pardasi, bosh miya shikasti). Ikkilamchi nuqson — birlamchi nuqson sababli rivojlanishda yuzaga keladigan ijtimoiy-pedagogik oqibat (masalan, karlik tufayli nutq rivojlanmasligi). Pedagogik korreksiya aynan ikkilamchi nuqsonni bartaraf etish va oldini olishga qaratiladi!"
       },
       {
-        "t": "biologik va ijtimoiy omillar",
-        "d": "biologik va ijtimoiy omillar. Vigotskiy: 'Ko'rlik va karlik biologik fakt, lekin uning ijtimoiy oqibati insoniy tarbiyaning qudrati bilan kompensatsiya qilinadi', deb ta'kidlagan."
+        "t": "V.V. Lebedinskiyning 6 ta dizontogenez (anomal rivojlanish) turi",
+        "d": "1) Umumiy turg'un rivojlanmaganlik (oligofreniya); 2) Kechikkan rivojlanish (RRK); 3) Shikastlangan rivojlanish (3 yoshdan so'ng — organik demensiya); 4) Yetishmovchi/defitsitar rivojlanish (ko'rish, eshitish, tayanch-harakat nuqsonlari); 5) Buzilgan/asinxron rivojlanish (erta bolalar autizmi); 6) Nomutanosib/disharmonik rivojlanish (psixopatiya, xarakter aksentuatsiyasi)."
       },
       {
-        "t": "kompensatsiya va reabilitatsiya mexanizmlari",
-        "d": "Psevdokompensatsiya tushunmasdan mexanik takrorlash bo'lib, haqiqiy ijtimoiy moslashuvga olib kelmaydi."
+        "t": "Kompensatsiya, neyroplastiklik va P.K. Anoxin funksional tizimi",
+        "d": "Kompensatsiya — buzilgan funksiyaning saqlangan analizatorlar va «aylanma yo'llar» (Brayl, imo-ishora, vizual tayanch) orqali o'rnini bosishi. P.K. Anoxin miya neyroplastikligi asosida turli markazlar birlashib yangi funksional tizim yaratishini isbotlagan. Psevdokompensatsiya (quruq mexanik taqlid) dan farqli haqiqiy kompensatsiya faol ta'limda shakllanadi."
       },
       {
-        "t": "Defektologiya nazariyasi va rivojlanish anomaliyalari — 5-asosiy",
-        "d": "Defektologiya nazariyasi va rivojlanish anomaliyalari — 5-asosiy yo'nalish. Nuqsonli bolaga ham ko'nikmalar tabiiy rivojlanish qonuniyati (emaklash -> yurish, g'o'ldirash -> so'z) zanjirida beriladi."
+        "t": "Korreksiya, reabilitatsiya, abilitatsiya va Yaqin rivojlanish zonasi",
+        "d": "Korreksiya — nuqsonni tuzatish/yumshatish; reabilitatsiya — yo'qotilgan qobiliyatni qayta tiklash; abilitatsiya — tug'ma nuqsonli bolada ilgari bo'lmagan ko'nikmani noldan shakllantirish. L.S. Vigotskiyga ko'ra ta'lim rivojlanish ortidan emas, Yaqin rivojlanish zonasi (YaRZ) dan oldinda borishi shart."
       }
     ],
     "mustKnow": [
-      "Erta bolalik autizmi (RDA / ASD sindromi) — Iskajennoye razvitiye — ayrim funksiyalarning haddan tashqari tez, boshqalarining esa keskin orqada qolishi bilan kechadigan asinxroniya bo'lib, autizmda kuzatiladi.",
-      "Akademik P.K.Anoxin buzilgan biologik funksiyani qayta tiklashda miyaning turli qismlari birlashib yangi funksional tizim hosil qilishini isbotlagan.",
-      "Turli aqliy va psixofiziologik funksiyalarning bir xil vaqtda emas, balki notekis va har xil sur'atda rivojlanishi — Heteroxroniya — normada ham, patologiyada ham kuzatiladi;",
-      "Bolani bir martalik tekshiruv bilan emas, balki korreksion ta'lim jarayonidagi o'sish dinamikasida baholash — Dinamik tamoyil bolaning ayni vaqtdagi holatidan ko'ra, o'qitish jarayonida ko'rsatadigan ijobiy o'zgarishini bosh mezon qiladi.",
-      "Miya neyroplastikligi (neyroplastichnost) — Neyroplastiklik — bolalik miyasining shikastlangan funksiyani saqlangan zonalar hisobiga kompensatsiya qilish qobiliyatidir.",
-      "Nutq va aqliy funksiyalar shakllanib bo'lgandan keyin (3 yoshdan so'ng) bosh miya jarohati tufayli funksiyalarning parchalanishi (organik demensiya) — Povrejdennoye razvitiye — shakllangan funksiyalarning infektsiya yoki travma sababli."
+      "Birlamchi nuqson = biologik shikast | Ikkilamchi nuqson = ijtimoiy-pedagogik oqibat (korreksiyaning bosh obyekti).",
+      "V.V. Lebedinskiy 6 turi: Rivojlanmagan (oligofreniya), Kechikkan (RRK), Shikastlangan (demensiya), Defitsitar (sensor/BSF), Buzilgan/asinxron (autizm), Disharmonik (psixopatiya).",
+      "Geteroxroniya — turli ruhiy funksiyalarning bir xil vaqtda emas, notekis va turlicha sur'atda yetilishi qonuniyati.",
+      "Abilitatsiya — tug'ma nuqsonli bolada ilk bor yangi ko'nikma yaratish | Reabilitatsiya — ilgari bo'lib yo'qotilganini tiklash.",
+      "1–7-tur maxsus maktablar umumta'lim attestati beradigan senzli ta'lim; 8-tur yordamchi maktab esa moslashtirilgan senzsiz dasturdir.",
+      "Dinamik o'rganish tamoyili — bolani bir martalik IQ balliga emas, dozalangan yordamni qabul qilish va o'sish dinamikasiga qarab baholash."
     ],
     "mistakes": [
-      "Xato: \"Klassik fenilketonuriya oligofreniyasi\" variantini tanlash. To'g'ri: \"Erta bolalik autizmi (RDA / ASD sindromi)\" — Iskajennoye razvitiye — ayrim funksiyalarning haddan tashqari tez, boshqalarining esa keskin orqada qolishi bilan kechadigan.",
-      "Xato: \"I.M.Sechenovga\" variantini tanlash. To'g'ri: \"P.K.Anoxinga\" — Akademik P.K.Anoxin buzilgan biologik funksiyani qayta tiklashda miyaning turli qismlari birlashib yangi funksional tizim hosil qilishini isbotlagan.",
-      "Xato: \"Markaziy asab tizimining barcha analizatorlari bilan tashqi muhit signallari orasidagi to'liq mutanosiblik\" variantini tanlash. To'g'ri: \"Turli aqliy va psixofiziologik funksiyalarning bir xil vaqtda emas, balki notekis va har xil sur'atda."
+      "Xato: Abilitatsiya va reabilitatsiyani bir xil deb o'ylash. To'g'ri: Reabilitatsiya — yo'qotilganini tiklash; Abilitatsiya — tug'ma nuqsonda yangidan shakllantirish.",
+      "Xato: Autizmni «kechikkan rivojlanish» (RRK) ga kiritish. To'g'ri: V.V. Lebedinskiyda autizm — «buzilgan (asinxron) rivojlanish» turi.",
+      "Xato: Karlik yoki ko'rlikda kompensatsiya o'z-o'zidan («oltinchi sezgi») paydo bo'ladi deyish. To'g'ri: Kompensatsiya faqat tizimli korreksion ta'lim va amaliyotda shakllanadi.",
+      "Xato: 3 yoshdan keyingi miya travmasidan keyingi aql pasayishini oligofreniya deyish. To'g'ri: 3 yoshgacha — oligofreniya, 3 yoshdan so'ng — shikastlangan rivojlanish (demensiya)."
     ],
     "mnemonics": [
-      "Iskajennoye razvitiye = Autizm (asinxron rivojlanish).",
-      "Funksional tizimlar = P.K.Anoxin.",
-      "Heteroxroniya = Notekis va turli sur'atdagi rivojlanish."
+      "Vigotskiy qonuni: 1-lamchi = Biologik | 2-lamchi = Ijtimoiy (korreksiya nishoni)!",
+      "Lebedinskiy 6 turi: Oligo(rivojlanmagan) · RRK(kechikkan) · Demensiya(shikastlangan) · Sensor(defitsitar) · Autizm(asinxron) · Psixopatiya(disharmonik).",
+      "Abilitatsiya = A(noldan boshlash) | Reabilitatsiya = Re(qayta tiklash)!",
+      "1–7-tur = Senzli (attestat) | 8-tur = Aqliy zaiflik (senzsiz, mehnat/hayotiy)."
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, L.S. Vigotskiy, V.V. Lebedinskiy va milliy maxsus ta'lim me'yorlari asosida",
+    "updatedAt": "2026-12-07"
   },
   "247": {
-    "summary": "Oligofrenopedagogika va aqliy zaiflik: Oligofrenopedagogika asoslari: aqliy zaiflik tushunchasi va etiologiyasi; Xalqaro kasalliklar tasnifi (XKT-10) bo'yicha darajalari (yengil, o'rtacha, og'ir, chuqur); bilish jarayonlari (diqqat, xotira, tafakkur) xususiyatlari; maxsus yordamchi ta'lim metodikasi.",
+    "summary": "Oligofrenopedagogika va aqliy zaiflik: oligofreniya (3 yoshgacha total-turg'un rivojlanmaganlik) va demensiya farqi, XKT-10 (F70–F73) hamda XKT-11 (6A00) darajalari, M.S. Pevznerning 5 ta klinik shakli, Daun va fenilketonuriya sindromlari, bilish jarayonlari xususiyati va 8-tur yordamchi maktab metodikasi.",
     "keyPoints": [
       {
-        "t": "Oligofrenopedagogika asoslari",
-        "d": "Oligofrenopedagogika asoslari: aqliy zaiflik tushunchasi va etiologiyasi. M.S.Pevzner oligofreniyani neyrodinamik buzilishlar (qo'zg'alish/tormozlanish) va qo'shimcha asoratlar bo'yicha chuqur tasniflagan."
+        "t": "Oligofreniya va demensiya differensial farqi",
+        "d": "Oligofreniya — homila davrida, tug'ruqda yoki 3 yoshgacha bosh miyaning organik shikastlanishi natijasida bilish faoliyatining total va turg'un rivojlanmasligi (jarayon chuqurlashmaydi — progradient emas). Demensiya — 3 yoshdan so'ng shakllanib ulgurgan intellektning travma, infeksiya yoki kasallik sababli parchalanishi."
       },
       {
-        "t": "Xalqaro kasalliklar tasnifi",
-        "d": "Xalqaro kasalliklar tasnifi (XKT-10) bo'yicha darajalari (yengil, o'rtacha, og'ir, chuqur). XKT-10 bo'yicha: F70 — Yengil aqliy zaiflik (IQ 50-69); ular yordamchi maktab dasturi bo'yicha o'qitiladi va kasb egallay oladi."
+        "t": "XKT-10 (F70–F73) va XKT-11 (6A00) bo'yicha 4 daraja",
+        "d": "F70 — Yengil aqliy zaiflik (IQ 50–69; 8-tur yordamchi maktabda o'qib kasb-hunar egallaydi); F71 — O'rtacha (IQ 35–49; oddiy nutq va o'ziga xizmat); F72 — Og'ir (IQ 20–34; keskin cheklangan motorika/nutq, parvarish); F73 — Chuqur (IQ < 20; to'liq doimiy parvarish). Zamonaviy XKT-11 da adaptiv xulq-atvor IQ dan kam bo'lmagan hal qiluvchi mezondir."
       },
       {
-        "t": "bilish jarayonlari",
-        "d": "bilish jarayonlari (diqqat, xotira, tafakkur) xususiyatlari. Ular narsalarning nomini bilishi mumkin (otlar), lekin ularning belgilari, xususiyatlari va munosabatlarini (sifat, ravish) bilishmaydi."
+        "t": "M.S. Pevznerning 5 ta klinik oligofreniya shakli",
+        "d": "1) Asoratlanmagan shakl (eng yaxshi prognoz); 2) Neyrodinamik buzilishli (qo'zg'aluvchan yoki tormozlangan); 3) Analizatorlar zararlanishi bilan asoratlangan; 4) Psixopatiyasimon xulq buzilishli; 5) Peshona (frontal) yetishmovchiligi bilan (maqsadli irodaviy nazorat eng zaif)."
       },
       {
-        "t": "maxsus yordamchi ta'lim metodikasi",
-        "d": "Aqliy zaif (yengil darajadagi) bolalar davlat maxsus yordamchi maktablarida moslashtirilgan dastur bo'yicha o'qitiladi."
+        "t": "Genetik va metabolik sabablar (Daun, PKU, Fragil X)",
+        "d": "Daun sindromi — 21-juft xromosoma trisomiyasi (mushak gipotoniyasi, iliq xarakter, Numikon va global o'qishda yaxshi natija). Fenilketonuriya (PKU) — fenilalanin almashinuvi buzilishi; tug'ruqxonada neonatal skrining bilan erta aniqlanib maxsus parhez qo'llansa aqliy zaiflikning to'liq oldi olinadi!"
       },
       {
-        "t": "Oligofrenopedagogika va aqliy zaiflik — 5-asosiy yo'nalish",
-        "d": "Oligofrenopedagogika va aqliy zaiflik — 5-asosiy yo'nalish. F71 — O'rtacha aqliy zaiflik (IQ 35-49); bunday bolalar elementar so'zlashuv va o'z-o'ziga xizmat ko'nikmalarini egallay oladi."
+        "t": "Bilish xususiyatlari va 8-tur yordamchi maktab metodikasi",
+        "d": "Tafakkur konkret-situativ (umumlashtirish va abstraksiya zaif), idrok sekin va parcha-parcha, nutqda otlar ko'p, sifat-ravish va bog'lovchilar kam. 8-tur maktabda (V.V. Voronkova, G.M. Dulnev) sekinlashtirilgan analitik-sintetik savod, real buyum ko'rgazmasi, ijtimoiy-maishiy mo'ljal (SBO) va mehnat ta'limi ustuvor."
       }
     ],
     "mustKnow": [
-      "IQ 50 dan 69 gacha — XKT-10 bo'yicha: F70 — Yengil aqliy zaiflik (IQ 50-69); ular yordamchi maktab dasturi bo'yicha o'qitiladi va kasb egallay oladi.",
-      "IQ 35 dan 49 gacha — F71 — O'rtacha aqliy zaiflik (IQ 35-49); bunday bolalar elementar so'zlashuv va o'z-o'ziga xizmat ko'nikmalarini egallay oladi.",
-      "Tovush-harf analitik-sintetik usuli, sekinlashtirilgan sur'at va ko'plab ko'rgazmali tayanchlar — Analitik-sintetik tovush usuli sekinlashtirilgan maromda har bir harf-tovushni amaliy his qildirgan holda o'rgatiladi.",
-      "IQ 20 dan past (IQ < 20) — F73 — Chuqur aqliy zaiflik (IQ < 20); nutq yo'q, o'zini anglash mavjud emas, to'liq vasiylik talab etiladi.",
-      "Bolaga tabiat qonunlari, kiyinish, ob-havo va atrof-muhit haqida hayotiy kerakli tushunchalar beriladi.",
-      "IQ 20 dan 34 gacha — F72 — Og'ir aqliy zaiflik (IQ 20-34); motorika va nutq juda cheklangan, doimiy parvarishga muhtoj."
+      "XKT-10 kodlari: F70 Yengil (IQ 50–69) | F71 O'rtacha (IQ 35–49) | F72 Og'ir (IQ 20–34) | F73 Chuqur (IQ < 20).",
+      "Oligofreniya (3 yoshgacha, progressiv emas) vs Demensiya (3 yoshdan keyin, shakllangan intellekt parchalanishi).",
+      "Fenilketonuriya (PKU) neonatal skrining + parhez bilan 100% oldini olish mumkin bo'lgan irsiy kasallikdir.",
+      "Daun sindromi — 21-juft xromosoma trisomiyasi (47 xromosoma), X-sinuvchan (Martin–Bell) sindromi — o'g'il bolalarda keng irsiy sabab.",
+      "S.Ya. Rubinshteyn: aqliy zaiflikda bilish jarayonining ikki yadro belgisi — idrokning sekinligi va tafakkurning zaif umumlashtirishidir.",
+      "8-tur maktabning bosh maqsadi — mustaqil maishiy hayot (SBO), elementar hisob-o'qish va kasb-hunar/mehnat integratsiyasi."
     ],
     "mistakes": [
-      "Xato: \"IQ 70 dan 85 gacha\" variantini tanlash. To'g'ri: \"IQ 50 dan 69 gacha\" — XKT-10 bo'yicha: F70 — Yengil aqliy zaiflik (IQ 50-69); ular yordamchi maktab dasturi bo'yicha o'qitiladi va kasb egallay oladi.",
-      "Xato: \"IQ 50 dan 69 gacha\" variantini tanlash. To'g'ri: \"IQ 35 dan 49 gacha\" — F71 — O'rtacha aqliy zaiflik (IQ 35-49); bunday bolalar elementar so'zlashuv va o'z-o'ziga xizmat ko'nikmalarini egallay oladi.",
-      "Xato: \"Morfologik va grammatik qoidalarni tushuntirishga qaratilgan deduktiv tahlil yondashuvi\" variantini tanlash. To'g'ri: \"Tovush-harf analitik-sintetik usuli, sekinlashtirilgan sur'at va ko'plab ko'rgazmali tayanchlar\" — Analitik-sintetik."
+      "Xato: Aqliy zaif bolani 7-tur maktabga yo'naltirish. To'g'ri: 7-tur — RRK (ZPR) uchun; aqliy zaiflik uchun — 8-tur yordamchi maktab.",
+      "Xato: Oligofreniyani faqat IQ balliga qarab tashxislash. To'g'ri: XKT-11 da intellekt bilan birga kundalik adaptiv xulq va o'rganish dinamikasi majburiy baholanadi.",
+      "Xato: Yengil aqliy zaif (F70) bolalar kasb egallay olmaydi deyish. To'g'ri: F70 bitiruvchilari mehnat ta'limi bilan duradgorlik, tikuvchilik, pazandachilik, bog'dorchilik kabi kasblarda mustaqil ishlaydi.",
+      "Xato: Oligofreniyada bolaning qobiliyati yillar o'tib doim pasayib boradi deyish. To'g'ri: Oligofreniya progradient emas — to'g'ri korreksiyada bola asta rivojlanib boradi."
     ],
     "mnemonics": [
-      "Yengil daraja (Debillik) = IQ 50-69.",
-      "O'rtacha daraja (Imbetsillik) = IQ 35-49.",
-      "Sekinlashtirilgan analitik-sintetik usul = Yordamchi maktab savodi."
+      "XKT-10 IQ zinapoyasi: F70(50–69) · F71(35–49) · F72(20–34) · F73(<20)!",
+      "Oligofreniya = 3 yoshgacha (shakllanmagan) | Demensiya = 3 yoshdan keyin (parchalangan)!",
+      "PKU = Neonatal skrining + Parhez → Aqliy zaiflikning to'liq oldi olinadi!",
+      "8-tur ustunlari = Real buyum + Sekin spiral takror + SBO (maishiy) + Mehnat ta'limi!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, XKT-10/XKT-11, M.S. Pevzner, S.Ya. Rubinshteyn va V.V. Voronkova darsliklari asosida",
+    "updatedAt": "2026-12-07"
   },
   "248": {
-    "summary": "Maxsus ta'limda logopediya va harakat buzilishlari: Harakat va nutq buzilishlari korreksiyasi: BSF shakllari (spastik diplegiya, gemiparetik, giperkinetik, atonik-astatik); tayanch-harakat a'zolarini reabilitatsiya qilish; aqliy va harakat nuqsoni bor bolalarda nutq rivojlanishi va logopedik yordam.",
+    "summary": "Maxsus ta'limda logopediya va harakat buzilishlari (BSF): Bolalar serebral falaji (BSF) ning 5 klassik shakli (K.A. Semyonova), GMFCS 5 darajasi, dizartriya shakllari, ONR/alaliya/disgrafiya/disleksiya/duduqlanish, ortopedik-ergonomik moslashuv, logopedik massaj, Bobat/Voyta va 5–6-tur maktab metodikasi.",
     "keyPoints": [
       {
-        "t": "Harakat va nutq buzilishlari korreksiyasi",
-        "d": "Harakat va nutq buzilishlari korreksiyasi: BSF shakllari (spastik diplegiya, gemiparetik, giperkinetik, atonik-astatik). BSF — miya motor tizimlarining rivojlanish bosqichida shikastlanishi natijasida yuzaga keladigan polimorf harakat buzilishidir."
+        "t": "BSF ning 5 klassik shakli (K.A. Semyonova)",
+        "d": "1) Spastik diplegiya (Littl kasalligi — eng ko'p uchraydi, oyoqlar qo'ldan ko'proq zararlanadi, intellekt ko'pincha saqlangan); 2) Ikkilamchi gemiplegiya (eng og'ir, qo'l va oyoqlar teng zararlanadi); 3) Gemiparetik shakl (tananing bir tomoni — o'ng yoki chap); 4) Giperkinetik/diskinetik (ixtiyorsiz tebranish harakatlar, intellekt ko'pincha yuqori); 5) Atonik-astatik (miyacha zararlanishi, muvozanat va mushak tonusi pasayishi)."
       },
       {
-        "t": "tayanch-harakat a'zolarini reabilitatsiya qilish",
-        "d": "tayanch-harakat a'zolarini reabilitatsiya qilish. Massaj spastik mushaklarni bo'shashtiradi, gipotonik mushaklar tonusini esa ko'taradi, bu esa tovush hosil qilishning zaminidir."
+        "t": "GMFCS harakat funksiyasi 5 darajasi va reabilitatsiya",
+        "d": "GMFCS (I dan V gacha): I — cheklovsiz mustaqil yurish; II — uzoq masofada biroz cheklov; III — qo'ltiqtayoq/xodunok bilan yurish; IV — asosan aravacha; V — to'liq aravacha va bosh/tana tayanchi. Bobat (neyrorivojlantiruvchi) va Voyta (refleks-lokomotsiya) metodlari hamda ortopedik parta, qalin qalam ushlagichi va kompyuter/AAC ta'limda hal qiluvchi."
       },
       {
-        "t": "aqliy va harakat nuqsoni bor bolalarda nutq rivojlanishi va",
-        "d": "aqliy va harakat nuqsoni bor bolalarda nutq rivojlanishi va logopedik yordam. Harakat nuqsoni bor bolaning aqliy salohiyatini baholash uchun yozuv texnikasi unga to'siq bo'lmasligi lozim."
+        "t": "BSF da dizartriya va nutq buzilishlari (Ye.M. Mastyukova)",
+        "d": "BSF bolalarning 70–80 foizida dizartriya (nutq apparati innervatsiyasi buzilishi: psevdobulbar, ekstrapiramidal/giperkinetik, miyacha) kuzatiladi — ovoz past yoki bo'g'iq, giper/gipotonus, so'lak oqishi (gipersalivatsiya), nafas qisqa. Shuningdek fazoviy idrok sustligi tufayli optik-fazoviy disgrafiya va diskalkuliya xavfi yuqori."
       },
       {
-        "t": "Maxsus ta'limda logopediya va harakat buzilishlari — 4-asosiy yo'nalish",
-        "d": "Maxsus ta'limda logopediya va harakat buzilishlari — 4-asosiy yo'nalish. Berta va Karel Bobat ishlab chiqqan usul patologik holatlarni buzib, to'g'ri harakat dasturlarini qayta o'rgatadi."
+        "t": "Maxsus ta'limda asosiy logopedik toifalar (5-tur va inklyuziya)",
+        "d": "Dislaliya (eshitish va innervatsiya sog'lom holda tovush talaffuzi buzilishi); Rinolaliya (tanglay-lab yoriqligi sababli dimog' ovoz); Alaliya (bosh miya nutq markazlari shikasti sababli motor/sensor nutq yo'qligi); NUR / ONR (R.Ye. Levina 1–4-daraja: fonetika + lug'at + grammatika tizimli sustligi); Duduqlanish (nutq ritmi-ravonligi spazmatik buzilishi); Disgrafiya va disleksiya."
       },
       {
-        "t": "Maxsus ta'limda logopediya va harakat buzilishlari — 5-asosiy yo'nalish",
-        "d": "Maxsus ta'limda logopediya va harakat buzilishlari — 5-asosiy yo'nalish. Miyacha zararlanishi mushaklar gipotoniyasini (bo'shashishini), muvozanat yo'qolishini va koordinatsiya buzilishini (ataksiyani) beradi."
+        "t": "Logopedik korreksiya, massaj va ergonomik moslashtirish",
+        "d": "Spastik BSF/dizartriyada avval bo'shashtiruvchi massaj va qulay «refleksni tormozlovchi holat» beriladi; tonus pastida esa faollashtiruvchi massaj qo'llaniladi. 6-tur maktab va inklyuziv sinfda qo'l harakati cheklangan o'quvchiga yozma o'rniga og'zaki/planshetda javob berish va qo'shimcha vaqt beriladi."
       }
     ],
     "mustKnow": [
-      "Tirsaklar, sonlar va tovonlar 90 daraja burchak ostida tayanchga to'liq tegib turishi (uchburchak 90-90-90 qoidasi) — 90-90-90 qoidasi tananing eng barqaror va ortopedik xavfsiz o'tirish holatini ta'minlaydi.",
-      "Bosh miyaning homila davrida, tug'ruq paytida yoki hayotning dastlabki oylarida zararlanishi natijasida harakat va gavda holati (statoloxomotor) funksiyalarining buzilishi — BSF — miya motor tizimlarining rivojlanish bosqichida.",
-      "Spastik diplegiya barcha BSF holatlarining 50-70 foizini tashkil qiladi; unda oyoqlar qo'llarga nisbatan kuchliroq zararlanadi.",
-      "BSFning 80-90 foizi homiladorlik va tug'ruq asoratlaridir; sifatli perinatal tibbiyot BSF sonini keskin kamaytiradi.",
-      "Berta va Karel Bobat ishlab chiqqan usul patologik holatlarni buzib, to'g'ri harakat dasturlarini qayta o'rgatadi.",
-      "Til oldi tovushlari (s, z, l, t, d) talaffuziga — Tilni markazda to'g'ri chiqarib 3-5 soniya ushlab turish til mushaklarining ixtiyoriy statikasini tarbiyalaydi."
+      "Spastik diplegiya (Littl kasalligi) — BSF ning eng ko'p uchraydigan shakli (oyoqlar > qo'llar, intellekt ko'pincha saqlangan).",
+      "Giperkinetik BSF da ixtiyorsiz harakatlar kuchli bo'lsa-da, bolaning intellekti ko'pincha me'yorda yoki yuqori bo'ladi!",
+      "Dizartriya — nutq mushaklari innervatsiyasi buzilishi (BSFda eng ko'p) | Dislaliya — innervatsiya sog'lom (mexanik/funksional).",
+      "5-tur maktab — og'ir nutq nuqsonli bolalar (ONR, alaliya, dizartriya, og'ir duduqlanish) | 6-tur maktab — tayanch-harakat (BSF) bolalari.",
+      "R.Ye. Levina NUR/ONR 4 darajasi: 1 (nutqsiz) → 2 (boshlang'ich so'z/agrammatizm) → 3 (kengaytirilgan nutq + bo'shliqlar) → 4 (yengil qoldiq belgilar).",
+      "Logoritmika (G.A. Volkova) — musiqa, nafas, harakat va nutq birligi orqali BSF, dizartriya va duduqlanishda yuqori samara beradi."
     ],
     "mistakes": [
-      "Xato: \"O'rindiqning oldinga 30 daraja nishab bo'lishi va tovonlarning havoda osilib turishini ta'minlovchi stul\" variantini tanlash. To'g'ri: \"Tirsaklar, sonlar va tovonlar 90 daraja burchak ostida tayanchga to'liq tegib turishi (uchburchak.",
-      "Xato: \"Bosh miya po'stlog'ining sensor zonalarida birlamchi ko'rish va eshitish analizatorlarining to'liq ishdan chiqishi natijasida fazoviy harakatlanishning og'ir darajada cheklanishi\" variantini tanlash.",
-      "Xato: \"Ataksik shakl (miyacha disfunksiyasi)\" variantini tanlash. To'g'ri: \"Spastik diplegiya (Little kasalligi)\" — Spastik diplegiya barcha BSF holatlarining 50-70 foizini tashkil qiladi; unda oyoqlar qo'llarga nisbatan kuchliroq zararlanadi."
+      "Xato: Giperkinetik yoki og'ir dizartriyali BSF bolani nutqi noaniq bo'lgani uchun aqliy zaif deb baholash. To'g'ri: Motor nuqson ortida ko'pincha to'liq saqlangan yuqori intellekt turadi — og'zaki/AAC/planshet orqali adolatli tekshirish shart!",
+      "Xato: Spastik dizartriyada kuchli qo'zg'atuvchi/faollashtiruvchi massaj qilish. To'g'ri: Spastik gipertonusda yumshoq bo'shashtiruvchi (relaksatsion) massaj qilinadi.",
+      "Xato: Dizartriya va dislaliyani bir xil tushuncha deb hisoblash. To'g'ri: Dislaliyada nutq apparati innervatsiyasi sog'lom; dizartriyada esa markaziy asab tizimi innervatsiyasi buzilgan.",
+      "Xato: 6-tur (BSF) maktabini senzsiz deb hisoblash. To'g'ri: Intellekti saqlangan BSF bolalari umumta'lim dasturi bo'yicha to'liq attestat (senzli ta'lim) oladi."
     ],
     "mnemonics": [
-      "90-90-90 qoidasi = Tovon, tizza va sonning qulay tayanchi.",
-      "BSF = Miya erta shikastlanishi tufayli harakat va koordinatsiya buzilishi.",
-      "Eng ko'p shakl = Spastik diplegiya (Little kasalligi)."
+      "BSF 5 shakli: Diplegiya(oyoqlar, eng ko'p) · 2x-Gemiplegiya(eng og'ir) · Gemiparetik(bir tomon) · Giperkinetik(tebranish/aql yaxshi) · Atonik(miyacha)!",
+      "GMFCS I→V = I(erkin yurish) → III(tayanch bilan) → V(to'liq aravacha)!",
+      "5-tur = Og'ir nutq | 6-tur = Tayanch-harakat (BSF) — ikkalasi ham SENZLI!",
+      "Spastika → Bo'shashtiruvchi massaj | Gipotoniya → Faollashtiruvchi massaj!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, K.A. Semyonova, Ye.M. Mastyukova, R.Ye. Levina va L.S. Volkova darsliklari asosida",
+    "updatedAt": "2026-12-07"
   },
   "249": {
-    "summary": "Surdopedagogika va eshitish nuqsonlari: Surdopedagogika: eshitish nuqsonlari tasnifi (karlik va zaif eshituvchanlik darajalari); audiometriya asoslari; daktilologiya va imo-ishora nutqi; talaffuzga o'rgatish, labdan o'qish ko'nikmasi; eshitish apparatlari va koxlear implantatsiyadan keyingi reabilitatsiya.",
+    "summary": "Surdopedagogika va eshitish nuqsonlari: L.V. Neyman nutq chastota zonasi (500–4 000 Gts) va desibel darajalari, R.M. Boskis pedagogik tasnifi, konduktiv vs sensonevral buzilish, OAE/KSBP erta skriningi, koxlear implantatsiya reabilitatsiyasi (I.V. Koroleva), daktilologiya, O'zbek imo-ishora tili, labdan o'qish, FM-tizim va 1–2-tur maktab metodikasi.",
     "keyPoints": [
       {
-        "t": "Surdopedagogika",
-        "d": "Koxlear implant kar bolaga tovushlar dunyosini qaytaradi; ammo operatsiyadan so'ng uzoq muddatli surdopedagogik reabilitatsiya shart."
+        "t": "L.V. Neyman va xalqaro desibel (dB) darajalari",
+        "d": "Nutq uchun hal qiluvchi chastotalar — 500, 1 000, 2 000 va 4 000 Gts. Eshitish ostonasi: Me'yor 0–25 dB; I daraja (yengil) 26–40 dB; II daraja (o'rtacha) 41–55 dB; III daraja (og'ir-o'rtacha) 56–70 dB; IV daraja (og'ir) 71–90 dB; Karlik > 90 dB. Har kuni darsdan oldin Lingning 6 tovushi ([a, u, i, sh, s, m]) bilan apparat sozligi tekshiriladi."
       },
       {
-        "t": "audiometriya asoslari",
-        "d": "Audiometriya eshitish ostonasini desibellarda (dB) va chastotalarda aniq grafik (audiogramma) holida chiqarib beradi."
+        "t": "Konduktiv, sensonevral buzilish va erta skrining (OAE/KSBP)",
+        "d": "Konduktiv buzilish (tashqi/o'rta quloq: otit, tiqin, suyakchalar) ko'pincha davolanadi; sensonevral buzilish (ichki quloq kortiyev organi yoki VIII nerv — GJB2 geni, ototoksik dorilar, meningit) esa turg'un bo'lib, raqamli eshitish apparati yoki koxlear implant talab qiladi. Tug'ruqxonada chaqaloqlar og'riqsiz OAE va KSBP (BERA) bilan tekshiriladi."
       },
       {
-        "t": "daktilologiya va imo-ishora nutqi",
-        "d": "daktilologiya va imo-ishora nutqi. Sog'lom bolalar oddiy daktil va imo-ishoralarni bilib olsa, tushunmovchilik to'sig'i bir zumda qulaydi va samimiy do'stlik boshlanadi."
+        "t": "R.M. Boskis pedagogik tasnifi va 1–2-tur maktablar",
+        "d": "R.M. Boskis 3 mezonni olgan: 1) eshitish pasayishi darajasi; 2) buzilish vaqti (nutqdan oldin — erta kar, nutqdan keyin — kech kar); 3) pedagogik sharoit. 1-tur maktab — kar bolalar; 2-tur maktab — zaif eshituvchi va nutqi saqlangan kech kar bolalar (har ikkalasi umumta'lim senzini saqlaydi!)."
       },
       {
-        "t": "talaffuzga o'rgatish, labdan o'qish ko'nikmasi",
-        "d": "talaffuzga o'rgatish, labdan o'qish ko'nikmasi. Labdan o'qish ko'rish analizatori orqali eshituv nuqsonini kuchli kompensatsiya qiluvchi vositadir."
+        "t": "Koxlear implantatsiya (KI) va I.V. Koroleva reabilitatsiyasi",
+        "d": "Koxlear implant ichki quloq eshitish nervini to'g'ridan-to'g'ri elektr impulsi bilan qo'zg'atadi. Ammo operatsiyaning o'zi nutq bermaydi — uzoq muddatli surdoreabilitatsiya shart: 1) Tovush bor/yo'q; 2) Nutqsiz tovushlar (baraban, qo'ng'iroq); 3) So'z-bo'g'in ritmi; 4) Nutqni tushunish va ravon og'zaki nutq."
       },
       {
-        "t": "eshitish apparatlari va koxlear implantatsiyadan keyingi reabilitatsiya",
-        "d": "3-daraja (56-70 dB): odatiy nutq quloq tagida aytilgandagina eshitiladi, maxsus eshitish apparatisiz ta'lim olish qiyin kechadi."
+        "t": "Daktil, imo-ishora tili, labdan o'qish va inklyuziv akustika",
+        "d": "Daktilologiya — harfma-harf barmoq alifbosi; O'zbek imo-ishora tili — o'z grammatikasiga ega mustaqil til. Labdan o'qishda o'xshash ko'rinadigan tovushlar ([p–b–m], [t–d–n]) farqlanmaydi, shuning uchun qoldiq eshituv va yozuv ulanadi. Inklyuziv sinfda 1–2-parta, ochiq yorug' yuz, FM-mikrofon (Rojer), fonetik ritmika va S.A. Zikov predmetli-amaliy metodi hal qiluvchi."
       }
     ],
     "mustKnow": [
-      "Inson nutq zonasi chastotalarida (500, 1000, 2000, 4000 Gts) tovushlarni qabul qilish darajasiga ko'ra — L.V.Neyman nutq tovushlarini eshitish uchun eng muhim bo'lgan 500-4000 Gts diapazoni bo'yicha eshitish zaifligi darajalarini ishlab.",
-      "Nutq va tafakkurning shakllanishi aynan shu davrga to'g'ri kelgani sababli, kechikish chuqur soqovlikka olib kelishi mumkin — Agar eshitmaydigan bola 3-5 yoshda maxsus ta'lim olmasa, uning miyasida nutq markazlari so'nib, ikkilamchi aqliy.",
-      "41 dB dan 55 dB gacha — 2-daraja (41-55 dB): odatiy so'zlashuv nutqi yaqindan eshitiladi, pichirlash deyarli eshitilmaydi; nutqda ko'plab kamchiliklar bo'ladi.",
-      "Kelishik qo'shimchalarini aralashtirish, gapda so'zlar tartibining buzilishi va ko'makchilarni tushirib qoldirish — Eshituv orqali grammatik moslashuvni eshitmagani sababli, yozuvda o'zbek tili grammatikasi qat'iy vizual qoidalar bilan.",
-      "56 dB dan 70 dB gacha — 3-daraja (56-70 dB): odatiy nutq quloq tagida aytilgandagina eshitiladi, maxsus eshitish apparatisiz ta'lim olish qiyin kechadi.",
-      "Nutqsiz baland tovushlar (baraban, qo'ng'iroq, qarsak, eshik taqillashi) — Dastlab 'Tovush bor yoki yo'q' reaksiyasi, so'ngra nutqsiz tovushlar, undan keyin nutq fonemalari bosqichma-bosqich o'rgatiladi."
+      "Nutq chastota zonasi (L.V. Neyman) = 500, 1 000, 2 000, 4 000 Gts.",
+      "Desibel jadvali: I(26–40) · II(41–55) · III(56–70) · IV(71–90) · Karlik(>90 dB).",
+      "Chaqaloqlar obyektiv eshitish skriningi = OAE (otoakustik emissiya) + KSBP (ABR/BERA).",
+      "Lingning 6 tovushi testi ([a, u, i, sh, s, m]) — har tong apparat/KI ishlashini 1 daqiqada tekshirish.",
+      "FM-tizim (Rojer mikrofoni) — inklyuziv sinfda masofa va shovqin to'sig'ini 80% gacha kamaytiradi.",
+      "S.A. Zikov predmetli-amaliy tizimi va E.I. Leongard/T.M. Vlasova fonetik ritmikasi — surdota'limning asosiy metodlari."
     ],
     "mistakes": [
-      "Xato: \"Yuqori ultratovush tebranishlari diapazonidagi (8000 dan 20000 Gts gacha) ostonaviy ko'rsatkichlarga ko'ra\" variantini tanlash. To'g'ri: \"Inson nutq zonasi chastotalarida (500, 1000, 2000, 4000 Gts) tovushlarni qabul qilish darajasiga ko'ra\".",
-      "Xato: \"Chunki bu davrda eshitish nervi tolalari jarrohlik amaliyotisiz o'z-o'zidan to'liq tiklanish xususiyatiga ega bo'lganligi sababli\" variantini tanlash.",
-      "Xato: \"100 dB dan ortiq\" variantini tanlash. To'g'ri: \"41 dB dan 55 dB gacha\" — 2-daraja (41-55 dB): odatiy so'zlashuv nutqi yaqindan eshitiladi, pichirlash deyarli eshitilmaydi; nutqda ko'plab kamchiliklar bo'ladi."
+      "Xato: Koxlear implant qo'yilgach bola o'z-o'zidan darhol gapira boshlaydi deyish. To'g'ri: Implant tovush signalini beradi, ma'noli nutqni esa tizimli surdoreabilitatsiya va oila muhiti shakllantiradi.",
+      "Xato: Daktil alifbosi va imo-ishora tilini bir xil narsa deb hisoblash. To'g'ri: Daktil — harfma-harf ko'rsatish; imo-ishora tili — mustaqil grammatikali to'laqonli til.",
+      "Xato: Zaif eshituvchi bola bilan baland qichqirib va labni g'ayritabiiy cho'zib gapirish. To'g'ri: O'rtacha tabiiy ovoz, sokin aniq artikulyatsiya, yorug' yuz va 1–2-parta qoidasiga amal qilinadi.",
+      "Xato: Kech kar bo'lgan (nutqi shakllangan) bolani 1-tur kar bolalar maktabiga yuborish. To'g'ri: Nutqini saqlab qolish uchun 2-tur maktab yoki KI reabilitatsiya tizimiga joylashtiriladi."
     ],
     "mnemonics": [
-      "Neyman tasnifi = Nutqiy chastotalar (500-4000 Gts) bo'yicha eshitish ostonasi.",
-      "Erta surdotarbiya = Soqovlik va nutqiy qashshoqlikning oldini olish.",
-      "2-daraja zaif eshitish = 41-55 dB."
+      "dB zinapoyasi: I(26–40) | II(41–55) | III(56–70) | IV(71–90) | Karlik(>90 dB)!",
+      "Konduktiv = Tashqi/o'rta (o'tkazish) | Sensonevral = Ichki quloq/nerv (qabul qilish)!",
+      "1-tur = Erta kar | 2-tur = Zaif eshituvchi + Kech kar (nutqi saqlangan)!",
+      "Inklyuziv surdo = 1–2-parta + Yorug' yuz + FM-mikrofon + Doskada yozuv!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, L.V. Neyman, R.M. Boskis, I.V. Koroleva va S.A. Zikov darsliklari asosida",
+    "updatedAt": "2026-12-07"
   },
   "250": {
-    "summary": "Tiflopedagogika va ko'rish nuqsonlari: Tiflopedagogika: ko'rish analizatori buzilishlari (ko'rlik, zaif ko'rish, strabizm, ambliopiya); L.Brayl relyefli-nuqtali yozuv tizimi; ko'rish nuqsoni bor bolalarni fazoda mo'ljal olishga o'rgatish; maxsus tiflouskunalar va ko'rish gigiyenasi.",
+    "summary": "Tiflopedagogika va ko'rish nuqsonlari: ko'rlik (visus 0–0.04, 3-tur) va zaif ko'rish (visus 0.05–0.2, 4-tur), Lui Brayl 6 nuqtali yozuv tizimi (63 belgi), ambliopiya/strabizm (pleoptika-ortoptika-diploptika), miopiya/gipermetropiya/glaukoma/ROP/nistagm, fazoviy mo'ljal va oq hassa, verbalizm va blindizmlar, NVDA/Brayl displeyi hamda ko'rish gigiyenasi.",
     "keyPoints": [
       {
-        "t": "Tiflopedagogika",
-        "d": "Tiflopedagog Brayl yozuvida xatosiz yoza olishi, o'qiy olishi va zamonaviy ekran o'qigich dasturlarini mukammal o'rgata bilishi shart."
+        "t": "Visus me'yorlari va 3–4-tur maxsus maktablar",
+        "d": "Yaxshi ko'radigan ko'zda ko'zoynak korreksiyasi bilan: Ko'rlik (mutlaq 0 va amaliy/qoldiq 0.01–0.04) — 3-tur ko'zi ojizlar maktabi (asosiy vosita — Brayl yozuvi va taktil-eshitish); Zaif ko'rish (visus 0.05–0.2) — 4-tur zaif ko'ruvchilar maktabi (asosiy analizator — qoldiq ko'rish, 16–20 pt yirik shrift, lupa, yuqori kontrast)."
       },
       {
-        "t": "Brayl relyefli-nuqtali yozuv tizimi",
-        "d": "Brayl relyefli-nuqtali yozuv tizimi. Lui Brayl 6 ta nuqtaning turli kombinatsiyalari (jami 63 ta belgi) orqali barcha harflar, raqamlar va belgilarni kodlagan."
+        "t": "Lui Brayl olti nuqtali yozuv tizimi va tiflotexnika",
+        "d": "Brayl katakchasida 6 nuqta: chap ustun 1-2-3, o'ng ustun 4-5-6 (2⁶ − 1 = 63 ta belgi). Pribor va grifelda qog'oz orqasidan O'NGDAN CHAPGA yozilib, varaq ag'darilgach CHAPDAN O'NGGA o'qiladi (Perkins mashinkasi va elektron Brayl displeyida chapdan o'ngga). NVDA, JAWS, VoiceOver ekran o'qigichlari, DAISY audio-darsliklari va CCTV video-lupalar raqamli mustaqillik beradi."
       },
       {
-        "t": "ko'rish nuqsoni bor bolalarni fazoda mo'ljal olishga o'rgatish",
-        "d": "Tiflopsixologiya ko'rish nuqsoni insonning ichki olamiga va shaxsiga qanday ta'sir qilishini ilmiy tushuntirib beradi."
+        "t": "Asosiy oftalmologik holatlar va davolash bosqichlari",
+        "d": "Miopiya (yaqindan ko'rish, «−» botiq linza) va glaukoma (ko'z ichki bosimi) da og'ir yuk ko'tarish, boshni pastga egish va keskin sakrash TAQIQLANADI (to'r parda ko'chishi xavfi!). Gipermetropiya («+» linza), astigmatizm (silindrik linza), katarakta (gavhar xiralashishi), ROP (chala tug'ilganlar to'r parda tomirlari), nistagm (qulay «nol nuqta» burchagini majburlab to'g'rilama!). Ambliopiya/strabizm davosi: Pleoptika (okklyuzor) → Ortoptika → Diploptika."
       },
       {
-        "t": "maxsus tiflouskunalar va ko'rish gigiyenasi",
-        "d": "maxsus tiflouskunalar va ko'rish gigiyenasi. Tibbiy-pedagogik me'yor: 0.04 gacha mutlaq yoki amaliy ko'rlik; 0.05 dan 0.2 gacha zaif ko'rish (slabovidyashchiye) toifasidir."
+        "t": "Fazoviy mo'ljal (orientatsiya va mobillik) va hamrohlik etikasi",
+        "d": "V.Z. Deniskina va L.I. Solntseva tizimi: tana sxemasi va parta → sinfxona → maktab yo'lagi/hovlisi → shahar marshruti + oq hassa (yoy texnikasi). «Sighted Guide» (Hamrohlik odobi): avval rozilik so'ra → ko'zi ojiz inson hamrohning TIRSAGIDAN tutib yarim qadam ortda yuradi → zina va eshik haqida oldindan sokin ogohlantiriladi."
       },
       {
-        "t": "Tiflopedagogika va ko'rish nuqsonlari — 5-asosiy yo'nalish",
-        "d": "Tiflopedagogika va ko'rish nuqsonlari — 5-asosiy yo'nalish. Ko'rish yo'qolganda, inson qadam tovushi, aks-sado va shovqin yo'nalishiga qarab xonaning o'lchamini va to'siqlarni aniqlay oladi."
+        "t": "Verbalizm, blindizmlar va ko'rish gigiyenasi (4-tur/inklyuziya)",
+        "d": "Verbalizm (buyumni tasavvur qilmay quruq so'z ishlatish) ga qarshi real buyum, hajmli maket va taktil grafika qo'llaniladi. Blindizmlar (tebranish, ko'z ishqalash — sensor ochlik) jazo bilan emas, faol taktil-harakatli o'yin bilan siqib chiqariladi. Ko'rish gigiyenasi: 300–500 lyuks yorug'lik, jilosiz qog'oz, sariq-qora kontrast, 30–40° qiya taglik va har 15–20 daqiqada ko'z gimnastikasi (E.S. Avetisov)."
       }
     ],
     "mustKnow": [
-      "Bu klassik olti nuqta matritsasining xalqaro standarti: chap ustun (1-2-3) va o'ng ustun (4-5-6).",
-      "Ko'rlik — yaxshi ko'radigan ko'zda korreksiya bilan visus 0 dan 0.04 gacha; Zaif ko'rish — visus 0.05 dan 0.2 gacha bo'lgan holat — Tibbiy-pedagogik me'yor: 0.04 gacha mutlaq yoki amaliy ko'rlik;",
-      "6 ta bo'rtma nuqtadan iborat matritsa (ikki ustunda uchtadan nuqta) — Lui Brayl 6 ta nuqtaning turli kombinatsiyalari (jami 63 ta belgi) orqali barcha harflar, raqamlar va belgilarni kodlagan.",
-      "Dastlab tanish xona va sinfda, so'ngra maktab binosida, keyin hovlida va asta-sekin shahar ko'chalarida xavfsiz marshrut bo'yicha — Bosqichma-bosqich kengayib boruvchi marshrut bolada o'z harakatiga ishonch va mustaqil xavfsiz mobillikni.",
-      "Ko'zoynaklar, kontakt linzalar, kattalashtiruvchi lupalar, teleskopik ko'zoynaklar va elektron kattalashtirgichlar — Zamonaviy elektron lupalar matnni 50 barobargacha kattalashtirib, kontrastini o'zgartirib ko'rsatish imkonini beradi.",
-      "Ambliopiya va strabizmda yaxshi ko'radigan ko'zni maxsus to'siq bilan yopib, zaiflashgan ko'zni faol ishlashga undash uchun — Okklyuzor sog'lom ko'zni yopganda, miya zaif ko'zdan kelayotgan signallarni qabul qilishga va ko'rish markazini."
+      "Ko'rlik = Visus 0–0.04 (3-tur, Brayl) | Zaif ko'rish = Visus 0.05–0.2 (4-tur, yirik shrift/lupa).",
+      "Brayl 6 nuqtasi = Chap 1-2-3, O'ng 4-5-6 → 63 ta belgi; pribor bilan o'ngdan chapga yozilib, chapdan o'ngga o'qiladi.",
+      "Pleoptika (okklyuzor: yaxshi ko'zni yopib, zaif ambliopiyali ko'zni ishlatish) → Ortoptika → Diploptika (binokulyar tiklash).",
+      "Yuqori miopiya va glaukomada og'ir yuk, keskin sakrash va boshni pastga egish QAT'IY TAQIQLANADI (to'r parda ko'chishi xavfi!).",
+      "Sighted Guide odobi: ruxsat so'ra → tirsakdan ushlasin → yarim qadam ortda (oq hassaga ruxsatsiz tegma!).",
+      "Nistagmda bola boshini qulay «nol nuqta» burchagida qiyshaytirsa majburlab to'g'rilanmaydi; daltonizmda rangga shtrix/shakl/yozuv qo'shiladi."
     ],
     "mistakes": [
-      "Xato: \"Yuqori qatorda chapdan o'ngga 1, 2, 3; pastki qatorda chapdan o'ngga 4, 5, 6 tartibida\" variantini tanlash. To'g'ri: \"Chap ustunda yuqoridan pastga 1, 2, 3;",
-      "Xato: \"Ko'rlik — visus 0.2 dan 0.5 gacha bo'lgan holat; Zaif ko'rish — visus 0.6 dan 0.9 gacha bo'lgan oraliq\" variantini tanlash. To'g'ri: \"Ko'rlik — yaxshi ko'radigan ko'zda korreksiya bilan visus 0 dan 0.04 gacha;",
-      "Xato: \"4 ta bo'rtma nuqtadan iborat matritsa (kvadrat shaklidagi katakcha)\" variantini tanlash. To'g'ri: \"6 ta bo'rtma nuqtadan iborat matritsa (ikki ustunda uchtadan nuqta)\" — Lui Brayl 6 ta nuqtaning turli kombinatsiyalari (jami 63 ta belgi)."
+      "Xato: Okklyuzor bilan zaiflashgan («dangasa») ko'zni yopib qo'yish. To'g'ri: To'g'ri okklyuziyada yaxshi ko'radigan ko'z vaqtincha yopilib, zaif ko'z faol mashq qildiriladi.",
+      "Xato: Ko'zi ojiz insonga yordam berishda qo'lidan yoki oq hassasidan tortib oldinga itarish. To'g'ri: Ruxsat so'raladi va u hamrohning tirsagidan ushlab yarim qadam orqada yuradi.",
+      "Xato: Zaif ko'ruvchi (visus 0.1) bolaga qoldiq ko'rishini ishlatishni taqiqlab darhol Braylga o'tkazish. To'g'ri: Visus 0.05–0.2 da qoldiq ko'rish gigiyena va yirik shrift bilan himoyalanib rivojlantiriladi.",
+      "Xato: Blindizmlar (tebranish, ko'z bosish) uchun bolani qo'pol urishish. To'g'ri: Bu sensor ochlik belgisi — qiziqarli taktil-harakatli faoliyatga almashtiriladi."
     ],
     "mnemonics": [
-      "Brayl matritsasi = Chap ustun (1,2,3) va o'ng ustun (4,5,6).",
-      "Ko'rlik = Visus 0-0.04; Zaif ko'rish = Visus 0.05-0.2.",
-      "Brayl tizimi = 6 ta bo'rtma nuqtali matritsa."
+      "Visus: 0–0.04 = Ko'rlik (3-tur) | 0.05–0.2 = Zaif ko'rish (4-tur)!",
+      "Brayl: Chap(1-2-3) + O'ng(4-5-6) = 63 belgi | Pribor: O'ng→Chap yoz, Chap→O'ng o'qi!",
+      "Miopiya(−, oldinda) | Gipermetropiya(+, orqada) | Katarakta(gavhar) | Glaukoma(bosim)!",
+      "Verbalizmga qarshi = Real buyum + Maket | Blindizmga qarshi = Faol taktil harakat!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, A.G. Litvak, L.I. Solntseva, V.Z. Deniskina va B.K. Tuponogov darsliklari asosida",
+    "updatedAt": "2026-12-07"
   },
   "251": {
-    "summary": "Autizm (RDA) va ruhiy rivojlanishi kechikkan (RRK) bolalar: Autizm va RRK korreksiyasi: erta bolalik autizmi (RDA / ASD) belgilari, stereotipik harakatlar, ijtimoiy muloqot yetishmovchiligi, ABA-terapiya elementlari; RRK etiologik turlari (K.S.Lebedinskaya tasnifi), hissiy-irodaviy yetishmovchilik va korreksion ta'lim.",
+    "summary": "Autizm spektrining buzilishi (ASB/ASD) va ruhiy rivojlanishi kechikkan (RRK/ZPR) bolalar: Leo Kanner, Gans Asperger, Lorna Uing triadasi, DSM-5/XKT-11 (6A02), O.S. Nikolskaya 4 guruhi, M-CHAT-R/F va ADOS-2/ADI-R, ABA (A-B-C, FCT), PECS (6 bosqich), TEACCH, Social Stories, Sensor integratsiya (meltdown vs tantrum), K.S. Lebedinskaya 4 RRK turi va RRK vs oligofreniya differensial diagnostikasi.",
     "keyPoints": [
       {
-        "t": "Autizm va RRK korreksiyasi",
-        "d": "Autizm va RRK korreksiyasi: erta bolalik autizmi (RDA / ASD) belgilari, stereotipik harakatlar, ijtimoiy muloqot yetishmovchiligi, ABA-terapiya elementlari. Erta maktabgacha korreksiya 1-sinfdagi turg'un o'zlashtirmaslikning oldini oladi."
+        "t": "Autizm spektri (DSM-5 / XKT-11 6A02) va O.S. Nikolskaya 4 guruhi",
+        "d": "Lorna Uing triadasi DSM-5/XKT-11 da 2 klasterga birlashtirildi: 1) sotsial muloqot/o'zaro ta'sir tanqisligi; 2) takroriy-stereotipik xulq va sensor sezgirlik (+ 3 qo'llab-quvvatlash darajasi). O.S. Nikolskaya 4 guruhi: 1 (to'liq chetlanish — «dala xulqi», eng og'ir); 2 (faol rad etish, stereotiplar, exolaliya); 3 (monologik tor qiziqishlar — Asperger tipiga yaqin); 4 (uyatchan, tez toliqish, inklyuziyaga eng qulay)."
       },
       {
-        "t": "RRK etiologik turlari",
-        "d": "RRK etiologik turlari (K. Asperger sindromida bolalar yuqori so'z boyligiga va hatto ayrim sohalarda (matematika, dasturlash) qobiliyatga ega bo'ladi, lekin his-tuyg'ularni anglash qiyin kechadi."
+        "t": "Erta skrining (M-CHAT-R/F) va ilmiy korreksiya (ABA, PECS, TEACCH)",
+        "d": "16–30 oyda M-CHAT-R/F skriningi («qizil bayroqchalar»: 12 oyda ism/barmoq/Joint Attention yo'qligi, regressiya); oltin standart — ADOS-2 + ADI-R. ABA: A-B-C tahlil, 4 xulq funksiyasi (qochish, e'tibor, buyum, sensor), ijobiy mustahkamlash, FCT, Prompting/Fading. PECS (6 bosqich, og'zaki nutqni rag'batlantiradi!). TEACCH (vizual jadval, «Avval → Keyin», zonalash). Social Stories (Kerol Grey) va DIR/Floortime (Grinspen)."
       },
       {
-        "t": "Lebedinskaya tasnifi), hissiy-irodaviy yetishmovchilik va korreksion",
-        "d": "Lebedinskaya tasnifi), hissiy-irodaviy yetishmovchilik va korreksion ta'lim. Organik infantilizmda miya strukturalarining nozik organik yetishmovchiligi bo'ladi; korreksiya uzoq muddatli pedagogik yordamni talab etadi."
+        "t": "Sensor integratsiya (Jin Ayres): Meltdown vs Tantrum va Stimming",
+        "d": "Gipersezgirlikda shovqin yutuvchi quloqchin va sokin burchak; giposezgirlikda proprioseptiv bosim/harakat. Meltdown (sensor portlash) — maqsadli injiqlik (tantrum) emas: unda tanbeh va uzun gap to'xtatilib, tinch xavfsiz muhit beriladi! Xavfsiz stimming (qo'l silkitish) taqiqlanmaydi; zararli xulqgina muqobilga almashtiriladi."
       },
       {
-        "t": "Autizm",
-        "d": "Autizm (RDA) va ruhiy rivojlanishi kechikkan (RRK) bolalar — 4-asosiy yo'nalish. Autizmli bolalar noaniqlikdan qattiq xavotirga tushadi; vizual jadval voqealar rivojini tushunarli qilib, ruhiy barqarorlik beradi."
+        "t": "K.S. Lebedinskaya (1982) — RRK ning 4 etiologik turi",
+        "d": "1) Konstitutsional RRK (garmonik psixofizik infantilizm, o'yin motivi ustun, prognozi eng yaxshi); 2) Somatogen RRK (surunkali kasallik, asteniya va giperopeka); 3) Psixogen RRK (noqulay tarbiya: gipoopeka, giperopeka, psixotravma); 4) Serebral-organik RRK (erta gipoksiya, tug'ruq travmasi, neyroinfeksiya — eng ko'p uchraydigan va eng turg'un tur)."
       },
       {
-        "t": "Autizm",
-        "d": "Autizm (RDA) va ruhiy rivojlanishi kechikkan (RRK) bolalar — 5-asosiy yo'nalish. Exolaliya — autizmda nutq muloqot vositasi sifatida emas, avtomatlashgan mexanik ovoz sifatida takrorlanishidir."
+        "t": "RRK vs Oligofreniya differensial diagnostikasi va 7-tur metodikasi",
+        "d": "V.I. Lubovskiy, U.V. Ulyenkova, T.V. Yegorova, N.V. Babkina: RRKda rivojlanish mozaik, Yaqin rivojlanish zonasi (YaRZ) keng — dozalangan yordamni qabul qilib yangi analogik topshiriqqa ko'chiradi (transfer), umumta'lim senzini (7-tur va inklyuziv sinf) egallay oladi! Oligofreniyada zararlanish total-diffuz va YaRZ tor."
       }
     ],
     "mustKnow": [
-      "Ijtimoiy o'zaro muloqotning buzilishi, kommunikatsiya (nutqiy va noverbal aloqa) yetishmovchiligi hamda xulq-atvordagi stereotipik cheklangan harakatlar — Leo Kanner 1943-yilda ta'riflagan triada: ijtimoiy munosabat yetishmovchiligi,.",
-      "Konstitutsional, somatogen, psixogen va serebral-organik kelib chiqishli RRK — K.S.Lebedinskaya 1982-yilda RRKni kelib chiqish sabablariga ko'ra ushbu to'rtta chuqur klinik-psixologik turga ajratgan.",
-      "Bola xohlagan narsasining rasmli kartochkasini muloqot sherigining kaftiga topshirib, evaziga o'sha narsani olishni o'rganadi — PECS 1-bosqichi — fizik almashinuv: bola narsa rasmini kattaga berib, o'z istagini ifoda etishning asosiy.",
-      "Hissiy-irodaviy soha va tana tuzilishining go'yo kichikroq yoshdagi boladek bo'lishi (o'yin faoliyati ustun, o'qishga qiziqish yo'q) — Garmonik infantilizmda bola jismonan va ruhan o'z yoshidan 1-2 yil kichikdek ko'rinadi;",
-      "Ko'rgazmali-obrazli xotira so'z-mantiqiy xotiraga nisbatan ancha mustahkam va faol bo'ladi — RRKli bola ko'rgan narsasini yaxshi eslab qoladi; mavhum so'z va qoidalarni eslab qolish uchun esa tayanch obrazlar talab etiladi.",
-      "RRKli bolalar umumta'lim maktabi darajasidagi bilimlarni o'zlashtiradi, ko'proq ularga maxsus metodik yordam va vaqt beriladi."
+      "Autizm erta skriningi = M-CHAT-R/F (16–30 oy) | Oltin standart diagnostika = ADOS-2 (kuzatuv) + ADI-R (ota-ona intervyusi).",
+      "ABA A-B-C = Antecedent (Oldin) → Behavior (Xulq) → Consequence (Oqibat); 4 funksiya: Qochish, E'tibor, Buyum, Sensor.",
+      "PECS 1→4 bosqich: Almashish → Masofa → Farqlash → «Men ... xohlayman» gap tasmasi (og'zaki nutqni to'smaydi, rivojlantiradi!).",
+      "K.S. Lebedinskaya 4 RRK turi: Konstitutsional · Somatogen · Psixogen · Serebral-organik (eng ko'p va eng turg'un!).",
+      "RRK vs Oligofreniya oltin mezoni: RRKda mozaik tuzilma + keng YaRZ + dozalangan yordamdan so'ng analogik ko'chirish (transfer).",
+      "7-tur maktab (RRK) umumta'lim senzini saqlaydi; algoritmik tayanch kartochkasi va qisqa qadamlar muvaffaqiyat kalitidir."
     ],
     "mistakes": [
-      "Xato: \"Intellektning chuqur pasayishi, ko'rish va eshitish analizatorlarining birlamchi shikastlanishi hamda harakat tayanch apparatining falajlanishi\" variantini tanlash.",
-      "Xato: \"Sensor, motor, optik va akustik-mnestik kelib chiqishli rivojlanish kechikishi\" variantini tanlash. To'g'ri: \"Konstitutsional, somatogen, psixogen va serebral-organik kelib chiqishli RRK\" — K.S.Lebedinskaya 1982-yilda RRKni kelib chiqish.",
-      "Xato: \"Bolaga murakkab jumlalar yozilgan kartochkalardan sintaktik konstruksiyalar tuzishni va ovoz chiqarib o'qishni o'rgatish\" variantini tanlash."
+      "Xato: PECS kartochkalari bolani gapirishdan to'xtatib qo'yadi deyish. To'g'ri: Klinik tadqiqotlar PECS/AAC og'zaki nutq chiqishini rag'batlantirib, muammoli xulqni kamaytirishini isbotlagan.",
+      "Xato: Meltdown (sensor portlash) paytida bolani urishib intizomga chaqirish. To'g'ri: Meltdown da gap va stimullarni kamaytirib, sokin xavfsiz burchak beriladi.",
+      "Xato: RRK bolani o'qishda qiynalgani uchun 8-tur yordamchi maktabga yo'naltirish. To'g'ri: RRK — 7-tur maktab, korreksion sinf yoki inklyuziv sinf (senzli ta'lim!).",
+      "Xato: Autizmli bolaning ko'ziga qarashga boshini ushlab majburlash va xavfsiz stimmingni taqiqlash. To'g'ri: Bu sensor stressni oshirib muloqotni buzadi."
     ],
     "mnemonics": [
-      "Kanner triadasi = Ijtimoiy muloqot buzilishi + Kommunikatsiya yetishmovchiligi + Stereotipiyalar.",
-      "Lebedinskaya tasnifi = Konstitutsional, somatogen, psixogen, serebral-organik RRK.",
-      "PECS 1-bosqich = Kartochkani narsa evaziga qo'lga topshirish."
+      "Nikolskaya 1→4: 1(Dala xulqi) → 2(Stereotip/rad) → 3(Monolog) → 4(Uyatchan/eng yengil)!",
+      "Lebedinskaya 4 RRK = Konst(infantilizm) · Somat(xastalik) · Psixo(tarbiya) · Serebral(organik — eng ko'p)!",
+      "Meltdown ≠ Tantrum! Meltdown = Sokin burchak + Kam so'z | Tranzitsiya = Taymer + «Avval → Keyin»!",
+      "RRK oltin mezoni = Mozaik + Keng YaRZ + Analogik ko'chirish (7-tur, senzli)!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Defektologiya fan spetsifikatsiyasi, DSM-5/XKT-11, O.S. Nikolskaya, K.S. Lebedinskaya, U.V. Ulyenkova va xalqaro ABA/TEACCH/PECS manbalari asosida",
+    "updatedAt": "2026-12-07"
   },
   "252": {
-    "summary": "Kasb standarti: Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik.",
+    "summary": "O'qituvchining (defektologning) kasb standarti: 7 ta kompetensiya domeni, O'RQ-901 («Pedagogning maqomi»), O'RQ-637 («Ta'lim to'g'risida», 20-modda), O'RQ-641 («Nogironligi bo'lgan shaxslar huquqlari»), PQ-4860 (1–3 ATE o'quvchi), BMT CRPD 24-modda, 2026 MMTV attestatsiyasi (50 savol, 90 daq, II/I/Oliy/70% ustama, 15+ yil umrbod), PTPK/TMK va defektologik deontologiya.",
     "keyPoints": [
       {
-        "t": "Pedagogning kasbiy standarti",
-        "d": "Pedagogning kasbiy standarti: o'quv jarayonini rejalashtirish, ta'lim samaradorligini ta'minlash, o'zlashtirishni baholash va qayta aloqa, tarbiyaviy faoliyat, xavfsiz rivojlantiruvchi ta'lim muhiti, o'z-o'zini rivojlantirish hamda hamkasblar va ota-onalar bilan hamkorlik. 7-tur muassasalari RRKli bolalarni maxsus metodik yordam bilan umumta'lim standartiga yetkazadi."
+        "t": "O'qituvchi (defektolog) Kasb standartining 7 ta domeni",
+        "d": "1) O'quv jarayonini rejalashtirish (IEP/SMART); 2) O'qitish samaradorligi (EBP, differensiatsiya); 3) Baholash va monitoring (formativ, ipsativ); 4) Xavfsiz va inklyuziv ta'lim muhiti (bullingga nol toqatlilik); 5) Ota-ona va ko'p tarmoqli jamoa bilan hamkorlik; 6) Uzluksiz kasbiy rivojlanish (kredit-modul, Action Research); 7) Kasbiy etika, deontologiya va bola huquqlari."
       },
       {
-        "t": "Kasb standarti — 2-asosiy yo'nalish",
-        "d": "Tashxis va oilaviy sirning daxlsizligi qonun va kasb standarti bilan qat'iy qo'riqlanadi."
+        "t": "2026-yil MMTV attestatsiyasi me'yorlari va imtiyozlari",
+        "d": "Malaka sinovi: 50 ta test (35 mutaxassislik + 5 Kasb standarti + 10 Pedagogik mahorat), 90 daqiqa, maksimal 100 ball. Chegaralar: II toifa ≥ 60, I toifa ≥ 70, Oliy toifa ≥ 80, Vazir jamg'armasi 70% ustama ≥ 86 ball. Navbatdagi attestatsiya — 5 yilda 1 marta bepul; navbatdan tashqari — ixtiyoriy (past ballda avvalgi toifa tushmaydi!). 15+ yil uzluksiz Oliy toifa — umrbod saqlanadi; elektron apellyatsiya huquqi kafolatlangan."
       },
       {
-        "t": "Kasb standarti — 3-asosiy yo'nalish",
-        "d": "Kasb standarti — 3-asosiy yo'nalish. 5-sinfdan boshlab o'quvchilar duradgorlik, tikuvchilik, pazandachilik kabi jamiyatda mustaqil yashashga yordam beruvchi kasblarga o'rgatiladi."
+        "t": "Milliy va xalqaro inklyuziya qonunchiligi",
+        "d": "O'RQ-901 (2024): pedagog sha'ni, metod tanlash erkinligi, kasbiy bo'lmagan ishlarga (hudud tozalash, yig'im-terim) jalb qilmaslik! O'RQ-637 (20-modda): inklyuziv ta'lim. O'RQ-641 (2020) va BMT CRPD 24-modda (2021 ratifikatsiya): oqilona moslashtirish, kamsitmaslik, OTMlarda 2% davlat granti kvotasi. PQ-4860: bitta inklyuziv sinfda 1–3 nafar ATE o'quvchi (jami ≤ 25)."
       },
       {
-        "t": "Kasb standarti — 4-asosiy yo'nalish",
-        "d": "Kasb standarti — 4-asosiy yo'nalish. 8-tur yordamchi maktabi yengil aqliy zaif bolalarga moslashtirilgan ta'lim va kasb-hunar o'rgatadi."
+        "t": "PTPK (PMPK), Maktab PPK va TMK (uyda ta'lim) vakolatlari",
+        "d": "Maktab PPK konsiliumi maktab ichida birlamchi yordam va IEPni yo'lga qo'yadi. PTPK (PMPK) ko'p tarmoqli tekshiruvdan so'ng ota-onaning yozma xabardor roziligi bilan maxsus/inklyuziv ta'lim marshrutini tavsiya qiladi. TMK (Tibbiy-maslahat komissiyasi) xulosasi + ota-ona arizasi asosida uyda yakka tartibda bepul ta'lim ajratiladi."
       },
       {
-        "t": "Kasb standarti — 5-asosiy yo'nalish",
-        "d": "Kasb standarti — 5-asosiy yo'nalish. PTPK — bolaning individual ta'lim yo'nalishini (maxsus yoki inklyuziv) belgilab beruvchi nufuzli ekspert komissiyasidir."
+        "t": "Defektologik deontologiya, maxfiylik va bola himoyasi",
+        "d": "Tashxis va PMPK xulosasi qat'iy maxfiy (ota-onalar majlisida oshkor qilinmaydi!). Defektolog tibbiy dori yozmaydi — vakolat chegarasiga amal qiladi. Foto-video va diagnostika oldidan yozma xabardor rozilik olinadi. Oilaviy zo'ravonlik alomatlari sezilsa maxfiylikni saqlab rahbariyat va bolalarni himoya qilish organiga («Inson» markazi) zudlik bilan xabar berish SHART!"
       }
     ],
     "mustKnow": [
-      "Alohida ta'lim ehtiyojlari bo'lgan bolalarga ta'lim-tarbiya berish tizimini takomillashtirish va inklyuziv ta'lim konsepsiyasini joriy etishga — PQ-4860 qarori O'zbekistonda 2020-2025 yillarda inklyuziv ta'limni bosqichma-bosqich joriy.",
-      "Bitta sinfda 1 nafardan 3 nafargacha alohida ta'lim ehtiyoji bo'lgan o'quvchi — Qonunchilik bo'yicha sog'lom o'quvchilar va ehtiyojmand bolalar uyg'unligi buzilmasligi uchun sinfda ko'pi bilan 1-3 nafar bola qabul qilinadi.",
-      "Nogironligi bo'lgan shaxslarning kamsitishlarsiz va teng imkoniyatlar asosida barcha bosqichlarda sifatli inklyuziv ta'lim olish huquqini — 24-modda — Ta'lim moddasi bo'lib, davlatlarning inklyuziv ta'lim tizimini yaratish bo'yicha.",
-      "Ruhiy rivojlanishi kechikkan (RRK / ZPR) bolalar uchun — 7-tur muassasalari RRKli bolalarni maxsus metodik yordam bilan umumta'lim standartiga yetkazadi.",
-      "Maxsus pedagog faoliyati diagnostika, to'g'ridan-to'g'ri korreksiya, ota-ona va o'qituvchilarga maslahat berish hamda metodik izlanishdan iborat.",
-      "5-sinfdan boshlab o'quvchilar duradgorlik, tikuvchilik, pazandachilik kabi jamiyatda mustaqil yashashga yordam beruvchi kasblarga o'rgatiladi."
+      "2026 Attestatsiya = 50 savol (35 + 5 + 10) | 90 daqiqa | II:60+ · I:70+ · Oliy:80+ · 70% ustama:86+ | 15+ yil Oliy = umrbod!",
+      "O'RQ-901 (2024) = Pedagog maqomi + Kasbiy bo'lmagan ishlarga jalb qilmaslik + Ortiqcha hisobotdan ozod qilish.",
+      "PQ-4860 inklyuziv sinf me'yori = 1–3 nafar ATE o'quvchi (jami ≤ 25 o'quvchi) + maxsus pedagog/tyutor ko'magi.",
+      "BMT CRPD 24-modda (inklyuziv ta'lim) va Bola huquqlari 23-modda (nogironligi bo'lgan bolalar huquqi).",
+      "Oqilona moslashtirishni (1-parta, yirik shrift, qo'shimcha vaqt) rad etish kamsitish hisoblanadi (O'RQ-641).",
+      "Inson birinchi (Person-First) tili: «nogiron/kar bola» emas, «eshitishida nuqsoni bo'lgan o'quvchi»."
     ],
     "mistakes": [
-      "Xato: \"Oliy ta'lim muassasalarida masofaviy o'qitish platformalarini yaratish hamda talabalarning xalqaro almashinuv dasturlarini kengaytirishga\" variantini tanlash.",
-      "Xato: \"Har bir sinfda 5 nafardan 8 nafargacha o'quvchi bo'lishi mumkin\" variantini tanlash. To'g'ri: \"Bitta sinfda 1 nafardan 3 nafargacha alohida ta'lim ehtiyoji bo'lgan o'quvchi\" — Qonunchilik bo'yicha sog'lom o'quvchilar va ehtiyojmand bolalar.",
-      "Xato: \"Nogironligi bo'lgan fuqarolarning davlat organlarida rahbarlik lavozimlariga tayinlanishi va xalqaro safarlarda ishtirokini kafolatlashni\" variantini tanlash."
+      "Xato: Navbatdan tashqari attestatsiyada past ball olsa amaldagi toifa tushib ketadi deyish. To'g'ri: Navbatdan tashqari sinovda past ball chiqsa ham avvalgi toifa saqlanib qoladi!",
+      "Xato: O'quvchining tashxisini sinf ota-onalar majlisida «tushunishlari uchun» aytib berish. To'g'ri: Tashxis va PMPK xulosasi qat'iy kasbiy sirdir.",
+      "Xato: Oilaviy zo'ravonlik izini ko'rganda «oilaning ichki ishi» deb sukut saqlash. To'g'ri: Pedagog bola hayoti va xavfsizligi xavf ostida qolganda vakolatli organ/rahbariyatga zudlik bilan xabar berishi majburiy!",
+      "Xato: Uyda yakka tartibda ta'limni PMPK xulosasi bilan ochish. To'g'ri: Uyda ta'lim uchun Tibbiy-maslahat komissiyasi (TMK) xulosasi va ota-ona arizasi asos bo'ladi."
     ],
     "mnemonics": [
-      "PQ-4860 = Maxsus va inklyuziv ta'lim konsepsiyasi poydevori.",
-      "Inklyuziv sinf me'yori = Bir sinfda 1 dan 3 nafargacha bola.",
-      "CRPD 24-modda = Inklyuziv ta'lim va teng imkoniyatlar kafolati."
+      "Qonunlar kvadrati: 901(Pedagog) · 637(Ta'lim/20-modda) · 641(Nogiron huquqi) · PQ-4860(1–3 ATE)!",
+      "2026 Ballar: 60(II) · 70(I) · 80(Oliy) · 86+(70% ustama) | 15+ Oliy = Umrbod!",
+      "Komissiyalar: PPK(maktab ichi) · PTPK(ta'lim marshruti + rozilik) · TMK(uyda ta'lim)!",
+      "Deontologiya = Maxfiylik + Xabardor rozilik + Vakolat chegarasi + Zo'ravonlikda xabar!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "O'RQ-901 (2024), O'RQ-637 (2020), O'RQ-641 (2020), PQ-4860, BMT CRPD, Milliy Kasb standarti va 2026 MMTV attestatsiya me'yorlari asosida",
+    "updatedAt": "2026-12-07"
   },
   "253": {
-    "summary": "Pedagogik mahorat: Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari; didaktik tamoyillar; dars turlari, darsni rejalashtirish va sinfni boshqarish; sinf rahbari faoliyati, pedagogik etika va qobiliyatlar; ta'lim texnologiyalari hamda defektologiya va maxsus pedagogika metodikasi.",
+    "summary": "Pedagogik mahorat (70%) va defektologiya/inklyuziv pedagogika metodikasi (30%): Blum taksonomiyasi (2001), Vigotskiy YaRZ, Piaje bosqichlari, Gardner ko'p intellekt, Kerol Dvek o'sish tafakkuri, Maslou, Pigmalion/Golem effekti, T. Gordon «Men-xabar», UDL 3 tamoyili, Akkomodatsiya vs Modifikatsiya, Co-teaching (6 model), RTI/MTSS, VAKT multisensor o'qitish va korreksion dars tuzilishi.",
     "keyPoints": [
       {
-        "t": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari",
-        "d": "Pedagogika, didaktika, tarbiya va yosh psixologiyasi asoslari. Didaktik loto va domino o'quvchilarga qoidalarga bo'ysunishni, yo'qotishni xotirjam qabul qilishni va g'alabaga intilishni o'rgatadi."
+        "t": "Klassik pedagogik psixologiya va didaktika ustunlari (70%)",
+        "d": "Blum (Anderson–Krathwohl, 2001): Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish. Piaje (7–11 yosh = aniq operatsiyalar → ko'rgazma shart). K. Dvek (O'sish tafakkuri = mehnat va strategiyani maqtash). R. Rozental (Pigmalion = ishonch o'stiradi; Golem = salbiy yorliq tushiradi). Maslou (xavfsizlik → ijod). Ebbingauz (oralatib takrorlash). J. Sveller (kognitiv yuklamani kamaytirish)."
       },
       {
-        "t": "didaktik tamoyillar",
-        "d": "didaktik tamoyillar. Didaktik o'yin — bilish faoliyatini harakatlantiruvchi vosita; u darsning istalgan bosqichida ta'limiy maqsadga xizmat qiladi."
+        "t": "Sinf boshqaruvi, faol metodlar va formativ baholash",
+        "d": "K. Levin eng samarali uslubi — Demokratik. Tomas–Kilmann nizo yechimi — Hamkorlik (Win-Win). T. Gordon «Men-xabar» — shaxsni emas, vaziyatni aytish. Faol metodlar: Klaster, Venn, INSERT, FSMU, Arra (Jigsaw), B-B-B, «O'yla–Juftlash–Bo'lish», «Svetofor», «Chiqish chiptasi», «Ikki yulduz va bitta istak», PIRLS/TIMSS/PISA funksional savodxonlik."
       },
       {
-        "t": "dars turlari, darsni rejalashtirish va sinfni boshqarish",
-        "d": "dars turlari, darsni rejalashtirish va sinfni boshqarish. Stansiyali ta'limda har bir stansiyada darsning alohida bo'lagi chuqur o'rganiladi, kichik guruhlar bilan individual ishlash ta'minlanadi."
+        "t": "Ta'limning universal dizayni (UDL) va Akkomodatsiya vs Modifikatsiya",
+        "d": "UDL 3 tamoyili: 1) Jalb etishning ko'p usullari («Nega?»); 2) Taqdim etishning ko'p usullari («Nima?» — matn, audio, maket); 3) Ifodalashning ko'p usullari («Qanday?» — og'zaki, rasm, AAC). Akkomodatsiya — standartni tushirmay usul/vaqt/formatni moslash; Modifikatsiya — dastur mazmuni va hajmini soddalashtirish."
       },
       {
-        "t": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar",
-        "d": "sinf rahbari faoliyati, pedagogik etika va qobiliyatlar. Rayonlashtirish sinfda tartib, vizual ravshanlik va har xil faoliyat turlari o'rtasida qulay harakatlanish imkonini yaratadi."
+        "t": "Co-teaching (6 model), RTI/MTSS va Push-in / Pull-out muvozanati",
+        "d": "M. Friend 6 modeli: bir o'qitadi–bir kuzatadi, bir o'qitadi–bir yordam beradi, parallel, stansiya, muqobil va jamoaviy (Team). RTI/MTSS 3 pog'ona: 1) Universal UDL (~80%); 2) Maqsadli kichik guruh (~15%); 3) Intensiv IEP (~5%). Yangi ko'nikma qisqa Pull-out (resurs xona) da qo'yilib, Push-in (sinfda) mustahkamlanadi."
       },
       {
-        "t": "ta'lim texnologiyalari hamda defektologiya va maxsus pedagogika",
-        "d": "ta'lim texnologiyalari hamda defektologiya va maxsus pedagogika metodikasi. Maxsus ta'lim o'ta yuqori hissiy mehnat talab qiladi; pedagog o'z-o'zini tiklash profilaktikasini e'tibordan chetda qoldirmasligi lozim."
+        "t": "VAKT, Skaffolding, Korreksion dars va 1–8-tur metodikasi (30%)",
+        "d": "VAKT (Vizual + Audial + Kinestetik + Taktil) va «Men qilaman → Biz qilamiz → Sen qilasan → Fading» (Skaffolding) maxsus ta'limda eng yuqori samara beradi. Tomlinson 4 qirrali differensiatsiya (Mazmun, Jarayon, Mahsulot, Muhit). Resurs xona va Tyutor maqsadi — izolyatsiya yoki qaramlik emas, mustaqillikka ko'prik! Korreksion dars har bir topshiriqda ta'limiy + korreksion maqsadni birlashtiradi."
       }
     ],
     "mustKnow": [
-      "Yangi dars mavzusini bir vaqtning o'zida og'zaki tushuntirish, slayd, rasm, video, subtitr va ushlab ko'riladigan maketlar bilan berish — Ko'p usullilik har bir bolaga (ko'zi zaif, qulog'i zaif yoki e'tibori sust) bilimni o'ziga qulay.",
-      "O'quvchilar bilan birgalikda muhokama qilinib, 4-5 ta ijobiy shakldagi (inkorsiz) qisqa qoidalar va rasmlar tarzida — Qoidalar ijobiy shaklda bo'lishi kerak: masalan, 'Yugurma' emas, balki 'Sekin qadam tashla'.",
-      "Doskada asosiy tushunchalar, formulalar yoki algoritmlarni chizma va rangli belgilar bilan doimiy ko'rinadigan qilib qo'yish — Vizual langar (anchor chart) ishchi xotirasi zaif bolalarga dars davomida asosiy qoidani unutmasdan topshiriqni.",
-      "O'quvchilarga topshiriq mavzusini tanlash erkinligini berish, ularning qiziqishlarini hisobga olish va faoliyatni amaliy hayotga bog'lash — O'quvchi o'ziga qiziq bo'lgan mavzu yoki usulni tanlay olsa, uning ichki motivatsiyasi va darsdagi.",
-      "Qoidaga amal qilish, navbat kutish, o'xshashlikni qidirish va diqqatni uzoq vaqt bir joyda ushlash ko'nikmasini shakllantiradi — Didaktik loto va domino o'quvchilarga qoidalarga bo'ysunishni, yo'qotishni xotirjam qabul qilishni va.",
-      "Aqliy hujumda erkinlik va tanqidsizlik qoidasi har qanday o'quvchining ichki qo'rquvini yo'qotib, erkin ijod qilishiga yo'l ochadi."
+      "Blum taksonomiyasi (2001): Bilish → Tushunish → Qo'llash → Tahlil → Baholash → Yaratish.",
+      "Pigmalion effekti = Ustoz ishonchi o'quvchini ko'taradi | Golem effekti = Salbiy yorliq natijani tushiradi.",
+      "UDL 3 ustuni = Jalb etish (Nega) + Taqdim etish (Nima) + Ifodalash (Qanday).",
+      "Akkomodatsiya = Usul/vaqt/format moslanadi (standart saqlanadi) | Modifikatsiya = Dastur mazmuni/hajmi soddalashtiriladi.",
+      "Tomlinson 4 qirrasi = Mazmun + Jarayon + Mahsulot + Muhit | VAKT = Vizual + Audial + Kinestetik + Taktil.",
+      "RTI / MTSS = 1-pog'ona (sinf UDL ~80%) → 2-pog'ona (kichik guruh ~15%) → 3-pog'ona (intensiv IEP ~5%)."
     ],
     "mistakes": [
-      "Xato: \"O'quv materialini elektron kompyuter dasturlari orqali virtual ko'rinishda namoyish etib, an'anaviy bosma manbalardan voz kechish\" variantini tanlash.",
-      "Xato: \"Maktab ma'muriyati tomonidan tasdiqlangan va partalarga yopishtirilgan 15-20 ta qat'iy taqiqlovchi bandlar shaklida\" variantini tanlash.",
-      "Xato: \"O'quv xonasining devorlarini turli bezakli plakatlar va o'yinchoqlar bilan to'ldirib, estetik muhitni boyitishda\" variantini tanlash."
+      "Xato: «Sen tug'ma dahosan!» deb maqtashni o'sish tafakkuri (K. Dvek) deb o'ylash. To'g'ri: Tug'ma aql emas, mehnat, sabr va tanlangan strategiyani maqtash o'sish tafakkurini beradi.",
+      "Xato: Akkomodatsiyani o'quv dasturini pasaytirish bilan chalkashtirish. To'g'ri: Yirik shrift, qo'shimcha vaqt va 1-parta — akkomodatsiya (standart tushmaydi!).",
+      "Xato: Tyutor ATE bolaning barcha mashqlarini o'zi bajarib berishini yaxshi yordam deyish. To'g'ri: Bu «Velkro qaramligi» xatosi — tyutor mustaqillik va tengdosh muloqotiga ko'prik bo'ladi.",
+      "Xato: Resurs xonani bolalarni umumiy sinfdan ajratib o'qitadigan yopiq xona deb tushunish. To'g'ri: Resurs xona — qisqa intensiv korreksiya va sensor dam olish zonasi."
     ],
     "mnemonics": [
-      "Ko'p usullilik = Matn, slayd, ovoz, video va real maketlar uyg'unligi.",
-      "Sinf qoidalari = Rasmli, qisqa, ijobiy shaklda va jamoa bilan birga tuzilgan.",
-      "Vizual signallar = Asosiy sxema va algoritmlarning ko'z o'ngida ochiq turishi."
+      "Blum: Bil → Tushun → Qo'lla → Tahlil → Bahola → Yarat!",
+      "UDL = Nega(Jalb) + Nima(Taqdim) + Qanday(Ifoda) | VAKT = Ko'z + Quloq + Harakat + Barmoq!",
+      "Akkomodatsiya = Usul (standart saqlanadi) | Modifikatsiya = Mazmun o'zgaradi!",
+      "Explicit/Skaffolding: Men qilaman → Biz qilamiz → Sen qilasan → Tayanchsiz mustaqillik!"
     ],
-    "source": "2026-yilgi fan spetsifikatsiyasi va tasdiqlangan attestatsiya savollari izohlari asosida",
-    "updatedAt": "2026-11-19"
+    "source": "2026-yil MMTV Pedagogik mahorat spetsifikatsiyasi, L.S. Vigotskiy, B. Blum, K. Dvek, CAST (UDL), K.E. Tomlinson va M. Friend darsliklari asosida",
+    "updatedAt": "2026-12-07"
   }
 }
