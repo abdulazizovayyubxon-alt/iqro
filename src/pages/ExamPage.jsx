@@ -33,6 +33,7 @@ import {
 import { db, auth } from '../firebase';
 import { getSettings } from '../utils/settingsCache';
 import { summarizeTestResults } from '../engine/SmartQuestionEngine';
+import { getOrCreateDeviceId } from '../utils/phone';
 import { examAtMs } from '../utils/examDate';
 import { useStudyContract } from '../hooks/useStudyContract';
 import { AnalyticsEvents } from '../services/analytics';
@@ -651,7 +652,10 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
             if (!token) throw new Error('no_token');
 
             const res = await fetch(`/api/get-questions?category=${encodeURIComponent(cat)}`, {
-              headers: { Authorization: `Bearer ${token}` },
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'X-Device-Id': getOrCreateDeviceId(),
+              },
             });
             if (!res.ok) {
               apiStatus = res.status;

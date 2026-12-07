@@ -30,6 +30,14 @@ import { ensureShortId } from '../utils/shortId';
 import { buildUserSearchTokens } from '../utils/userSearch';
 import { validatePassword, calculatePasswordStrength } from '../utils/passwordPolicy';
 import { disablePushTokenOnLogout } from '../services/push';
+import { ADMIN_EMAILS } from '../config';
+import {
+  cleanUzPhone,
+  isValidDisplayName,
+  getOrCreateDeviceId,
+  getDeviceLabel,
+  MAX_ACTIVE_DEVICES,
+} from '../utils/phone';
 
 // Synchronously capture and save the referral code on script load
 try {
@@ -298,6 +306,9 @@ export const AuthProvider = ({ children }) => {
     return !localStorage.getItem('iqro_cached_user');
   });
   const [authError, setAuthError] = useState('');
+  const [tgAuthEnabled, setTgAuthEnabled] = useState(false);
+  const deviceRegisteringRef = useRef(false);
+  const deviceAutoSyncAttemptedRef = useRef(new Set());
   // ── users/{uid} hujjatining JONLI nusxasi ────────────────────────────────
   //
   // NEGA BOR — O'QISH BYUDJETI. Bu kontekst quyida shu hujjatni `onSnapshot`
@@ -587,13 +598,44 @@ export const AuthProvider = ({ children }) => {
     return () => unsubscribe();
   }, []);
 
+  const registerCurrentDevice = async (fbUser) => {
+    if (!fbUser || import.meta.env.DEV) return;
+    const deviceId = getOrCreateDeviceId();
+    const regKey = `zehin_dev_reg_${fbUser.uid}_${deviceId}`;
+    deviceRegisteringRef.current = true;
+    try {
+      const idToken = await fbUser.getIdToken();
+      const res = await fetch('/api/check-user?action=register-device', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          deviceId,
+          deviceLabel: getDeviceLabel(),
+        }),
+      });
+      if (res.ok) {
+        localStorage.setItem(regKey, '1');
+      }
+    } catch (e) {
+      console.warn('Qurilmani qayd etishda xato:', e?.message);
+    } finally {
+      deviceRegisteringRef.current = false;
+    }
+  };
+
   // ─── Email / Parol bilan kirish ───
   const signInWithEmail = async (email, password) => {
     setAuthError('');
+    deviceRegisteringRef.current = true;
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      await registerCurrentDevice(cred.user);
       return true;
     } catch (err) {
+      deviceRegisteringRef.current = false;
       if (err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
         setAuthError("Email yoki parol noto'g'ri.");
       } else if (err.code === 'auth/invalid-email') {
@@ -643,16 +685,16 @@ export const AuthProvider = ({ children }) => {
   // tomon fetchSignInMethodsForEmail — enumeration himoyasi yoqilgan bo'lsa
   // ishonchsiz (false qaytishi mumkin), shunda yangi deb hisoblanadi va
   // ro'yxat oqimi o'zini email-already-in-use orqali tuzatadi.
-  const checkUserExists = async (phone) => {
-    const cleanPhone = phone.replace(/\D/g, '');
+  const checkUserInfo = async (phone) => {
+    const cleanPhone = cleanUzPhone(phone);
+    if (!cleanPhone) {
+      return { exists: false, tgEnabled: tgAuthEnabled, invalidPhone: true };
+    }
 
     // DEV: lokal `vite dev`da serverless funksiyalar yo'q → /api/check-user 404 beradi
-    // va zaxira usul (enumeration himoyasi bilan) doim 'yangi' deb qaytaradi. Lokal
-    // sinov uchun deterministik mock: raqamda "77" bo'lsa MAVJUD (login oqimi),
-    // aks holda YANGI (register oqimi). Production'da bu blok umuman ishlamaydi.
     if (import.meta.env.DEV) {
-      await new Promise(r => setTimeout(r, 600));
-      return cleanPhone.includes('77');
+      await new Promise(r => setTimeout(r, 400));
+      return { exists: cleanPhone.includes('77'), tgEnabled: false };
     }
 
     try {
@@ -663,7 +705,9 @@ export const AuthProvider = ({ children }) => {
       });
       if (res.ok) {
         const data = await res.json();
-        return !!data.exists;
+        const enabled = Boolean(data.tgEnabled);
+        setTgAuthEnabled(enabled);
+        return { exists: Boolean(data.exists), tgEnabled: enabled };
       }
     } catch (e) {
       console.warn("check-user API ishlamadi, zaxira usulga o'tildi:", e);
@@ -671,23 +715,205 @@ export const AuthProvider = ({ children }) => {
     // Zaxira usul
     try {
       const { fetchSignInMethodsForEmail } = await import('firebase/auth');
-      const internalEmail = phoneToEmail(phone);
+      const internalEmail = phoneToEmail(cleanPhone);
       const methods = await fetchSignInMethodsForEmail(auth, internalEmail);
-      return methods.length > 0;
+      return { exists: methods.length > 0, tgEnabled: false };
     } catch (e) {
-      return false;
+      return { exists: false, tgEnabled: false };
+    }
+  };
+
+  const checkUserExists = async (phone) => {
+    const info = await checkUserInfo(phone);
+    return info.exists;
+  };
+
+  // ── Telegram Bot orqali telefon raqamni tasdiqlash va parol tiklash ──
+  const startTelegramVerification = async (phone, purpose = 'register') => {
+    const cleanPhone = cleanUzPhone(phone);
+    if (!cleanPhone) {
+      return { ok: false, error: 'invalid_phone' };
+    }
+    try {
+      const res = await fetch('/api/check-user?action=tg-start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: cleanPhone, purpose }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        return { ok: false, error: data.error || 'server_error', status: res.status };
+      }
+      return data;
+    } catch {
+      return { ok: false, error: 'network_error' };
+    }
+  };
+
+  const pollTelegramVerification = async (token) => {
+    if (!token) return { ok: false, status: 'expired' };
+    try {
+      const res = await fetch('/api/check-user?action=tg-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return { ok: false, status: 'pending' };
+      return { ok: true, status: data.status };
+    } catch {
+      return { ok: false, status: 'pending' };
+    }
+  };
+
+  const completeVerifiedRegistration = async ({ token, name, password }) => {
+    setAuthError('');
+    const cleanName = String(name || '').trim();
+    if (!isValidDisplayName(cleanName)) {
+      setAuthError("Ism va familiyangizni to'g'ri kiriting (kamida 3 belgi, havolasiz).");
+      return { success: false };
+    }
+    const pwError = validatePassword(password);
+    if (pwError) {
+      setAuthError(pwError);
+      return { success: false };
+    }
+
+    const deviceId = getOrCreateDeviceId();
+    const deviceLabel = getDeviceLabel();
+    registrationInFlight = true;
+    deviceRegisteringRef.current = true;
+
+    try {
+      const res = await fetch('/api/check-user?action=complete-register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token,
+          name: cleanName,
+          password,
+          deviceId,
+          deviceLabel,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        registrationInFlight = false;
+        deviceRegisteringRef.current = false;
+        if (data.error === 'already_registered') {
+          setAuthError("Bu raqamda hisob allaqachon mavjud.");
+          return { success: false, hasCustomPassword: true };
+        }
+        if (data.error === 'verification_expired' || data.error === 'verification_invalid') {
+          setAuthError("Tasdiqlash muddati tugagan. Iltimos, Telegram orqali qaytadan tasdiqlang.");
+          return { success: false, verificationExpired: true };
+        }
+        if (data.error === 'weak_password' && data.message) {
+          setAuthError(data.message);
+          return { success: false };
+        }
+        if (data.error === 'invalid_name') {
+          setAuthError("Ism va familiyangizni to'g'ri kiriting (havola yoki reklama mumkin emas).");
+          return { success: false };
+        }
+        setAuthError("Ro'yxatdan o'tishda xatolik yuz berdi. Qaytadan urinib ko'ring.");
+        return { success: false };
+      }
+
+      const internalEmail = `${data.phone}@iqro.uz`;
+      localStorage.setItem(`zehin_dev_reg_${data.uid}_${deviceId}`, '1');
+
+      const userCred = await signInWithEmailAndPassword(auth, internalEmail, password);
+
+      const referralApplied = await applyReferralAfterRegister(userCred.user.uid, cleanName)
+        .catch(e => { console.warn('Referral ulashda xato:', e); return false; });
+      if (referralApplied) {
+        localStorage.setItem(`zehin_referral_welcome_${userCred.user.uid}`, 'true');
+        localStorage.removeItem('iqro_referral_welcome');
+      }
+
+      AnalyticsEvents.register('telegram_phone');
+      registrationInFlight = false;
+      deviceRegisteringRef.current = false;
+      return { success: true };
+    } catch (e) {
+      console.error('completeVerifiedRegistration xatosi:', e);
+      registrationInFlight = false;
+      deviceRegisteringRef.current = false;
+      setAuthError("Internet aloqasi sekin yoki uzildi. Qaytadan urinib ko'ring.");
+      return { success: false, retryable: true };
+    }
+  };
+
+  const completeVerifiedPasswordReset = async ({ token, newPassword }) => {
+    setAuthError('');
+    const pwError = validatePassword(newPassword);
+    if (pwError) {
+      setAuthError(pwError);
+      return { success: false };
+    }
+
+    const deviceId = getOrCreateDeviceId();
+    const deviceLabel = getDeviceLabel();
+    deviceRegisteringRef.current = true;
+
+    try {
+      const res = await fetch('/api/check-user?action=complete-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token,
+          newPassword,
+          deviceId,
+          deviceLabel,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        deviceRegisteringRef.current = false;
+        if (data.error === 'verification_expired' || data.error === 'verification_invalid') {
+          setAuthError("Tasdiqlash muddati tugagan. Telegram orqali qaytadan tasdiqlang.");
+          return { success: false, verificationExpired: true };
+        }
+        if (data.error === 'weak_password' && data.message) {
+          setAuthError(data.message);
+          return { success: false };
+        }
+        if (data.error === 'cannot_reset_admin') {
+          setAuthError("Administrator hisobi parolini bu yo'l bilan tiklab bo'lmaydi.");
+          return { success: false };
+        }
+        setAuthError("Parolni yangilashda xatolik yuz berdi.");
+        return { success: false };
+      }
+
+      resetLoginAttempts();
+      const internalEmail = `${data.phone}@iqro.uz`;
+      const cred = await signInWithEmailAndPassword(auth, internalEmail, newPassword);
+      localStorage.setItem(`zehin_dev_reg_${cred.user.uid}_${deviceId}`, '1');
+      deviceRegisteringRef.current = false;
+      return { success: true };
+    } catch (e) {
+      console.error('completeVerifiedPasswordReset xatosi:', e);
+      deviceRegisteringRef.current = false;
+      setAuthError("Parol o'zgardi, lekin tizimga avtomatik kirishda tarmoq uzildi. Yangi parolingiz bilan kiring.");
+      return { success: false };
     }
   };
 
   const signInWithPhone = async (name, phone, password = '', isRegistering = false, gender = '', birthDate = '') => {
     setAuthError('');
-    const cleanPhone = phone.replace(/\D/g, '');
-    if (!cleanPhone.startsWith('998') || cleanPhone.length !== 12) {
-      setAuthError("Faqat O'zbekiston telefon raqamlari (+998) orqali kirish mumkin.");
+    const cleanPhone = cleanUzPhone(phone);
+    if (!cleanPhone) {
+      setAuthError("To'g'ri O'zbekiston mobil raqamini kiriting (masalan: +998 90 123 45 67).");
       return { success: false };
     }
 
     if (isRegistering) {
+      if (!isValidDisplayName(name)) {
+        setAuthError("Ism va familiyangizni to'g'ri kiriting (kamida 3 belgi, havolasiz).");
+        return { success: false };
+      }
       const pwError = validatePassword(password);
       if (pwError) {
         setAuthError(pwError);
@@ -695,7 +921,7 @@ export const AuthProvider = ({ children }) => {
       }
     }
 
-    const internalEmail = phoneToEmail(phone);
+    const internalEmail = phoneToEmail(cleanPhone);
 
     try {
       if (!password && !isRegistering) {
@@ -713,7 +939,9 @@ export const AuthProvider = ({ children }) => {
 
       // Parol mavjud bo'lsa (Login holati)
       if (password && !isRegistering) {
-        await signInWithEmailAndPassword(auth, internalEmail, password);
+        deviceRegisteringRef.current = true;
+        const loginCred = await signInWithEmailAndPassword(auth, internalEmail, password);
+        await registerCurrentDevice(loginCred.user);
       }
       
       // Yangi foydalanuvchi bo'lsa (Ro'yxatdan o'tish)
@@ -814,6 +1042,7 @@ export const AuthProvider = ({ children }) => {
           trialDaysLeft: FREE_TRIAL_DAYS,
           _firebaseUser: userCred.user
         });
+        await registerCurrentDevice(userCred.user);
         AnalyticsEvents.register('phone');
         registrationInFlight = false;
         return { success: true };
@@ -873,6 +1102,7 @@ export const AuthProvider = ({ children }) => {
       // osilib qolmasin, aks holda `onAuthStateChanged` keyingi seansda ham
       // zaxira profil yaratmay qo'yardi.
       registrationInFlight = false;
+      deviceRegisteringRef.current = false;
 
       const isAuthWrong =
         err.code === 'auth/user-not-found' ||
@@ -968,11 +1198,31 @@ export const AuthProvider = ({ children }) => {
   // ─── Chiqish ───
   // Xavfsizlik: logout paytida barcha mahalliy ma'lumotlarni tozalash
   // Bu "Improper Session Management" zaifligini oldini oladi
-  const logout = async () => {
+  const logout = async ({ skipServerRemove = false } = {}) => {
     const currentUid = user?.uid;
+    const myDeviceId = getOrCreateDeviceId();
 
     // 1. Foydalanuvchiga tegishli izolyatsiyalangan ma'lumotlarni tozalash
     if (currentUid) {
+      localStorage.removeItem(`zehin_dev_reg_${currentUid}_${myDeviceId}`);
+      deviceAutoSyncAttemptedRef.current.delete(`${currentUid}:${myDeviceId}`);
+
+      if (!skipServerRemove && !import.meta.env.DEV && auth.currentUser) {
+        await Promise.race([
+          auth.currentUser.getIdToken().then((idToken) =>
+            fetch('/api/check-user?action=remove-device', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${idToken}`,
+              },
+              body: JSON.stringify({ deviceId: myDeviceId }),
+            })
+          ),
+          new Promise((r) => setTimeout(r, 1200)),
+        ]).catch(() => {});
+      }
+
       // Umumiy qurilmada chiqqandan keyin begona push xabarlar kelmasligi uchun
       // FCM tokenni oldingi hisobdan uzamiz (maks 1.5s kutamiz, chiqishni to'xtatmaydi).
       await Promise.race([
@@ -1082,6 +1332,47 @@ export const AuthProvider = ({ children }) => {
         setUserDoc(data);
         setUserDocLoaded(true);
 
+        // ── Bloklangan hisob yoki 2-qurilma limiti tekshiruvi (0 qo'shimcha Firestore o'qish!) ──
+        const isAdminAccount = data.role === 'admin' || ADMIN_EMAILS.includes(data.email || '');
+        if (!isAdminAccount && data.isBanned === true) {
+          setAuthError("Hisobingiz qoidabuzarlik sababli bloklangan. Murojaat uchun: @zehinuz");
+          logout({ skipServerRemove: true });
+          return;
+        }
+
+        if (!isAdminAccount && !import.meta.env.DEV && !registrationInFlight && !deviceRegisteringRef.current) {
+          const myDeviceId = getOrCreateDeviceId();
+          const regKey = `zehin_dev_reg_${uid}_${myDeviceId}`;
+          const devices = Array.isArray(data.activeDevices) ? data.activeDevices : [];
+          const isMyDeviceListed = devices.some((d) => d && d.id === myDeviceId);
+          const wasRegisteredHere = localStorage.getItem(regKey) === '1';
+
+          if (isMyDeviceListed) {
+            if (!wasRegisteredHere) localStorage.setItem(regKey, '1');
+          } else if (wasRegisteredHere && devices.length > 0) {
+            // Shu qurilma ilgari ro'yxatda bo'lgan, lekin 3-qurilmadan kirilgach siqib chiqarilgan
+            setAuthError(
+              "Hisobingizga boshqa qurilmadan kirildi (maksimal 2 ta qurilma ruxsat etilgan). Shu qurilmada davom etish uchun qaytadan kiring."
+            );
+            logout({ skipServerRemove: true });
+            return;
+          } else if (!wasRegisteredHere) {
+            if (devices.length >= MAX_ACTIVE_DEVICES) {
+              setAuthError(
+                "Ushbu hisobda allaqachon 2 ta qurilma faol. Shu qurilmada ishlash uchun parol bilan qaytadan kiring."
+              );
+              logout({ skipServerRemove: true });
+              return;
+            }
+            // Yangilanishdan oldin kirgan mavjud foydalanuvchi (0 yoki 1 qurilma band) — bir marta jimgina ro'yxatga olamiz
+            const syncKey = `${uid}:${myDeviceId}`;
+            if (auth.currentUser && !deviceAutoSyncAttemptedRef.current.has(syncKey)) {
+              deviceAutoSyncAttemptedRef.current.add(syncKey);
+              registerCurrentDevice(auth.currentUser);
+            }
+          }
+        }
+
         // ── Hamkor havolasidagi kod: QURILMADAN HISOBGA ──
         // Aynan shu yerda, chunki hujjat mavjudligi kafolatlangan (yuqoridagi
         // `exists()` tekshiruvi) — ro'yxatdan endi o'tgan foydalanuvchida ham
@@ -1140,9 +1431,15 @@ export const AuthProvider = ({ children }) => {
   return (
     <AuthContext.Provider value={{
       user, userDoc, userDocLoaded, loading, authError, setAuthError,
+      tgAuthEnabled,
       signInWithEmail, registerWithEmail,
       signInWithPhone,
       checkUserExists,
+      checkUserInfo,
+      startTelegramVerification,
+      pollTelegramVerification,
+      completeVerifiedRegistration,
+      completeVerifiedPasswordReset,
       resetPassword,
       changePassword,
       logout,

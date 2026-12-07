@@ -34,6 +34,7 @@ import {
   getDoc,
   updateDoc,
   deleteField,
+  serverTimestamp,
   collection,
   addDoc
 } from "firebase/firestore";
@@ -608,7 +609,7 @@ const touchUserActivity = (uid) => {
     .catch(() => {});
 };
 
-const prepareStatsForSave = (stateObj, currentUser) => {
+const prepareStatsForSave = (stateObj, currentUser, { bumpScoreClock = false } = {}) => {
   const statsToSave = { ...stateObj };
   const currentName = currentUser.displayName || stateObj.displayName || currentUser.email?.split('@')[0] || '';
   statsToSave.displayName = currentName;
@@ -619,6 +620,10 @@ const prepareStatsForSave = (stateObj, currentUser) => {
   delete statsToSave.topicSubset;
   delete statsToSave.testMode;
   delete statsToSave.savedAt;
+  delete statsToSave.lastScoreAt;
+  if (bumpScoreClock) {
+    statsToSave.lastScoreAt = serverTimestamp();
+  }
 
   const prevMonth = new Date();
   prevMonth.setMonth(prevMonth.getMonth() - 1);
@@ -774,6 +779,10 @@ export const AppProvider = ({ children }) => {
           // Bulut + lokal zaxira: hisoblagichlar max() bo'yicha birlashtiriladi,
           // shunda bulutga yetib bormagan oxirgi sessiya natijalari yo'qolmaydi
           const cloudData = snap.data();
+          lastCloudTotalsRef.current = {
+            score: Number(cloudData.totalScore) || 0,
+            answered: Number(cloudData.totalAnswered) || 0,
+          };
           const data = mergeCloudAndLocal(cloudData, backup);
           const hasUnsyncedLocal = Boolean(
             chosenCategoryRef.current ||
@@ -890,6 +899,8 @@ export const AppProvider = ({ children }) => {
   // Tugagan yozuv bayroqqa faqat O'Z davri hali amalda bo'lsa tegadi; aks
   // holda eski hisobning javobi yangi hisobning holatini buzardi.
   const writeEpochRef = useRef(0);
+  // Bulutdagi tasdiqlangan oxirgi ball/javob — `lastScoreAt: serverTimestamp()` faqat haqiqiy o'sishda qo'shiladi
+  const lastCloudTotalsRef = useRef({ score: 0, answered: 0 });
 
   // ⚠️ AUDIT 2026-09-02, K-3 va K-6 — HISOB ALMASHGANDA BAYROQLAR TOZALANADI.
   //
@@ -926,6 +937,7 @@ export const AppProvider = ({ children }) => {
     retryAttemptRef.current = 0;
     nextAttemptAtRef.current = 0;
     retryCloudRef.current = null;
+    lastCloudTotalsRef.current = { score: 0, answered: 0 };
   }, [user?.uid]);
 
   useEffect(() => {
@@ -1005,19 +1017,22 @@ export const AppProvider = ({ children }) => {
       pendingCloudRef.current = true;
       inFlightRef.current = true;
 
-      const p = asPromise(() => setDoc(statRef, prepareStatsForSave(state, user), { merge: true }));
+      const targetScore = Number(state.totalScore) || 0;
+      const targetAns = Number(state.totalAnswered) || 0;
+      const bumpScoreClock =
+        targetScore > lastCloudTotalsRef.current.score ||
+        targetAns > lastCloudTotalsRef.current.answered;
 
-      // `inFlightRef` HAQIQIY settle bo'yicha ochiladi, timeout bo'yicha EMAS.
-      // Timeout Firestore mutatsiyasini BEKOR QILMAYDI — u navbatda turaveradi.
-      // Ya'ni "timeout bo'ldi, yana yuboraman" degani navbatni ikkilantirish.
-      // Hisob almashgan bo'lsa bu javob eskirgan — bayroqlarning HECH BIRIGA
-      // tegmaymiz. Ilgari bu tekshiruv faqat `pendingCloudRef` da bor edi,
-      // `retryAttemptRef`, `nextAttemptAtRef` va `inFlightRef` esa eski
-      // hisobning javobi bilan o'zgarardi (AUDIT 2026-09-02, K-3).
+      const p = asPromise(() => setDoc(statRef, prepareStatsForSave(state, user, { bumpScoreClock }), { merge: true }));
+
       const isCurrent = () => writeEpochRef.current === epochAtWrite;
 
       p.then(() => {
         if (!isCurrent()) return;
+        lastCloudTotalsRef.current = {
+          score: Math.max(lastCloudTotalsRef.current.score, targetScore),
+          answered: Math.max(lastCloudTotalsRef.current.answered, targetAns),
+        };
         // Yozuv ketayotganda yangi o'zgarish kelgan bo'lsa bayroq YOQILGAN qoladi.
         pendingCloudRef.current = dirtyRef.current;
         retryAttemptRef.current = 0;
@@ -1257,8 +1272,12 @@ export const AppProvider = ({ children }) => {
       // degan odamning normasi 20 ta savol emas. Norma kuniga BIR MARTA
       // belgilanadi — byudjet kun o'rtasida o'zgarsa, bugungi maqsad (va u
       // bilan zanjir) qayta hisoblanib ketmaydi.
+      const uncountedDaily = Math.max(
+        0,
+        (results.totalAnswered || 0) - Math.max(0, Number(results.preCountedDaily) || 0)
+      );
       const dg = prev.dailyGoal?.date === today
-        ? { ...prev.dailyGoal, answered: (prev.dailyGoal.answered || 0) + results.totalAnswered }
+        ? { ...prev.dailyGoal, answered: (prev.dailyGoal.answered || 0) + uncountedDaily }
         : {
             date: today,
             answered: results.totalAnswered,
@@ -1507,12 +1526,24 @@ export const AppProvider = ({ children }) => {
       saveTimerRef.current = null;
     }
     const statRef = doc(db, 'userStats', currentUser.uid);
-    asPromise(() => setDoc(statRef, prepareStatsForSave(snapshot, currentUser), { merge: true })).catch(err => {
-      console.error('Natijalarni saqlashda xatolik:', err);
-      needsCloudWriteRef.current = true;
-      pendingCloudRef.current = true;
-      showToast('Natijalar vaqtincha saqlanmadi. Internet aloqasini tekshiring.', 'error');
-    });
+    const snapScore = Number(snapshot.totalScore) || 0;
+    const snapAns = Number(snapshot.totalAnswered) || 0;
+    const bumpScoreClock =
+      snapScore > lastCloudTotalsRef.current.score ||
+      snapAns > lastCloudTotalsRef.current.answered;
+    asPromise(() => setDoc(statRef, prepareStatsForSave(snapshot, currentUser, { bumpScoreClock }), { merge: true }))
+      .then(() => {
+        lastCloudTotalsRef.current = {
+          score: Math.max(lastCloudTotalsRef.current.score, snapScore),
+          answered: Math.max(lastCloudTotalsRef.current.answered, snapAns),
+        };
+      })
+      .catch(err => {
+        console.error('Natijalarni saqlashda xatolik:', err);
+        needsCloudWriteRef.current = true;
+        pendingCloudRef.current = true;
+        showToast('Natijalar vaqtincha saqlanmadi. Internet aloqasini tekshiring.', 'error');
+      });
     touchUserActivity(currentUser.uid);
 
     // ── Savol statistikasi uchun xom yozuv (ADMIN UX AUDIT 2026-08-18, A-1) ──
@@ -1702,6 +1733,7 @@ export const AppProvider = ({ children }) => {
     }
     setState(fresh);
     if (user) {
+      lastCloudTotalsRef.current = { score: 0, answered: 0 };
       try { localStorage.removeItem(getUserStateKey(user.uid)); } catch { /* ignore */ }
       await localforage.removeItem(getUserStateKey(user.uid)).catch(() => {});
       await asPromise(() => setDoc(doc(db, 'userStats', user.uid), fresh, { merge: false }));
@@ -1930,6 +1962,32 @@ export const AppProvider = ({ children }) => {
   // ular faqat funksiyalardan foydalansa ham. To'liq yechim — context'ni ikkiga
   // bo'lish (holat / amallar), lekin u barcha iste'molchilarga tegadi va
   // alohida ish sifatida rejalashtirilishi kerak.
+  /**
+   * TestPage'da har bir savolga javob berilgan zahoti kunlik savol hisoblagichini
+   * (`dailyGoal.answered`) +1 ga oshiradi. Bu 7+3 sinov muddati tugagan bepul
+   * foydalanuvchilar 49-savolda blok/fan almashtirib kunlik 50 ta limitni cheksiz
+   * aylanib o'tishining oldini oladi; blok yakunida `batchCommitResults` ichida
+   * `preCountedDaily` ayirilib, ikki marta sanalmasligi kafolatlanadi.
+   */
+  const recordDailyQuestionAnswered = useCallback(() => {
+    needsCloudWriteRef.current = true;
+    setState(prev => {
+      const today = new Date().toDateString();
+      const dg = prev.dailyGoal?.date === today
+        ? { ...prev.dailyGoal, answered: (prev.dailyGoal.answered || 0) + 1 }
+        : {
+            date: today,
+            answered: 1,
+            target: questionsForMinutes(readContract().dailyMinutes, avgSecondsPerQuestion(prev)),
+            completed: false,
+          };
+      return {
+        ...prev,
+        dailyGoal: dg,
+      };
+    });
+  }, []);
+
   const contextValue = React.useMemo(() => ({
     state,
     updateState,
@@ -1940,9 +1998,10 @@ export const AppProvider = ({ children }) => {
     clearMistakes,
     recordMistakeOutcome,
     recordReviewAnswer,
+    recordDailyQuestionAnswered,
     saveCustomMnemonic,
     cloudSynced
-  }), [state, updateState, batchCommitResults, completeDailyPlan, resetStats, deleteMistake, clearMistakes, recordMistakeOutcome, recordReviewAnswer, saveCustomMnemonic, cloudSynced]);
+  }), [state, updateState, batchCommitResults, completeDailyPlan, resetStats, deleteMistake, clearMistakes, recordMistakeOutcome, recordReviewAnswer, recordDailyQuestionAnswered, saveCustomMnemonic, cloudSynced]);
 
   return (
     <AppContext.Provider value={contextValue}>

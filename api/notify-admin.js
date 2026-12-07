@@ -5,6 +5,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { getMessaging } from 'firebase-admin/messaging';
 import { rateLimit, clientIp, extractBearer, clip, ensureShortIdAdmin, PLATFORM_ADMIN_EMAILS } from './_shared.js';
 import { computeBonusUsage } from './_referralDiscount.js';
+import { cleanUzPhone } from '../src/utils/phone.js';
 
 function ensureAdminApp() {
   if (getApps().length === 0) {
@@ -231,11 +232,11 @@ async function handleDeleteRequest(db, req, res) {
 
   const name = clip(req.body?.name, 100)?.trim() || '';
   const phoneRaw = clip(req.body?.phone, 20) || '';
-  const phone = phoneRaw.replace(/\D/g, '');
+  const phone = cleanUzPhone(phoneRaw);
   const reason = clip(req.body?.reason, 1000)?.trim() || '';
 
   if (!name) return res.status(400).json({ ok: false, error: 'name_required' });
-  if (!phone.startsWith('998') || phone.length !== 12) {
+  if (!phone) {
     return res.status(400).json({ ok: false, error: 'invalid_phone' });
   }
 
@@ -320,6 +321,62 @@ async function deleteAll(db, docs) {
   return docs.length;
 }
 
+export function isPlausibleLeaderboardRow(row) {
+  if (!row || typeof row !== 'object') return false;
+  const answered = Number(row.answered) || 0;
+  const totalScore = Number(row.totalScore) || 0;
+  const score = Number(row.score) || 0;
+  if (answered < 0 || totalScore < 0 || score < 0) return false;
+  if (answered > 200_000) return false;
+  if (totalScore > answered * 3 + 1000) return false;
+  return true;
+}
+
+async function removeUidFromLeaderboardSnapshot(db, uid) {
+  const lbRef = db.collection('settings').doc('leaderboard');
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(lbRef);
+    if (!snap.exists) return false;
+    const data = snap.data() || {};
+    const boards = data.boards;
+    if (!boards || typeof boards !== 'object') return false;
+
+    let changed = false;
+    const nextBoards = { ...boards };
+    for (const key of ['all', 'weekly', 'monthly']) {
+      if (!Array.isArray(boards[key])) continue;
+      const filtered = boards[key]
+        .filter((r) => r && (!uid || r.id !== uid) && isPlausibleLeaderboardRow(r))
+        .map((r, idx) => ({
+          ...r,
+          score: Math.min(Math.max(0, Number(r.score) || 0), Math.max(0, Number(r.totalScore) || 0)),
+          ...(r.rank !== undefined ? { rank: idx + 1 } : {}),
+        }));
+      if (filtered.length !== boards[key].length) {
+        changed = true;
+      }
+      nextBoards[key] = filtered;
+    }
+
+    if (changed) {
+      tx.set(lbRef, { boards: nextBoards }, { merge: true });
+    }
+    return changed;
+  });
+}
+
+async function handleCleanLeaderboard(db, req, res) {
+  const admin = await verifyAdmin(req, db).catch(() => null);
+  if (!admin) return res.status(403).json({ ok: false, error: 'forbidden' });
+
+  const uid = clip(req.body?.uid, 128)?.trim() || null;
+  if (uid) {
+    await db.collection('userStats').doc(uid).delete().catch(() => {});
+  }
+  const snapshotCleaned = await removeUidFromLeaderboardSnapshot(db, uid).catch(() => false);
+  return res.status(200).json({ ok: true, uid, snapshotCleaned });
+}
+
 async function purgeUser(db, uid) {
   const deleted = { docs: 0, subdocs: 0, objections: 0, requests: 0, referrals: 0, authAccount: false };
   const errors = [];
@@ -390,6 +447,14 @@ async function purgeUser(db, uid) {
     } catch (e) {
       errors.push(`${path[0]}: ${e.message}`);
     }
+  }
+
+  // 5b) Reyting keshidan (`settings/leaderboard`) ham darhol olib tashlaymiz —
+  // aks holda o'chirilgan soxta hisob keyingi cron yurishigacha (26 soat) 1-o'rinda qolardi.
+  try {
+    await removeUidFromLeaderboardSnapshot(db, uid);
+  } catch (e) {
+    errors.push(`leaderboardSnapshot: ${e.message}`);
   }
 
   // 6) Firebase Auth hisobi — ASOSIY nuqta. Foydalanuvchi endi kira olmaydi.
@@ -969,6 +1034,8 @@ export default async function handler(req, res) {
     if (action === 'grant-premium') return await handleGrantPremium(db, req, res);
 
     if (action === 'sync-bundle') return await handleSyncBundle(db, req, res);
+
+    if (action === 'clean-leaderboard') return await handleCleanLeaderboard(db, req, res);
 
     // ── Qolgan hamma narsa: FAQAT ADMIN ──
     // Avval bu yerda ixtiyoriy `message` auth'siz qabul qilinardi.

@@ -6,7 +6,7 @@ import {
   collection, query, orderBy, limit, getDocs,
   doc, getDoc, where, getCountFromServer, deleteDoc, documentId
 } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, auth } from '../firebase';
 import { avatarUrl } from '../data/avatars';
 import { AuthContext } from '../context/AuthContext';
 import { ToastContext } from '../context/ToastContext';
@@ -284,16 +284,32 @@ const LeaderboardPage = () => {
       setSnapshotAt(null);
     }
 
+    const sanitizeLbRows = (rows, isAllBoard) => (rows || [])
+      .map((r) => {
+        const totalScore = Math.max(0, Number(r.totalScore) || 0);
+        const rawScore = Math.max(0, Number(r.score) || 0);
+        const answered = Math.max(0, Number(r.answered) || 0);
+        return {
+          ...r,
+          totalScore,
+          answered,
+          score: isAllBoard ? totalScore : Math.min(rawScore, totalScore),
+        };
+      })
+      .filter((r) => r.answered <= 200_000 && r.totalScore <= r.answered * 3 + 1000);
+
     const toRow = (docSnap) => {
       const d = docSnap.data();
+      const totalScore = Math.max(0, Number(d.totalScore) || 0);
+      const rawScore = Math.max(0, Number(d[scoreField]) || 0);
       return {
         id: docSnap.id,
         name: d.displayName || d.userName || d.name || `#${docSnap.id.slice(0, 6)}`,
-        score: d[scoreField] || 0,
-        totalScore: d.totalScore || 0,
-        correct: d.totalCorrect || 0,
-        streak: d.dailyStreak || 0,
-        answered: d.totalAnswered || 0,
+        score: boardType === 'all' ? totalScore : Math.min(rawScore, totalScore),
+        totalScore,
+        correct: Math.max(0, Number(d.totalCorrect) || 0),
+        streak: Math.max(0, Number(d.dailyStreak) || 0),
+        answered: Math.max(0, Number(d.totalAnswered) || 0),
         photoURL: d.photoURL || null,
         avatarId: d.avatarId || null,
         unvonTier: d.achievements?.unvonTier || 0
@@ -342,7 +358,7 @@ const LeaderboardPage = () => {
           });
 
           if (decision.source === 'snapshot') {
-            results = decision.rows.map(r => ({ ...r }));
+            results = sanitizeLbRows(decision.rows, boardType === 'all');
             setSnapshotAt(decision.updatedAt);
             writeLbCache(cacheKey, results, decision.updatedAt);
           } else if (decision.source === 'periodPending') {
@@ -365,7 +381,7 @@ const LeaderboardPage = () => {
             LB_NET_TIMEOUT_MS
           );
           if (cancelled) return;
-          results = snap.docs.map(toRow);
+          results = sanitizeLbRows(snap.docs.map(toRow), boardType === 'all');
           setSnapshotAt(null);
           writeLbCache(cacheKey, results, null);
         } catch (liveErr) {
@@ -529,8 +545,24 @@ const LeaderboardPage = () => {
   }, []);
 
   const executeDelete = async () => {
+    const targetId = deleteConfirm.id;
     try {
-      await deleteDoc(doc(db, 'userStats', deleteConfirm.id));
+      await deleteDoc(doc(db, 'userStats', targetId));
+      // `settings/leaderboard` 26 soatlik snapshotidan ham darhol tozalaymiz —
+      // barcha foydalanuvchilar ekranidan ham o'sha zahoti yo'qoladi.
+      try {
+        const idToken = await auth.currentUser?.getIdToken();
+        if (idToken) {
+          await fetch('/api/notify-admin?action=clean-leaderboard', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({ uid: targetId }),
+          });
+        }
+      } catch { /* zaxira: keyingi cron baribir tozalaydi */ }
       try {
         memLbCache.clear();
         userRankCache.clear();
@@ -539,7 +571,7 @@ const LeaderboardPage = () => {
           .forEach(k => localStorage.removeItem(k));
       } catch { /* kesh ixtiyoriy */ }
       setLeaders(prev => prev
-        .filter(r => r.id !== deleteConfirm.id)
+        .filter(r => r.id !== targetId)
         .map((r, i) => ({ ...r, rank: i + 1 }))
       );
       showToast(t('leaderboard.toastDeleted'), 'success');

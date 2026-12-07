@@ -901,25 +901,32 @@ export default async function handler(req, res) {
         Object.entries(boards).map(async ([name, field]) => {
           const snap = await db.collection('userStats')
             .orderBy(field, 'desc')
-            .limit(50)
+            .limit(65)
             .get();
-          // Mijozdagi `toRow` bilan AYNI maydonlar — u yerda format o'zgarsa
-          // bu yer ham yangilanishi kerak (ikkalasi bitta ekranga chiqadi).
-          snapshot.boards[name] = snap.docs.map(d => {
-            const v = d.data();
-            return {
-              id: d.id,
-              name: v.displayName || v.userName || v.name || `#${d.id.slice(0, 6)}`,
-              score: v[field] || 0,
-              totalScore: v.totalScore || 0,
-              correct: v.totalCorrect || 0,
-              streak: v.dailyStreak || 0,
-              answered: v.totalAnswered || 0,
-              photoURL: v.photoURL || null,
-              avatarId: v.avatarId || null,
-              unvonTier: v.achievements?.unvonTier || 0,
-            };
-          });
+          // Mijozdagi `toRow` bilan AYNI maydonlar — soxta/imkonsiz natijalar filtrlanadi
+          // va haftalik/oylik ball hech qachon umumiy `totalScore` dan oshmaydi.
+          snapshot.boards[name] = snap.docs
+            .map(d => {
+              const v = d.data();
+              const totalScore = Math.max(0, Number(v.totalScore) || 0);
+              const rawScore = Math.max(0, Number(v[field]) || 0);
+              const answered = Math.max(0, Number(v.totalAnswered) || 0);
+              return {
+                id: d.id,
+                name: v.displayName || v.userName || v.name || `#${d.id.slice(0, 6)}`,
+                score: name === 'all' ? totalScore : Math.min(rawScore, totalScore),
+                totalScore,
+                correct: Math.max(0, Number(v.totalCorrect) || 0),
+                streak: Math.max(0, Number(v.dailyStreak) || 0),
+                answered,
+                photoURL: v.photoURL || null,
+                avatarId: v.avatarId || null,
+                unvonTier: v.achievements?.unvonTier || 0,
+              };
+            })
+            .filter(r => r.answered <= 200_000 && r.totalScore <= r.answered * 3 + 1000)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 50);
         })
       );
 

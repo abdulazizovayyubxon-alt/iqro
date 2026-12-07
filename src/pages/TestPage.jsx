@@ -33,6 +33,7 @@ import { smartSort, summarizeTestResults, TIMED_OUT } from '../engine/SmartQuest
 import { buildMistakeDrill, mistakeKey } from '../engine/mistakeQueue';
 import { loadFreshCategoryBank, reconcileReviewDataWithBank, looseQuestionKey } from '../utils/syncUserReviewCache';
 import { examAtMs } from '../utils/examDate';
+import { getOrCreateDeviceId } from '../utils/phone';
 import { AnalyticsEvents } from '../services/analytics';
 import { submitQuestionRequest, hasRequested } from '../services/questionRequests';
 import { reportEmptyTopic, reportExhaustedTopic } from '../services/contentGaps';
@@ -110,7 +111,7 @@ const TestPage = () => {
   const location = useLocation();
   const { t } = useTranslation();
   const { user, userDoc } = useAuth();
-  const { state, batchCommitResults, updateState, saveCustomMnemonic } = useContext(AppContext);
+  const { state, batchCommitResults, updateState, saveCustomMnemonic, recordDailyQuestionAnswered } = useContext(AppContext);
   const mode = state.testMode || 'exam';
   const setMode = (m) => updateState({ testMode: m });
   const topicId = state.topicId ?? -1;
@@ -225,6 +226,8 @@ const TestPage = () => {
   const explanationRef = useRef(null);
   const questionStartTimeRef = useRef(Date.now());
   const questionTimesRef = useRef({});
+  // Shu blok ichida `dailyGoal.answered` ga allaqachon qo'shilgan savol indekslari (ikki marta sanamaslik uchun)
+  const preCountedRef = useRef({});
   // Test natijasini ikki marta saqlashdan himoya (double-tap / sekin tarmoq)
   const committedRef = useRef(false);
   const sessionCheckedRef = useRef(false);
@@ -278,6 +281,7 @@ const TestPage = () => {
       answers,
       comboCount,
       questionTimes: questionTimesRef.current,
+      preCounted: preCountedRef.current,
       savedAt: Date.now(),
     }).catch(e => console.error('Save test session error:', e));
   };
@@ -387,6 +391,7 @@ const TestPage = () => {
       setAnswers({});
       setNavOpen(false);
       questionTimesRef.current = {};
+      preCountedRef.current = {};
       committedRef.current = false; // yangi bo'lim → natijani qayta saqlashga ruxsat
       // Natija ekranida bo'lim almashtirilsa yangi bo'lim savollari ko'rinishi kerak
       setShowResults(false);
@@ -460,6 +465,7 @@ const TestPage = () => {
               setAnswers(s.answers || {});
               setComboCount(s.comboCount || 0);
               questionTimesRef.current = s.questionTimes || {};
+              preCountedRef.current = s.preCounted || {};
               setIsGenerating(false);
               return;
             }
@@ -478,6 +484,7 @@ const TestPage = () => {
     setAnswers({});
     setNavOpen(false);
     questionTimesRef.current = {};
+    preCountedRef.current = {};
     setCurrentQ(0);
     setFcFlipped(false);
     setFcKnown({});
@@ -669,7 +676,8 @@ const TestPage = () => {
             try {
               const res = await fetch(`/api/get-questions?category=${encodeURIComponent(state.activeCategory)}`, {
                 headers: {
-                  Authorization: `Bearer ${token}`
+                  Authorization: `Bearer ${token}`,
+                  'X-Device-Id': getOrCreateDeviceId(),
                 }
               });
               if (!res.ok) {
@@ -899,8 +907,19 @@ const TestPage = () => {
   const handleSelect = (qIndex, optIdx) => {
     if (answers[qIndex] !== undefined) return;
 
+    // 7+3 sinov muddati tugagan va Pro olmagan foydalanuvchi kuniga qat'iy 50 ta savol ishlay oladi
+    if (isFreeDailyLimitReached(isTrialExpired, state.dailyGoal)) {
+      setShowPremiumModal(true);
+      return;
+    }
+
     const elapsed = Math.min(QUESTION_TIMER_SECONDS, Math.round((Date.now() - questionStartTimeRef.current) / 1000));
     questionTimesRef.current[qIndex] = (questionTimesRef.current[qIndex] || 0) + elapsed;
+
+    if (!preCountedRef.current[qIndex]) {
+      preCountedRef.current[qIndex] = true;
+      recordDailyQuestionAnswered();
+    }
 
     setAnswers(prev => ({ ...prev, [qIndex]: optIdx }));
     const q = questions[qIndex];
@@ -1049,6 +1068,9 @@ const TestPage = () => {
     const totalSessionTime = Object.values(questionTimesRef.current).reduce((a, b) => a + b, 0);
     results.sessionTime = totalSessionTime;
     results.topicId = topicId;
+    results.preCountedDaily = Object.keys(preCountedRef.current).filter(
+      (k) => answers[k] !== undefined && answers[k] !== TIMED_OUT
+    ).length;
 
     const commitResult = batchCommitResults(results);
     setAmiDelta(commitResult?.amiDelta || 0);
@@ -1114,8 +1136,10 @@ const TestPage = () => {
     return matchKeyPoint(`${q.q || ''} ${q.opts?.[q.correct] || ''}`, currentTheory);
   }, [questions, currentQ, answers, currentTheory]);
 
-  // Bepul limit tekshiruvi — isGenerating dan OLDIN (limitga yetgan foydalanuvchi bekorga skelet kutmasin)
-  if (isFreeLimitReached) {
+  // Bepul limit tekshiruvi — faqat yangi blok/kirishda (faol blokning 50-savoli
+  // javobi va yakuniy natija ekrani uzilib qolmasligi uchun). Blok ichidagi 51-savol
+  // `handleSelect` ichida `PremiumModal` bilan to'xtatiladi.
+  if (isFreeLimitReached && !showResults && Object.keys(answers).length === 0) {
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="limit-container">
         <div className="limit-card">

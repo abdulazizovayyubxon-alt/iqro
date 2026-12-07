@@ -717,6 +717,8 @@ const AdminPage = () => {
   // ishlamagan). Farq muhim: ikkinchisi nosozlik, birinchisi shunchaki kutish.
   const [cronHealth, setCronHealth] = useState(undefined);
   const [cronTriggering, setCronTriggering] = useState(false);
+  const [tgBotInfo, setTgBotInfo] = useState(undefined);
+  const [tgBotConnecting, setTgBotConnecting] = useState(false);
 
   // ── Referral statistika state ──
   const [allReferrals, setAllReferrals] = useState([]);
@@ -1051,6 +1053,56 @@ const AdminPage = () => {
     } catch (e) {
       console.warn('cronHealth load error:', e);
       setCronHealth(undefined);
+    }
+
+    try {
+      const idToken = await auth.currentUser?.getIdToken();
+      if (idToken) {
+        const tgResp = await fetch('/api/check-user?action=tg-setup-webhook', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({ checkOnly: true }),
+        });
+        const tgData = await tgResp.json().catch(() => null);
+        setTgBotInfo(tgData);
+      }
+    } catch (e) {
+      console.warn('tgBotInfo load error:', e);
+    }
+  };
+
+  const handleConnectTelegramAuthBot = async () => {
+    if (tgBotConnecting) return;
+    setTgBotConnecting(true);
+    try {
+      const idToken = await auth.currentUser?.getIdToken();
+      if (!idToken) {
+        showToast('Tizimga qayta kiring (admin token topilmadi)', 'error');
+        return;
+      }
+      const resp = await fetch('/api/check-user?action=tg-setup-webhook', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ checkOnly: false }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        showToast(data?.message || data?.error || 'Bot webhookini ulashda xatolik', 'error');
+        setTgBotInfo(data);
+        return;
+      }
+      setTgBotInfo(data);
+      showToast(`✅ @${data.botUsername} tasdiqlash boti muvaffaqiyatli ulandi!`, 'success');
+    } catch (e) {
+      showToast(e?.message || 'Botni ulashda xatolik', 'error');
+    } finally {
+      setTgBotConnecting(false);
     }
   };
 
@@ -5965,6 +6017,44 @@ try {
             );
           })()}
 
+          {/* ── Telegram Tasdiqlash Boti holati va 1-bosishda ulash ── */}
+          <div className="admin-info-box" style={{ marginTop: 12 }}>
+            <div className="admin-row-between" style={{ flexWrap: 'wrap', gap: 10 }}>
+              <div>
+                <div className="admin-info-title">
+                  🤖 Telegram telefon tasdiqlash va parol tiklash boti
+                </div>
+                <div className="admin-info-text" style={{ marginTop: 4 }}>
+                  {tgBotInfo === undefined ? (
+                    'Bot holati tekshirilmoqda...'
+                  ) : tgBotInfo?.configured === false ? (
+                    <>
+                      <code>TELEGRAM_AUTH_BOT_TOKEN</code> hali Vercel Environment Variables ichiga qo&apos;shilmagan.
+                      @BotFather orqali bot ochib, tokenni Vercel&apos;ga qo&apos;shing va shu yerdagi tugmani bosing.
+                    </>
+                  ) : tgBotInfo?.webhookUrl ? (
+                    <>
+                      Faol: <strong>@{tgBotInfo.botUsername}</strong> · Webhook ulangan ✅
+                      {tgBotInfo.lastErrorMessage ? ` · Oxirgi ogohlantirish: ${tgBotInfo.lastErrorMessage}` : ''}
+                    </>
+                  ) : (
+                    <>
+                      Bot topildi: <strong>@{tgBotInfo?.botUsername || '—'}</strong> · Webhook hali ulanmagan!
+                    </>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                onClick={handleConnectTelegramAuthBot}
+                disabled={tgBotConnecting}
+              >
+                {tgBotConnecting ? 'Ulanmoqda...' : (tgBotInfo?.webhookUrl ? '🔄 Webhookni yangilash' : '🤖 Telegram Tasdiqlash Botini Ulash')}
+              </button>
+            </div>
+          </div>
+
           {metricsError ? (
             <div className="admin-info-box admin-info-box--error">
               <div className="admin-info-title"><AlertCircle size={15} /> Faollik tarixini o'qib bo'lmadi</div>
@@ -7321,6 +7411,10 @@ try {
                     ['Qisqa ID', userCard.shortId || '—'],
                     ['UID', userCard.id],
                     ['Telefon', userCard.phone || userCard.phoneNumber || '—'],
+                    ["Telefon tasdig'i", userCard.phoneVerified ? '✅ Telegram tasdiqlangan' : '—'],
+                    ['Faol qurilmalar', Array.isArray(userCard.activeDevices) && userCard.activeDevices.length
+                      ? `${userCard.activeDevices.map(d => d?.label || d?.id || 'Qurilma').join(' · ')} (${userCard.activeDevices.length}/2)`
+                      : '—'],
                     // Fan/toifa — kartochkada eng kerakli profil maydonlari:
                     // fan qaysi savol bazasini ishlatishini, toifa esa maqsad
                     // foizini belgilaydi (studyContract).

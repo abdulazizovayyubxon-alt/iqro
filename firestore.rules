@@ -39,6 +39,22 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function validDisplayName(name) {
+      return name is string
+        && name.size() >= 1
+        && name.size() <= 60
+        && !name.matches('(?i).*(https?://|t\\.me/|telegram\\.me/|www\\.|@[a-z0-9_]{3,}).*');
+    }
+
+    function validAuthPhoneEmail() {
+      return request.auth != null && (
+        request.auth.token.email == 'abdulazizovayyubxon@gmail.com'
+        || request.auth.token.email == '998999154686@iqro.uz'
+        || !request.auth.token.email.matches('.*@iqro\\.uz$')
+        || request.auth.token.email.matches('^998(20|33|50|55|77|88|90|91|93|94|95|97|98|99)[0-9]{7}@iqro\\.uz$')
+      );
+    }
+
     function pad2(n) {
       return n < 10 ? '0' + string(n) : string(n);
     }
@@ -108,17 +124,57 @@ service cloud.firestore {
     // ⚠️ Bu YUMSHATISH, to'liq yechim EMAS: ko'p yozuv bilan bosqichma-bosqich
     // ko'tarish hamon mumkin (bir yozuvda maksimal +5000). To'liq butunlik
     // uchun test natijasini SERVER qabul qilishi kerak — keyingi bosqich.
+    function statsScoreCooldownOk(deltaScore, deltaAns) {
+      return (deltaScore <= 0 && deltaAns <= 0)
+        || (
+          request.resource.data.get('lastScoreAt', null) == request.time
+          && (
+            resource == null
+            || !(resource.data.get('lastScoreAt', null) is timestamp)
+            || (
+              request.time >= resource.data.lastScoreAt + duration.value(5, 's')
+              && (
+                (deltaAns <= 25 && deltaScore <= 60)
+                || request.time >= resource.data.lastScoreAt + duration.value(15, 's')
+              )
+            )
+          )
+        );
+    }
+
+    function statsPeriodDeltaOk(deltaScore) {
+      let tk = request.time + duration.value(5, 'h');
+      let mKey = 'monthly_' + string(tk.year()) + '_M' + pad2(tk.month());
+      let prevM = resource == null ? 0 : resource.data.get(mKey, 0);
+      let newM = request.resource.data.get(mKey, 0);
+      let maxPeriodGain = deltaScore > 0 ? deltaScore : 0;
+      return newM is number && newM >= 0 && (newM - prevM) <= maxPeriodGain;
+    }
+
     function statsDeltaOk() {
       let d = request.resource.data;
-      let prevScore = resource == null ? 0 : resource.data.get('totalScore', 0);
-      let prevAns   = resource == null ? 0 : resource.data.get('totalAnswered', 0);
-      let newScore  = d.get('totalScore', 0);
-      let newAns    = d.get('totalAnswered', 0);
+      let prevScore   = resource == null ? 0 : resource.data.get('totalScore', 0);
+      let prevAns     = resource == null ? 0 : resource.data.get('totalAnswered', 0);
+      let prevCorrect = resource == null ? 0 : resource.data.get('totalCorrect', 0);
+      let prevStreak  = resource == null ? 0 : resource.data.get('dailyStreak', 0);
+      let newScore    = d.get('totalScore', 0);
+      let newAns      = d.get('totalAnswered', 0);
+      let newCorrect  = d.get('totalCorrect', 0);
+      let newStreak   = d.get('dailyStreak', 0);
+      let deltaScore  = newScore - prevScore;
+      let deltaAns    = newAns - prevAns;
 
-      return newScore is number && newAns is number
-        && newScore >= 0 && newAns >= 0
-        && newAns <= 5000000
-        && (newScore - prevScore) <= (newAns - prevAns) * 2 + 5000;
+      return newScore is number && newAns is number && newCorrect is number && newStreak is number
+        && newScore >= 0 && newAns >= 0 && newCorrect >= 0 && newStreak >= 0
+        && newAns <= 200000
+        && deltaAns <= 250
+        && (deltaAns <= 0 ? (newCorrect - prevCorrect) <= 0 : (newCorrect - prevCorrect) <= deltaAns)
+        && (deltaAns < 0 ? deltaScore <= 0 : deltaScore <= deltaAns * 2 + 260)
+        && newStreak <= prevStreak + 1
+        && (!('displayName' in d) || d.displayName == null || d.displayName == '' || validDisplayName(d.displayName))
+        && (!('userName' in d) || d.userName == null || d.userName == '' || validDisplayName(d.userName))
+        && statsPeriodDeltaOk(deltaScore)
+        && statsScoreCooldownOk(deltaScore, deltaAns);
     }
 
     match /userStats/{userId} {
@@ -336,32 +392,41 @@ service cloud.firestore {
         // Kod tomonda ham tuzatildi (rol tekshiruvi), bu — ikkinchi qatlam.
         'partnerCode',
         // ── Sotuv CRM belgilari (faqat admin yozadi) ──
-        'crmStatus', 'crmNote', 'crmContactedAt'
+        'crmStatus', 'crmNote', 'crmContactedAt',
+        // ── Xavfsizlik, Telegram tasdig'i va qurilma sessiyalari (faqat Admin SDK yozadi) ──
+        'phoneVerified', 'telegramId', 'telegramUsername', 'activeDevices', 'isBanned'
       ];
     }
 
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
       allow create: if isOwner(userId)
+                    && validAuthPhoneEmail()
                     && request.resource.data.role == 'user'
                     && (request.resource.data.isPremium == false || !('isPremium' in request.resource.data))
+                    && (!('displayName' in request.resource.data)
+                        || request.resource.data.displayName == null
+                        || validDisplayName(request.resource.data.displayName))
                     // createdAt kelajak sanaga soxtalashtirilib cheksiz trial olinmasin
                     && (!('createdAt' in request.resource.data)
                         || (request.resource.data.createdAt is timestamp
                             && request.resource.data.createdAt <= request.time + duration.value(1, 'd')))
-                    // Ro'yxatdan o'tishda chegirma/bonus/obuna/maktab/hamkor maydonlari bilan
+                    // Ro'yxatdan o'tishda chegirma/bonus/obuna/maktab/hamkor/tasdiq maydonlari bilan
                     // "tug'ilish" mumkin emas (create update'ni chetlab o'tardi)
                     && !request.resource.data.keys().hasAny([
                          'referralDiscount', 'referralBonus', 'referralCount',
                          'referredBy', 'referralCode', 'discountExpired', 'discountExpiredAt',
                          'premiumTransId', 'premiumExpire', 'premiumPlan', 'premiumMethod',
                          'premiumSince', 'freeMonthExpire', 'promoDiscount', 'promoRedeemed',
-                         'partnerCode', 'schoolId', 'schoolName', 'schoolJoinedAt'
+                         'partnerCode', 'schoolId', 'schoolName', 'schoolJoinedAt',
+                         'phoneVerified', 'telegramId', 'telegramUsername', 'activeDevices', 'isBanned'
                        ]);
       allow update: if (
         isOwner(userId)
         && !request.resource.data.diff(resource.data).affectedKeys()
               .hasAny(protectedUserFields())
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['displayName'])
+            || validDisplayName(request.resource.data.displayName))
       ) || isAdmin();
       allow delete: if isAdmin();
     }
@@ -563,6 +628,20 @@ service cloud.firestore {
     match /meta/cronHealth {
       allow read: if isAdmin();
       allow write: if false;
+    }
+
+    match /meta/telegramAuth {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ── phoneVerifications / phoneVerificationChats: faqat Admin SDK (api/_tgAuth.js) ──
+    match /phoneVerifications/{token} {
+      allow read, write: if false;
+    }
+
+    match /phoneVerificationChats/{chatId} {
+      allow read, write: if false;
     }
 
     // ── errorLogs: kuzatuv (observability) — faqat admin o'qiydi/boshqaradi.

@@ -11,6 +11,7 @@ import BrandLogo from '../components/shared/BrandLogo';
 import { SUPPORT_URL } from '../config';
 import { prefersReducedMotion } from '../utils/motion';
 import { getPendingReferralCode } from '../services/referral';
+import { isValidUzPhone, isValidDisplayName } from '../utils/phone';
 
 const STEPS = {
   PHONE: 'phone',
@@ -24,7 +25,13 @@ export default function LoginPage() {
   const { t } = useTranslation();
   const {
     signInWithPhone,
-    authError, setAuthError, checkLockout, checkUserExists
+    authError, setAuthError, checkLockout,
+    tgAuthEnabled,
+    checkUserInfo,
+    startTelegramVerification,
+    pollTelegramVerification,
+    completeVerifiedRegistration,
+    completeVerifiedPasswordReset,
   } = useAuth();
 
   const isMobile = useIsMobile();
@@ -53,6 +60,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [tgEnabledHere, setTgEnabledHere] = useState(false);
+  // tgSession: { purpose: 'register'|'reset', token, botUrl, botUsername, status: 'loading'|'pending'|'verified'|'expired' }
+  const [tgSession, setTgSession] = useState(null);
+  const [resetNewPass, setResetNewPass] = useState('');
+  const [tgHint, setTgHint] = useState('');
   const [lockoutTimer, setLockoutTimer] = useState(null);
   const [featureIdx, setFeatureIdx] = useState(0);
   // Foydalanuvchi formaga tegdimi (karuselni to'xtatish uchun)
@@ -141,27 +153,121 @@ export default function LoginPage() {
     el?.focus?.();
   }, [errorField, authError]);
 
-  const isPhoneValid = () => {
-    const c = phone.replace(/\D/g, '');
-    return c.startsWith('998') && c.length === 12;
+  const isPhoneValid = () => isValidUzPhone(phone);
+
+  const effectiveTgEnabled = tgEnabledHere || tgAuthEnabled;
+
+  const initTgVerification = async (purpose) => {
+    setAuthError('');
+    setTgHint('');
+    setTgSession({ purpose, token: null, botUrl: '', status: 'loading' });
+    const res = await startTelegramVerification(phone, purpose);
+    if (!res.ok) {
+      if (res.error === 'already_registered') {
+        setTgSession(null);
+        setAuthMode('login');
+        setForgotOpen(true);
+        setAuthError(t('login.errAlreadyReg'));
+        return;
+      }
+      if (res.error === 'user_not_found') {
+        setTgSession(null);
+        setAuthMode('register');
+        setForgotOpen(false);
+        setAuthError(t('login.errNotReg'));
+        return;
+      }
+      if (res.error === 'tg_not_configured') {
+        setTgEnabledHere(false);
+        setTgSession(null);
+        return;
+      }
+      setTgSession({ purpose, token: null, botUrl: '', status: 'expired' });
+      setAuthError(t('login.tgTimeout'));
+      return;
+    }
+    setTgSession({
+      purpose,
+      token: res.token,
+      botUrl: res.botUrl,
+      botUsername: res.botUsername,
+      status: 'pending',
+    });
+  };
+
+  // Yangi ro'yxatdan o'tish ekraniga o'tilganda Telegram tasdiq havolasini avtomatik tayyorlaymiz
+  useEffect(() => {
+    if (step !== STEPS.AUTH || authMode !== 'register' || !effectiveTgEnabled) return;
+    if (tgSession && tgSession.purpose === 'register') return;
+    initTgVerification('register');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, authMode, effectiveTgEnabled]);
+
+  // Telegram tasdiq holatini fonda va ilovaga qaytilganda darhol tekshirish
+  useEffect(() => {
+    if (!tgSession?.token || tgSession.status !== 'pending') return undefined;
+    let cancelled = false;
+
+    const checkStatus = async () => {
+      const res = await pollTelegramVerification(tgSession.token);
+      if (cancelled || !res.ok) return;
+      if (res.status === 'verified') {
+        setTgHint('');
+        setAuthError('');
+        setTgSession(prev => (prev && prev.token === tgSession.token ? { ...prev, status: 'verified' } : prev));
+      } else if (res.status === 'expired' || res.status === 'consumed') {
+        setTgSession(prev => (prev && prev.token === tgSession.token ? { ...prev, status: 'expired' } : prev));
+      }
+    };
+
+    const interval = setInterval(checkStatus, 2500);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') checkStatus();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', checkStatus);
+
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', checkStatus);
+    };
+  }, [tgSession?.token, tgSession?.status, pollTelegramVerification, setAuthError]);
+
+  const handleManualTgCheck = async () => {
+    if (!tgSession?.token) {
+      await initTgVerification(tgSession?.purpose || 'register');
+      return;
+    }
+    setLoading(true);
+    setTgHint('');
+    const res = await pollTelegramVerification(tgSession.token);
+    setLoading(false);
+    if (res.ok && res.status === 'verified') {
+      setTgSession(prev => (prev ? { ...prev, status: 'verified' } : prev));
+    } else if (res.ok && (res.status === 'expired' || res.status === 'consumed')) {
+      setTgSession(prev => (prev ? { ...prev, status: 'expired' } : prev));
+      setAuthError(t('login.tgTimeout'));
+    } else {
+      setTgHint(t('login.tgNotYet'));
+    }
   };
 
   // ── TELEFON RAQAM KIRITILGANDA ──
-  // "Yangimisiz?" deb so'ramaymiz — fonda /api/check-user orqali raqam
-  // ro'yxatdan o'tganmi tekshiramiz va to'g'ri ekranga olib o'tamiz:
-  //   mavjud → login (parol), yangi → register (ism + parol).
-  // Havolalar qo'lda zaxira sifatida qoladi; ro'yxat/kirish o'zaro ham
-  // avtomatik tuzatiladi (band raqam → kirish, yangi raqam → ro'yxat).
   const handlePhoneNext = async () => {
     setAuthError('');
+    setTgHint('');
+    setTgSession(null);
     if (!isPhoneValid()) {
       setAuthError(t('login.errPhone'));
       return;
     }
     setStep(STEPS.CHECKING);
     try {
-      const exists = await checkUserExists(phone);
-      setAuthMode(exists ? 'login' : 'register');
+      const info = await checkUserInfo(phone);
+      setTgEnabledHere(Boolean(info.tgEnabled));
+      setAuthMode(info.exists ? 'login' : 'register');
     } catch (e) {
       console.warn('Raqamni tekshirishda xatolik:', e);
       setAuthMode('login'); // zaxira: parol ekrani (havoladan ro'yxatga o'tsa bo'ladi)
@@ -173,8 +279,11 @@ export default function LoginPage() {
   // Login ↔ Register rejimini almashtirish (AUTH ekranidagi havola)
   const switchAuthMode = (mode) => {
     setAuthError('');
+    setTgHint('');
     setForgotOpen(false);
     setPassword('');
+    setResetNewPass('');
+    setTgSession(null);
     setAuthMode(mode);
   };
 
@@ -190,7 +299,17 @@ export default function LoginPage() {
 
     // ── AUTH ekrani ──
     if (authMode === 'register') {
-      if (name.trim().length < 3) {
+      if (effectiveTgEnabled) {
+        if (!tgSession || tgSession.purpose !== 'register' || tgSession.status === 'expired') {
+          await initTgVerification('register');
+          return;
+        }
+        if (tgSession.status !== 'verified') {
+          await handleManualTgCheck();
+          return;
+        }
+      }
+      if (!isValidDisplayName(name)) {
         setAuthError(t('login.errName'));
         return;
       }
@@ -200,11 +319,17 @@ export default function LoginPage() {
       }
       setLoading(true);
       try {
-        const res = await signInWithPhone(name.trim(), phone, password, true, '', '');
+        const res = effectiveTgEnabled && tgSession?.token
+          ? await completeVerifiedRegistration({ token: tgSession.token, name: name.trim(), password })
+          : await signInWithPhone(name.trim(), phone, password, true, '', '');
         if (res && !res.success && res.hasCustomPassword) {
+          setTgSession(null);
           setAuthMode('login');
           setForgotOpen(true);
           setAuthError(t('login.errAlreadyReg'));
+        } else if (res && !res.success && res.verificationExpired) {
+          setTgSession(null);
+          await initTgVerification('register');
         }
       } catch (e) {
         console.error("Register xatosi:", e);
@@ -233,10 +358,34 @@ export default function LoginPage() {
     }
   };
 
+  const handleResetSave = async () => {
+    if (!tgSession?.token || tgSession.purpose !== 'reset' || tgSession.status !== 'verified') return;
+    if (!resetNewPass || resetNewPass.length < 6) {
+      setAuthError(t('login.errPassword'));
+      return;
+    }
+    setLoading(true);
+    setAuthError('');
+    try {
+      const res = await completeVerifiedPasswordReset({
+        token: tgSession.token,
+        newPassword: resetNewPass,
+      });
+      if (res && !res.success && res.verificationExpired) {
+        setTgSession(null);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleBack = () => {
     setAuthError('');
+    setTgHint('');
     setForgotOpen(false);
     setPassword('');
+    setResetNewPass('');
+    setTgSession(null);
     if (step === STEPS.AUTH) {
       setStep(STEPS.PHONE);
       setAuthMode('login');
@@ -457,19 +606,118 @@ export default function LoginPage() {
                     </button>
                   ) : (
                     <div style={s.forgotPanel}>
-                      <p style={s.forgotHint}>{t('login.forgotStep1')}</p>
-                      {/* Raqam KO'RINIB turadi: odam Telegramda aynan shuni
-                          yuborishi kerak, yodlab olishi shart emas. */}
-                      <div style={s.forgotPhone}>{phone}</div>
-                      <a
-                        href={SUPPORT_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={s.telegramBtn}
-                      >
-                        {t('login.forgotOpenTelegram')}
-                      </a>
-                      <p style={s.forgotNote}>{t('login.forgotStep2')}</p>
+                      {effectiveTgEnabled ? (
+                        <>
+                          {(!tgSession || tgSession.purpose !== 'reset') && (
+                            <>
+                              <p style={s.forgotHint}>{t('login.tgResetDesc')}</p>
+                              <button
+                                type="button"
+                                style={{ ...s.telegramBtn, marginBottom: 10 }}
+                                onClick={() => initTgVerification('reset')}
+                              >
+                                {t('login.tgResetStartBtn')}
+                              </button>
+                            </>
+                          )}
+
+                          {tgSession?.purpose === 'reset' && tgSession.status === 'loading' && (
+                            <p style={s.forgotHint}>{t('login.tgPreparing')}</p>
+                          )}
+
+                          {tgSession?.purpose === 'reset' && tgSession.status === 'pending' && (
+                            <>
+                              <p style={s.forgotHint}>{t('login.tgWaiting')}</p>
+                              <a
+                                href={tgSession.botUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ ...s.telegramBtn, marginBottom: 10 }}
+                              >
+                                {t('login.tgOpenBotBtn')}
+                              </a>
+                              <button
+                                type="button"
+                                style={{ ...s.outlineBtn, padding: '12px', fontSize: 'var(--fs-md)' }}
+                                onClick={handleManualTgCheck}
+                                disabled={loading}
+                              >
+                                {t('login.tgCheckNowBtn')}
+                              </button>
+                              {tgHint && <p style={{ ...s.forgotNote, color: 'var(--amber, #d97706)', fontWeight: 600 }}>{tgHint}</p>}
+                            </>
+                          )}
+
+                          {tgSession?.purpose === 'reset' && tgSession.status === 'expired' && (
+                            <button
+                              type="button"
+                              style={{ ...s.telegramBtn, marginBottom: 10 }}
+                              onClick={() => initTgVerification('reset')}
+                            >
+                              {t('login.tgRestartBtn')}
+                            </button>
+                          )}
+
+                          {tgSession?.purpose === 'reset' && tgSession.status === 'verified' && (
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                              <div style={{
+                                padding: '8px 12px', borderRadius: 10,
+                                background: 'var(--green-bg)', color: 'var(--green)',
+                                fontSize: 'var(--fs-sm)', fontWeight: 700,
+                              }}>
+                                {t('login.tgVerifiedBadge')}
+                              </div>
+                              <label style={s.fieldLabel} htmlFor="reset-new-pass-input">
+                                {t('login.tgResetNewPassLabel')}
+                              </label>
+                              <input
+                                id="reset-new-pass-input"
+                                style={{ ...s.input, marginBottom: 0 }}
+                                type={showPass ? 'text' : 'password'}
+                                autoComplete="new-password"
+                                placeholder={t('login.passwordCreatePlaceholder')}
+                                value={resetNewPass}
+                                onChange={e => { setAuthError(''); setResetNewPass(e.target.value); }}
+                                onKeyDown={e => e.key === 'Enter' && handleResetSave()}
+                                autoFocus
+                              />
+                              <button
+                                type="button"
+                                style={{ ...s.primaryBtn, marginBottom: 0, padding: '14px' }}
+                                onClick={handleResetSave}
+                                disabled={loading}
+                              >
+                                {loading ? t('login.pleaseWait') : t('login.tgResetSaveBtn')}
+                              </button>
+                            </div>
+                          )}
+
+                          <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
+                            <a
+                              href={SUPPORT_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: 'var(--text3)', fontSize: 'var(--fs-xs)', textDecoration: 'underline' }}
+                            >
+                              {t('login.tgSupportFallback')}
+                            </a>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <p style={s.forgotHint}>{t('login.forgotStep1')}</p>
+                          <div style={s.forgotPhone}>{phone}</div>
+                          <a
+                            href={SUPPORT_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={s.telegramBtn}
+                          >
+                            {t('login.forgotOpenTelegram')}
+                          </a>
+                          <p style={s.forgotNote}>{t('login.forgotStep2')}</p>
+                        </>
+                      )}
                     </div>
                   )}
 
@@ -485,58 +733,109 @@ export default function LoginPage() {
 
               {step === STEPS.AUTH && authMode === 'register' && (
                 <>
-                  <h1 style={s.title}>{t('login.registerTitle')}</h1>
+                  <h1 style={s.title}>
+                    {effectiveTgEnabled && tgSession?.status !== 'verified'
+                      ? t('login.tgVerifyTitle')
+                      : t('login.registerTitle')}
+                  </h1>
                   <p style={s.subtitle}>
-                    <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong> {t('login.registerSubtitleSuffix')}
+                    <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong>{' '}
+                    {effectiveTgEnabled && tgSession?.status !== 'verified'
+                      ? ''
+                      : t('login.registerSubtitleSuffix')}
                   </p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '6px' }}>
-                    <div>
-                      <label style={s.fieldLabel} htmlFor="register-name-input">{t('login.nameLabel')}</label>
-                      <input
-                        id="register-name-input"
-                        ref={nameRef}
-                        style={{ ...s.input, marginBottom: errorField === 'name' ? 0 : 12 }}
-                        type="text"
-                        autoComplete="name"
-                        aria-invalid={errorField === 'name' || undefined}
-                        aria-describedby={errorField === 'name' ? 'err-name' : undefined}
-                        placeholder={t('login.namePlaceholder')}
-                        value={name}
-                        onChange={e => { setAuthError(''); setName(e.target.value); }}
-                        autoFocus
-                      />
-                      {errorField === 'name' && <p id="err-name" role="alert" style={s.fieldError}>{authError}</p>}
-                    </div>
+                  {effectiveTgEnabled && tgSession?.status !== 'verified' ? (
+                    <div style={s.forgotPanel}>
+                      {(!tgSession || tgSession.status === 'loading') && (
+                        <p style={s.forgotHint}>{t('login.tgPreparing')}</p>
+                      )}
 
-                    <div>
-                      <label style={s.fieldLabel} htmlFor="register-pass-input">{t('login.passwordLabel')}</label>
-                      <div style={{ position: 'relative' }}>
-                        <input
-                          id="register-pass-input"
-                          ref={passRef}
-                          style={{ ...s.input, marginBottom: errorField === 'password' ? 0 : 12 }}
-                          type={showPass ? 'text' : 'password'}
-                          autoComplete="new-password"
-                          aria-invalid={errorField === 'password' || undefined}
-                          aria-describedby={errorField === 'password' ? 'err-pass' : undefined}
-                          placeholder={t('login.passwordCreatePlaceholder')}
-                          value={password}
-                          onChange={e => { setAuthError(''); setPassword(e.target.value); }}
-                          onKeyDown={e => e.key === 'Enter' && handleContinue()}
-                        />
-                        <button type="button" onClick={() => setShowPass(!showPass)} style={s.eyeBtn} tabIndex={-1}>
-                          {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                      {tgSession?.status === 'pending' && (
+                        <>
+                          <p style={s.forgotHint}>{t('login.tgVerifyDesc')}</p>
+                          <a
+                            href={tgSession.botUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ ...s.telegramBtn, marginBottom: 10 }}
+                          >
+                            {t('login.tgOpenBotBtn')}
+                          </a>
+                          <p style={s.forgotNote}>{t('login.tgWaiting')}</p>
+                          {tgHint && (
+                            <p style={{ ...s.forgotNote, color: 'var(--amber, #d97706)', fontWeight: 600 }}>
+                              {tgHint}
+                            </p>
+                          )}
+                        </>
+                      )}
+
+                      {tgSession?.status === 'expired' && (
+                        <button
+                          type="button"
+                          style={s.telegramBtn}
+                          onClick={() => initTgVerification('register')}
+                        >
+                          {t('login.tgRestartBtn')}
                         </button>
-                      </div>
-                      {errorField === 'password' && <p id="err-pass" role="alert" style={s.fieldError}>{authError}</p>}
-                      {/* Ogohlantirish, chunki parolni TIKLASH avtomatik emas:
-                          email soxta, SMS yo'q — unutilsa faqat admin qo'lda
-                          beradi. Odam buni parol o'ylab topayotgan PAYTIDA
-                          bilishi kerak, unutgandan keyin emas. */}
-                      <p style={s.passwordNote}>{t('login.passwordRemember')}</p>
+                      )}
                     </div>
-                  </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '6px' }}>
+                      {effectiveTgEnabled && tgSession?.status === 'verified' && (
+                        <div style={{
+                          padding: '10px 14px', borderRadius: 12,
+                          background: 'var(--green-bg)', border: '1px solid var(--green)',
+                          color: 'var(--green)', fontSize: 'var(--fs-sm)', fontWeight: 700,
+                        }}>
+                          {t('login.tgVerifiedBadge')}
+                        </div>
+                      )}
+
+                      <div>
+                        <label style={s.fieldLabel} htmlFor="register-name-input">{t('login.nameLabel')}</label>
+                        <input
+                          id="register-name-input"
+                          ref={nameRef}
+                          style={{ ...s.input, marginBottom: errorField === 'name' ? 0 : 12 }}
+                          type="text"
+                          autoComplete="name"
+                          aria-invalid={errorField === 'name' || undefined}
+                          aria-describedby={errorField === 'name' ? 'err-name' : undefined}
+                          placeholder={t('login.namePlaceholder')}
+                          value={name}
+                          onChange={e => { setAuthError(''); setName(e.target.value); }}
+                          autoFocus
+                        />
+                        {errorField === 'name' && <p id="err-name" role="alert" style={s.fieldError}>{authError}</p>}
+                      </div>
+
+                      <div>
+                        <label style={s.fieldLabel} htmlFor="register-pass-input">{t('login.passwordLabel')}</label>
+                        <div style={{ position: 'relative' }}>
+                          <input
+                            id="register-pass-input"
+                            ref={passRef}
+                            style={{ ...s.input, marginBottom: errorField === 'password' ? 0 : 12 }}
+                            type={showPass ? 'text' : 'password'}
+                            autoComplete="new-password"
+                            aria-invalid={errorField === 'password' || undefined}
+                            aria-describedby={errorField === 'password' ? 'err-pass' : undefined}
+                            placeholder={t('login.passwordCreatePlaceholder')}
+                            value={password}
+                            onChange={e => { setAuthError(''); setPassword(e.target.value); }}
+                            onKeyDown={e => e.key === 'Enter' && handleContinue()}
+                          />
+                          <button type="button" onClick={() => setShowPass(!showPass)} style={s.eyeBtn} tabIndex={-1}>
+                            {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                          </button>
+                        </div>
+                        {errorField === 'password' && <p id="err-pass" role="alert" style={s.fieldError}>{authError}</p>}
+                        <p style={s.passwordNote}>{t('login.passwordRemember')}</p>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Mavjud foydalanuvchi uchun havola */}
                   <div style={s.switchRow}>
@@ -576,6 +875,8 @@ export default function LoginPage() {
             {loading || step === STEPS.CHECKING ? t('login.pleaseWait')
               : lockoutTimer ? t('login.wait', { sec: lockoutTimer })
               : step === STEPS.PHONE ? t('login.continuePhone')
+              : authMode === 'register' && effectiveTgEnabled && tgSession?.status !== 'verified'
+                ? (tgSession?.status === 'expired' ? t('login.tgRestartBtn') : t('login.tgCheckNowBtn'))
               : authMode === 'register' ? t('login.createAccountBtn') : t('login.signIn')}
           </motion.button>
 

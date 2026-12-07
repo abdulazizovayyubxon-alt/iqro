@@ -7,6 +7,7 @@ import { mistakeKey, pruneMistakes } from '../engine/mistakeQueue';
 import { TOPICS } from '../data/mockData';
 import { topicsOfCategory } from '../data/pedAudience';
 import { MAX_MISTAKES_SAVED } from '../config';
+import { getOrCreateDeviceId } from './phone';
 
 /**
  * Savol matnini eski va yangi tahrirlar o'rtasida solishtirish uchun
@@ -59,7 +60,10 @@ export async function loadFreshCategoryBank(category) {
     try {
       const token = await auth.currentUser.getIdToken();
       const res = await fetch(`/api/get-questions?category=${encodeURIComponent(category)}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'X-Device-Id': getOrCreateDeviceId(),
+        },
       });
       if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
         const fresh = await res.json();

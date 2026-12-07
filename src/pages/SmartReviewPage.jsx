@@ -26,6 +26,7 @@ import { getSettings } from '../utils/settingsCache';
 import { loadFreshCategoryBank, reconcileReviewDataWithBank } from '../utils/syncUserReviewCache';
 import { useModalBackButton } from '../components/profile/useModalBackButton';
 import { auth } from '../firebase';
+import { getOrCreateDeviceId } from '../utils/phone';
 import localforage from 'localforage';
 
 // Fisher-Yates xolis aralashtirish (biased sort(()=>0.5-Math.random()) o'rniga)
@@ -307,7 +308,10 @@ const SmartReviewPage = () => {
         const token = await auth.currentUser?.getIdToken();
         if (!token) throw new Error('no_token');
         const res = await fetch(`/api/get-questions?category=${encodeURIComponent(state.activeCategory)}`, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'X-Device-Id': getOrCreateDeviceId(),
+          }
         });
         if (res.status === 403) {
           showToast(t('test.toastPremiumRequired'), 'error');

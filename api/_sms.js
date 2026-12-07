@@ -77,12 +77,13 @@ export const TEXT = {
  */
 export function normalizePhone(raw) {
   if (!raw) return null;
-  let d = String(raw).replace(/\D/g, '');
+  const str = String(raw).trim();
+  if (str.includes('@')) return null;
+  let d = str.replace(/\D/g, '');
   // `8` yoki `+998` variantlari: 9 xonali lokal raqamga prefiks qo'shamiz
   if (d.length === 9) d = `998${d}`;
   if (d.length !== 12) return null;
-  if (!d.startsWith('998')) return null;
-  // O'zbekistonda operator kodi 9 dan boshlanadigan 2 xonali blok (90..99, 33, 88, 77, 20)
+  if (!/^998(20|33|50|55|77|88|90|91|93|94|95|97|98|99)\d{7}$/.test(d)) return null;
   return d;
 }
 

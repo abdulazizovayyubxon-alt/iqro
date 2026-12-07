@@ -44,7 +44,7 @@ const TRIAL_DAYS = 7;
 const URGENCY_DAYS = 3;
 // Sinov muddati tugagan bepul foydalanuvchilar uchun kuniga 50 ta savol va'dasini
 // bajarish, ammo 3 000+ savollik to'liq bazani himoyalash uchun cheklangan bepul to'plam.
-const FREE_SAMPLE_LIMIT = 100;
+const FREE_SAMPLE_LIMIT = 150;
 
 function buildFreeSampleJson(rawBody) {
   const str = Buffer.isBuffer(rawBody) ? rawBody.toString('utf8') : String(rawBody || '[]');
@@ -168,6 +168,22 @@ export default async function handler(req, res) {
 
     const isAdmin = PLATFORM_ADMIN_EMAILS.includes(decodedToken.email) || userData.role === 'admin';
 
+    if (!isAdmin && userData.isBanned === true) {
+      return res.status(403).json({ error: 'account_banned' });
+    }
+
+    // ── Maksimal 2 ta faol qurilma tekshiruvi (0 qo'shimcha Firestore o'qish!) ──
+    const reqDeviceId = String(req.headers?.['x-device-id'] || '').trim();
+    if (
+      !isAdmin &&
+      reqDeviceId &&
+      Array.isArray(userData.activeDevices) &&
+      userData.activeDevices.length >= 2 &&
+      !userData.activeDevices.some((d) => d && d.id === reqDeviceId)
+    ) {
+      return res.status(401).json({ error: 'device_limit_exceeded' });
+    }
+
     let isPremium = isAdmin || userData.isPremium === true;
     // premiumExpire (sana) o'tgan bo'lsa — cron ishlamagan taqdirda ham server
     // muddati o'tgan obunani rad etadi (AuthContext.jsx bilan bir xil qoida).
@@ -199,6 +215,12 @@ export default async function handler(req, res) {
         const diffDays = (Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24);
         isTrial = diffDays >= -1 && diffDays <= (TRIAL_DAYS + URGENCY_DAYS);
       }
+    }
+
+    // To'lov qilmagan trial hisoblarda barcha 30 ta fanni skript bilan ko'chirib olishni cheklash
+    if (!isPremium && isTrial && rateLimit(`qb:trial:${uid}`, 12, 3600_000).limited) {
+      res.setHeader('Retry-After', '3600');
+      return res.status(429).json({ error: 'Too Many Requests' });
     }
 
     const hasFullAccess = isPremium || isTrial;

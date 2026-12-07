@@ -22,9 +22,9 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
   const [passError, setPassError] = useState('');
 
   const handleChangePassword = async () => {
-    const check = validatePassword(newPassword);
-    if (!check.valid) {
-      setPassError(t(`passwordPolicy.${check.reason}`, t('modals.errWeak')));
+    const policyError = validatePassword(newPassword);
+    if (policyError) {
+      setPassError(policyError);
       return;
     }
     if (newPassword !== newPassword2) {
