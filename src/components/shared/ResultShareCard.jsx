@@ -954,6 +954,16 @@ export default function ResultShareCard({
                 <Send size={16} />
               </button>
             </div>
+            {activeRefCode && (
+              <div style={{
+                marginTop: 10, padding: '8px 11px', borderRadius: 11,
+                background: 'var(--green-bg)', border: '1px solid rgba(16,185,129,0.28)',
+                fontSize: 'var(--fs-2xs)', fontWeight: 700, color: 'var(--green)',
+                textAlign: 'center', lineHeight: 1.4,
+              }}>
+                🎁 Shaxsiy havolangiz ulangan ({activeRefCode}): do'stingizga -50% chegirma, sizga +25 000 so'm bonus!
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

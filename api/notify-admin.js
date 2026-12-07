@@ -3,8 +3,8 @@ import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { getMessaging } from 'firebase-admin/messaging';
-import { rateLimit, clientIp, extractBearer, clip, ensureShortIdAdmin, PLATFORM_ADMIN_EMAILS, getWeekId, getMonthId } from './_shared.js';
-import { computeBonusUsage } from './_referralDiscount.js';
+import { rateLimit, clientIp, extractBearer, clip, ensureShortIdAdmin, ensureReferralCodeAdmin, PLATFORM_ADMIN_EMAILS, getWeekId, getMonthId } from './_shared.js';
+import { computeBonusUsage, MIN_PAID_FOR_REFERRAL_BONUS, REFERRAL_BONUS_SUM } from './_referralDiscount.js';
 import { cleanUzPhone } from '../src/utils/phone.js';
 import { buildLeaderboardSnapshot } from './_leaderboardBuild.js';
 
@@ -169,9 +169,11 @@ async function handleRegister(db, req, res) {
     return res.status(429).json({ success: false, error: 'too_many_requests' });
   }
 
-  // Qisqa ID SHU YERDA beriladi — ID berishning birlamchi nuqtasi.
-  const shortId = await ensureShortIdAdmin(db, uid)
-    .catch((e) => { console.warn('shortId berilmadi:', e?.message); return null; });
+  // Qisqa ID + shaxsiy ASCII referralCode SHU YERDA beriladi.
+  const [shortId] = await Promise.all([
+    ensureShortIdAdmin(db, uid).catch((e) => { console.warn('shortId berilmadi:', e?.message); return null; }),
+    ensureReferralCodeAdmin(db, uid).catch((e) => { console.warn('referralCode berilmadi:', e?.message); return null; }),
+  ]);
 
   const userRef = db.collection('users').doc(uid);
   const snap = await userRef.get();
@@ -216,8 +218,11 @@ async function handleEnsureId(db, req, res) {
     return res.status(429).json({ success: false, error: 'too_many_requests' });
   }
 
-  const shortId = await ensureShortIdAdmin(db, decoded.uid);
-  return res.status(200).json({ success: true, shortId });
+  const [shortId, referralCode] = await Promise.all([
+    ensureShortIdAdmin(db, decoded.uid),
+    ensureReferralCodeAdmin(db, decoded.uid).catch(() => null),
+  ]);
+  return res.status(200).json({ success: true, shortId, referralCode });
 }
 
 // ── action: delete-request ─────────────────────────────────────────────────
@@ -632,9 +637,9 @@ async function handleDeleteMe(db, req, res) {
   return res.status(200).json({ ok: errors.length === 0, deleted, errors });
 }
 
-const REFERRAL_BONUS_AMOUNT = 25000;
+const REFERRAL_BONUS_AMOUNT = REFERRAL_BONUS_SUM;
 const BASE_REFERRALS = 5;
-const MAX_REFERRALS_CAP = 7;
+const MAX_REFERRALS_CAP = 20;
 
 // ── action: grant-premium ──────────────────────────────────────────────────
 // AdminPanel orqali Telegram qo'l to'lovi yoki Sovg'a Pro berish:
@@ -716,10 +721,13 @@ async function handleGrantPremium(db, req, res) {
 
     tx.update(userRef, patch);
 
-    if (mode === 'payment' && transId) {
-      const effectivePaid = Number.isFinite(paidAmount) && paidAmount >= 0
+    const effectivePaid = mode === 'payment'
+      ? (Number.isFinite(paidAmount) && paidAmount >= 0
         ? Math.round(paidAmount)
-        : (expected ?? Math.max(0, Math.round(planPrice - usedBonus)));
+        : (expected ?? Math.max(0, Math.round(planPrice - usedBonus))))
+      : 0;
+
+    if (mode === 'payment' && transId) {
       const appliedPromoCode = (consumePromo && u.promoDiscount?.code) ? u.promoDiscount.code : null;
       const appliedPromoPercent = (consumePromo && u.promoDiscount?.percent) ? Number(u.promoDiscount.percent) : null;
       tx.set(db.collection('payments').doc(transId), {
@@ -743,6 +751,7 @@ async function handleGrantPremium(db, req, res) {
 
     return {
       referredBy: u.referredBy || null,
+      effectivePaid,
       usedBonus,
       remainingBonus,
       promoCleared: consumePromo && Boolean(u.promoDiscount),
@@ -750,9 +759,11 @@ async function handleGrantPremium(db, req, res) {
     };
   });
 
-  // Referral bonusini to'lash — payment-webhook.js bilan 100% bir xil qoida
+  // Referral bonusini to'lash — haqiqiy to'lov >= MIN_PAID_FOR_REFERRAL_BONUS (25 000 so'm) bo'lganda
   let referralOutcome = null;
-  if (markReferralPaid && grantResult.referredBy) {
+  if (markReferralPaid && grantResult.referredBy && grantResult.effectivePaid < MIN_PAID_FOR_REFERRAL_BONUS) {
+    referralOutcome = { skipped: 'below_min_cash_paid', effectivePaid: grantResult.effectivePaid };
+  } else if (markReferralPaid && grantResult.referredBy) {
     const refSnap = await db.collection('referrals')
       .where('referredId', '==', uid)
       .limit(1)

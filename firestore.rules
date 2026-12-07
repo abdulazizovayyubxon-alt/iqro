@@ -379,8 +379,8 @@ service cloud.firestore {
         // `freeMonthExpire` esa to'g'ridan-to'g'ri 'premium' holatini beradi.
         'createdAt', 'freeMonthExpire', 'reminderSent',
         // ── chegirma va bonus (to'lov summasiga TA'SIR QILADI) ──
-        'referralDiscount', 'referralBonus', 'referralCount', 'referredBy',
-        'referralCode', 'discountExpired', 'discountExpiredAt',
+        'referralDiscount', 'referralBonus', 'referralCount', 'referredBy', 'referredByName',
+        'referralCode', 'legacyReferralCode', 'discountExpired', 'discountExpiredAt',
         'promoDiscount', 'promoRedeemed',
         // ── B2B maktab a'zoligi ──
         'schoolId', 'schoolName', 'schoolJoinedAt',
@@ -415,7 +415,7 @@ service cloud.firestore {
                     // "tug'ilish" mumkin emas (create update'ni chetlab o'tardi)
                     && !request.resource.data.keys().hasAny([
                          'referralDiscount', 'referralBonus', 'referralCount',
-                         'referredBy', 'referralCode', 'discountExpired', 'discountExpiredAt',
+                         'referredBy', 'referredByName', 'referralCode', 'legacyReferralCode', 'discountExpired', 'discountExpiredAt',
                          'premiumTransId', 'premiumExpire', 'premiumPlan', 'premiumMethod',
                          'premiumSince', 'freeMonthExpire', 'promoDiscount', 'promoRedeemed',
                          'partnerCode', 'schoolId', 'schoolName', 'schoolJoinedAt',

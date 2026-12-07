@@ -4,10 +4,11 @@
  */
 import { auth, db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
+import { clearPendingReferralCode } from './referral';
 
 // Server xato kodlari → foydalanuvchiga tushunarli xabarlar
 export const PROMO_ERRORS = {
-  not_found: "Bunday promo-kod topilmadi",
+  not_found: "Bunday promo-kod yoki do'st taklif kodi topilmadi",
   inactive: "Bu promo-kod o'chirilgan",
   expired: "Promo-kod muddati tugagan",
   limit_reached: "Promo-kod ishlatish limiti tugagan",
@@ -15,14 +16,30 @@ export const PROMO_ERRORS = {
   pending_discount_exists: "Sizda ishlatilmagan chegirma bor — avval undan foydalaning",
   invalid_code_format: "Kod formati noto'g'ri",
   invalid_promo: "Promo-kod sozlamasi xato — adminga murojaat qiling",
+  self_referral: "O'zingizning taklif kodingizni kirita olmaysiz",
+  already_referred: "Sizda do'st taklifi chegirmasi allaqachon faollashtirilgan",
+  account_too_old: "Do'st taklif kodi faqat ro'yxatdan o'tgandan dastlabki 7 kun ichida ulanadi",
+  already_paid: "To'lov qilingan hisobga do'st taklif kodi ulanmaydi",
+  phone_already_referred: "Ushbu telefon raqamda do'st chegirmasi avval ishlatilgan",
+  referrer_limit_reached: "Ushbu taklif kodida vaqtinchalik limit to'lgan",
   unauthorized: "Qaytadan tizimga kiring",
   server_error: "Server xatosi — birozdan keyin urinib ko'ring",
   network: "Internet aloqasini tekshiring",
 };
 
+const REF_FALLBACK_ERRORS = new Set([
+  'self_referral',
+  'already_referred',
+  'account_too_old',
+  'already_paid',
+  'phone_already_referred',
+  'referrer_limit_reached',
+]);
+
 export async function redeemPromo(code) {
   const user = auth.currentUser;
   if (!user) return { ok: false, error: 'unauthorized' };
+  const cleanCode = String(code || '').trim().toUpperCase();
 
   try {
     const token = await user.getIdToken();
@@ -32,10 +49,38 @@ export async function redeemPromo(code) {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ code: cleanCode }),
     });
     const data = await res.json().catch(() => null);
     if (!data) return { ok: false, error: 'server_error' };
+
+    // Agar `promoCodes` da topilmasa, ehtimol foydalanuvchi do'stining
+    // 8 belgili shaxsiy referral kodini (`AYYU7K3M`) qo'lda kiritgan — avtomatik tekshiramiz!
+    if (!data.ok && data.error === 'not_found' && /^[A-ZА-ЯЁЎҚҒҲ0-9]{6,16}$/i.test(cleanCode)) {
+      const refRes = await fetch('/api/find-referral', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: 'link', code: cleanCode }),
+      }).catch(() => null);
+      const refData = refRes ? await refRes.json().catch(() => null) : null;
+      if (refData?.ok) {
+        clearPendingReferralCode();
+        return {
+          ok: true,
+          type: 'referral_link',
+          value: refData.discount || 50,
+          maxDiscountSum: refData.maxDiscountSum || 30000,
+          referrerName: refData.referrerFirstName || refData.referrerName || '',
+        };
+      }
+      if (refData?.error && REF_FALLBACK_ERRORS.has(refData.error)) {
+        return { ok: false, error: refData.error };
+      }
+    }
+
     return data;
   } catch (e) {
     console.error('redeemPromo error:', e);

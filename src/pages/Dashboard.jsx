@@ -38,6 +38,7 @@ import { targetQuestions } from '../services/studyContract';
 import { getSettings, getFreshQuestionMeta, resolveQuestionCount, formatCount } from '../utils/settingsCache';
 import { getTodayAnswered, FREE_DAILY_LIMIT } from '../utils/dailyGoal';
 import { readScopedStorage, writeScopedStorage, removeScopedStorage } from '../utils/userStorage';
+import { getReferralDiscountCountdown } from '../services/referral';
 
 // Kunlik narx = to'liq narx / (oy × 30). Firestore settings/premium'dagi tariflardan
 // eng arzon kunlik qiymat olinadi; hujjat bo'lmasa 6-oylik default (180 000 / 180 = 1 000).
@@ -52,7 +53,7 @@ const fmtClock = formatExamTime;
 const Dashboard = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, userDoc } = useAuth();
   const { state, updateState } = useContext(AppContext);
   // pedmahorat umumiy fan: bo'limlar va tayyorlik tanlangan yo'nalishdan olinadi
   const pedAudience = usePedAudience();
@@ -180,6 +181,11 @@ const Dashboard = () => {
   const pace = useMemo(
     () => buildPace(diag, state, { daysLeft: exam.daysLeft }),
     [diag, state, exam.daysLeft]
+  );
+
+  const refCountdown = useMemo(
+    () => (!user?.isTruePremium && !isPlayBuild() ? getReferralDiscountCountdown(userDoc) : { active: false }),
+    [user?.isTruePremium, userDoc]
   );
 
   // ═══ REFERRAL WELCOME TOAST ═══
@@ -549,6 +555,53 @@ const Dashboard = () => {
              yuqori-o'ng burchagi bilan 27×19px (CTA maydonining 16%) ustma-ust
              tushardi: sahifaga o'tmoqchi bo'lgan odam bannerni YO'QOTARDI.
              Endi ikkalasi bitta flex qatorda — ustma-ust tushishi mumkin emas. */}
+      {refCountdown.active && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.985 }}
+          onClick={() => setShowPremiumModal(true)}
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            padding: '13px 15px',
+            marginBottom: 12,
+            borderRadius: 16,
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            textAlign: 'left',
+            background: refCountdown.phase === 'urgency'
+              ? 'linear-gradient(135deg, rgba(245,158,11,0.14), rgba(239,68,68,0.08))'
+              : 'linear-gradient(135deg, rgba(16,185,129,0.13), rgba(14,151,224,0.08))',
+            border: `1.5px solid ${refCountdown.phase === 'urgency' ? 'var(--amber)' : 'var(--green)'}`,
+          }}
+        >
+          <span style={{ fontSize: 'var(--fs-3xl)', flexShrink: 0, lineHeight: 1 }}>🎁</span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: 'block', fontSize: 'var(--fs-sm)', fontWeight: 800, color: 'var(--text)' }}>
+              {userDoc?.referredByName
+                ? `${userDoc.referredByName} sovg'a qilgan -50% chegirma faol!`
+                : "Do'st taklifi: -50% chegirma faol (30 000 so'mgacha)"}
+            </span>
+            <span style={{
+              display: 'block',
+              fontSize: 'var(--fs-xs)',
+              fontWeight: 700,
+              marginTop: 2,
+              color: refCountdown.phase === 'urgency' ? 'var(--amber)' : 'var(--green)',
+            }}>
+              {refCountdown.isLegacy
+                ? "Birinchi Pro to'lovingizda avtomatik ayiriladi →"
+                : refCountdown.daysLeft <= 2
+                  ? `⏳ Chegirma kuyishiga ${refCountdown.hoursLeft} soat qoldi — foydalanib qoling →`
+                  : `⏳ Chegirma muddati: ${refCountdown.daysLeft} kun qoldi — tariflarni ko'rish →`}
+            </span>
+          </span>
+          <ChevronRight size={18} style={{ color: 'var(--text3)', flexShrink: 0 }} />
+        </motion.button>
+      )}
+
       {showReferralBanner && (
         <div className="dashboard-referral-banner">
           <motion.button

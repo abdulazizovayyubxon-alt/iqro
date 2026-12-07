@@ -25,7 +25,8 @@ import { doc, getDoc } from 'firebase/firestore';
 import { redeemPromo, PROMO_ERRORS } from '../services/promo';
 import { generateClickUrl } from '../services/payment';
 // Server bilan BIR manba — izohi o'sha faylda (api/ ichida, lekin sof mantiq)
-import { effectiveReferralDiscount, computeBonusUsage } from '../../api/_referralDiscount.js';
+import { effectiveReferralDiscount, computeBonusUsage, getReferralDiscountCountdown } from '../../api/_referralDiscount.js';
+import { redeemReferralBonusForPro } from '../services/referral';
 import { AnalyticsEvents } from '../services/analytics';
 import { isPlayBuild, CLICK_ENABLED, PAYMENT_TG_URL } from '../config';
 import { useModalA11y } from '../hooks/useModalA11y';
@@ -142,6 +143,7 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
   const [promoCode, setPromoCode] = useState('');
   const [promoLoading, setPromoLoading] = useState(false);
   const [promoMsg, setPromoMsg] = useState(null); // { type: 'ok'|'err', text }
+  const [bonusRedeeming, setBonusRedeeming] = useState(false);
 
   // onClose'ni ref orqali ushlaymiz — ota komponent har soniyada qayta render
   // bo'lganda (masalan ProfilePage urgency timer) popstate effekti qayta
@@ -219,19 +221,41 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
   const rawPromo = userData?.promoDiscount;
   const promoAlive = rawPromo?.percent > 0 && (!rawPromo.expiresAt || new Date(rawPromo.expiresAt) > new Date());
   const promoPercent = promoAlive ? rawPromo.percent : 0;
-  const discountPercent = Math.max(referralPercent, promoPercent);
-  const hasReferralDiscount = discountPercent > 0;
-  const discountSource = promoPercent > referralPercent ? 'promo' : 'referral';
-
   const priceBreakdown = computeBonusUsage(selectedPlan ? selectedPlan.price : 0, userData || { referralBonus });
   const finalPrice = priceBreakdown.finalPrice ?? 0;
   const usedBonus = priceBreakdown.usedBonus || 0;
   const remainingBonusAfter = priceBreakdown.remainingBonus || 0;
+  const discountSource = priceBreakdown.discountSource || (promoPercent > referralPercent ? 'promo' : 'referral');
+  const discountAmount = priceBreakdown.discountAmount || 0;
+  const effectiveShownPct = priceBreakdown.discountPct || 0;
+  const hasActiveDiscount = discountAmount > 0;
+  const refCountdown = getReferralDiscountCountdown(userData);
 
-  const hasBonus = (referralBonus > 0 || hasReferralDiscount) && selectedPlan;
+  const hasBonus = (referralBonus > 0 || hasActiveDiscount) && selectedPlan;
   const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
   // Play build — sotuv UI'si ko'rsatilmaydi (yuqoridagi izohga qarang)
   const isAndroidApp = isPlayBuild();
+
+  const handleQuickRedeemBonus = async (tier) => {
+    if (bonusRedeeming) return;
+    setBonusRedeeming(true);
+    const res = await redeemReferralBonusForPro(tier);
+    setBonusRedeeming(false);
+    if (res.ok) {
+      setReferralBonus(res.remainingBonus);
+      setUserData(prev => ({ ...(prev || {}), referralBonus: res.remainingBonus, isPremium: true, premiumExpire: res.premiumExpire }));
+      updateUserData({
+        isPremium: true,
+        isTruePremium: true,
+        premiumExpire: res.premiumExpire,
+        referralBonus: res.remainingBonus,
+        trialStatus: 'premium',
+      });
+      setPromoMsg({ type: 'ok', text: `⚡ Yig'ilgan bonusingizdan +${res.daysAdded} kun Pro faollashtirildi!` });
+    } else {
+      setPromoMsg({ type: 'err', text: "Bonusni almashtirishda xatolik — qaytadan urinib ko'ring" });
+    }
+  };
 
   const handleRedeem = async () => {
     const code = promoCode.trim();
@@ -241,7 +265,20 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
     const res = await redeemPromo(code);
     setPromoLoading(false);
     if (res.ok) {
-      if (res.type === 'percent') {
+      if (res.type === 'referral_link') {
+        const refPatch = {
+          referralDiscount: res.value || 50,
+          ...(res.referrerName ? { referredByName: res.referrerName } : {}),
+        };
+        setUserData(prev => ({ ...(prev || {}), ...refPatch }));
+        updateUserData(refPatch);
+        setPromoMsg({
+          type: 'ok',
+          text: res.referrerName
+            ? `🎉 Do'stingiz (${res.referrerName}) kodi ulandi! 1 oylikda -${res.value}%, yirik paketlarda -30 000 so'm chegirma faollashdi!`
+            : `🎉 Do'st taklif kodi ulandi! 1 oylikda -${res.value}%, yirik paketlarda -30 000 so'm chegirma faollashdi!`,
+        });
+      } else if (res.type === 'percent') {
         const expIso = new Date(Date.now() + 30 * 86400000).toISOString();
         setUserData(prev => ({ ...(prev || {}), promoDiscount: { code: code.toUpperCase(), percent: res.value, expiresAt: expIso } }));
         setPromoMsg({ type: 'ok', text: t('premium.promoRedeemOk', { value: res.value }) });
@@ -274,10 +311,12 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
       'Zehin Pro',
       `${t('premium.tgOrderPlan')}: ${planLabel(selectedPlan)} (${fmt(selectedPlan.price)})`,
     ];
-    if (hasReferralDiscount) {
+    if (hasActiveDiscount) {
       const label = discountSource === 'promo'
-        ? `Promo (${rawPromo?.code || ''}) -${discountPercent}%`
-        : `${t('premium.discountReferral')} -${discountPercent}%`;
+        ? `Promo (${rawPromo?.code || ''}) -${effectiveShownPct}% (-${fmt(discountAmount)})`
+        : priceBreakdown.isCappedReferral
+          ? `${t('premium.discountReferral')} -${fmt(discountAmount)}`
+          : `${t('premium.discountReferral')} -${effectiveShownPct}% (-${fmt(discountAmount)})`;
       lines.push(label);
     }
     if (usedBonus > 0) {
@@ -388,24 +427,67 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
     </div>
   );
 
-  // Chegirma / do'st bonusi banneri
+  // Chegirma / do'st bonusi banneri + 1-bosishda bonusni Pro kuniga almashtirish
   const bonusBanner = hasBonus && (
     <div style={{
       background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.3)',
       borderRadius: 12, padding: '10px 14px', marginBottom: 14,
-      display: 'flex', alignItems: 'center', gap: 10,
+      display: 'flex', flexDirection: 'column', gap: 8,
     }}>
-      <span style={{ fontSize: 'var(--fs-2xl)', flexShrink: 0, lineHeight: 1 }}>🎁</span>
-      <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--green)' }}>
-          {hasReferralDiscount && t('premium.discountLine', { label: discountSource === 'promo' ? t('premium.discountPromo') : t('premium.discountReferral'), percent: discountPercent })}
-          {hasReferralDiscount && referralBonus > 0 && ' | '}
-          {referralBonus > 0 && t('premium.friendBonus', { amount: fmt(referralBonus) })}
-        </div>
-        <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)' }}>
-          {t('premium.total')} <s style={{ opacity: 0.5 }}>{fmt(selectedPlan?.price)}</s> → <strong style={{ color: 'var(--green)' }}>{fmt(finalPrice)}</strong>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ fontSize: 'var(--fs-2xl)', flexShrink: 0, lineHeight: 1 }}>🎁</span>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--green)' }}>
+            {hasActiveDiscount && (
+              discountSource === 'promo'
+                ? t('premium.discountLine', { label: t('premium.discountPromo'), percent: effectiveShownPct })
+                : priceBreakdown.isCappedReferral
+                  ? `${t('premium.discountReferral')}: -${fmt(discountAmount)}`
+                  : t('premium.discountLine', { label: t('premium.discountReferral'), percent: effectiveShownPct })
+            )}
+            {hasActiveDiscount && referralBonus > 0 && ' | '}
+            {referralBonus > 0 && t('premium.friendBonus', { amount: fmt(referralBonus) })}
+          </div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)' }}>
+            {t('premium.total')} <s style={{ opacity: 0.5 }}>{fmt(selectedPlan?.price)}</s> → <strong style={{ color: 'var(--green)' }}>{fmt(finalPrice)}</strong>
+            {discountSource === 'referral' && refCountdown.active && !refCountdown.isLegacy && (
+              <span style={{ marginLeft: 8, color: refCountdown.phase === 'urgency' ? 'var(--amber)' : 'var(--text3)', fontWeight: 700 }}>
+                · ⏳ {refCountdown.daysLeft <= 2 ? `${refCountdown.hoursLeft} soat qoldi` : `${refCountdown.daysLeft} kun qoldi`}
+              </span>
+            )}
+          </div>
         </div>
       </div>
+      {referralBonus >= 25000 && (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', paddingTop: 4, borderTop: '1px dashed rgba(16,185,129,0.28)' }}>
+          <button
+            type="button"
+            disabled={bonusRedeeming}
+            onClick={() => handleQuickRedeemBonus('15d')}
+            style={{
+              flex: 1, padding: '7px 10px', borderRadius: 9, border: '1px solid var(--green)',
+              background: 'var(--bg2)', color: 'var(--green)', fontSize: 'var(--fs-2xs)',
+              fontWeight: 800, cursor: bonusRedeeming ? 'wait' : 'pointer', fontFamily: 'inherit',
+            }}
+          >
+            ⚡ 25 000 bonus → +15 kun Pro
+          </button>
+          {referralBonus >= 50000 && (
+            <button
+              type="button"
+              disabled={bonusRedeeming}
+              onClick={() => handleQuickRedeemBonus('30d')}
+              style={{
+                flex: 1, padding: '7px 10px', borderRadius: 9, border: 'none',
+                background: 'var(--green)', color: '#fff', fontSize: 'var(--fs-2xs)',
+                fontWeight: 800, cursor: bonusRedeeming ? 'wait' : 'pointer', fontFamily: 'inherit',
+              }}
+            >
+              👑 50 000 bonus → +30 kun Pro
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 

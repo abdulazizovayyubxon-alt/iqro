@@ -44,7 +44,12 @@ import {
   logAdminAction, describeAdminAction, formatActionMeta, ADMIN_ACTION_GROUPS,
 } from '../services/adminLog';
 // Taklif chegirmasining AMALDAGI foizi va bonus hisobi — narx hisoblanadigan joylar bilan bir manba
-import { effectiveReferralDiscount, computeBonusUsage } from '../../api/_referralDiscount.js';
+import {
+  effectiveReferralDiscount,
+  computeBonusUsage,
+  getReferralDiscountCountdown,
+  MIN_PAID_FOR_REFERRAL_BONUS,
+} from '../../api/_referralDiscount.js';
 import { parseFirestoreDate } from '../utils/dailyGoal';
 import { useModalA11y } from '../hooks/useModalA11y';
 // Foydalanuvchi qidiruvi ALOHIDA modulda va testga olingan (utils/userSearch.js):
@@ -2479,6 +2484,9 @@ const AdminPage = () => {
   // A-15: chegarasiz o'qish → `limit(LIST_PAGE_SIZE)`.
   // `createdAt` har referral hujjatida bor (api/find-referral.js:181), shuning
   // uchun `orderBy` hech kimni ro'yxatdan tushirib qoldirmaydi.
+  const [referralSearch, setReferralSearch] = useState('');
+  const [referralStatusFilter, setReferralStatusFilter] = useState('all'); // 'all' | 'paid' | 'pending' | 'active_discount'
+
   const loadReferrals = async ({ force = false } = {}) => {
     if (!force && allReferrals.length > 0) return;
     setReferralLoading(true);
@@ -2582,7 +2590,7 @@ const AdminPage = () => {
       }
 
       const currentCount = Number(referrerSnap.data().referralCount) || 0;
-      if (currentCount >= 7) {
+      if (currentCount >= 20) {
         tx.update(refDoc, {
           status: 'paid',
           bonusPaid: false,
@@ -6926,7 +6934,26 @@ try {
               <div style={{ fontSize: 'var(--fs-xl)', fontWeight: '700', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Users size={18} style={{ color: 'var(--blue)' }} /> Barcha referrallar ro'yxati
               </div>
-              <div className="admin-row--tight">
+              <div className="admin-row--tight" style={{ flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  className="admin-input"
+                  placeholder="Ism yoki UID bo'yicha qidirish..."
+                  value={referralSearch}
+                  onChange={e => setReferralSearch(e.target.value)}
+                  style={{ maxWidth: 220, fontSize: 'var(--fs-xs)' }}
+                />
+                <select
+                  className="admin-input"
+                  value={referralStatusFilter}
+                  onChange={e => setReferralStatusFilter(e.target.value)}
+                  style={{ maxWidth: 175, fontSize: 'var(--fs-xs)', fontWeight: 700 }}
+                >
+                  <option value="all">Barchasi ({allReferrals.length})</option>
+                  <option value="paid">✅ To'laganlar</option>
+                  <option value="pending">⏳ Kutilmoqda</option>
+                  <option value="active_discount">🎁 Chegirmasi faollar</option>
+                </select>
                 <button className="btn btn-sm btn-outline" onClick={() => loadReferrals({ force: true })} disabled={referralLoading} title="Ro'yxatni yangilash">
                   <RefreshCw size={14} className={referralLoading ? 'spin' : ''} />
                 </button>
@@ -6963,6 +6990,26 @@ try {
                         JOYIDA ishlaydi, ya'ni React state massivi render paytida
                         mutatsiya qilinardi. Nusxa olamiz. */}
                     {[...allReferrals]
+                      .filter((r) => {
+                        if (referralStatusFilter === 'paid' && r.status !== 'paid') return false;
+                        if (referralStatusFilter === 'pending' && r.status === 'paid') return false;
+                        if (referralStatusFilter === 'active_discount') {
+                          if (r.status === 'paid') return false;
+                          const cd = getReferralDiscountCountdown({
+                            referralDiscount: r.discountPercent || 50,
+                            createdAt: r.referredCreatedAt || r.createdAt,
+                          });
+                          if (!cd.active && !r.freeExpire) return false;
+                        }
+                        const q = referralSearch.trim().toLowerCase();
+                        if (!q) return true;
+                        return (
+                          (r.referrerName || '').toLowerCase().includes(q) ||
+                          (r.referredName || '').toLowerCase().includes(q) ||
+                          (r.referrerId || '').toLowerCase().includes(q) ||
+                          (r.referredId || '').toLowerCase().includes(q)
+                        );
+                      })
                       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
                       .map((r) => (
                         <tr key={r.id}>
@@ -7005,26 +7052,29 @@ try {
                                   </span>
                                 );
                               }
-                              if (r.createdAt) {
-                                const created = new Date(r.createdAt);
-                                const now = new Date();
-                                const diffMs = now - created;
-                                const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                                if (diffDays < 7) {
+                              if (r.createdAt || r.referredCreatedAt) {
+                                const cd = getReferralDiscountCountdown({
+                                  referralDiscount: r.discountPercent || 50,
+                                  createdAt: r.referredCreatedAt || r.createdAt,
+                                });
+                                if (cd.isLegacy) {
+                                  return <span style={{ color: 'var(--green)', fontWeight: 600 }}>🎁 Faol (legacy)</span>;
+                                }
+                                if (cd.active && cd.phase === 'trial') {
                                   return (
                                     <span style={{ color: 'var(--blue)', fontWeight: 600 }}>
-                                      🎁 Trial: {7 - diffDays} kun
+                                      🎁 Chegirma: {cd.daysLeft} kun
                                     </span>
                                   );
-                                } else if (diffDays < 10) {
-                                  return (
-                                    <span style={{ color: 'var(--amber)', fontWeight: 600 }}>
-                                      ⏳ Chegirma: {10 - diffDays} kun
-                                    </span>
-                                  );
-                                } else {
-                                  return <span style={{ color: 'var(--text3)' }}>❌ Tugagan</span>;
                                 }
+                                if (cd.active) {
+                                  return (
+                                    <span style={{ color: 'var(--amber)', fontWeight: 700 }}>
+                                      ⏳ Shoshilinch: {cd.daysLeft} kun
+                                    </span>
+                                  );
+                                }
+                                return <span style={{ color: 'var(--text3)' }}>❌ Tugagan</span>;
                               }
                               return <span style={{ color: 'var(--text3)' }}>—</span>;
                             })()}
@@ -7060,13 +7110,13 @@ try {
 
           {/* Qoidalar eslatmasi */}
           <div className="admin-info-box">
-            <div className="admin-info-title">ℹ️ Referral tizimi joriy qoidalari (50/50 MODEL)</div>
+            <div className="admin-info-title">ℹ️ Referral tizimi joriy qoidalari (Sog&apos;lom Unit-Ekonomika + Elchi 20)</div>
             <div className="admin-info-text">
-              • <strong>Taklif qilingan do'st (B)</strong> ro'yxatdan o'tganda dastlabki 10 kun ichidagi birinchi to'loviga <strong>50% chegirma</strong> oladi.<br/>
-              • <strong>Taklif qiluvchi (A)</strong> do'sti (B) birinchi to'lovni muvaffaqiyatli qilgandan so'ng <strong>25 000 so'm</strong> bonus oladi.<br/>
-              • Maksimal takliflar soni: <strong>5 ta do'st (+2 ta Ambassador sloti = jami 7 ta, maksimal 175 000 so'm bonus)</strong>.<br/>
-              • To'lov amalga oshirilganda (Click orqali) referral statusi avtomatik ravishda <strong>"To'ladi"</strong>ga o'tadi va bonus avtomatik beriladi.<br/>
-              • <strong>Amal (✓ To'ladi)</strong> tugmasi faqat favqulodda holatlar (qo'lda to'lov qilinganda) uchun admin qo'shimcha boshqaruvi sifatida qoldirilgan.
+              • <strong>Taklif qilingan do&apos;st (B)</strong> ro&apos;yxatdan o&apos;tganda 10 kun ichidagi birinchi to&apos;loviga <strong>1 oylikda -50% (-25 000 so&apos;m), 3 va 6 oylik yirik paketlarda esa maksimal -30 000 so&apos;m</strong> chegirma oladi.<br/>
+              • <strong>Taklif qiluvchi (A)</strong> do&apos;sti kamida <strong>25 000 so&apos;m</strong> haqiqiy to&apos;lov qilganda <strong>+25 000 so&apos;m</strong> bonus oladi (0 so&apos;mlik bonus-arbitraj yopiq).<br/>
+              • Bosqichlar: <strong>5 → 7 → 20 ta do&apos;st (jami 500 000 so&apos;mgacha bonus)</strong>; 20 tadan oshganda ham yangi do&apos;stlar chegirmadan mahrum bo&apos;lmaydi.<br/>
+              • Foydalanuvchi yig&apos;gan bonusini to&apos;lovdan ayiradi yoki o&apos;zi 1 bosishda <strong>Pro kuniga (25k = +15 kun, 50k = +30 kun)</strong> almashtira oladi.<br/>
+              • Telegram orqali to&apos;lov qabul qilinganda <strong>«Pro berish»</strong> oynasida «Taklif to&apos;lovi» belgisi orqali bonus va to&apos;lov yozuvi birgalikda qayd etiladi.
             </div>
           </div>
         </div>
@@ -7562,7 +7612,9 @@ try {
                     : "Taklif qilingan foydalanuvchi (10 kunlik chegirma tugagan) — taklif qiluvchiga 25 000 so'm bonus yozilsin"}
                 </label>
                 <div className="admin-info-text" style={{ marginTop: 4 }}>
-                  Belgilansa: taklif qiluvchining <code>referralCount</code> (+1) va bonusi (+25 000 so'm) oshadi, unga xabar yuboriladi.
+                  {Number(premiumPaidAmount) < MIN_PAID_FOR_REFERRAL_BONUS
+                    ? <span style={{ color: 'var(--amber)', fontWeight: 700 }}>⚠️ Naqd to&apos;lov {MIN_PAID_FOR_REFERRAL_BONUS.toLocaleString()} so&apos;mdan kam bo&apos;lgani uchun taklif qiluvchiga +25 000 so&apos;m bonus yozilmaydi (faqat do&apos;st chegirmasi yopiladi).</span>
+                    : <>Belgilansa: taklif qiluvchining <code>referralCount</code> (+1) va bonusi (+25 000 so&apos;m) oshadi, unga xabar yuboriladi.</>}
                 </div>
               </div>
             )}

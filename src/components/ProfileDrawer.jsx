@@ -21,6 +21,7 @@ import { useEscapeClose } from '../hooks/useEscapeClose';
 import { useAdmin } from '../hooks/useAdmin';
 import { usePartner } from '../hooks/usePartner';
 import BrandLogo from './shared/BrandLogo';
+import { resolveShareLinks } from './shared/ResultShareCard';
 
 const PremiumModal = React.lazy(() => import('./PremiumModal'));
 const EditProfileModal = React.lazy(() => import('./profile/EditProfileModal'));
@@ -253,14 +254,14 @@ const ProfileDrawer = ({ open, onClose, user, openNotifs = false }) => {
   });
 
   const shareApp = async () => {
+    const { shareUrl, code } = resolveShareLinks(APP_URL, userDoc?.referralCode);
+    const inviteNote = code ? "\n🎁 Ushbu havola orqali birinchi to'lovda -50% (30 000 so'mgacha) chegirma olasiz!" : '';
+    const fullText = `${shareText}${inviteNote}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: APP_NAME, text: shareText, url: APP_URL });
+        await navigator.share({ title: APP_NAME, text: fullText, url: shareUrl });
       } else if (navigator.clipboard) {
-        // Web Share yo'q (desktop brauzerlar) — havolaning O'ZI emas, matn
-        // bilan birga nusxalanadi, aks holda ulashilgan xabar quruq URL
-        // bo'lib qolardi.
-        await navigator.clipboard.writeText(`${shareText}\n${APP_URL}`);
+        await navigator.clipboard.writeText(`${fullText}\n${shareUrl}`);
         showToast(t('common.copied', 'Havola nusxalandi'), 'success');
       }
     } catch (e) { /* foydalanuvchi bekor qildi */ }

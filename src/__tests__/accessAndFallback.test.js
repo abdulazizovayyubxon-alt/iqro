@@ -8,7 +8,14 @@ const {
   markFirestoreFallbackUsed,
   resetFallbackCircuitBreakerForTest,
 } = await import('../utils/questionLoader.js');
-const { getDynamicMaxReferrals, MAX_REFERRALS, BONUS_MAX_REFERRALS, REFERRAL_BONUS, MAX_TOTAL_BONUS } = await import('../services/referral.js');
+const {
+  getDynamicMaxReferrals,
+  MAX_REFERRALS,
+  BONUS_MAX_REFERRALS,
+  ELITE_MAX_REFERRALS,
+  REFERRAL_BONUS,
+  MAX_TOTAL_BONUS,
+} = await import('../services/referral.js');
 
 describe('computeTrialStatus — obuna muddati yaxlitligi', () => {
   it('paid reja muddati o\'tgan bo\'lsa expired qaytaradi (abadiy Pro emas)', () => {
@@ -65,15 +72,18 @@ describe('questionLoader — Firestore fallback circuit breaker', () => {
   });
 });
 
-describe('referral 5 + 2 = 7 qoidalari', () => {
-  it('dastlabki 5 ta to\'lovgacha limit 5, 5 ta to\'lagach +2 ta ochilib 7 bo\'ladi', () => {
+describe('referral 5 → 7 → 20 Elchi zinapoyasi qoidalari', () => {
+  it('dastlabki 5 ta to\'lovgacha limit 5, 5 tada 7, 7 tadan keyin 20 ta Elchi bosqichi ochiladi', () => {
     expect(MAX_REFERRALS).toBe(5);
     expect(BONUS_MAX_REFERRALS).toBe(7);
+    expect(ELITE_MAX_REFERRALS).toBe(20);
     expect(REFERRAL_BONUS).toBe(25000);
-    expect(MAX_TOTAL_BONUS).toBe(175000);
+    expect(MAX_TOTAL_BONUS).toBe(500000);
     expect(getDynamicMaxReferrals(0)).toBe(5);
     expect(getDynamicMaxReferrals(4)).toBe(5);
     expect(getDynamicMaxReferrals(5)).toBe(7);
-    expect(getDynamicMaxReferrals(7)).toBe(7);
+    expect(getDynamicMaxReferrals(6)).toBe(7);
+    expect(getDynamicMaxReferrals(7)).toBe(20);
+    expect(getDynamicMaxReferrals(20)).toBe(20);
   });
 });

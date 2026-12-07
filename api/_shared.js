@@ -19,6 +19,7 @@
  */
 
 import crypto from 'crypto';
+import { generateSafeReferralCode, isAsciiReferralCode } from './_referralDiscount.js';
 
 // ── Platforma administratorlari ──────────────────────────────────────────
 //
@@ -234,6 +235,41 @@ export async function ensureShortIdAdmin(db, uid) {
     tx.set(userRef, userPatch, { merge: true });
     return shortId;
   });
+}
+
+/**
+ * Foydalanuvchiga unikal ASCII `[A-Z0-9]{8}` referralCode biriktiradi.
+ * IDEMPOTENT: to'g'ri ASCII kod allaqachon bor bo'lsa 0 yozuv bajaradi.
+ * Eski Kirill harfli (`АЙЮБ...`) yaroqsiz kodlarni `legacyReferralCode` ga
+ * saqlab, yangi ishlaydigan ASCII kodga yangilaydi.
+ */
+export async function ensureReferralCodeAdmin(db, uid, displayNameHint = '') {
+  if (!uid) return null;
+  const userRef = db.collection('users').doc(uid);
+  const snap = await userRef.get();
+  if (!snap.exists) return null;
+
+  const data = snap.data() || {};
+  const existing = data.referralCode;
+  if (isAsciiReferralCode(existing)) return existing;
+
+  const displayName = data.displayName || displayNameHint || '';
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const code = generateSafeReferralCode(displayName);
+    const taken = await db.collection('users')
+      .where('referralCode', '==', code)
+      .limit(1)
+      .get();
+    if (!taken.empty) continue;
+
+    const patch = { referralCode: code };
+    if (existing && typeof existing === 'string' && !data.legacyReferralCode) {
+      patch.legacyReferralCode = existing;
+    }
+    await userRef.set(patch, { merge: true });
+    return code;
+  }
+  return null;
 }
 
 // ── Cron yurishining izi (`meta/cronHealth`) ────────────────────────────

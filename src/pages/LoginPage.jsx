@@ -11,7 +11,7 @@ import BrandLogo from '../components/shared/BrandLogo';
 import PublicDemoModal from '../components/landing/PublicDemoModal';
 import { SUPPORT_URL } from '../config';
 import { prefersReducedMotion } from '../utils/motion';
-import { getPendingReferralCode } from '../services/referral';
+import { getPendingReferralCode, previewReferralCode } from '../services/referral';
 import { isValidUzPhone, isValidDisplayName } from '../utils/phone';
 
 const STEPS = {
@@ -103,7 +103,20 @@ export default function LoginPage() {
     { icon: '📵', title: t('login.f3Title'), desc: t('login.f3Desc') }
   ];
 
-  const hasPendingRef = useMemo(() => Boolean(getPendingReferralCode()), []);
+  const pendingRefCode = useMemo(() => getPendingReferralCode(), []);
+  const hasPendingRef = Boolean(pendingRefCode);
+  const [refPreviewName, setRefPreviewName] = useState(null);
+
+  useEffect(() => {
+    if (!pendingRefCode) return undefined;
+    let alive = true;
+    previewReferralCode(pendingRefCode).then((res) => {
+      if (alive && res?.ok && res.referrerFirstName) {
+        setRefPreviewName(res.referrerFirstName);
+      }
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, [pendingRefCode]);
 
   useEffect(() => {
     const sync = () => {
@@ -582,11 +595,13 @@ export default function LoginPage() {
                       topishini) bilmasdi. */}
                   {hasPendingRef && (
                     <div style={{
-                      marginBottom: 14, padding: '10px 14px', borderRadius: 12,
-                      background: 'var(--green-bg)', border: '1px solid var(--green)',
-                      color: 'var(--green)', fontSize: 'var(--fs-sm)', fontWeight: 700, lineHeight: 1.4,
+                      marginBottom: 14, padding: '11px 14px', borderRadius: 12,
+                      background: 'var(--green-bg)', border: '1.5px solid var(--green)',
+                      color: 'var(--green)', fontSize: 'var(--fs-sm)', fontWeight: 700, lineHeight: 1.45,
                     }}>
-                      {t('login.referralActiveBanner')}
+                      {refPreviewName
+                        ? `🎁 Hamkasbingiz ${refPreviewName} sizga birinchi to'lovda -50% (30 000 so'mgacha) chegirma sovg'a qildi!`
+                        : t('login.referralActiveBanner')}
                     </div>
                   )}
                   <h1 style={s.stepTitle} id="login-phone-label">{t('login.phoneTitle')}</h1>
@@ -828,6 +843,17 @@ export default function LoginPage() {
 
               {step === STEPS.AUTH && authMode === 'register' && (
                 <>
+                  {hasPendingRef && (
+                    <div style={{
+                      marginBottom: 12, padding: '10px 13px', borderRadius: 12,
+                      background: 'var(--green-bg)', border: '1.5px solid var(--green)',
+                      color: 'var(--green)', fontSize: 'var(--fs-xs)', fontWeight: 700, lineHeight: 1.4,
+                    }}>
+                      {refPreviewName
+                        ? `🎁 ${refPreviewName} sovg'a qilgan -50% chegirmangiz tasdiqlashdan so'ng avtomatik faollashadi!`
+                        : "🎁 Ro'yxatdan o'tishni yakunlasangiz -50% do'st chegirmangiz avtomatik faollashadi!"}
+                    </div>
+                  )}
                   <h1 style={s.title}>{t('login.registerTitle')}</h1>
                   <p style={{ ...s.subtitle, marginBottom: isMobile ? 14 : 20 }}>
                     <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong>{' '}

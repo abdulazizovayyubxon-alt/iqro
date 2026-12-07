@@ -1,78 +1,67 @@
 /**
  * ════════════════════════════════════════════════════════════
  *  ZEHIN PLATFORMA — DO'STLARNI TAKLIF QILISH TIZIMI
- *  Referral Service (Frontend + Firestore)
+ *  Referral Service (Frontend + Serverless API)
  * ════════════════════════════════════════════════════════════
  *
- *  QOIDALAR:
- *  ┌─────────────────────────────────────────────────────────┐
- *  │  A → B ni taklif qiladi (dastlab 5 ta; 5 ta to'lagach   │
- *  │      qo'shimcha +2 ta ochiladi → jami 7 kishi)          │
- *  │  B ro'yxatdan o'tganda  → B ga 50% CHEGIRMA beriladi    │
- *  │  B birinchi to'lovini qilganda → A ga 25,000 so'm bonus │
- *  │  A 5 ta to'lasa → 125,000 | 7 ta to'lasa → 175,000 so'm │
- *  └─────────────────────────────────────────────────────────┘
- *
- *  FIRESTORE TUZILMASI:
- *
- *  users/{uid}:
- *    referralCode: string         — "AYYUB8K2" (uniq kod)
- *    referredBy: string | null    — A ning uid (B ni kim taklif qildi)
- *    referralBonus: number        — A ning yig'ilgan bonus (so'mda)
- *    referralCount: number        — A bonus olgan to'lovlar soni
- *    referralDiscount: number     — B uchun keyingi to'lovda chegirma foizi
- *
- *  referrals/{refId}:
- *    referrerId: string           — taklif qiluvchi (A) uid
- *    referredId: string           — taklif qilingan (B) uid
- *    referredName: string         — B ning ismi
- *    referrerName: string         — A ning ismi
- *    status: 'pending'|'paid'     — B to'ladimi?
- *    bonusPaid: boolean           — A ga bonus beriladimi?
- *    bonusAmount: number          — berilgan bonus miqdori
- *    createdAt: string
- *    paidAt: string | null
+ *  QOIDALAR (Sog'lom Unit-Ekonomika + Elchi Zinapoyasi):
+ *  ┌──────────────────────────────────────────────────────────────┐
+ *  │  A → B ni taklif qiladi (5 → 7 → 20 ta bosqichli zinapoya)   │
+ *  │  B ga 1 oylikda -50% (-25 000 so'm), 3/6 oylik yirik         │
+ *  │      paketlarda esa -30 000 so'm chegirma (10 kun muddatli)  │
+ *  │  B haqiqiy to'lov (>= 25 000 so'm) qilganda → A ga +25 000   │
+ *  │  A yig'gan bonusini to'lovdan ayiradi YOKI 1 tugma bilan     │
+ *  │      Pro kunlariga aylantiradi (25k = +15 kun, 50k = +30 kun)│
+ *  └──────────────────────────────────────────────────────────────┘
  * ════════════════════════════════════════════════════════════
  */
 
 import {
   doc, getDoc,
-  collection, query, where, getDocs
+  collection, query, where, getDocs,
 } from 'firebase/firestore';
 import { db, auth } from '../firebase';
+import { APP_URL } from '../config';
+import {
+  MAX_REFERRAL_DISCOUNT_SUM,
+  BONUS_TO_PRO_TIERS,
+  generateSafeReferralCode,
+  isAsciiReferralCode,
+  getReferralDiscountCountdown,
+} from '../../api/_referralDiscount.js';
 
-// ── Konstantalar (50/50 MODEL + FREE TRIAL) ──
-export const MAX_REFERRALS       = 5;           // Boshlang'ich chegara (5 ta to'lagach +2 ta ochiladi)
-export const BONUS_MAX_REFERRALS = 7;           // Qo'shimcha +2 ta bilan maksimal chegara
-export const REFERRAL_DISCOUNT   = 50;          // 50% chegirma — ikki tomonga
-export const FREE_TRIAL_DAYS     = 7;           // Ro'yxatdan o'tgandan 7 kun bepul sinov
-export const URGENCY_DAYS        = 3;           // Trial tugagandan keyin 3 kun (72 soat) chegirma
-export const FREE_MONTH_DAYS     = 30;          // Referral orqali kelganlarga 30 kun bepul
-export const MONTHLY_PRICE       = 50000;       // 1 oylik tarif narxi (so'm)
-export const DISCOUNT_AMOUNT     = Math.round(MONTHLY_PRICE * REFERRAL_DISCOUNT / 100); // 25,000 so'm
-export const REFERRAL_BONUS      = DISCOUNT_AMOUNT; // backward compat
-export const MAX_TOTAL_BONUS     = REFERRAL_BONUS * BONUS_MAX_REFERRALS; // 175,000 so'm
+export {
+  MAX_REFERRAL_DISCOUNT_SUM,
+  BONUS_TO_PRO_TIERS,
+  isAsciiReferralCode,
+  getReferralDiscountCountdown,
+};
 
-export const getDynamicMaxReferrals = (paid = 0) => (
-  paid >= MAX_REFERRALS ? BONUS_MAX_REFERRALS : MAX_REFERRALS
-);
+// ── Konstantalar ──
+export const MAX_REFERRALS        = 5;           // 1-bosqich (5 ta to'lagach +2 ta ochiladi)
+export const BONUS_MAX_REFERRALS  = 7;           // 2-bosqich (7 ta to'lagach 20 talik Elchi bosqichi ochiladi)
+export const ELITE_MAX_REFERRALS  = 20;          // 3-bosqich (Maksimal Elchi — 500 000 so'mgacha bonus)
+export const REFERRAL_DISCOUNT    = 50;          // 1 oylikda 50% (yirik paketlarda 30 000 so'mgacha)
+export const FREE_TRIAL_DAYS      = 7;           // Ro'yxatdan o'tgandan 7 kun bepul sinov
+export const URGENCY_DAYS         = 3;           // Trial tugagandan keyin 3 kun (jami 10 kun) chegirma
+export const FREE_MONTH_DAYS      = 30;          // Legacy compat
+export const MONTHLY_PRICE        = 50000;       // 1 oylik tarif narxi (so'm)
+export const DISCOUNT_AMOUNT      = Math.round(MONTHLY_PRICE * REFERRAL_DISCOUNT / 100); // 25,000 so'm
+export const REFERRAL_BONUS       = DISCOUNT_AMOUNT; // 25,000 so'm
+export const MAX_TOTAL_BONUS      = REFERRAL_BONUS * ELITE_MAX_REFERRALS; // 500,000 so'm
 
-// ── Referral kod generatori ──
-// Format: ismdanbirinchi4harf + tasodifiy4raqam → "AYYU8K2X"
+export const getDynamicMaxReferrals = (paid = 0) => {
+  if (paid >= BONUS_MAX_REFERRALS) return ELITE_MAX_REFERRALS;
+  if (paid >= MAX_REFERRALS) return BONUS_MAX_REFERRALS;
+  return MAX_REFERRALS;
+};
+
+// ── Referral kod generatori (100% ASCII Lotin, Kirill xatosiz) ──
 export function generateReferralCode(displayName = '') {
-  const prefix = (displayName || 'ZEHIN')
-    .replace(/[^a-zA-ZА-Яа-яA-Za-z]/g, '')
-    .toUpperCase()
-    .slice(0, 4)
-    .padEnd(4, 'X');
-  const suffix = Math.random().toString(36).toUpperCase().slice(2, 6);
-  return prefix + suffix;
+  return generateSafeReferralCode(displayName);
 }
 
 // ── Serverga autentifikatsiyalangan so'rov (ID token bilan) ──
-// Barcha referral yozuvlari SERVERDA bajariladi — sabab: `referralDiscount`
-// mijozdan yozilsa, uni 99 ga qo'yib to'lov summasini chetlab o'tish mumkin edi
-// (audit 2026-08-05, 1-band). Endi bu maydonlar firestore.rules'da bloklangan.
 async function callReferralApi(action, payload = {}) {
   const current = auth.currentUser;
   if (!current) return { ok: false, error: 'not_signed_in' };
@@ -87,7 +76,6 @@ async function callReferralApi(action, payload = {}) {
       body: JSON.stringify({ action, ...payload }),
     });
     if (!res.ok) return { ok: false, error: `http_${res.status}` };
-    // Dev muhitida /api/* serverless funksiyalari ishlamaydi va HTML qaytaradi
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('application/json')) return { ok: false, error: 'api_unavailable' };
     return await res.json();
@@ -97,31 +85,66 @@ async function callReferralApi(action, payload = {}) {
   }
 }
 
+/**
+ * Public (auth'siz) referral preview — LoginPage'da "Hamkasbingiz Ayyubxon sizga
+ * chegirma sovg'a qildi" Social Proof kartasini ko'rsatish uchun.
+ */
+export async function previewReferralCode(code) {
+  const clean = String(code || '').trim().toUpperCase();
+  if (!clean || clean.length < 4 || clean.length > 16) return { ok: false, error: 'invalid_code_format' };
+  try {
+    const res = await fetch('/api/find-referral', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'preview', code: clean }),
+    });
+    if (!res.ok) return { ok: false, error: `http_${res.status}` };
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) return { ok: false, error: 'api_unavailable' };
+    return await res.json();
+  } catch {
+    return { ok: false, error: 'network' };
+  }
+}
+
+/**
+ * Yig'ilgan bonus balansini 1 bosishda Pro kunlariga aylantirish (`'15d'` = 25k, `'30d'` = 50k).
+ */
+export async function redeemReferralBonusForPro(tier) {
+  return callReferralApi('redeem-bonus', { tier });
+}
+
+/**
+ * Do'stning referral kodini qo'lda ulash (ro'yxatdan o'tgandan keyin 7 kun ichida).
+ */
+export async function linkReferralCodeManual(code) {
+  const clean = String(code || '').trim().toUpperCase();
+  if (!clean) return { ok: false, error: 'invalid_code_format' };
+  const res = await callReferralApi('link', { code: clean });
+  if (res.ok) {
+    clearPendingReferralCode();
+  }
+  return res;
+}
+
 // ── Foydalanuvchi referral kodini olish/yaratish ──
-// Kod SERVERDA yasaladi va yoziladi: avval mijoz o'zi yasab `referralCode`
-// maydoniga yozardi — ya'ni boshqa odamning kodini o'ziga yozib, uning
-// taklif oqimini o'zlashtirib olish mumkin edi.
 export async function getUserReferralCode(uid, displayName) {
-  // Avval mahalliy o'qish — kod allaqachon bo'lsa serverga chiqmaymiz
   try {
     const snap = await getDoc(doc(db, 'users', uid));
-    if (snap.exists() && snap.data().referralCode) return snap.data().referralCode;
-  } catch { /* o'qib bo'lmadi — server javob beradi */ }
+    const existing = snap.exists() ? snap.data().referralCode : null;
+    // Faqat toza ASCII kod bo'lsa qaytaramiz; Kirill bo'lsa server uni migratsiya qiladi
+    if (isAsciiReferralCode(existing)) return existing;
+  } catch { /* server javob beradi */ }
 
   const res = await callReferralApi('my-code');
   if (res.ok && res.code) return res.code;
 
-  // Server yetib bo'lmasa (dev muhiti / oflayn) — ko'rsatish uchun vaqtinchalik
-  // kod. Firestore'ga YOZILMAYDI, faqat UI bo'sh qolmasligi uchun.
   return generateReferralCode(displayName);
 }
-
-import { APP_URL } from '../config';
 
 // ── Referral havolasini yaratish ──
 export function buildReferralLink(code) {
   let base = typeof window !== 'undefined' && window.location ? window.location.origin : APP_URL;
-  // Agar lokal kompyuterda ishlayotgan bo'lsangiz, doim haqiqiy server domenini oladi
   if (base.includes('localhost') || base.includes('127.0.0.1')) {
     base = APP_URL;
   }
@@ -132,26 +155,48 @@ export function buildReferralLink(code) {
 export function getReferralCodeFromUrl() {
   if (typeof window === 'undefined' || !window.location) return null;
   const params = new URLSearchParams(window.location.search);
-  return params.get('ref') || null;
+  const raw = params.get('ref');
+  return raw ? raw.trim().toUpperCase() : null;
 }
 
-// ── localStorage ga vaqtincha saqlash (ro'yxatdan o'tishdan oldin) ──
+// ── localStorage kuryeri (7 kunlik TTL bilan — eski hisoblarda abadiy osilib qolmaydi) ──
 const REF_KEY = 'zehin_pending_ref';
 const LEGACY_REF_KEY = 'iqro_pending_ref';
+const REF_COURIER_TTL_MS = 7 * 86400000;
+
 export function savePendingReferralCode(code) {
   try {
-    if (typeof localStorage === 'undefined') return;
-    if (code) localStorage.setItem(REF_KEY, code);
-  } catch { /* private mode / blocked storage */ }
+    if (typeof localStorage === 'undefined' || !code) return;
+    const clean = String(code).trim().toUpperCase();
+    if (!/^[A-ZА-ЯЁЎҚҒҲ0-9]{4,16}$/i.test(clean)) return;
+    localStorage.setItem(REF_KEY, JSON.stringify({ code: clean, at: Date.now() }));
+  } catch { /* private mode */ }
 }
+
 export function getPendingReferralCode() {
   try {
     if (typeof localStorage === 'undefined') return null;
-    return localStorage.getItem(REF_KEY) || localStorage.getItem(LEGACY_REF_KEY);
+    const raw = localStorage.getItem(REF_KEY) || localStorage.getItem(LEGACY_REF_KEY);
+    if (!raw) return null;
+    if (raw.startsWith('{')) {
+      const parsed = JSON.parse(raw);
+      if (!parsed?.code) {
+        clearPendingReferralCode();
+        return null;
+      }
+      if (parsed.at && Date.now() - Number(parsed.at) > REF_COURIER_TTL_MS) {
+        clearPendingReferralCode();
+        return null;
+      }
+      return String(parsed.code).trim().toUpperCase();
+    }
+    // Eski oddiy satr formati bilan moslik
+    return String(raw).trim().toUpperCase() || null;
   } catch {
     return null;
   }
 }
+
 export function clearPendingReferralCode() {
   try {
     if (typeof localStorage === 'undefined') return;
@@ -160,8 +205,6 @@ export function clearPendingReferralCode() {
   } catch { /* ignore */ }
 }
 
-// Qaytarilmas biznes-xatolar: bular kelganda kuryer kodini tozalash kerak;
-// tarmoq/5xx/429 da esa kod saqlanib qoladi va keyingi safar qayta uriniladi.
 const TERMINAL_LINK_ERRORS = new Set([
   'code_not_found',
   'invalid_code_format',
@@ -169,6 +212,7 @@ const TERMINAL_LINK_ERRORS = new Set([
   'already_referred',
   'account_too_old',
   'already_paid',
+  'phone_already_referred',
   'referrer_limit_reached',
 ]);
 
@@ -180,7 +224,6 @@ export async function applyReferralAfterRegister(_newUserId, _newUserName) {
 
   if (res.ok) {
     clearPendingReferralCode();
-    console.log(`✅ Referral ulandi: referrer=${res.referrerName}, chegirma=${res.discount}%`);
     return true;
   }
 
@@ -188,31 +231,29 @@ export async function applyReferralAfterRegister(_newUserId, _newUserName) {
     clearPendingReferralCode();
   }
 
-  console.log('Referral ulanmadi:', res.error);
   return false;
 }
 
 // ── A ning referral statistikasini olish ──
 export async function getReferralStats(uid) {
   try {
-    // Barcha referrallarni olamiz (A taklif qilganlar)
     const q = query(collection(db, 'referrals'), where('referrerId', '==', uid));
     const snap = await getDocs(q);
 
-    const referrals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const referrals = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
     const total = referrals.length;
     const paid = referrals.filter(r => r.status === 'paid').length;
     const pending = referrals.filter(r => r.status !== 'paid').length;
-    // Haqiqiy yozilgan bonuslar yig'indisi (eski 15k davridagi yozuvlar va limitReached hisobga olinadi)
     const totalBonus = referrals.reduce((sum, r) => {
       if (r.status !== 'paid' || r.bonusPaid === false) return sum;
       return sum + (Number(r.bonusAmount) || REFERRAL_BONUS);
     }, 0);
 
     const dynamicMax = getDynamicMaxReferrals(paid);
-    // Decision #1: slot limiti faqat to'lov qilgan (`paid`) do'stlar bo'yicha hisoblanadi
-    const canInviteMore = paid < dynamicMax;
+    const canInviteMore = paid < ELITE_MAX_REFERRALS;
     const remainingSlots = Math.max(0, dynamicMax - paid);
 
     return {
@@ -229,13 +270,17 @@ export async function getReferralStats(uid) {
     console.error('Referral stats olishda xato:', err);
     return {
       referrals: [],
-      total: 0, paid: 0, pending: 0,
-      totalBonus: 0, dynamicMax: MAX_REFERRALS, canInviteMore: true, remainingSlots: MAX_REFERRALS
+      total: 0,
+      paid: 0,
+      pending: 0,
+      totalBonus: 0,
+      dynamicMax: MAX_REFERRALS,
+      canInviteMore: true,
+      remainingSlots: MAX_REFERRALS,
     };
   }
 }
 
-// ── A ning yig'ilgan bonus balansini olish ──
 export async function getReferralBonusBalance(uid) {
   const userRef = doc(db, 'users', uid);
   const snap = await getDoc(userRef);
@@ -243,10 +288,6 @@ export async function getReferralBonusBalance(uid) {
   return snap.data().referralBonus || 0;
 }
 
-// ── Eslatma yuborish kerakligini tekshirish ──
-// B ning bepul oyi tugashiga 5 kun qolganda eslatma yuboriladi
-// (Bu server-side Cloud Function orqali ishlashi yaxshiroq,
-//  lekin frontend da ham tekshirib notification ko'rsatish mumkin)
 export async function checkFreeMonthExpiry(uid) {
   const userRef = doc(db, 'users', uid);
   const snap = await getDoc(userRef);

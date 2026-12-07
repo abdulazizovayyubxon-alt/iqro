@@ -16,7 +16,10 @@ import { doc, getDoc, setDoc, onSnapshot } from 'firebase/firestore';
 import {
   savePendingReferralCode,
   getReferralCodeFromUrl,
+  getPendingReferralCode,
+  clearPendingReferralCode,
   applyReferralAfterRegister,
+  isAsciiReferralCode,
   FREE_TRIAL_DAYS,
   URGENCY_DAYS,
 } from '../services/referral';
@@ -40,6 +43,9 @@ import {
 } from '../utils/phone';
 
 // Synchronously capture and save the referral code on script load
+const referralRetryAttemptedUids = new Set();
+const referralCodeEnsuredUids = new Set();
+
 try {
   const initialCode = getReferralCodeFromUrl();
   if (initialCode) {
@@ -443,6 +449,33 @@ export const AuthProvider = ({ children }) => {
                 trialInfo.hasReferralDiscount = false;
                 trialInfo.discountPercent = 0;
               }
+
+              // ── Ro'yxatdan o'tishda tarmoq uzilgan bo'lsa pending referral'ni 1 marta qayta ulash,
+              //    eski hisobda osilib qolgan bo'lsa tozalash ──
+              const pendingRef = getPendingReferralCode();
+              if (pendingRef && !registrationInFlight) {
+                if (data.referredBy || data.premiumTransId || data.premiumPlan === 'paid') {
+                  clearPendingReferralCode();
+                } else {
+                  const createdRaw = data.createdAt;
+                  const createdDate = createdRaw?.toDate ? createdRaw.toDate() : (createdRaw ? new Date(createdRaw) : null);
+                  const ageDays = createdDate && !Number.isNaN(createdDate.getTime())
+                    ? (Date.now() - createdDate.getTime()) / 86400000
+                    : 999;
+                  if (ageDays > 7) {
+                    clearPendingReferralCode();
+                  } else if (!referralRetryAttemptedUids.has(firebaseUser.uid)) {
+                    referralRetryAttemptedUids.add(firebaseUser.uid);
+                    applyReferralAfterRegister(firebaseUser.uid, data.displayName || '')
+                      .then((ok) => {
+                        if (ok) {
+                          localStorage.setItem(`zehin_referral_welcome_${firebaseUser.uid}`, 'true');
+                        }
+                      })
+                      .catch(() => {});
+                  }
+                }
+              }
             } else if (registrationInFlight) {
               // Ro'yxatdan o'tish AYNI SHU DAQIQADA to'liq hujjatni yozmoqda —
               // bu yerda yarim nusxa yaratilsa, u to'liq yozuv bilan poygaga
@@ -493,9 +526,12 @@ export const AuthProvider = ({ children }) => {
             // Ro'yxatdan o'tish jarayonida (`registrationInFlight === true`)
             // chaqirilmaydi, chunki `signInWithPhone` o'zi `action=register`
             // orqali ID oladi — poyga va takroriy so'rovlarning oldini oladi.
-            if (!shortId && !registrationInFlight) {
-              shortId = await ensureShortId(firebaseUser)
-                .catch(e => { console.warn('ShortId berishda xato:', e); return null; });
+            const needsReferralCode = existingData && !isAsciiReferralCode(existingData.referralCode);
+            if ((!shortId || needsReferralCode) && !registrationInFlight && !referralCodeEnsuredUids.has(firebaseUser.uid)) {
+              referralCodeEnsuredUids.add(firebaseUser.uid);
+              const ensuredId = await ensureShortId(firebaseUser)
+                .catch(e => { console.warn('ShortId/referralCode berishda xato:', e); return null; });
+              if (!shortId && ensuredId) shortId = ensuredId;
             }
           } catch (firestoreErr) {
             console.warn('Firestore profil yuklashda xato:', firestoreErr.message);

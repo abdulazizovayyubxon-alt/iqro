@@ -9,10 +9,14 @@
  *      ular uni ilovada muddatsiz ko'rib kelgan (va'da buzilmasin).
  */
 
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import {
   effectiveReferralDiscount, LEGACY_CUTOFF, REFERRAL_DISCOUNT_DAYS,
   computeBonusUsage, computeStackedExpire, computeStackedDaysExpire,
+  MAX_REFERRAL_DISCOUNT_SUM, MIN_PAID_FOR_REFERRAL_BONUS, BONUS_TO_PRO_TIERS,
+  generateSafeReferralCode, isAsciiReferralCode, getReferralDiscountCountdown,
 } from '../../api/_referralDiscount.js';
 import { expectedAmount } from '../../api/payment-webhook.js';
 
@@ -156,5 +160,86 @@ describe('computeStackedExpire — faol obuna muddati ustiga qo\'shilishi', () =
     const pastExpire = new Date('2026-05-01T00:00:00Z').toISOString();
     const nextIso = computeStackedDaysExpire(pastExpire, 30, now);
     expect(nextIso.slice(0, 10)).toBe('2026-07-10');
+  });
+});
+
+describe('Referral Audit Overhaul — Unit-ekonomika, Kirill transliteratsiyasi va Xavfsizlik', () => {
+  it('1 oylikda -50% (-25 000), 3/6/12 oylik yirik paketlarda esa maksimal -30 000 so\'m bilan cheklaydi', () => {
+    expect(MAX_REFERRAL_DISCOUNT_SUM).toBe(30000);
+    expect(MIN_PAID_FOR_REFERRAL_BONUS).toBe(25000);
+
+    // 1 Oylik (50 000) -> -25 000 (-50%) = 25 000 so'm
+    const m1 = computeBonusUsage(50000, newUser, after(2 * DAY));
+    expect(m1.discountAmount).toBe(25000);
+    expect(m1.isCappedReferral).toBe(false);
+    expect(m1.finalPrice).toBe(25000);
+
+    // 3 Oylik (120 000) -> -30 000 (ship!) = 90 000 so'm
+    const m3 = computeBonusUsage(120000, newUser, after(2 * DAY));
+    expect(m3.discountAmount).toBe(30000);
+    expect(m3.isCappedReferral).toBe(true);
+    expect(m3.finalPrice).toBe(90000);
+
+    // 6 Oylik (180 000) -> -30 000 (ship!) = 150 000 so'm
+    const m6 = computeBonusUsage(180000, newUser, after(2 * DAY));
+    expect(m6.discountAmount).toBe(30000);
+    expect(m6.isCappedReferral).toBe(true);
+    expect(m6.finalPrice).toBe(150000);
+    expect(expectedAmount(180000, newUser, after(2 * DAY))).toBe(150000);
+
+    // Ammo Admin bergan 50% lik maxsus promo-kod (90 000 chegirma) 30 000 lik referral shipidan ustun keladi
+    const withBigPromo = computeBonusUsage(
+      180000,
+      { ...newUser, promoDiscount: { code: 'VIP50', percent: 50 } },
+      after(2 * DAY)
+    );
+    expect(withBigPromo.discountSource).toBe('promo');
+    expect(withBigPromo.discountAmount).toBe(90000);
+    expect(withBigPromo.finalPrice).toBe(90000);
+  });
+
+  it('Kirill va maxsus belgili ismlardan 100% yaroqli ASCII [A-Z0-9]{8} kod yasaydi', () => {
+    const names = ['Айюбхон Абдулазизов', 'Ғанишер Ўктамов', 'Шоҳрух Қодиров', 'Ёдгора', '', '12345'];
+    for (const n of names) {
+      const code = generateSafeReferralCode(n);
+      expect(isAsciiReferralCode(code)).toBe(true);
+      expect(code).toMatch(/^[A-Z0-9]{8}$/);
+    }
+    expect(generateSafeReferralCode('Айюбхон').startsWith('AYYU')).toBe(true);
+    expect(generateSafeReferralCode('Шоҳрух').startsWith('SHOH')).toBe(true);
+    expect(isAsciiReferralCode('АЙЮБ7K2M')).toBe(false);
+  });
+
+  it('getReferralDiscountCountdown trial, urgency va expired fazalarini aniq qaytaradi', () => {
+    const cTrial = getReferralDiscountCountdown(newUser, after(2 * DAY));
+    expect(cTrial.active).toBe(true);
+    expect(cTrial.phase).toBe('trial');
+    expect(cTrial.daysLeft).toBe(8);
+
+    const cUrg = getReferralDiscountCountdown(newUser, after(8.5 * DAY));
+    expect(cUrg.active).toBe(true);
+    expect(cUrg.phase).toBe('urgency');
+    expect(cUrg.daysLeft).toBe(2);
+
+    const cExp = getReferralDiscountCountdown(newUser, after(10 * DAY + 1000));
+    expect(cExp.active).toBe(false);
+    expect(cExp.phase).toBe('expired');
+  });
+
+  it('BONUS_TO_PRO_TIERS va server xavfsizlik invariantlari joyida', () => {
+    expect(BONUS_TO_PRO_TIERS['15d']).toEqual({ id: '15d', cost: 25000, days: 15 });
+    expect(BONUS_TO_PRO_TIERS['30d']).toEqual({ id: '30d', cost: 50000, days: 30 });
+
+    const webhookSrc = fs.readFileSync(path.resolve(process.cwd(), 'api/payment-webhook.js'), 'utf8');
+    expect(webhookSrc).toContain('numericPaid < MIN_PAID_FOR_REFERRAL_BONUS');
+
+    const findRefSrc = fs.readFileSync(path.resolve(process.cwd(), 'api/find-referral.js'), 'utf8');
+    expect(findRefSrc).toContain('phone_already_referred');
+    expect(findRefSrc).toContain("action === 'redeem-bonus'");
+    expect(findRefSrc).toContain("action === 'preview'");
+
+    const rulesSrc = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
+    expect(rulesSrc).toContain("'legacyReferralCode'");
+    expect(rulesSrc).toContain("'referredByName'");
   });
 });

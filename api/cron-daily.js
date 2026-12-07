@@ -74,12 +74,13 @@ import {
   extractBearer,
   PLATFORM_ADMIN_EMAILS,
   ensureShortIdAdmin,
+  ensureReferralCodeAdmin,
   getWeekId,
   getMonthId,
   cronHeartbeat,
 } from './_shared.js';
 import { TEXT as SMS_TEXT, normalizePhone, sendQueue, activeProvider, segments, isSmsEnabled } from './_sms.js';
-import { effectiveReferralDiscount } from './_referralDiscount.js';
+import { effectiveReferralDiscount, REFERRAL_DISCOUNT_DAYS, isAsciiReferralCode } from './_referralDiscount.js';
 import { buildLeaderboardSnapshot } from './_leaderboardBuild.js';
 
 const FREE_TRIAL_DAYS = 7;
@@ -128,6 +129,10 @@ const PUSH_TEXT = {
       title: 'Pro obunangiz tugadi',
       body: (c) => `Uzaytirsangiz to'liq baza va tahlil qaytadi${c ? `. Aloqa: ${c}` : '.'}`,
     },
+    referralEnd: {
+      title: "⏳ -50% do'st chegirmangiz ertaga tugaydi!",
+      body: (c) => `Do'stingiz sovg'a qilgan chegirma kuyib ketmasdan Pro obunani faollashtiring${c ? `: ${c}` : '.'}`,
+    },
   },
   ru: {
     welcome: {
@@ -142,6 +147,10 @@ const PUSH_TEXT = {
       title: 'Подписка Pro закончилась',
       body: (c) => `Продлите, чтобы вернуть полную базу и разбор${c ? `. Связь: ${c}` : '.'}`,
     },
+    referralEnd: {
+      title: '⏳ Ваша скидка -50% сгорает завтра!',
+      body: (c) => `Успейте активировать подписку Pro со скидкой друга${c ? `: ${c}` : '.'}`,
+    },
   },
   en: {
     welcome: {
@@ -155,6 +164,10 @@ const PUSH_TEXT = {
     expired: {
       title: 'Your Pro subscription ended',
       body: (c) => `Renew to bring back the full question base and analysis${c ? `. Contact: ${c}` : '.'}`,
+    },
+    referralEnd: {
+      title: '⏳ Your -50% friend discount expires tomorrow!',
+      body: (c) => `Activate Pro before your friend referral discount expires${c ? `: ${c}` : '.'}`,
     },
   },
 };
@@ -221,7 +234,7 @@ export default async function handler(req, res) {
     // `users/{uid}.pushPerm` dan, `tokens` esa haqiqatan token bor hisoblardan.
     push: { granted: 0, denied: 0, default: 0, unknown: 0, tokens: 0, errored: 0 },
     notify: {
-      queued: { welcome: 0, trialEnd: 0, expired: 0 },
+      queued: { welcome: 0, trialEnd: 0, expired: 0, referralEnd: 0 },
       // Kanal bo'yicha taqsimot — push bepul, sms pullik
       channel: { push: 0, sms: 0 },
       skipped: { noChannel: 0, optOut: 0, alreadySent: 0, capped: 0 },
@@ -280,7 +293,7 @@ export default async function handler(req, res) {
       const contact = data.pushIsPlay === true ? '' : CONTACT;
       queue.push({ uid, kind, flag, channel: 'push', tokens, title: tpl.title, body: tpl.body(contact) });
       results.notify.channel.push++;
-    } else if (isSmsEnabled()) {
+    } else if (isSmsEnabled() && typeof SMS_TEXT[kind] === 'function') {
       const phone = normalizePhone(data.phone);
       if (!phone) { results.notify.skipped.noChannel++; return; }
       const text = SMS_TEXT[kind]();
@@ -410,12 +423,15 @@ export default async function handler(req, res) {
         // Endi kechasi shu yerda to'ldiriladi. Hujjatlar baribir o'qilyapti,
         // ya'ni qo'shimcha o'qish YO'Q; yozuv esa faqat ID yo'qlarda.
         // Serverless 10-15 soniyalik limitga urilmaslik uchun bir yurishda ko'pi bilan 25 ta hisob.
-        if (!data.shortId && results.shortIdsAssigned < 25) {
+        if ((!data.shortId || !isAsciiReferralCode(data.referralCode)) && results.shortIdsAssigned < 25) {
           try {
-            if (!dryRun) await ensureShortIdAdmin(db, userId);
+            if (!dryRun) {
+              if (!data.shortId) await ensureShortIdAdmin(db, userId);
+              if (!isAsciiReferralCode(data.referralCode)) await ensureReferralCodeAdmin(db, userId, data.displayName || '');
+            }
             results.shortIdsAssigned++;
           } catch (e) {
-            results.errors.push(`shortId ${userId}: ${e.message}`);
+            results.errors.push(`shortId/refCode ${userId}: ${e.message}`);
           }
         }
 
@@ -483,6 +499,7 @@ export default async function handler(req, res) {
         // B. Trial tugashiga 1 kun qolganlar
         if (daysSinceReg !== null && !data.isPremium && !data.trialReminderSent) {
           if (daysSinceReg === FREE_TRIAL_DAYS - 1) {
+            const hasRefDisc = effectiveReferralDiscount(data, now) > 0;
             pendingReminders.push({
               label: 'Trial reminder',
               userId,
@@ -491,12 +508,42 @@ export default async function handler(req, res) {
               notif: {
                 type: 'trial_expiring',
                 title: '⚡ Sinov muddati ertaga tugaydi!',
-                message: 'Ertaga sinov muddatingiz tugaydi. Premium obunani faollashtiring — barcha funksiyalar cheksiz!',
+                message: hasRefDisc
+                  ? "Ertaga sinov muddatingiz tugaydi. Sizda do'stingiz sovg'a qilgan -50% (30 000 so'mgacha) maxsus chegirma ham bor — Pro obunani chegirma bilan faollashtiring!"
+                  : 'Ertaga sinov muddatingiz tugaydi. Premium obunani faollashtiring — barcha funksiyalar cheksiz!',
                 read: false,
                 date: now.toISOString(),
                 createdAt: now.toISOString(),
               },
             });
+          }
+        }
+
+        // B2. 9-kun: Do'st sovg'a qilgan 10 kunlik -50% chegirma ertaga kuyishidan ogohlantirish!
+        if (
+          daysSinceReg !== null
+          && !data.isPremium
+          && daysSinceReg === REFERRAL_DISCOUNT_DAYS - 1
+          && effectiveReferralDiscount(data, now) > 0
+        ) {
+          if (!data.referralExpiryReminderSent) {
+            pendingReminders.push({
+              label: 'Referral discount expiry reminder',
+              userId,
+              userRef: userDoc.ref,
+              flag: { referralExpiryReminderSent: true },
+              notif: {
+                type: 'referral_discount_expiring',
+                title: "⏳ -50% do'st chegirmangiz ertaga tugaydi!",
+                message: "Do'stingiz sovg'a qilgan 1 oylikda -50% (yirik paketlarda -30 000 so'm) chegirma ertaga kuyadi. Ulgurib Pro obunani faollashtiring!",
+                read: false,
+                date: now.toISOString(),
+                createdAt: now.toISOString(),
+              },
+            });
+          }
+          if (!data.notifyReferralEndSent) {
+            queueNotify(userId, data, 'referralEnd', { notifyReferralEndSent: true });
           }
         }
 

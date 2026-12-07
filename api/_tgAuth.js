@@ -19,6 +19,7 @@ import {
   extractBearer,
   clip,
   ensureShortIdAdmin,
+  ensureReferralCodeAdmin,
   PLATFORM_ADMIN_EMAILS,
 } from './_shared.js';
 import {
@@ -583,7 +584,10 @@ export async function handleCompleteRegister(db, authAdmin, req, res) {
     throw writeErr;
   }
 
-  const shortId = await ensureShortIdAdmin(db, userRecord.uid).catch(() => null);
+  const [shortId] = await Promise.all([
+    ensureShortIdAdmin(db, userRecord.uid).catch(() => null),
+    ensureReferralCodeAdmin(db, userRecord.uid, rawName).catch(() => null),
+  ]);
   await notifyAdminNewUser(db, {
     displayName: rawName,
     phone: verifInfo.phone,

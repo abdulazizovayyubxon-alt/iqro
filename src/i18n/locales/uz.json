@@ -191,7 +191,7 @@
     "premiumExpiring": "Obuna tugashiga {{days}} kun qoldi",
     "premiumExtend": "Uzaytirish",
     "referralTitle": "Do'stlarni taklif eting!",
-    "referralSubtitle": "Do'stingizga 50% chegirma, sizga esa har bir to'lagan do'st uchun 25 000 so'm bonus!",
+    "referralSubtitle": "Do'stingizga -50% (30 000 so'mgacha) chegirma, sizga esa har bir to'lagan do'st uchun +25 000 so'm bonus!",
     "referralBtn": "Taklif qilish",
     "quickStart": "Tezkor boshlash",
     "actionTest": "Fan Testi",
@@ -825,7 +825,7 @@
   "referral": {
     "currency": "so'm",
     "headlineTitle": "🎁 Do'stingga chegirma sovg'a qil — sen ham yutasan!",
-    "headlineSub": "Do'stingizga birinchi to'lovda {{percent}}% chegirma, sizga esa har bir to'lagan do'st uchun 25 000 so'm bonus!",
+    "headlineSub": "Do'stingizga birinchi to'lovda -{{percent}}% (30 000 so'mgacha) chegirma, sizga esa har bir to'lagan do'st uchun 25 000 so'm bonus!",
     "promoPercentOk": "Promo-kod muvaffaqiyatli faollashtirildi! Keyingi to'lovda {{value}}% chegirma qo'llanadi.",
     "promoDaysOk": "Promo-kod faollashtirildi! Pro {{value}} kunga ochildi — ilovani yangilang.",
     "promoActivated": "Promo-kod faollashtirildi! ✅",

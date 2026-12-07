@@ -33,13 +33,18 @@ import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import crypto from 'crypto';
 import { safeEqual } from './_shared.js';
-import { effectiveReferralDiscount, computeBonusUsage, computeStackedExpire } from './_referralDiscount.js';
+import {
+  computeBonusUsage,
+  computeStackedExpire,
+  MIN_PAID_FOR_REFERRAL_BONUS,
+  REFERRAL_BONUS_SUM,
+} from './_referralDiscount.js';
 
 export { computeBonusUsage, computeStackedExpire };
 
-const REFERRAL_BONUS = 25000;   // so'm — har bir to'lagan do'st uchun
-const BASE_REFERRALS = 5;       // Dastlabki 5 ta to'lagan do'stdan so'ng qo'shimcha +2 ochiladi
-const MAX_REFERRALS  = 7;       // Umumiy maksimal bonusli do'stlar soni (5 + 2 = 7)
+const REFERRAL_BONUS = REFERRAL_BONUS_SUM; // 25 000 so'm — har bir to'lagan do'st uchun
+const BASE_REFERRALS = 5;       // Dastlabki 5 ta to'lagan do'stdan so'ng qo'shimcha bosqich ochiladi
+const MAX_REFERRALS  = 20;      // Maksimal bonusli do'stlar soni (5 → 7 → 20)
 
 // Global instance caching for serverless warm starts
 let dbInstance = null;
@@ -79,8 +84,15 @@ async function logPayment(db, transId, data) {
 
 // ── Referral bonusini hisoblash va berish ──
 // TRANSACTION ichida: parallel retry'da bonus ikki marta berilmasligi uchun.
-async function processReferralBonus(db, payingUserId) {
+// Faqat HAQIQIY naqd/karta to'lovi >= MIN_PAID_FOR_REFERRAL_BONUS (25 000 so'm)
+// bo'lgandagina taklif qiluvchiga +25 000 so'm yoziladi (0 so'mlik bonus-arbitraj yopiq).
+async function processReferralBonus(db, payingUserId, paidAmount = 0) {
   try {
+    const numericPaid = Number(paidAmount) || 0;
+    if (numericPaid < MIN_PAID_FOR_REFERRAL_BONUS) {
+      return;
+    }
+
     const userSnap = await db.collection('users').doc(payingUserId).get();
     if (!userSnap.exists) return;
 
@@ -155,11 +167,13 @@ async function processReferralBonus(db, payingUserId) {
     try {
       const nowIso = new Date().toISOString();
       const extraUnlockedMsg = outcome.newCount === BASE_REFERRALS
-        ? ` Tabriklaymiz: ${BASE_REFERRALS} ta to'lovni bajardingiz — sizga qo'shimcha 2 ta taklif joyi ochildi (jami ${MAX_REFERRALS} ta)!`
-        : '';
+        ? ` Tabriklaymiz: ${BASE_REFERRALS} ta to'lovni bajardingiz — sizga Ambassador bosqichi ochildi!`
+        : outcome.newCount === 7
+          ? ` Ajoyib natija: 7 ta do'stga yetdingiz — sizga Maksimal Elchi (${MAX_REFERRALS} tagacha) bosqichi ochildi!`
+          : '';
       await db.collection('users').doc(outcome.referrerId).collection('notifications').add({
         type: 'referral_bonus',
-        title: outcome.newCount === BASE_REFERRALS ? "🎉 Qo'shimcha 2 ta joy ochildi!" : '🎉 Bonus oldingiz!',
+        title: (outcome.newCount === BASE_REFERRALS || outcome.newCount === 7) ? "🏆 Yangi Elchi bosqichi ochildi!" : '🎉 Bonus oldingiz!',
         message: `Do'stingiz (${outcome.referredName || 'do\'stingiz'}) to'lov qildi! Hisobingizga ${REFERRAL_BONUS.toLocaleString()} so'm bonus qo'shildi.${extraUnlockedMsg}`,
         bonusAmount: REFERRAL_BONUS,
         totalBonus: outcome.newBonusTotal,
@@ -191,20 +205,7 @@ async function processReferralBonus(db, payingUserId) {
  * (src/__tests__/payment-price.test.js, src/__tests__/referral-discount.test.js).
  */
 export function expectedAmount(planPrice, userData = {}, now = Date.now()) {
-  const referralPct = effectiveReferralDiscount(userData, now);
-  const promoObj = userData.promoDiscount;
-  const promoExpMs = promoObj?.expiresAt ? new Date(promoObj.expiresAt).getTime() : NaN;
-  const promoAlive = Number.isNaN(promoExpMs) || promoExpMs > (now instanceof Date ? now.getTime() : Number(now));
-  const promoPct = promoAlive ? (Number(promoObj?.percent) || 0) : 0;
-  // Ishonchsiz ma'lumotdan kelgan foizni 0..100 oralig'iga qisamiz —
-  // manbaga qaramay 100%dan katta chegirma summani MANFIY qilib yubormaydi.
-  const discountPct = Math.min(100, Math.max(0, Math.max(referralPct, promoPct)));
-  const bonus = Math.max(0, Number(userData.referralBonus) || 0);
-
-  let expected = Number(planPrice);
-  if (!Number.isFinite(expected)) return null;
-  if (discountPct > 0) expected = (expected * (100 - discountPct)) / 100;
-  return Math.max(0, Math.round(expected - bonus));
+  return computeBonusUsage(planPrice, userData || {}, now).finalPrice;
 }
 
 export function parseMerchantTransId(rawUserId, fallbackPlanId = 'monthly') {
@@ -337,7 +338,7 @@ async function activatePremium(db, rawUserId, fallbackPlanId, paymentMethod, tra
   // Referral bonusi — premium berilgandan KEYIN, o'z transaction'ida.
   // Takroriy webhook'da qayta ishlanmaydi (bonusPaid tekshiruvi).
   if (!result.alreadyProcessed) {
-    await processReferralBonus(db, result.userId);
+    await processReferralBonus(db, result.userId, paidAmount);
   }
 
   return result.userId;
