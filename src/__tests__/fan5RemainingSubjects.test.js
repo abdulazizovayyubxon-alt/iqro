@@ -21,8 +21,8 @@ describe('Fan 5 — Qolgan 5 ta yangi fan platforma integratsiyasi', () => {
     expect(s).toBeDefined();
     expect(s.name).toBe(name);
     expect(s.group).toBe(group);
-    expect(s.testMode).toBe(true);
-    expect(isTestModeSubject(id)).toBe(true);
+    expect(Boolean(s.testMode)).toBe(false);
+    expect(isTestModeSubject(id)).toBe(false);
     expect(isComingSoon(id)).toBe(false);
     expect(s.desc).toBeTruthy();
     expect(s.icon).toBeDefined();

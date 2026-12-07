@@ -611,7 +611,11 @@
       "gold": "Oltin",
       "platinum": "Platina",
       "diamond": "Olmos"
-    }
+    },
+    "scopeSubject": "Fan ligasi",
+    "scopeGlobal": "Umumiy reyting",
+    "subjectLabel": "Yo'nalish:",
+    "mySubjectTag": "Mening fanim"
   },
   "profile": {
     "avatarUpdated": "Avatar yangilandi ✅",
@@ -2076,5 +2080,15 @@
     "loginCtaTitle": "Avval 5 ta real savolni sinab ko'ring",
     "loginCtaSub": "Ro'yxatdan o'tmasdan · Ilmiy izohlar va oylik ustama kalkulyatori",
     "loginCtaBtn": "Sinash →"
+  },
+  "placement": {
+    "bannerTitle": "Kirish diagnostikasi · 15 ta savol (~5 daqiqa)",
+    "bannerDesc": "Barcha bo'limlardan saralangan savollar — joriy darajangiz va shaxsiy rejangizni aniqlaydi.",
+    "skipBtn": "O'tkazib yuborish →",
+    "resultEyebrow": "BOSHLANG'ICH DARAJA TASHXISI",
+    "gapText": "Maqsadingiz ({{goal}} ball) uchun yana +{{gap}} ball o'sish kerak. Shaxsiy o'quv rejangiz tayyorlandi!",
+    "goalMetText": "Ajoyib boshlanish — joriy ko'rsatkichingiz maqsad darajasida! Endi uni to'liq imtihon va takrorlash bilan mustahkamlang.",
+    "weakFocusLabel": "Birinchi e'tibor qaratiladigan bo'limlar:",
+    "openPlanBtn": "Shaxsiy rejamga o'tish →"
   }
 }

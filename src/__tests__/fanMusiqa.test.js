@@ -16,8 +16,8 @@ describe('Fan 5 — Musiqa madaniyati platforma integratsiyasi', () => {
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Musiqa madaniyati");
     expect(subject.group).toBe('school');
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('musiqa')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('musiqa')).toBe(false);
   });
 
   it('musiqa bo\'limlari aynan 8 ta (223 dan 230 gacha) va ID\'lar takrorlanmaydi', () => {

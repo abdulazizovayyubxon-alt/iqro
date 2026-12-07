@@ -611,7 +611,11 @@
       "gold": "Gold",
       "platinum": "Platinum",
       "diamond": "Diamond"
-    }
+    },
+    "scopeSubject": "Subject League",
+    "scopeGlobal": "Global",
+    "subjectLabel": "Subject:",
+    "mySubjectTag": "My subject"
   },
   "profile": {
     "avatarUpdated": "Avatar updated ✅",
@@ -2076,5 +2080,15 @@
     "loginCtaTitle": "Try 5 real attestation questions first",
     "loginCtaSub": "No signup needed · Detailed explanations & salary bonus calculator",
     "loginCtaBtn": "Try now →"
+  },
+  "placement": {
+    "bannerTitle": "Placement Diagnostic · 15 questions (~5 min)",
+    "bannerDesc": "Curated questions across every section to measure your baseline and build your daily plan.",
+    "skipBtn": "Skip →",
+    "resultEyebrow": "BASELINE LEVEL DIAGNOSIS",
+    "gapText": "You need +{{gap}} more points to reach your goal ({{goal}} pts). Your personalized study plan is ready!",
+    "goalMetText": "Great start — your baseline already meets your target! Reinforce it with full mock exams and spaced review.",
+    "weakFocusLabel": "Priority sections to focus on:",
+    "openPlanBtn": "Open my study plan →"
   }
 }

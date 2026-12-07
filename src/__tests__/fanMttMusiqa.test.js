@@ -16,8 +16,8 @@ describe('Fan 5 — MTT Musiqa rahbari platforma integratsiyasi', () => {
     const subject = SUBJECTS.find(s => s.id === 'mtt_musiqa');
     expect(subject).toBeDefined();
     expect(subject.name).toBe("MTT Musiqa rahbari");
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('mtt_musiqa')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('mtt_musiqa')).toBe(false);
     expect(subject.group).toBe('mtt');
     expect(subject.desc).toBeTruthy();
     expect(subject.icon).toBeDefined();

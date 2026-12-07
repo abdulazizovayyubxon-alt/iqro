@@ -16,8 +16,8 @@ describe('Fan 5 — Maktab psixologi platforma integratsiyasi', () => {
     const subject = SUBJECTS.find(s => s.id === 'maktab_psixolog');
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Maktab psixologi");
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('maktab_psixolog')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('maktab_psixolog')).toBe(false);
     expect(subject.group).toBe('school');
     expect(subject.desc).toBeTruthy();
     expect(subject.icon).toBeDefined();

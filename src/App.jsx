@@ -605,17 +605,17 @@ function App() {
           }}
           onComplete={(subject) => {
             try { localStorage.setItem(`iqro_onboarding_${user.uid}`, '1'); } catch { /* ignore */ }
-            if (subject && subject !== 'multi') {
-              appContext.updateState({ activeCategory: subject });
-            }
+            appContext.updateState({
+              ...(subject && subject !== 'multi' ? { activeCategory: subject } : {}),
+              topicId: -1,
+              testMode: 'exam',
+              topicSubset: null,
+            });
             setNeedsOnboarding(false);
-            // 'multi' ("Bir nechta fan") haqiqiy kategoriya emas — TOPICS/savollar yo'q,
-            // shuning uchun uni o'rnatmaymiz (default fan saqlanadi), aks holda barcha
-            // sahifa bo'm-bo'sh "Mavzu tayyorlanmoqda" holatiga tushib qolardi.
-            // "Boshlash" bosilgach foydalanuvchini TO'G'RIDAN-TO'G'RI testga olib o'tamiz —
-            // onboarding qizg'inligi profil formasida so'nmasligi uchun. Jins kabi ixtiyoriy
-            // ma'lumotlar keyin Profilda to'ldiriladi (testga/avatarga ta'sir qilmaydi).
-            navigate('/test');
+            // Yangi ro'yxatdan o'tgan ustozni 50 talik og'ir blokka emas, fanning barcha
+            // bo'limlarini tekis qamrab oluvchi 15 savollik Kirish Diagnostikasiga yo'naltiramiz
+            // (ichida ixtiyoriy «O'tkazib yuborish» tugmasi ham bor).
+            navigate('/test', { state: { placement: true, batchSize: 15, freshDrill: true } });
           }}
         />
       </Suspense>

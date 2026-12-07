@@ -80,6 +80,7 @@ import {
 } from './_shared.js';
 import { TEXT as SMS_TEXT, normalizePhone, sendQueue, activeProvider, segments, isSmsEnabled } from './_sms.js';
 import { effectiveReferralDiscount } from './_referralDiscount.js';
+import { buildLeaderboardSnapshot } from './_leaderboardBuild.js';
 
 const FREE_TRIAL_DAYS = 7;
 
@@ -894,41 +895,7 @@ export default async function handler(req, res) {
     try {
       const weekId = getWeekId(now);
       const monthId = getMonthId(now);
-      const boards = { all: 'totalScore', weekly: `weekly_${weekId}`, monthly: `monthly_${monthId}` };
-      const snapshot = { updatedAt: now.toISOString(), weekId, monthId, boards: {} };
-
-      await Promise.all(
-        Object.entries(boards).map(async ([name, field]) => {
-          const snap = await db.collection('userStats')
-            .orderBy(field, 'desc')
-            .limit(65)
-            .get();
-          // Mijozdagi `toRow` bilan AYNI maydonlar — soxta/imkonsiz natijalar filtrlanadi
-          // va haftalik/oylik ball hech qachon umumiy `totalScore` dan oshmaydi.
-          snapshot.boards[name] = snap.docs
-            .map(d => {
-              const v = d.data();
-              const totalScore = Math.max(0, Number(v.totalScore) || 0);
-              const rawScore = Math.max(0, Number(v[field]) || 0);
-              const answered = Math.max(0, Number(v.totalAnswered) || 0);
-              return {
-                id: d.id,
-                name: v.displayName || v.userName || v.name || `#${d.id.slice(0, 6)}`,
-                score: name === 'all' ? totalScore : Math.min(rawScore, totalScore),
-                totalScore,
-                correct: Math.max(0, Number(v.totalCorrect) || 0),
-                streak: Math.max(0, Number(v.dailyStreak) || 0),
-                answered,
-                photoURL: v.photoURL || null,
-                avatarId: v.avatarId || null,
-                unvonTier: v.achievements?.unvonTier || 0,
-              };
-            })
-            .filter(r => r.answered <= 200_000 && r.totalScore <= r.answered * 3 + 1000)
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 50);
-        })
-      );
+      const snapshot = await buildLeaderboardSnapshot(db, { now, weekId, monthId });
 
       if (!dryRun) {
         await db.collection('settings').doc('leaderboard').set(snapshot);
@@ -937,6 +904,7 @@ export default async function handler(req, res) {
         all: snapshot.boards.all.length,
         weekly: snapshot.boards.weekly.length,
         monthly: snapshot.boards.monthly.length,
+        subjects: Object.keys(snapshot.bySubject || {}).length,
       };
     } catch (e) {
       // Reyting — ikkinchi darajali. Yiqilsa mijoz jonli so'rovga tushadi

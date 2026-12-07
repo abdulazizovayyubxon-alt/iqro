@@ -9,6 +9,8 @@ import { reconcileAchievements, nextMilestones } from '../../data/tracks';
 import NextMilestoneLine from '../achievements/NextMilestoneLine';
 import { useNextPlanStep } from '../../hooks/useNextPlanStep';
 import { useMilestoneAction } from '../../hooks/useMilestoneAction';
+import { useStudyContract } from '../../hooks/useStudyContract';
+import { summarizePlacementDiagnosis } from '../../utils/placementQuiz';
 import { stepText } from '../../engine/stepText';
 
 const TestResults = ({
@@ -27,13 +29,21 @@ const TestResults = ({
   // T-7: shu blokning savollari va javoblari — bo'limlar kesimi uchun
   questions = [],
   answers = {},
+  isPlacement = false,
+  onExitPlacement,
+  onOpenPlan,
   onPracticeTopic,
   onRetryBlockMistakes,
 }) => {
   const { t } = useTranslation();
+  const { targetScore } = useStudyContract();
   const [showShareCard, setShowShareCard] = useState(false);
   const pct = Math.round((correctCount / questionsLength) * 100);
   const blockMistakeCount = Math.max(0, questionsLength - correctCount);
+  const placementDiag = useMemo(
+    () => (isPlacement ? summarizePlacementDiagnosis({ questions, answers, targetScore }) : null),
+    [isPlacement, questions, answers, targetScore]
+  );
 
   // ⚠️ AUDIT 2026-08-19, T-1 BAND — bu yerda `state.mistakes?.length > 0` edi.
   //
@@ -87,6 +97,69 @@ const TestResults = ({
       <div style={{ height: 3, background: 'var(--bg3)', borderRadius: 2, overflow: 'hidden', marginBottom: 20 }}>
         <div style={{ height: '100%', width: `${pct}%`, background: 'var(--accent)', borderRadius: 2, transition: 'width 0.6s cubic-bezier(0.25,1,0.5,1)' }} />
       </div>
+
+      {/* 🎯 KIRISH DIAGNOSTIKASI XULOSASI (faqat Onboardingdan keyingi 1-sinovda) */}
+      {placementDiag && (
+        <div style={{
+          background: 'var(--blue-bg)',
+          border: '1.5px solid var(--accent)',
+          borderRadius: 16,
+          padding: '15px 16px',
+          marginBottom: 20,
+          textAlign: 'left',
+        }}>
+          <div style={{ fontSize: 'var(--fs-2xs)', fontWeight: 800, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 4 }}>
+            🎯 {t('placement.resultEyebrow', 'BOSHLANG\'ICH DARAJA TASHXISI')}
+          </div>
+          <div style={{ fontSize: 'var(--fs-xl)', fontWeight: 900, color: 'var(--text)', lineHeight: 1.25 }}>
+            ~{placementDiag.projected100} / 100 {t('exam.certBall', 'ball')} ·{' '}
+            <span style={{ color: placementDiag.color }}>{placementDiag.tierLabel}</span>
+          </div>
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)', marginTop: 6, lineHeight: 1.5 }}>
+            {placementDiag.gapToGoal > 0
+              ? t('placement.gapText', {
+                  goal: placementDiag.targetScore,
+                  gap: placementDiag.gapToGoal,
+                  defaultValue: `Maqsadingiz (${placementDiag.targetScore} ball) uchun yana +${placementDiag.gapToGoal} ball o'sish kerak. Shaxsiy o'quv rejangiz tayyorlandi!`,
+                })
+              : t('placement.goalMetText', "Ajoyib boshlanish — joriy ko'rsatkichingiz maqsad darajasida! Endi uni to'liq imtihon va takrorlash bilan mustahkamlang.")}
+          </div>
+          {placementDiag.weakTopics.length > 0 && (
+            <div style={{ marginTop: 10, fontSize: 'var(--fs-xs)', color: 'var(--text2)' }}>
+              <strong>{t('placement.weakFocusLabel', "Birinchi e'tibor qaratiladigan bo'limlar:")}</strong>{' '}
+              {placementDiag.weakTopics.map(w => w.name).join(' · ')}
+            </div>
+          )}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+            {onOpenPlan && (
+              <button
+                type="button"
+                onClick={onOpenPlan}
+                style={{
+                  padding: '9px 14px', borderRadius: 11, border: 'none',
+                  background: 'var(--cta)', color: '#fff', fontSize: 'var(--fs-xs)',
+                  fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                }}
+              >
+                {t('placement.openPlanBtn', "Shaxsiy rejamga o'tish →")}
+              </button>
+            )}
+            {onExitPlacement && (
+              <button
+                type="button"
+                onClick={onExitPlacement}
+                style={{
+                  padding: '9px 14px', borderRadius: 11, border: '1px solid var(--border)',
+                  background: 'var(--bg2)', color: 'var(--text2)', fontSize: 'var(--fs-xs)',
+                  fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+                }}
+              >
+                {t('results.toHome', 'Bosh sahifaga')}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ── BO'LIMLAR KESIMI (T-7) ──
           Natija ekranining asosiy vazifasi — «34/50» ni harakatga aylantirish.

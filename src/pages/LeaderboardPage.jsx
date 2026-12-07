@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Crown, Medal, Trash2, AlertTriangle } from 'lucide-react';
+import { Crown, Medal, Trash2, AlertTriangle, Globe, BookOpen } from 'lucide-react';
 import {
   collection, query, orderBy, limit, getDocs,
   doc, getDoc, where, getCountFromServer, deleteDoc, documentId
 } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 import { avatarUrl } from '../data/avatars';
+import { SUBJECTS, isComingSoon } from '../data/mockData';
 import { AuthContext } from '../context/AuthContext';
 import { ToastContext } from '../context/ToastContext';
 import { useAdmin } from '../hooks/useAdmin';
@@ -47,6 +48,9 @@ const SNAPSHOT_MAX_AGE = 26 * 60 * 60 * 1000;
 // almashganda JSON parse qilmasdan 0ms da yuklash uchun
 const memLbCache = new Map();
 const userRankCache = new Map();
+// 1 marta o'qilgan `settings/leaderboard` hujjatini RAMda saqlaymiz:
+// 30 ta fan ligasi va 3 ta davr orasida 0 Firestore read va 0ms kechikish bilan almashadi.
+let memSnapshotDoc = { ts: 0, data: null };
 
 /**
  * Snapshot vaqti — bugungi bo'lsa faqat soat, aks holda sana ham.
@@ -237,6 +241,23 @@ const LeaderboardPage = () => {
 
   // New states for safe/local improvements
   const [boardType, setBoardType] = useState('all'); // 'all' | 'weekly' | 'monthly'
+  const [scope, setScopeState] = useState(() => {
+    try {
+      return localStorage.getItem('zehin_lb_scope') === 'global' ? 'global' : 'subject';
+    } catch {
+      return 'subject';
+    }
+  });
+  const setScope = (next) => {
+    setScopeState(next);
+    try { localStorage.setItem('zehin_lb_scope', next); } catch { /* ignore */ }
+  };
+  const [selectedSubject, setSelectedSubject] = useState(() => state.activeCategory || 'chqbt');
+  useEffect(() => {
+    if (state.activeCategory) setSelectedSubject(state.activeCategory);
+  }, [state.activeCategory]);
+  const effectiveSubject = scope === 'subject' ? selectedSubject : null;
+
   const [sessionRankChange, setSessionRankChange] = useState(0);
   // Ro'yxat qachonlik holatini ko'rsatadi: snapshot sanasi (ISO) yoki
   // `null` = jonli so'rovdan olingan, ya'ni hozirgi holat.
@@ -262,12 +283,15 @@ const LeaderboardPage = () => {
       boardType === 'weekly' ? `weekly_${weekId}`
         : boardType === 'monthly' ? `monthly_${monthId}`
           : 'totalScore';
-    const cacheKey = `zehin_lb_${scoreField}`;
+    const cacheKey = effectiveSubject
+      ? `zehin_lb_sub_${effectiveSubject}_${scoreField}`
+      : `zehin_lb_${scoreField}`;
 
     setPeriodPending(false);
 
     // Keshni tekshiramiz: agar F5 emas bo'lsa, keshdan darhol ko'rsatamiz
     const bypass = shouldBypassCacheOnReload();
+    if (bypass) memSnapshotDoc = { ts: 0, data: null };
     const cachedEntry = bypass ? null : readLbCache(cacheKey);
 
     if (cachedEntry) {
@@ -322,28 +346,51 @@ const LeaderboardPage = () => {
 
       if (!results) {
         try {
-          const snapDoc = await withWriteTimeout(
-            getDoc(doc(db, 'settings', 'leaderboard')),
-            LB_NET_TIMEOUT_MS
-          );
-          if (cancelled) return;
-          const snapData = snapDoc.exists() ? snapDoc.data() : null;
+          let snapData = (!bypass && memSnapshotDoc.data && (Date.now() - memSnapshotDoc.ts <= LB_CACHE_TTL))
+            ? memSnapshotDoc.data
+            : null;
 
-          // ⚠️ KESHNI ISITISH: 1 ta o'qishda olingan hujjat ichida 3 ta taxta bor.
-          // Ularni keshga yozib qo'yamiz — haftalik yoki oylikka o'tilganda 0ms da ochiladi.
+          if (!snapData) {
+            const snapDoc = await withWriteTimeout(
+              getDoc(doc(db, 'settings', 'leaderboard')),
+              LB_NET_TIMEOUT_MS
+            );
+            if (cancelled) return;
+            snapData = snapDoc.exists() ? snapDoc.data() : null;
+            if (snapData) {
+              memSnapshotDoc = { ts: Date.now(), data: snapData };
+            }
+          }
+
+          // ⚠️ KESHNI ISITISH: 1 ta o'qishda olingan hujjat ichida umumiy VA 30 ta fan taxtasi bor.
           if (snapData) {
             ['all', 'weekly', 'monthly'].forEach(bt => {
-              const dec = decideLeaderboardSource({
+              const fName = bt === 'weekly' ? `weekly_${weekId}` : bt === 'monthly' ? `monthly_${monthId}` : 'totalScore';
+              const decGlobal = decideLeaderboardSource({
                 data: snapData,
                 boardType: bt,
+                subjectId: null,
                 weekId,
                 monthId,
                 now: Date.now(),
                 maxAgeMs: SNAPSHOT_MAX_AGE,
               });
-              if (dec.source === 'snapshot' && Array.isArray(dec.rows)) {
-                const k = `zehin_lb_${bt === 'weekly' ? `weekly_${weekId}` : bt === 'monthly' ? `monthly_${monthId}` : 'totalScore'}`;
-                writeLbCache(k, dec.rows, dec.updatedAt);
+              if (decGlobal.source === 'snapshot' && Array.isArray(decGlobal.rows)) {
+                writeLbCache(`zehin_lb_${fName}`, decGlobal.rows, decGlobal.updatedAt);
+              }
+              if (effectiveSubject) {
+                const decSub = decideLeaderboardSource({
+                  data: snapData,
+                  boardType: bt,
+                  subjectId: effectiveSubject,
+                  weekId,
+                  monthId,
+                  now: Date.now(),
+                  maxAgeMs: SNAPSHOT_MAX_AGE,
+                });
+                if (decSub.source === 'snapshot' && Array.isArray(decSub.rows)) {
+                  writeLbCache(`zehin_lb_sub_${effectiveSubject}_${fName}`, decSub.rows, decSub.updatedAt);
+                }
               }
             });
           }
@@ -351,6 +398,7 @@ const LeaderboardPage = () => {
           const decision = decideLeaderboardSource({
             data: snapData,
             boardType,
+            subjectId: effectiveSubject,
             weekId,
             monthId,
             now: Date.now(),
@@ -376,12 +424,25 @@ const LeaderboardPage = () => {
 
       if (!results) {
         try {
-          const snap = await withWriteTimeout(
-            getDocs(query(collection(db, 'userStats'), orderBy(scoreField, 'desc'), limit(50))),
-            LB_NET_TIMEOUT_MS
-          );
-          if (cancelled) return;
-          results = sanitizeLbRows(snap.docs.map(toRow), boardType === 'all');
+          if (effectiveSubject) {
+            // Murakkab (composite) indeks talab qilmaydigan 1-maydonli jonli zaxira so'rov
+            const snap = await withWriteTimeout(
+              getDocs(query(collection(db, 'userStats'), where('activeCategory', '==', effectiveSubject), limit(120))),
+              LB_NET_TIMEOUT_MS
+            );
+            if (cancelled) return;
+            results = sanitizeLbRows(snap.docs.map(toRow), boardType === 'all')
+              .filter(r => r.score > 0)
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 25);
+          } else {
+            const snap = await withWriteTimeout(
+              getDocs(query(collection(db, 'userStats'), orderBy(scoreField, 'desc'), limit(50))),
+              LB_NET_TIMEOUT_MS
+            );
+            if (cancelled) return;
+            results = sanitizeLbRows(snap.docs.map(toRow), boardType === 'all');
+          }
           setSnapshotAt(null);
           writeLbCache(cacheKey, results, null);
         } catch (liveErr) {
@@ -412,7 +473,7 @@ const LeaderboardPage = () => {
     load();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.uid, boardType]);
+  }, [user?.uid, boardType, effectiveSubject]);
 
   // ── 2) "Siz" qatorini hisoblash (asosiy ro'yxatni kutmasdan, fon rejimida) ──
   const weekId = getWeekId();
@@ -430,6 +491,12 @@ const LeaderboardPage = () => {
 
   useEffect(() => {
     if (!user) {
+      setMyEntry(null);
+      return;
+    }
+
+    // Boshqa fanning ligasini tomosha qilayotganda "Siz" qatorini yopishtirmaymiz
+    if (effectiveSubject && effectiveSubject !== state.activeCategory) {
       setMyEntry(null);
       return;
     }
@@ -466,6 +533,15 @@ const LeaderboardPage = () => {
       } else {
         setMyEntry({ ...base, rank: null, unranked: true });
       }
+      return;
+    }
+
+    // Fan ligasida murakkab (composite) indeks so'rovisiz 0 o'qishda aniqlaymiz
+    if (effectiveSubject) {
+      const exactRank = leaders.length < 25
+        ? leaders.filter(r => r.score > myScore).length + 1
+        : null;
+      setMyEntry({ ...base, rank: exactRank });
       return;
     }
 
@@ -517,7 +593,7 @@ const LeaderboardPage = () => {
     calcRank();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.uid, leaders, loading, periodPending, boardType, activeScoreField, myActiveScore, myTotalScore, myTotalCorrect, myDailyStreak, myTotalAnswered, myUnvonTier, cloudSynced, t]);
+  }, [user?.uid, leaders, loading, periodPending, boardType, effectiveSubject, state.activeCategory, activeScoreField, myActiveScore, myTotalScore, myTotalCorrect, myDailyStreak, myTotalAnswered, myUnvonTier, cloudSynced, t]);
 
   // Session rank tracking for safe shifts
   useEffect(() => {
@@ -564,6 +640,7 @@ const LeaderboardPage = () => {
         }
       } catch { /* zaxira: keyingi cron baribir tozalaydi */ }
       try {
+        memSnapshotDoc = { ts: 0, data: null };
         memLbCache.clear();
         userRankCache.clear();
         Object.keys(localStorage)
@@ -603,6 +680,70 @@ const LeaderboardPage = () => {
           {t('leaderboard.updatedAt', { time: formatSnapshotTime(snapshotAt) })}
         </div>
       )}
+
+      {/* ── Reyting ko'lami: Fan ligasi (30 ta fan alohida) vs Umumiy ── */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
+        <div style={{
+          display: 'flex', background: 'var(--bg3)', borderRadius: 12, padding: 3, gap: 3,
+          border: '1px solid var(--border)',
+        }}>
+          <button
+            type="button"
+            onClick={() => setScope('subject')}
+            style={{
+              flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+              padding: '9px 10px', borderRadius: 9, border: 'none', cursor: 'pointer',
+              fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 800,
+              background: scope === 'subject' ? 'var(--bg2)' : 'transparent',
+              color: scope === 'subject' ? 'var(--accent)' : 'var(--text3)',
+              boxShadow: scope === 'subject' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
+            }}
+          >
+            <BookOpen size={15} /> {t('leaderboard.scopeSubject', 'Fan ligasi')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setScope('global')}
+            style={{
+              flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+              padding: '9px 10px', borderRadius: 9, border: 'none', cursor: 'pointer',
+              fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 800,
+              background: scope === 'global' ? 'var(--bg2)' : 'transparent',
+              color: scope === 'global' ? 'var(--accent)' : 'var(--text3)',
+              boxShadow: scope === 'global' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
+            }}
+          >
+            <Globe size={15} /> {t('leaderboard.scopeGlobal', 'Umumiy reyting')}
+          </button>
+        </div>
+
+        {scope === 'subject' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <label htmlFor="lb-subject-select" style={{ fontSize: 'var(--fs-xs)', fontWeight: 700, color: 'var(--text3)', whiteSpace: 'nowrap' }}>
+              {t('leaderboard.subjectLabel', "Yo'nalish:")}
+            </label>
+            <select
+              id="lb-subject-select"
+              value={selectedSubject}
+              onChange={(e) => setSelectedSubject(e.target.value)}
+              style={{
+                flex: 1, padding: '9px 12px', borderRadius: 11,
+                border: '1.5px solid var(--border)', background: 'var(--bg2)',
+                color: 'var(--text)', fontFamily: 'inherit', fontSize: 'var(--fs-sm)',
+                fontWeight: 700, outline: 'none', cursor: 'pointer',
+              }}
+            >
+              {SUBJECTS.filter(s => !isComingSoon(s.id)).map(sub => (
+                <option key={sub.id} value={sub.id}>
+                  {sub.id === state.activeCategory
+                    ? `★ ${sub.name} (${t('leaderboard.mySubjectTag', 'Mening fanim')})`
+                    : sub.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+      </div>
 
       {/* Board type tabs */}
       <div className="lb-tabs">

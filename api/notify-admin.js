@@ -3,9 +3,10 @@ import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { getMessaging } from 'firebase-admin/messaging';
-import { rateLimit, clientIp, extractBearer, clip, ensureShortIdAdmin, PLATFORM_ADMIN_EMAILS } from './_shared.js';
+import { rateLimit, clientIp, extractBearer, clip, ensureShortIdAdmin, PLATFORM_ADMIN_EMAILS, getWeekId, getMonthId } from './_shared.js';
 import { computeBonusUsage } from './_referralDiscount.js';
 import { cleanUzPhone } from '../src/utils/phone.js';
+import { buildLeaderboardSnapshot } from './_leaderboardBuild.js';
 
 function ensureAdminApp() {
   if (getApps().length === 0) {
@@ -342,24 +343,44 @@ async function removeUidFromLeaderboardSnapshot(db, uid) {
     if (!boards || typeof boards !== 'object') return false;
 
     let changed = false;
+    const filterBoard = (arr) => arr
+      .filter((r) => r && (!uid || r.id !== uid) && isPlausibleLeaderboardRow(r))
+      .map((r, idx) => ({
+        ...r,
+        score: Math.min(Math.max(0, Number(r.score) || 0), Math.max(0, Number(r.totalScore) || 0)),
+        ...(r.rank !== undefined ? { rank: idx + 1 } : {}),
+      }));
+
     const nextBoards = { ...boards };
     for (const key of ['all', 'weekly', 'monthly']) {
       if (!Array.isArray(boards[key])) continue;
-      const filtered = boards[key]
-        .filter((r) => r && (!uid || r.id !== uid) && isPlausibleLeaderboardRow(r))
-        .map((r, idx) => ({
-          ...r,
-          score: Math.min(Math.max(0, Number(r.score) || 0), Math.max(0, Number(r.totalScore) || 0)),
-          ...(r.rank !== undefined ? { rank: idx + 1 } : {}),
-        }));
+      const filtered = filterBoard(boards[key]);
       if (filtered.length !== boards[key].length) {
         changed = true;
       }
       nextBoards[key] = filtered;
     }
 
+    let nextBySubject = data.bySubject;
+    if (data.bySubject && typeof data.bySubject === 'object') {
+      nextBySubject = { ...data.bySubject };
+      for (const [cat, catBoards] of Object.entries(data.bySubject)) {
+        if (!catBoards || typeof catBoards !== 'object') continue;
+        const updatedCat = { ...catBoards };
+        for (const key of ['all', 'weekly', 'monthly']) {
+          if (!Array.isArray(catBoards[key])) continue;
+          const filtered = filterBoard(catBoards[key]);
+          if (filtered.length !== catBoards[key].length) changed = true;
+          updatedCat[key] = filtered;
+        }
+        nextBySubject[cat] = updatedCat;
+      }
+    }
+
     if (changed) {
-      tx.set(lbRef, { boards: nextBoards }, { merge: true });
+      const patch = { boards: nextBoards };
+      if (nextBySubject) patch.bySubject = nextBySubject;
+      tx.set(lbRef, patch, { merge: true });
     }
     return changed;
   });
@@ -367,7 +388,24 @@ async function removeUidFromLeaderboardSnapshot(db, uid) {
 
 async function handleCleanLeaderboard(db, req, res) {
   const admin = await verifyAdmin(req, db).catch(() => null);
-  if (!admin) return res.status(403).json({ ok: false, error: 'forbidden' });
+  const cronSecret = process.env.CRON_SECRET || '';
+  const bearer = extractBearer(req) || '';
+  const isCronAuth = Boolean(cronSecret && bearer && bearer === cronSecret);
+  if (!admin && !isCronAuth) return res.status(403).json({ ok: false, error: 'forbidden' });
+
+  if (req.body?.rebuild === true) {
+    const now = new Date();
+    const weekId = getWeekId(now);
+    const monthId = getMonthId(now);
+    const snapshot = await buildLeaderboardSnapshot(db, { now, weekId, monthId });
+    await db.collection('settings').doc('leaderboard').set(snapshot);
+    return res.status(200).json({
+      ok: true,
+      rebuilt: true,
+      subjects: Object.keys(snapshot.bySubject || {}).length,
+      all: snapshot.boards.all.length,
+    });
+  }
 
   const uid = clip(req.body?.uid, 128)?.trim() || null;
   if (uid) {

@@ -16,8 +16,8 @@ describe('Fan 5 — Maktab logopediyasi platforma integratsiyasi', () => {
     const subject = SUBJECTS.find(s => s.id === 'maktab_logoped');
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Maktab logopediyasi");
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('maktab_logoped')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('maktab_logoped')).toBe(false);
     expect(subject.group).toBe('school');
     expect(subject.desc).toBeTruthy();
     expect(subject.icon).toBeDefined();

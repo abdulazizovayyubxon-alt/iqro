@@ -16,8 +16,8 @@ describe('Fan 5 — Iqtisodiy bilim asoslari platforma integratsiyasi', () => {
     const subject = SUBJECTS.find(s => s.id === 'iqtisod');
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Iqtisodiy bilim asoslari");
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('iqtisod')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('iqtisod')).toBe(false);
     expect(subject.group).toBe('school');
     expect(subject.desc).toBeTruthy();
     expect(subject.icon).toBeDefined();

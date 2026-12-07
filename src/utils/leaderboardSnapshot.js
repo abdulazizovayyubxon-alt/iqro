@@ -51,15 +51,24 @@
  *   `periodPending` — davr almashgan, ro'yxat KO'RSATILMAYDI (0 qo'shimcha o'qish)
  *   `live`          — surat yo'q yoki eskirgan, jonli so'rovga tushamiz (50 o'qish)
  */
-export function decideLeaderboardSource({ data, boardType, weekId, monthId, now, maxAgeMs }) {
+export function decideLeaderboardSource({ data, boardType, subjectId = null, weekId, monthId, now, maxAgeMs }) {
   const live = { source: 'live', rows: null, updatedAt: null };
-
-  const rows = data?.boards?.[boardType];
-  if (!Array.isArray(rows)) return live;
 
   // `updatedAt` yo'q yoki buzuq bo'lsa yosh = Infinity, ya'ni surat ishonchsiz.
   const stamp = data?.updatedAt ? new Date(data.updatedAt).getTime() : NaN;
   const age = Number.isFinite(stamp) ? now - stamp : Infinity;
+
+  let rows = null;
+  if (subjectId) {
+    // Fan ligasi surati mavjud bo'lmasa (eski surat) — jonli so'rovga tushamiz;
+    // `bySubject` obyekti mavjud bo'lib, shu fanda hali 0 kishi bo'lsa `[]` qaytaramiz (0 o'qish!).
+    if (!data?.bySubject || typeof data.bySubject !== 'object') return live;
+    const catBoard = data.bySubject[subjectId]?.[boardType];
+    rows = Array.isArray(catBoard) ? catBoard : [];
+  } else {
+    rows = data?.boards?.[boardType];
+    if (!Array.isArray(rows)) return live;
+  }
 
   // Surat kelajakdan bo'lsa (qurilma soati orqada) uni eskirgan deb
   // hisoblamaymiz — manfiy yosh ham oynaga sig'adi.

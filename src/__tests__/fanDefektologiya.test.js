@@ -16,8 +16,8 @@ describe('Fan 5 — Defektologiya platforma integratsiyasi', () => {
     const subject = SUBJECTS.find(s => s.id === 'defektologiya');
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Defektologiya");
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('defektologiya')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('defektologiya')).toBe(false);
     expect(subject.group).toBe('school');
     expect(subject.desc).toBeTruthy();
     expect(subject.icon).toBeDefined();

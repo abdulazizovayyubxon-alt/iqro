@@ -35,6 +35,7 @@ import { loadFreshCategoryBank, reconcileReviewDataWithBank, looseQuestionKey } 
 import { examAtMs } from '../utils/examDate';
 import { getOrCreateDeviceId } from '../utils/phone';
 import { shuffleQuestionOptions } from '../utils/optionShuffle';
+import { selectPlacementQuestions, PLACEMENT_QUESTION_COUNT } from '../utils/placementQuiz';
 import { AnalyticsEvents } from '../services/analytics';
 import { submitQuestionRequest, hasRequested } from '../services/questionRequests';
 import { reportEmptyTopic, reportExhaustedTopic } from '../services/contentGaps';
@@ -206,8 +207,14 @@ const TestPage = () => {
   const [gainedTiers, setGainedTiers] = useState([]); // shu sessiyada olingan track darajalari (muhr-qator)
   const [reward, setReward] = useState({ points: 0, freezes: 0 }); // daraja uchun berilgan ball/zaxira
   const [selectedBatch, setSelectedBatch] = useState(0);
-  const [activeBatchSize, setActiveBatchSize] = useState(() => readPreferredBatchSize(location.state?.batchSize));
-  const freshDrillRef = useRef(location.state?.freshDrill === true);
+  const [isPlacement, setIsPlacement] = useState(() => location.state?.placement === true);
+  const isPlacementRef = useRef(location.state?.placement === true);
+  const [activeBatchSize, setActiveBatchSize] = useState(() => (
+    location.state?.placement === true
+      ? PLACEMENT_QUESTION_COUNT
+      : readPreferredBatchSize(location.state?.batchSize)
+  ));
+  const freshDrillRef = useRef(location.state?.freshDrill === true || location.state?.placement === true);
   const handleBatchSizeChange = (nextSize) => {
     if (nextSize === activeBatchSize) return;
     setActiveBatchSize(nextSize);
@@ -819,17 +826,35 @@ const TestPage = () => {
         rawList = dedupQuestions(rawList);
 
         // 🧠 SMART SORT — aqlli savol tanlash
-        // Zaif mavzulardagi savollarni ko'proq ko'rsatadi,
-        // spaced repetition muddati kelgan savollarni ustivor qiladi
-        qList = smartSort(rawList, {
-          topicStats: state.topicStats,
-          spacedCards: state.spacedCards || [],
-          mistakes: (state.stats?.[state.activeCategory]?.mistakes) || [],
-          activeCategory: state.activeCategory,
-          batchSize: rawList.length,
-          topicId,
-          repetitionLimit: state.repetitionLimit ?? 0
-        });
+        // Kirish diagnostikasi (placement) bo'lsa, dastlabki 15 ta savol fanning
+        // barcha bo'limlaridan tekis (round-robin) tanlanadi.
+        if (isPlacementRef.current && topicId === -1) {
+          const placementSet = selectPlacementQuestions(rawList, validTopicIds, PLACEMENT_QUESTION_COUNT);
+          const placementIds = new Set(placementSet.map(q => q.id || q.q));
+          const restSorted = smartSort(
+            rawList.filter(q => !placementIds.has(q.id || q.q)),
+            {
+              topicStats: state.topicStats,
+              spacedCards: state.spacedCards || [],
+              mistakes: (state.stats?.[state.activeCategory]?.mistakes) || [],
+              activeCategory: state.activeCategory,
+              batchSize: rawList.length,
+              topicId,
+              repetitionLimit: state.repetitionLimit ?? 0,
+            }
+          );
+          qList = [...placementSet, ...restSorted];
+        } else {
+          qList = smartSort(rawList, {
+            topicStats: state.topicStats,
+            spacedCards: state.spacedCards || [],
+            mistakes: (state.stats?.[state.activeCategory]?.mistakes) || [],
+            activeCategory: state.activeCategory,
+            batchSize: rawList.length,
+            topicId,
+            repetitionLimit: state.repetitionLimit ?? 0
+          });
+        }
       }
 
       let finalPool = qList;
@@ -1428,6 +1453,48 @@ const TestPage = () => {
         <div className="exam-mode-container">
           {!showResults ? (
             <>
+              {/* 🎯 KIRISH DIAGNOSTIKASI BANNERI (faqat Onboardingdan keyingi 1-sessiyada, ixtiyoriy o'tkazib yuborish bilan) */}
+              {isPlacement && (
+                <div style={{
+                  background: 'var(--blue-bg)',
+                  border: '1.5px solid var(--accent)',
+                  borderRadius: 16,
+                  padding: '12px 14px',
+                  marginBottom: 14,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  flexWrap: 'wrap',
+                }}>
+                  <div style={{ flex: 1, minWidth: 200 }}>
+                    <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, color: 'var(--accent)' }}>
+                      🎯 {t('placement.bannerTitle', 'Kirish diagnostikasi · 15 ta savol (~5 daqiqa)')}
+                    </div>
+                    <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)', marginTop: 2, lineHeight: 1.4 }}>
+                      {t('placement.bannerDesc', "Barcha bo'limlardan saralangan savollar — joriy darajangiz va shaxsiy rejangizni aniqlaydi.")}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      isPlacementRef.current = false;
+                      setIsPlacement(false);
+                      clearSavedSession();
+                      navigate('/dashboard');
+                    }}
+                    style={{
+                      padding: '6px 11px', borderRadius: 9,
+                      background: 'var(--bg2)', border: '1px solid var(--border)',
+                      color: 'var(--text3)', fontSize: 'var(--fs-xs)', fontWeight: 700,
+                      cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0,
+                    }}
+                  >
+                    {t('placement.skipBtn', "O'tkazib yuborish →")}
+                  </button>
+                </div>
+              )}
+
               {/* Repetition Informational Banner */}
               {(state.repetitionLimit ?? 0) > 0 && showRepetitionBanner && (
                 <motion.div 
@@ -1575,8 +1642,21 @@ const TestPage = () => {
               setMode={setMode}
               questions={questions}
               answers={answers}
+              isPlacement={isPlacement}
+              onExitPlacement={() => {
+                isPlacementRef.current = false;
+                setIsPlacement(false);
+                navigate('/dashboard');
+              }}
+              onOpenPlan={() => {
+                isPlacementRef.current = false;
+                setIsPlacement(false);
+                navigate('/analysis?tab=plan');
+              }}
               onPracticeTopic={(tid) => {
                 if (isFreeLimitReached) { setShowPremiumModal(true); return; }
+                isPlacementRef.current = false;
+                setIsPlacement(false);
                 // `topicSubset: null` — aralash mashqning eski filtri qolib ketmasin
                 updateState({ topicId: tid, testMode: 'exam', topicSubset: null });
               }}

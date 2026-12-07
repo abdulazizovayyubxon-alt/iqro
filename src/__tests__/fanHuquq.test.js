@@ -16,8 +16,8 @@ describe('Fan 5 — Davlat va huquq asoslari platforma integratsiyasi', () => {
     expect(subject).toBeDefined();
     expect(subject.name).toBe("Davlat va huquq asoslari");
     expect(subject.group).toBe('school');
-    expect(subject.testMode).toBe(true);
-    expect(isTestModeSubject('huquq')).toBe(true);
+    expect(Boolean(subject.testMode)).toBe(false);
+    expect(isTestModeSubject('huquq')).toBe(false);
   });
 
   it('huquq bo\'limlari aynan 11 ta (212 dan 222 gacha) va ID\'lar takrorlanmaydi', () => {
