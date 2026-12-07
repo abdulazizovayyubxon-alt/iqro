@@ -73,4 +73,13 @@ describe('Phase 6 — Onboarding Audit, Cyrillic Search & Single-Write Flow', ()
     const setDocCalls = (src.match(/setDoc\s*\(/g) || []).length;
     expect(setDocCalls).toBe(1);
   });
+
+  it('renders Name, Password, and Telegram verification together on a single LoginPage registration screen', () => {
+    const loginSrc = fs.readFileSync(path.resolve('src/pages/LoginPage.jsx'), 'utf8');
+    // Avvalgi 2-bosqichli ternary («tgSession?.status !== 'verified' ? ... : ...») olib tashlangan
+    expect(loginSrc).not.toContain("effectiveTgEnabled && tgSession?.status !== 'verified' ? t('login.tgVerifyTitle')");
+    expect(loginSrc).toContain('id="register-name-input"');
+    expect(loginSrc).toContain('id="register-pass-input"');
+    expect(loginSrc).toContain('autoSubmitLockRef');
+  });
 });

@@ -1085,7 +1085,7 @@
     "tgRestartBtn": "Начать заново",
     "tgVerifiedBadge": "✅ Номер телефона подтверждён через Telegram",
     "tgPreparing": "Подготовка ссылки подтверждения...",
-    "tgNotYet": "Подтверждение ещё не получено. Нажмите «📱 Telefon raqamni tasdiqlash» в боте.",
+    "tgNotYet": "Сначала нажмите «📱 Открыть Telegram-бот» выше и подтвердите номер в боте.",
     "tgResetStartBtn": "🤖 Сбросить пароль через Telegram-бот",
     "tgResetDesc": "Подтвердите номер в Telegram-боте и сразу установите новый пароль без ожидания оператора:",
     "tgResetNewPassLabel": "Установите новый пароль",

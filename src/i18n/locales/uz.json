@@ -1085,7 +1085,7 @@
     "tgRestartBtn": "Qaytadan boshlash",
     "tgVerifiedBadge": "✅ Telefon raqam Telegram orqali tasdiqlandi",
     "tgPreparing": "Tasdiqlash havolasi tayyorlanmoqda...",
-    "tgNotYet": "Hali tasdiq kelmadi. Botda «📱 Telefon raqamni tasdiqlash» tugmasini bosing.",
+    "tgNotYet": "Avval «📱 Telegram botni ochish» tugmasini bosib, botda raqamingizni tasdiqlang.",
     "tgResetStartBtn": "🤖 Telegram bot orqali yangi parol o'rnatish",
     "tgResetDesc": "Operatorni kutmasdan, Telegram bot orqali raqamingizni tasdiqlab hoziroq yangi parol o'rnating:",
     "tgResetNewPassLabel": "Yangi parol o'rnating",

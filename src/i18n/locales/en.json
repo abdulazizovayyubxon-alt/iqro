@@ -1085,7 +1085,7 @@
     "tgRestartBtn": "Start over",
     "tgVerifiedBadge": "✅ Phone number verified via Telegram",
     "tgPreparing": "Preparing verification link...",
-    "tgNotYet": "Not confirmed yet. Tap \"📱 Telefon raqamni tasdiqlash\" inside the bot.",
+    "tgNotYet": "Please tap \"📱 Open Telegram Bot\" above and confirm your number inside the bot first.",
     "tgResetStartBtn": "🤖 Reset password via Telegram bot",
     "tgResetDesc": "Verify your number via Telegram bot and set a new password immediately:",
     "tgResetNewPassLabel": "Set a new password",
