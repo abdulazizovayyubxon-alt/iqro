@@ -32,8 +32,8 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   maktab_psixolog: 1796351000000, // 2026-12-04 — Maktab psixologi 3 730 talik «Oliy Toifa+» yangi bazasi
   mtt_rahbar: 1796369100000, // 2026-12-04 — MTT Direktor o'rinbosari 3 553 talik «Oliy Toifa+» yangi bazasi
   texnologiya_dizayn: 1796380200000, // 2026-12-04 — Texnologiya (Dizayn) 3 560 talik «Oliy Toifa+» yangi bazasi
-  mtt_logoped: 1796389500000, // 2026-12-04 — MTT Logopedi 3 521 talik «Oliy Toifa+» yangi bazasi
-  mtt_jismoniy: 1796394000000, // 2026-12-04 — MTT Jismoniy tarbiya 3 564 talik «Oliy Toifa+» yangi bazasi
+  mtt_logoped: 1796645000000, // 2026-12-07 — MTT Logopedi v3 3 521 talik «Haqiqiy Imtihon Standarti» bazasi
+  mtt_jismoniy: 1796645000000, // 2026-12-07 — MTT Jismoniy tarbiya v3 3 564 talik «Haqiqiy Imtihon Standarti» bazasi
   mtt_musiqa: 1796640000000, // 2026-12-07 — MTT Musiqa rahbari v3 3 690 talik «Haqiqiy Imtihon Standarti» bazasi
   musiqa: 1796488200000, // 2026-12-05 — Musiqa madaniyati v3 3 744 talik «Haqiqiy Imtihon Standarti» bazasi
   iqtisod: 1796579300000, // 2026-12-06 — Iqtisodiy bilim asoslari v3 3 878 talik «Haqiqiy Imtihon Standarti» bazasi
