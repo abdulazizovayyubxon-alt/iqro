@@ -231,6 +231,29 @@ export default async function handler(req, res) {
       // «guruhda 500 kishi» deb ko'rsatib, ustoz uni to'liq deb o'qirdi.
       const truncated = redemptionsSnap.size >= MAX_MEMBERS;
 
+      // ── Haftalik diagnostika to'plamlari (har doim, a'zolar 0 ta bo'lsa ham o'qiladi!) ──
+      // Guruh o'quvchilari tozalanganda ham yuklangan savollar (`partnerSets`)
+      // joyida turganini ustoz va admin panelda ko'rib turishi shart.
+      let weeklySets = [];
+      try {
+        const setsSnap = await db.collection('partnerSets')
+          .where('partnerCode', '==', requestedCode)
+          .get();
+        weeklySets = setsSnap.docs
+          .map(d => ({
+            id: d.id,
+            title: d.data().title || d.id,
+            order: d.data().order || 0,
+            questionCount: d.data().questionCount || 0,
+            opensAt: d.data().opensAt || null,
+            active: d.data().active !== false,
+          }))
+          .filter(s => s.active)
+          .sort((a, b) => a.order - b.order);
+      } catch (e) {
+        console.warn("partnerSets o'qilmadi:", e?.message);
+      }
+
       if (redemptions.length === 0) {
         return res.status(200).json({
           ok: true,
@@ -256,6 +279,7 @@ export default async function handler(req, res) {
             subjectTotalAnswered: 0,
             subjectAvgAccuracy: null,
           },
+          weeklySets,
           members: [],
         });
       }
@@ -364,26 +388,6 @@ export default async function handler(req, res) {
 
       // Tartiblash: oxirgi faol bo'lganlar yuqorida
       members.sort((a, b) => (b.lastActiveAt || '').localeCompare(a.lastActiveAt || ''));
-
-      // ── Haftalik diagnostika to'plamlari (ustunlar sarlavhasi uchun) ──
-      // Hisobotda «1-hafta», «2-hafta» ustunlari shu ro'yxatdan chiziladi.
-      // A'zolar ro'yxatidan ALOHIDA o'qiladi, chunki hali hech kim ishlamagan
-      // hafta ham ustun sifatida ko'rinishi kerak (aks holda ustoz to'plam
-      // joylanganini panelda umuman ko'rmasdi).
-      let weeklySets = [];
-      try {
-        const setsSnap = await db.collection('partnerSets')
-          .where('partnerCode', '==', requestedCode)
-          .get();
-        weeklySets = setsSnap.docs
-          .map(d => ({ id: d.id, title: d.data().title || d.id, order: d.data().order || 0, active: d.data().active !== false }))
-          .filter(s => s.active)
-          .sort((a, b) => a.order - b.order);
-      } catch (e) {
-        // To'plamlar o'qilmasa hisobot baribir ko'rsatiladi — haftalar ustuni
-        // shunchaki bo'lmaydi.
-        console.warn('partnerSets o\'qilmadi:', e?.message);
-      }
 
       return res.status(200).json({
         ok: true,
@@ -609,6 +613,161 @@ export default async function handler(req, res) {
       }
 
       return res.status(200).json(result);
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    //  action: 'clear_group' — Hamkor guruhidagi O'QUVCHILAR RO'YXATINI
+    //  va guruh natijalarini tozalash (SAVOLLAR — `partnerSets` 100% SAQLANADI!)
+    //  Faqat Platforma Admini bajara oladi.
+    // ══════════════════════════════════════════════════════════════════
+    if (action === 'clear_group') {
+      const isAdminUser = await isPlatformAdmin(db, decoded);
+      if (!isAdminUser) {
+        return res.status(403).json({ ok: false, error: 'forbidden' });
+      }
+
+      const code = (req.body?.partnerCode || '').toString().trim().toUpperCase();
+      if (!code || !/^[A-Z0-9_-]{3,32}$/.test(code)) {
+        return res.status(400).json({ ok: false, error: 'invalid_code_format' });
+      }
+
+      const promoRef = db.collection('promoCodes').doc(code);
+      const promoSnap = await promoRef.get();
+      if (!promoSnap.exists) {
+        return res.status(404).json({ ok: false, error: 'promo_not_found' });
+      }
+      const promoData = promoSnap.data() || {};
+
+      // 1) Shu hamkor kodiga tegishli haftalik savol to'plamlari ID larini olamiz
+      //    (to'plamlarning O'ZIGA va savollariga UMUMAN TEGILMAYDI — faqat o'quvchi
+      //    statistikasidagi shu guruhga oid haftalik yozuvlarni tozalash uchun ID kerak).
+      const setsSnap = await db.collection('partnerSets')
+        .where('partnerCode', '==', code)
+        .get()
+        .catch(() => null);
+      const setIds = setsSnap ? setsSnap.docs.map(d => d.id) : [];
+
+      // 2) Barcha redemption hujjatlari + eski usedBy ro'yxatidagi uid'larni yig'amiz
+      const redemptionsSnap = await promoRef.collection('redemptions').get();
+      const uidSet = new Set();
+      redemptionsSnap.docs.forEach(d => uidSet.add(d.id));
+      if (Array.isArray(promoData.usedBy)) {
+        promoData.usedBy.forEach(u => { if (u) uidSet.add(String(u)); });
+      }
+      const allMemberUids = [...uidSet];
+
+      const nowIso = new Date().toISOString();
+      let cancelledProCount = 0;
+      let clearedWeeklyResults = 0;
+
+      // 3) Foydalanuvchi hujjatlari va userStats ni 200 talik bo'laklarda o'qib,
+      //    xavfsiz writeBatch (≤400 op) orqali tozalaymiz
+      const ops = [];
+
+      for (let i = 0; i < allMemberUids.length; i += 200) {
+        const slice = allMemberUids.slice(i, i + 200);
+        const userRefs = slice.map(id => db.collection('users').doc(id));
+        const statRefs = slice.map(id => db.collection('userStats').doc(id));
+        const [userDocs, statDocs] = await Promise.all([
+          db.getAll(...userRefs),
+          db.getAll(...statRefs),
+        ]);
+
+        const userMap = new Map();
+        userDocs.forEach(d => { if (d.exists) userMap.set(d.id, d.data()); });
+        const statMap = new Map();
+        statDocs.forEach(d => { if (d.exists) statMap.set(d.id, d.data()); });
+
+        for (const mUid of slice) {
+          const uData = userMap.get(mUid);
+          if (uData) {
+            const isProtectedOwnerOrAdmin =
+              uData.role === 'admin' ||
+              (uData.email && PLATFORM_ADMIN_EMAILS.includes(uData.email)) ||
+              promoData.partnerUid === mUid ||
+              (uData.role === 'partner' && uData.partnerCode === code);
+
+            const userPatch = {};
+            if (!isProtectedOwnerOrAdmin && shouldCancelPromoPremium(uData, code)) {
+              userPatch.isPremium = false;
+              userPatch.premiumPlan = 'expired';
+              userPatch.premiumExpire = nowIso;
+              userPatch.premiumMethod = 'partner_cleared';
+              userPatch.promoRedeemed = null;
+              cancelledProCount += 1;
+            } else if (uData.promoRedeemed?.code === code) {
+              userPatch.promoRedeemed = null;
+            }
+
+            if (uData.promoDiscount?.code === code) {
+              userPatch.promoDiscount = null;
+            }
+            if (!isProtectedOwnerOrAdmin && uData.role !== 'partner' && uData.partnerCode === code) {
+              userPatch.partnerCode = null;
+            }
+
+            if (Object.keys(userPatch).length > 0) {
+              ops.push((batch) => batch.set(db.collection('users').doc(mUid), userPatch, { merge: true }));
+            }
+          }
+
+          const sData = statMap.get(mUid);
+          if (sData && sData.partnerSets && typeof sData.partnerSets === 'object' && setIds.length > 0) {
+            const statPatch = {};
+            for (const sid of setIds) {
+              if (sid in sData.partnerSets) {
+                statPatch[`partnerSets.${sid}`] = FieldValue.delete();
+              }
+            }
+            if (Object.keys(statPatch).length > 0) {
+              clearedWeeklyResults += 1;
+              ops.push((batch) => batch.update(db.collection('userStats').doc(mUid), statPatch));
+            }
+          }
+        }
+      }
+
+      // Barcha redemption hujjatlarini o'chiramiz
+      redemptionsSnap.docs.forEach((docSnap) => {
+        ops.push((batch) => batch.delete(docSnap.ref));
+      });
+
+      // Promo kodning hisoblagichini 0 ga qaytaramiz
+      ops.push((batch) => batch.set(promoRef, { usedCount: 0, usedBy: [] }, { merge: true }));
+
+      for (let i = 0; i < ops.length; i += 400) {
+        const batch = db.batch();
+        ops.slice(i, i + 400).forEach(fn => fn(batch));
+        await batch.commit();
+      }
+
+      try {
+        await db.collection('adminActions').add({
+          type: 'partner.group.clear',
+          target: code,
+          meta: {
+            tozalandi: allMemberUids.length,
+            proYopildi: cancelledProCount,
+            haftalikNatijaTozalandi: clearedWeeklyResults,
+            savolToplamlariSaqlandi: setIds.length,
+          },
+          actorUid: uid,
+          actorEmail: decoded.email || null,
+          createdAt: nowIso,
+          ts: FieldValue.serverTimestamp(),
+        });
+      } catch (logErr) {
+        console.warn('partner.group.clear jurnali yozilmadi:', logErr?.message);
+      }
+
+      return res.status(200).json({
+        ok: true,
+        code,
+        clearedMembers: allMemberUids.length,
+        cancelledPremiumCount: cancelledProCount,
+        clearedWeeklyResults,
+        preservedQuestionSets: setIds.length,
+      });
     }
 
     return res.status(400).json({ ok: false, error: 'unknown_action' });

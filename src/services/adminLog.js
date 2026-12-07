@@ -87,6 +87,7 @@ export const ADMIN_ACTIONS = {
   // "obunam nega yo'qoldi?" murojaatida birinchi qaraladigan yozuv shu.
   // `actorUid` — chiqargan hamkor, `target` — chiqarilgan foydalanuvchi.
   'partner.member.remove': { label: 'Hamkor guruhidan chiqarildi', group: 'billing', danger: true },
+  'partner.group.clear': { label: "Hamkor guruhi ro'yxati tozalandi (savollar saqlandi)", group: 'billing', danger: true },
   'referral.mark_paid': { label: "Referral to'landi deb belgilandi", group: 'billing' },
   'referral.cancel_free': { label: 'Referral bepul Pro bekor qilindi', group: 'billing' },
   'school.create': { label: 'Maktab yaratildi', group: 'billing' },

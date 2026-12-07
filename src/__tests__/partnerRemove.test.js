@@ -23,8 +23,12 @@
  *     qiladi. Bu holat quyida alohida qulflangan.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import { shouldCancelPromoPremium } from '../../api/partner.js';
+import { ADMIN_ACTIONS, describeAdminAction } from '../services/adminLog';
+import { clearPartnerGroup } from '../services/partner';
 
 const KOD = 'MIRONSHOH';
 
@@ -114,5 +118,43 @@ describe('shouldCancelPromoPremium — buzuq/yetishmayotgan ma\'lumot', () => {
   // qilmagan ma'qul).
   it('kichik harfli kod mos kelmaydi', () => {
     expect(shouldCancelPromoPremium(promoAzo(), KOD.toLowerCase())).toBe(false);
+  });
+});
+
+describe('Hamkor guruhini tozalash (clear_group) — savollarni 100% saqlash kafolati', () => {
+  it('registers partner.group.clear in ADMIN_ACTIONS as a danger billing action', () => {
+    expect(ADMIN_ACTIONS['partner.group.clear']).toEqual({
+      label: "Hamkor guruhi ro'yxati tozalandi (savollar saqlandi)",
+      group: 'billing',
+      danger: true,
+    });
+    expect(describeAdminAction('partner.group.clear').danger).toBe(true);
+  });
+
+  it('clearPartnerGroup rejects immediately when not authenticated', async () => {
+    const res = await clearPartnerGroup('LOBAR');
+    expect(res).toEqual({ ok: false, error: 'unauthorized' });
+  });
+
+  it('api/partner.js returns weeklySets even when redemptions list is empty and never mutates partnerSets', () => {
+    const apiSrc = fs.readFileSync(path.resolve(process.cwd(), 'api/partner.js'), 'utf8');
+    // weeklySets o'qilishi `if (redemptions.length === 0)` dan OLDIN bo'lishi shart
+    const setsFetchIdx = apiSrc.indexOf("db.collection('partnerSets')");
+    const emptyReturnIdx = apiSrc.indexOf('if (redemptions.length === 0)');
+    expect(setsFetchIdx).toBeGreaterThan(-1);
+    expect(emptyReturnIdx).toBeGreaterThan(setsFetchIdx);
+
+    // clear_group faqat Platforma Admini uchun va partnerSets kolleksiyasiga hech qachon yozmaydi/o'chirmaydi
+    const clearBlock = apiSrc.slice(apiSrc.indexOf("if (action === 'clear_group')"));
+    expect(clearBlock).toContain('await isPlatformAdmin(db, decoded)');
+    expect(clearBlock).toContain('preservedQuestionSets: setIds.length');
+    expect(clearBlock).not.toMatch(/collection\(['"]partnerSets['"]\)\.doc\(/);
+  });
+
+  it('PartnerPage.jsx displays preserved weeklySets card and Admin group clear button', () => {
+    const pageSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/PartnerPage.jsx'), 'utf8');
+    expect(pageSrc).toContain('clearPartnerGroup');
+    expect(pageSrc).toContain("Saqlangan savol to'plamlari");
+    expect(pageSrc).toContain("Guruh ro'yxatini tozalash");
   });
 });

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useAdmin } from '../hooks/useAdmin';
 import { ToastContext } from '../context/ToastContext';
-import { fetchPartnerStats, removePartnerMember, PARTNER_ERRORS, REMOVE_REASONS } from '../services/partner';
+import { fetchPartnerStats, removePartnerMember, clearPartnerGroup, PARTNER_ERRORS, REMOVE_REASONS } from '../services/partner';
 import { downloadMonitoringCsv, printMonitoringReport } from '../utils/reportExport';
 import ConfirmDialog from '../components/shared/ConfirmDialog';
 import { SUBJECTS } from '../data/mockData';
@@ -13,7 +13,7 @@ import { APP_URL } from '../config';
 import {
   Users, TrendingUp, Share2, Copy, Check, Search, Zap, RefreshCw,
   Ticket, ArrowUpRight, Sparkles, UserCheck, Activity, ShieldAlert, BookOpen,
-  HelpCircle, ChevronDown, Link2, AlertCircle, Trophy, Crown, Medal, UserMinus, Download, Printer
+  HelpCircle, ChevronDown, Link2, AlertCircle, Trophy, Crown, Medal, UserMinus, Download, Printer, Trash2
 } from 'lucide-react';
 
 const GUIDE_KEY = 'zehin_partner_guide';
@@ -74,6 +74,8 @@ export default function PartnerPage() {
   const [removeTarget, setRemoveTarget] = useState(null);
   const [removeReason, setRemoveReason] = useState('unpaid');
   const [removing, setRemoving] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [clearingGroup, setClearingGroup] = useState(false);
   // Qo'llanma birinchi kirishda OCHIQ turadi — hamkor ustoz havola qanday
   // ishlashini bilmasa, guruhini noto'g'ri yo'naltiradi. Yopgandan keyin
   // tanlov eslab qolinadi.
@@ -257,6 +259,46 @@ export default function PartnerPage() {
       });
     } finally {
       if (mountedRef.current) setRemoving(false);
+    }
+  };
+
+  // ── Guruh ro'yxatini va natijalarini to'liq tozalash (faqat Admin, savollar saqlanadi) ──
+  const handleClearGroup = async () => {
+    const code = data?.promo?.code;
+    if (!code || clearingGroup || !isAdmin) return;
+    setClearingGroup(true);
+    try {
+      const resp = await clearPartnerGroup(code);
+      if (!resp.ok) {
+        showToast(PARTNER_ERRORS[resp.error] || "Guruh ro'yxatini tozalashda xatolik", 'error');
+        return;
+      }
+      setClearConfirmOpen(false);
+      setSearchQuery('');
+      setData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          truncated: false,
+          promo: prev.promo ? { ...prev.promo, usedCount: 0 } : prev.promo,
+          members: [],
+          summary: {
+            totalMembers: 0,
+            active7d: 0,
+            totalAnswered: 0,
+            avgAccuracy: null,
+            avgReadiness: null,
+            subjectTotalAnswered: 0,
+            subjectAvgAccuracy: null,
+          },
+        };
+      });
+      showToast(
+        `${code} guruhi ro'yxati tozalandi (${resp.clearedMembers || 0} ta a'zo). Savol to'plamlari (${resp.preservedQuestionSets ?? (data?.weeklySets?.length || 0)} ta) saqlandi!`,
+        'success',
+      );
+    } finally {
+      if (mountedRef.current) setClearingGroup(false);
     }
   };
 
@@ -855,6 +897,51 @@ export default function PartnerPage() {
             </div>
           )}
 
+          {/* ── 3b. Haftalik diagnostika savol to'plamlari (guruh tozalanganda ham ko'rinib turadi) ── */}
+          {(data.weeklySets || []).length > 0 && (
+            <div className="glass-panel" style={{ padding: '18px 20px', borderRadius: 20, border: '1.5px solid var(--border)', marginBottom: 24 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                <div>
+                  <h3 style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--text)', margin: '0 0 2px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <BookOpen size={17} style={{ color: 'var(--accent)' }} />
+                    Saqlangan savol to'plamlari ({data.weeklySets.length})
+                  </h3>
+                  <p style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', margin: 0 }}>
+                    Guruhga biriktirilgan haftalik diagnostika testlari bazada faol holatda saqlangan
+                  </p>
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 10 }}>
+                {data.weeklySets.map((w) => (
+                  <div
+                    key={w.id}
+                    style={{
+                      padding: '12px 14px',
+                      borderRadius: 12,
+                      background: 'var(--bg2)',
+                      border: '1px solid var(--border)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 4,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                      <span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 800, color: 'var(--accent)', background: 'var(--blue-bg)', padding: '2px 8px', borderRadius: 999 }}>
+                        {w.order ? `${w.order}-hafta` : w.id}
+                      </span>
+                      <span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, color: 'var(--green)' }}>
+                        {w.questionCount > 0 ? `${w.questionCount} ta savol` : 'Faol'}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>
+                      {w.title || w.id}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* ── 4. Guruh Ustozlari Ro'yxati / Monitoring ── */}
           <div className="glass-panel" style={{ padding: '20px', borderRadius: 20, border: '1.5px solid var(--border)' }}>
             
@@ -878,8 +965,23 @@ export default function PartnerPage() {
                 )}
               </div>
 
-              {/* Eksport + Qidiruv inputi */}
+              {/* Eksport + Admin tozalash + Qidiruv inputi */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                {isAdmin && data.promo?.code && ((data.members?.length || 0) > 0 || (data.promo?.usedCount || 0) > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => setClearConfirmOpen(true)}
+                    disabled={clearingGroup}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: 5,
+                      padding: '8px 11px', borderRadius: 10, border: '1.5px solid rgba(239,68,68,0.4)',
+                      background: 'rgba(239,68,68,0.08)', color: 'var(--red)', fontSize: 'var(--fs-xs)',
+                      fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                    }}
+                  >
+                    <Trash2 size={13} /> Guruh ro'yxatini tozalash
+                  </button>
+                )}
                 {filteredMembers.length > 0 && (
                   <>
                     <button
@@ -1216,6 +1318,40 @@ export default function PartnerPage() {
             <option key={r.value} value={r.value}>{r.label}</option>
           ))}
         </select>
+      </ConfirmDialog>
+
+      {/* ── Guruh ro'yxatini to'liq tozalash tasdig'i (faqat Admin) ── */}
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        maxWidth={430}
+        danger
+        busy={clearingGroup}
+        title="Guruh o'quvchilari ro'yxatini tozalash"
+        text={`${data?.promo?.code || ''} hamkor guruhidagi barcha o'quvchilar ro'yxati va guruh natijalarini tozalamoqchimisiz?`}
+        cancelLabel="Bekor qilish"
+        confirmLabel={clearingGroup ? 'Tozalanmoqda…' : "Ha, ro'yxatni tozalash"}
+        onCancel={() => { if (!clearingGroup) setClearConfirmOpen(false); }}
+        onConfirm={handleClearGroup}
+      >
+        <div
+          style={{
+            background: 'rgba(239,68,68,0.08)',
+            border: '1.5px solid rgba(239,68,68,0.25)',
+            borderRadius: 12,
+            padding: '12px 14px',
+            display: 'flex',
+            gap: 10,
+          }}
+        >
+          <AlertCircle size={16} style={{ color: 'var(--red)', flexShrink: 0, marginTop: 2 }} />
+          <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)', lineHeight: 1.6 }}>
+            <div>• Guruh a'zoligi va monitoring jadvali <strong>0 taga</strong> tushiriladi.</div>
+            <div>• Faqat shu promokod bergan bepul PRO yopiladi (foydalanuvchilarning shaxsiy akkaunti, umumiy ballari va o'zi sotib olgan obunalari saqlanadi).</div>
+            <div style={{ color: 'var(--green)', fontWeight: 700, marginTop: 4 }}>
+              ✓ Guruhga yuklangan barcha haftalik savol to'plamlari ({(data?.weeklySets || []).length} ta) 100% saqlanib qoladi!
+            </div>
+          </div>
+        </div>
       </ConfirmDialog>
 
     </div>

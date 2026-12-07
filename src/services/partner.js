@@ -83,6 +83,41 @@ export async function removePartnerMember({ partnerCode, memberUid, reason = 'ot
 }
 
 /**
+ * Hamkor guruhidagi BARCHA o'quvchilar ro'yxatini va shu guruhga oid haftalik
+ * natijalarni tozalash (yuklangan haftalik savol to'plamlari `partnerSets` 100% saqlanadi).
+ * Faqat Platforma Admini bajara oladi.
+ * @param {string} partnerCode
+ */
+export async function clearPartnerGroup(partnerCode) {
+  const user = auth.currentUser;
+  if (!user) return { ok: false, error: 'unauthorized' };
+  if (!partnerCode) return { ok: false, error: 'invalid_code_format' };
+
+  try {
+    const token = await user.getIdToken();
+    const res = await fetch('/api/partner', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action: 'clear_group',
+        partnerCode: partnerCode.trim().toUpperCase(),
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (!data) {
+      return { ok: false, error: res.status === 429 ? 'rate_limited' : 'server_error' };
+    }
+    return data;
+  } catch (err) {
+    console.error('clearPartnerGroup error:', err);
+    return { ok: false, error: 'network' };
+  }
+}
+
+/**
  * Hamkor statistikasi va a'zolari hisobotini serverdan yuklash
  * @param {string} [partnerCode] - Ixtiyoriy, agar berilmasa foydalanuvchining o'z kodi olinadi
  * @param {object} [opts]
