@@ -16,7 +16,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { rateLimit, clientIp } from './_shared.js';
 import { cleanUzPhone } from '../src/utils/phone.js';
 import {
-  isTelegramAuthEnabled,
+  isTelegramAuthEnabledAsync,
   handleTgStart,
   handleTgWebhook,
   handleTgStatus,
@@ -25,6 +25,7 @@ import {
   handleRegisterDevice,
   handleRemoveDevice,
   handleSetupWebhook,
+  handleSaveBotToken,
 } from './_tgAuth.js';
 
 let dbInstance = null;
@@ -75,6 +76,7 @@ export default async function handler(req, res) {
       if (action === 'register-device') return await handleRegisterDevice(db, authAdmin, req, res);
       if (action === 'remove-device') return await handleRemoveDevice(db, authAdmin, req, res);
       if (action === 'tg-setup-webhook') return await handleSetupWebhook(db, authAdmin, req, res);
+      if (action === 'tg-save-token') return await handleSaveBotToken(db, authAdmin, req, res);
 
       return res.status(400).json({ ok: false, error: 'unknown_action' });
     }
@@ -90,7 +92,8 @@ export default async function handler(req, res) {
     }
 
     const email = `${cleanPhone}@iqro.uz`;
-    const tgEnabled = isTelegramAuthEnabled();
+    const db = getDb();
+    const tgEnabled = await isTelegramAuthEnabledAsync(db);
 
     try {
       const authAdmin = getAuthAdmin();

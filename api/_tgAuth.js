@@ -37,8 +37,38 @@ const CHAT_BIND_TTL_MS = 15 * 60 * 1000;
 let cachedBotInfo = { token: '', username: '', fetchedAt: 0 };
 const BOT_CACHE_TTL_MS = 60 * 60 * 1000;
 
+let cachedVaultToken = { loaded: false, token: '', fetchedAt: 0 };
+const VAULT_CACHE_TTL_MS = 30 * 60 * 1000;
+
 export function getAuthBotToken() {
-  return (process.env.TELEGRAM_AUTH_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  return (process.env.TELEGRAM_AUTH_BOT_TOKEN || '').trim();
+}
+
+/**
+ * Env'da `TELEGRAM_AUTH_BOT_TOKEN` bo'lsa o'shani, aks holda `meta/telegramAuthSecret`
+ * (faqat Admin SDK o'qiy oladigan yopiq hujjat) ichidagi tokenni xotira keshi bilan qaytaradi.
+ * Eski `TELEGRAM_BOT_TOKEN` ga tayanmaydi (u buzilgan bo'lsa tasdiqlash oqimini to'sib qo'ymasligi uchun).
+ */
+export async function resolveAuthBotToken(db) {
+  const envTok = getAuthBotToken();
+  if (envTok) return envTok;
+  if (cachedVaultToken.loaded && Date.now() - cachedVaultToken.fetchedAt < VAULT_CACHE_TTL_MS) {
+    return cachedVaultToken.token;
+  }
+  if (!db) return '';
+  try {
+    const snap = await db.collection('meta').doc('telegramAuthSecret').get();
+    const tok = snap.exists ? String(snap.data()?.botToken || '').trim() : '';
+    cachedVaultToken = { loaded: true, token: tok, fetchedAt: Date.now() };
+    return tok;
+  } catch (e) {
+    console.warn('telegramAuthSecret read error:', e?.message);
+    return '';
+  }
+}
+
+export async function isTelegramAuthEnabledAsync(db) {
+  return Boolean(await resolveAuthBotToken(db));
 }
 
 export function isTelegramAuthEnabled() {
@@ -115,7 +145,8 @@ export async function getBotUsername(botToken) {
 }
 
 async function notifyAdminNewUser(db, { displayName, phone, shortId, uid }) {
-  const adminBotToken = (process.env.TELEGRAM_BOT_TOKEN || getAuthBotToken() || '').trim();
+  const vaultTok = await resolveAuthBotToken(db);
+  const adminBotToken = (vaultTok || process.env.TELEGRAM_BOT_TOKEN || '').trim();
   if (!adminBotToken) return;
   try {
     const adminSnap = await db.collection('settings').doc('admin').get();
@@ -154,7 +185,7 @@ export async function handleTgStart(db, authAdmin, req, res) {
     return res.status(429).json({ ok: false, error: 'too_many_requests' });
   }
 
-  const botToken = getAuthBotToken();
+  const botToken = await resolveAuthBotToken(db);
   if (!botToken) {
     return res.status(503).json({ ok: false, error: 'tg_not_configured' });
   }
@@ -390,7 +421,7 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
 }
 
 export async function handleTgWebhook(db, req, res) {
-  const botToken = getAuthBotToken();
+  const botToken = await resolveAuthBotToken(db);
   if (!botToken) return res.status(503).json({ ok: false });
 
   const expectedSecret = deriveWebhookSecret(botToken);
@@ -767,13 +798,13 @@ export async function handleSetupWebhook(db, authAdmin, req, res) {
   }
   if (!admin) return res.status(403).json({ ok: false, error: 'forbidden' });
 
-  const botToken = getAuthBotToken();
+  const botToken = await resolveAuthBotToken(db);
   if (!botToken) {
     return res.status(200).json({
       ok: false,
       configured: false,
       error: 'missing_bot_token',
-      message: "Vercel Environment Variables bo'limiga TELEGRAM_AUTH_BOT_TOKEN qo'shing.",
+      message: "Telegram tasdiqlash boti tokeni hali kiritilmagan.",
     });
   }
 
@@ -841,5 +872,62 @@ export async function handleSetupWebhook(db, authAdmin, req, res) {
     configured: true,
     botUsername,
     webhookUrl,
+  });
+}
+
+// ── 9. Admin: Bot tokenini yopiq server omboriga saqlash va webhookni ulash (`action=tg-save-token`)
+export async function handleSaveBotToken(db, authAdmin, req, res) {
+  let admin = null;
+  try {
+    admin = await verifyAdminToken(req, db, authAdmin);
+  } catch {
+    return res.status(401).json({ ok: false, error: 'invalid_token' });
+  }
+  if (!admin) return res.status(403).json({ ok: false, error: 'forbidden' });
+
+  const newToken = String(req.body?.botToken || '').trim();
+  if (!/^\d{6,15}:[A-Za-z0-9_-]{25,64}$/.test(newToken)) {
+    return res.status(400).json({ ok: false, error: 'invalid_token_format' });
+  }
+
+  const botUsername = await getBotUsername(newToken);
+  if (!botUsername) {
+    return res.status(400).json({ ok: false, error: 'bot_token_rejected_by_telegram' });
+  }
+
+  const nowIso = new Date().toISOString();
+  await db.collection('meta').doc('telegramAuthSecret').set({
+    botToken: newToken,
+    botUsername,
+    updatedAt: nowIso,
+    updatedBy: admin.email || admin.uid,
+  });
+  cachedVaultToken = { loaded: true, token: newToken, fetchedAt: Date.now() };
+
+  const host = String(req.headers?.['x-forwarded-host'] || req.headers?.host || '').split(',')[0].trim();
+  const proto = String(req.headers?.['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  const baseOrigin = (process.env.PUBLIC_APP_URL || (host ? `${proto}://${host}` : 'https://zehin.uz')).replace(/\/+$/, '');
+  const webhookUrl = `${baseOrigin}/api/check-user?action=tg-webhook`;
+  const secretToken = deriveWebhookSecret(newToken);
+
+  const setRes = await tgApiCall(newToken, 'setWebhook', {
+    url: webhookUrl,
+    secret_token: secretToken,
+    allowed_updates: ['message'],
+    drop_pending_updates: false,
+  });
+
+  await db.collection('meta').doc('telegramAuth').set({
+    botUsername,
+    webhookUrl,
+    updatedAt: nowIso,
+    updatedBy: admin.email || admin.uid,
+  }, { merge: true }).catch(() => {});
+
+  return res.status(200).json({
+    ok: setRes.ok,
+    botUsername,
+    webhookUrl,
+    telegramDescription: setRes.data?.description || null,
   });
 }
