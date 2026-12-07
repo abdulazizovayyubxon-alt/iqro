@@ -25,8 +25,9 @@ import { useExamCountdown } from '../hooks/useExamDaysLeft';
 import {
   Play, Brain, GraduationCap,
   ChevronRight, Clock, Target,
-  X, Zap, History
+  X, Zap, History, BookOpen
 } from 'lucide-react';
+import TheoryModal from '../components/theory/TheoryModal';
 import SubjectTopicChips, { BlockRow } from '../components/SubjectTopicChips';
 import { motion } from 'framer-motion';
 import localforage from 'localforage';
@@ -61,6 +62,7 @@ const Dashboard = () => {
   const isFreeLimitReached = isTrialExpired && todayAnsweredCount >= FREE_DAILY_LIMIT;
   const questionsLeft = Math.max(0, FREE_DAILY_LIMIT - todayAnsweredCount);
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [theoryTopic, setTheoryTopic] = useState(null); // { id, name } | null
   const exam = useExamCountdown();
   const [showExamModal, setShowExamModal] = useState(false);
   // Sanoq banneri «abadiy yopish» emas, 7 kunga uxlatiladi — muddat yaqinlashsa
@@ -617,13 +619,40 @@ const Dashboard = () => {
           const r = 28, circ = 2 * Math.PI * r;
 
           return (
-            <motion.button
+            <motion.div
               key={topic.id}
+              role="button"
+              tabIndex={0}
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
               className="dashboard-topic-card"
+              style={{ position: 'relative' }}
               onClick={() => handleNav(topic.id, 'exam')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleNav(topic.id, 'exam');
+                }
+              }}
             >
+              <button
+                type="button"
+                aria-label={t('theory.open', 'Konspektni ochish')}
+                title={t('theory.open', 'Konspektni ochish')}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setTheoryTopic({ id: topic.id, name: topic.name });
+                }}
+                style={{
+                  position: 'absolute', top: 8, right: 8,
+                  width: 28, height: 28, borderRadius: 8,
+                  background: 'var(--bg3)', border: '1px solid var(--border)',
+                  color: 'var(--text3)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  cursor: 'pointer', padding: 0, zIndex: 2,
+                }}
+              >
+                <BookOpen size={13} />
+              </button>
               {/* Donut */}
               <div style={{ position: 'relative', width: 64, height: 64, margin: '0 auto 8px' }}>
                 <svg width={64} height={64} viewBox="0 0 64 64">
@@ -648,7 +677,7 @@ const Dashboard = () => {
               <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', marginTop: 3 }}>
                 {hasStats ? t('dashboard.topicQuestions', { count: ts.answered }) : t('dashboard.topicNotStarted')}
               </div>
-            </motion.button>
+            </motion.div>
           );
         })}
       </div>
@@ -664,6 +693,12 @@ const Dashboard = () => {
       />
 
       <PremiumModal isOpen={showPremiumModal} onClose={() => setShowPremiumModal(false)} source="dashboard" />
+      <TheoryModal
+        open={!!theoryTopic}
+        onClose={() => setTheoryTopic(null)}
+        topicId={theoryTopic?.id}
+        topicName={theoryTopic?.name}
+      />
     </motion.div>
   );
 };

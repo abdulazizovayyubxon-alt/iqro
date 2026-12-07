@@ -27,6 +27,7 @@ import { loadFreshCategoryBank, reconcileReviewDataWithBank } from '../utils/syn
 import { useModalBackButton } from '../components/profile/useModalBackButton';
 import { auth } from '../firebase';
 import { getOrCreateDeviceId } from '../utils/phone';
+import { shuffleQuestionListOptions } from '../utils/optionShuffle';
 import localforage from 'localforage';
 
 // Fisher-Yates xolis aralashtirish (biased sort(()=>0.5-Math.random()) o'rniga)
@@ -120,12 +121,14 @@ const SmartReviewPage = () => {
         const bank = await loadFreshCategoryBank(state.activeCategory);
         if (cancelled) return;
         const reconciled = reconcileReviewDataWithBank(state.activeCategory, state, bank);
-        const dueCards = (reconciled.spacedCards || [])
-          .filter(c => validTopicIds.includes(c.topicId))
-          .filter(isHeavyCard)
-          .filter(c => c.nextReview <= Date.now())
-          .sort((a, b) => a.nextReview - b.nextReview)
-          .slice(0, 20);
+        const dueCards = shuffleQuestionListOptions(
+          (reconciled.spacedCards || [])
+            .filter(c => validTopicIds.includes(c.topicId))
+            .filter(isHeavyCard)
+            .filter(c => c.nextReview <= Date.now())
+            .sort((a, b) => a.nextReview - b.nextReview)
+            .slice(0, 20)
+        );
 
         setCards(dueCards);
         setReviewSyncing(false);
@@ -148,12 +151,14 @@ const SmartReviewPage = () => {
         }
       } catch (_) {
         if (!cancelled) {
-          const fallbackDue = (state.spacedCards || [])
-            .filter(c => validTopicIds.includes(c.topicId))
-            .filter(isHeavyCard)
-            .filter(c => c.nextReview <= Date.now())
-            .sort((a, b) => a.nextReview - b.nextReview)
-            .slice(0, 20);
+          const fallbackDue = shuffleQuestionListOptions(
+            (state.spacedCards || [])
+              .filter(c => validTopicIds.includes(c.topicId))
+              .filter(isHeavyCard)
+              .filter(c => c.nextReview <= Date.now())
+              .sort((a, b) => a.nextReview - b.nextReview)
+              .slice(0, 20)
+          );
           setCards(fallbackDue);
           setReviewSyncing(false);
         }

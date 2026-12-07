@@ -1,20 +1,47 @@
 /**
  * ResultShareCard.jsx — test/imtihon natijasini vizual (canvas rasm) sifatida ulashish.
- *  - Oddiy test va malaka toifa imtihoni: krem+oltin brend estetikasi + % halqasi.
+ *  - Oddiy mashq testi: krem+oltin brend estetikasi + % halqasi.
+ *  - Malaka toifa attestatsiyasi (`mode === 'exam' && toifaResult`): rasmiy VM 572
+ *    100 ballik shkala (Oliy / I / II toifa muhri, 35+10+5 bloklar tahlili, +70% Vazir ustamasi).
  *  - Milliy sertifikat (`mode === 'national_cert'`): rasmiy UzBMB Milliy Sertifikat
- *    (Royal Navy + Gold guilloche ramka, A+/A/B+/B/C+/C daraja muhri, Rash balli,
- *    6 pog'onali shkala, Y1/Y2/Y3 tahlili va rasmiy muhr).
+ *    (Royal Navy + Gold guilloche ramka, A+/A/B+/B/C+/C daraja muhri, Rash balli).
+ *  - Shaxsiy referal ulashish: foydalanuvchining `referralCode` i mavjud bo'lsa,
+ *    rasm ostida va Telegram/ulashish havolasida avtomatik `zehin.uz/?ref=KOD` ishlatiladi.
  */
 import React, { useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Share2, Send } from 'lucide-react';
 import { APP_URL } from '../../config';
+import { useAuth } from '../../context/AuthContext';
 import { AnalyticsEvents } from '../../services/analytics';
 import { MILLIY_CERT_TIERS } from '../../utils/milliySertifikat';
+import { TOIFA_TIERS } from '../../utils/toifaAttestatsiya';
 import { drawZehinLockup } from './BrandLogo';
 import { useModalA11y } from '../../hooks/useModalA11y';
 import { useModalBackButton } from '../profile/useModalBackButton';
+
+/**
+ * Rasm pastidagi va Telegram/ulashish tugmasidagi havolani shakllantiradi.
+ * Foydalanuvchida `referralCode` bo'lsa shaxsiy `?ref=KOD` ulanadi (0 Firestore read).
+ */
+export function resolveShareLinks(appUrl = APP_URL, referralCode = null) {
+  const cleanBase = String(appUrl || 'https://zehin.uz').replace(/\/+$/, '');
+  const host = cleanBase.replace(/^https?:\/\//, '');
+  const code = typeof referralCode === 'string' ? referralCode.trim().toUpperCase() : '';
+  if (/^[A-Z0-9]{4,16}$/.test(code)) {
+    return {
+      code,
+      shareUrl: `${cleanBase}/?ref=${code}`,
+      displayUrl: `${host}/?ref=${code}`,
+    };
+  }
+  return {
+    code: null,
+    shareUrl: cleanBase,
+    displayUrl: host,
+  };
+}
 
 const roundRect = (ctx, x, y, w, h, r) => {
   ctx.beginPath();
@@ -36,18 +63,27 @@ export default function ResultShareCard({
   certGrade,
   raschScore,
   certResult,
+  toifaResult,
+  referralCode,
   userName,
   showToast,
 }) {
   const { t, i18n } = useTranslation();
+  const authCtx = useAuth();
+  const effectiveRefCode = referralCode ?? authCtx?.userDoc?.referralCode ?? null;
+  const { code: activeRefCode, shareUrl, displayUrl } = resolveShareLinks(APP_URL, effectiveRefCode);
+
   const canvasRef = useRef(null);
   const dialogRef = useModalA11y(open, onClose);
   useModalBackButton(open, onClose);
   const locale = i18n.language === 'ru' ? 'ru-RU' : i18n.language === 'en' ? 'en-US' : 'uz-UZ';
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
   const isNationalCert = mode === 'national_cert';
+  const isToifaCert = mode === 'exam' && Boolean(toifaResult);
   const grade = certResult?.grade ?? certGrade ?? null;
   const raschVal = certResult?.raschScore ?? raschScore ?? 0;
+  const toifaScore = toifaResult?.score100 ?? 0;
+  const toifaGrade = toifaResult?.grade ?? null;
 
   const modeLabel = isNationalCert
     ? t('shareCard.modeNationalCert', 'Milliy Sertifikat')
@@ -70,7 +106,7 @@ export default function ResultShareCard({
   useEffect(() => {
     if (open && canvasRef.current) draw(canvasRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, isNationalCert, grade, raschVal, score, total]);
+  }, [open, isNationalCert, isToifaCert, grade, raschVal, toifaScore, score, total, displayUrl]);
 
   const drawNationalCert = async (ctx, W, H) => {
     // ── 1. Rasmiy sertifikat foni (och fil suyagi + kumush-moviy tus) ──
@@ -359,9 +395,318 @@ export default function ResultShareCard({
     ctx.stroke();
 
     ctx.fillStyle = '#0E97E0';
-    ctx.font = '800 18px Inter, system-ui, sans-serif';
-    const url = (APP_URL || '').replace(/^https?:\/\//, '');
-    ctx.fillText(t('shareCard.tryToo', { url }), W / 2, 748);
+    ctx.font = '800 17px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.tryToo', { url: displayUrl }), W / 2, 746);
+    if (activeRefCode) {
+      ctx.fillStyle = '#059669';
+      ctx.font = '700 12px Inter, system-ui, sans-serif';
+      ctx.fillText(t('shareCard.referralBonusLine', "🎁 Ushbu havola orqali ro'yxatdan o'tishda 50% chegirma beriladi"), W / 2, 766);
+    }
+  };
+
+  const drawToifaCert = async (ctx, W, H) => {
+    // ── 1. Rasmiy Malaka Toifa Attestatsiyasi foni ──
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FCFDFB');
+    bg.addColorStop(0.5, '#F4F8F6');
+    bg.addColorStop(1, '#ECF3F0');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(15, 41, 66, 0.028)';
+    ctx.lineWidth = 1;
+    for (let r = 80; r <= 440; r += 28) {
+      ctx.beginPath();
+      ctx.arc(W / 2, 340, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // ── 2. Qo'shaloq hoshiya (Royal Navy + Oltin) ──
+    ctx.strokeStyle = '#0F2942';
+    ctx.lineWidth = 3.5;
+    roundRect(ctx, 18, 18, W - 36, H - 36, 22);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#C9A227';
+    ctx.lineWidth = 1.8;
+    roundRect(ctx, 28, 28, W - 56, H - 56, 16);
+    ctx.stroke();
+
+    const corners = [
+      [38, 38, 1, 1],
+      [W - 38, 38, -1, 1],
+      [38, H - 38, 1, -1],
+      [W - 38, H - 38, -1, -1],
+    ];
+    ctx.strokeStyle = '#C9A227';
+    ctx.lineWidth = 2.5;
+    corners.forEach(([cx, cy, dx, dy]) => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + dy * 18);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + dx * 18, cy);
+      ctx.stroke();
+    });
+
+    ctx.textAlign = 'center';
+
+    // ── 3. Yuqori brend va sarlavha ──
+    try { await document.fonts.load('800 36px "Plus Jakarta Sans"'); } catch { /* ignore */ }
+    drawZehinLockup(ctx, W / 2, 74, 34, { text: '#0F2942', fold: '#05A3FA' });
+
+    ctx.fillStyle = '#0F2942';
+    ctx.font = '900 17px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.toifaHeader', 'PEDAGOG KADRLAR MALAKA TOIFA ATTESTATSIYASI'), W / 2, 108);
+
+    const subBadge = t('shareCard.toifaSubBadge', 'VM 572-SON NIZOM SIMULYATORI · 100 BALLIK RASMIY SHKALA');
+    ctx.font = '800 11px Inter, system-ui, sans-serif';
+    const sbW = ctx.measureText(subBadge).width + 28;
+    ctx.fillStyle = 'rgba(201, 162, 39, 0.16)';
+    roundRect(ctx, W / 2 - sbW / 2, 120, sbW, 24, 12);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(201, 162, 39, 0.55)';
+    ctx.lineWidth = 1;
+    roundRect(ctx, W / 2 - sbW / 2, 120, sbW, 24, 12);
+    ctx.stroke();
+    ctx.fillStyle = '#8F6B00';
+    ctx.fillText(subBadge, W / 2, 136);
+
+    // ── 4. Attestatsiya fani ──
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, 48, 156, W - 96, 68, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(15, 41, 66, 0.12)';
+    ctx.lineWidth = 1.2;
+    roundRect(ctx, 48, 156, W - 96, 68, 14);
+    ctx.stroke();
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = '700 11px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.toifaSubjectLabel', "ATTESTATSIYA FANI YO'NALISHI"), W / 2, 176);
+
+    const subjTitle = (title || 'Attestatsiya fani').toUpperCase();
+    ctx.fillStyle = '#0F2942';
+    ctx.font = '900 21px Inter, system-ui, sans-serif';
+    ctx.fillText(subjTitle.length > 35 ? subjTitle.slice(0, 34) + '…' : subjTitle, W / 2, 206);
+
+    // ── 5. Asosiy 100-ballik natija bloki ──
+    const heroGrad = ctx.createLinearGradient(48, 238, W - 48, 430);
+    heroGrad.addColorStop(0, '#0B2138');
+    heroGrad.addColorStop(1, '#153A5E');
+    ctx.fillStyle = heroGrad;
+    roundRect(ctx, 48, 238, W - 96, 190, 20);
+    ctx.fill();
+
+    ctx.strokeStyle = '#C9A227';
+    ctx.lineWidth = 2;
+    roundRect(ctx, 48, 238, W - 96, 190, 20);
+    ctx.stroke();
+
+    const sealX = 142, sealY = 333;
+    const tierColor = toifaResult?.color && !String(toifaResult.color).startsWith('var')
+      ? toifaResult.color
+      : toifaGrade ? '#059669' : '#DC2626';
+
+    ctx.beginPath();
+    ctx.arc(sealX, sealY, 64, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(201, 162, 39, 0.18)';
+    ctx.fill();
+    ctx.strokeStyle = '#EAB308';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(sealX, sealY, 54, 0, Math.PI * 2);
+    ctx.fillStyle = tierColor;
+    ctx.fill();
+
+    const shortLbl = (toifaResult?.shortLabel || '—').toUpperCase();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = shortLbl.length > 3 ? '900 28px Inter, system-ui, sans-serif' : '900 38px Inter, system-ui, sans-serif';
+    ctx.fillText(shortLbl, sealX, sealY + 7);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.font = '800 11px Inter, system-ui, sans-serif';
+    ctx.fillText(t('exam.toifaLabel', 'TOIFA'), sealX, sealY + 30);
+
+    ctx.textAlign = 'left';
+    const rightX = 232;
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '800 12px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.toifaScoreLabel', 'RASMIY ATTESTATSIYA BALLI'), rightX, 278);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 48px Inter, system-ui, sans-serif';
+    const scoreStr = `${toifaScore}`;
+    ctx.fillText(scoreStr, rightX, 330);
+    const scoreW = ctx.measureText(scoreStr).width;
+
+    ctx.fillStyle = '#FACC15';
+    ctx.font = '800 20px Inter, system-ui, sans-serif';
+    ctx.fillText(`/ ${toifaResult?.maxScore || 100} ${t('shareCard.certPts', 'BALL')}`, rightX + scoreW + 10, 326);
+
+    ctx.fillStyle = toifaGrade ? '#34D399' : '#F87171';
+    ctx.font = '700 15px Inter, system-ui, sans-serif';
+    ctx.fillText(
+      toifaGrade
+        ? `✓ ${toifaGrade} me'yori bajarildi`
+        : t('exam.toifaNotReached', "✗ Attestatsiya o'tish chegarasiga (56 ball) yetmadi"),
+      rightX,
+      364
+    );
+
+    ctx.fillStyle = '#FDE68A';
+    ctx.font = '700 13.5px Inter, system-ui, sans-serif';
+    if (toifaResult?.vazirBonusEligible) {
+      ctx.fillText(t('shareCard.toifaVazirLine', "🏅 +70% Vazir jamg'armasi ustamasi nomzodlik me'yori (86+)"), rightX, 394);
+    } else if (toifaResult?.nextGrade) {
+      ctx.fillText(`📈 ${toifaResult.nextGrade} uchun yana +${toifaResult.pointsToNext} ball kerak`, rightX, 394);
+    } else {
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillText("📊 Me'yorlar: Oliy (86+) · I toifa (70–85) · II toifa (56–69)", rightX, 394);
+    }
+
+    ctx.textAlign = 'center';
+
+    // ── 6. 3 pog'onali malaka toifalari shkalasi ──
+    const tiersAsc = [...TOIFA_TIERS].reverse();
+    const scaleY = 444;
+    const boxW = (W - 96 - 2 * 10) / 3;
+    tiersAsc.forEach((tr, idx) => {
+      const bx = 48 + idx * (boxW + 10);
+      const isCurrent = toifaResult?.tierId === tr.id;
+      const isPassed = toifaScore >= tr.minScore;
+
+      ctx.fillStyle = isCurrent ? tr.color : isPassed ? '#E2E8F0' : '#F1F5F9';
+      roundRect(ctx, bx, scaleY, boxW, 52, 10);
+      ctx.fill();
+
+      ctx.strokeStyle = isCurrent ? '#C9A227' : 'rgba(15, 41, 66, 0.12)';
+      ctx.lineWidth = isCurrent ? 2.5 : 1;
+      roundRect(ctx, bx, scaleY, boxW, 52, 10);
+      ctx.stroke();
+
+      ctx.fillStyle = isCurrent ? '#FFFFFF' : isPassed ? '#0F2942' : '#64748B';
+      ctx.font = '900 14px Inter, system-ui, sans-serif';
+      ctx.fillText(tr.shortLabel === 'Oliy' ? 'Oliy toifa' : `${tr.shortLabel} toifa`, bx + boxW / 2, scaleY + 23);
+
+      ctx.fillStyle = isCurrent ? 'rgba(255,255,255,0.9)' : '#64748B';
+      ctx.font = '700 11px Inter, system-ui, sans-serif';
+      ctx.fillText(`${tr.minScore}–${tr.maxScore} ball`, bx + boxW / 2, scaleY + 41);
+    });
+
+    // ── 7. Spetsifikatsiya bloklari tahlili (Mutaxassislik + Pedmahorat + Kasb standarti) ──
+    const bl = toifaResult?.blocks;
+    const statsBoxes = [
+      { label: t('shareCard.certBoxTotal', "TO'G'RI JAVOB"), val: `${score}/${total}`, sub: `${pct}% ${t('shareCard.accuracy', 'aniqlik')}`, color: '#0F2942' },
+    ];
+    if (bl?.specialty?.total > 0) {
+      statsBoxes.push({
+        label: 'MUTAXASSISLIK',
+        val: `${bl.specialty.score}/${bl.specialty.maxScore}`,
+        sub: `${bl.specialty.correct}/${bl.specialty.total} savol`,
+        color: '#059669',
+      });
+    }
+    if (bl?.pedagogy?.total > 0) {
+      statsBoxes.push({
+        label: bl.hasSplitPedBlock ? 'PEDMAHORAT' : 'PEDBLOK',
+        val: `${bl.pedagogy.score}/${bl.pedagogy.maxScore}`,
+        sub: `${bl.pedagogy.correct}/${bl.pedagogy.total} savol`,
+        color: '#0E97E0',
+      });
+    }
+    if (bl?.standard?.total > 0) {
+      statsBoxes.push({
+        label: 'KASB STANDARTI',
+        val: `${bl.standard.score}/${bl.standard.maxScore}`,
+        sub: `${bl.standard.correct}/${bl.standard.total} savol`,
+        color: '#D97706',
+      });
+    }
+
+    const cols = statsBoxes.length;
+    const statY = 512;
+    const statW = (W - 96 - (cols - 1) * 10) / cols;
+    statsBoxes.forEach((st, i) => {
+      const sx = 48 + i * (statW + 10);
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, sx, statY, statW, 86, 12);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(15, 41, 66, 0.12)';
+      ctx.lineWidth = 1;
+      roundRect(ctx, sx, statY, statW, 86, 12);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '800 10px Inter, system-ui, sans-serif';
+      ctx.fillText(st.label, sx + statW / 2, statY + 22);
+
+      ctx.fillStyle = st.color;
+      ctx.font = '900 23px Inter, system-ui, sans-serif';
+      ctx.fillText(st.val, sx + statW / 2, statY + 52);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      ctx.fillText(st.sub, sx + statW / 2, statY + 72);
+    });
+
+    // ── 8. Pedagog, Sana va Rasmiy Muhr ──
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0F2942';
+    ctx.font = '800 15px Inter, system-ui, sans-serif';
+    ctx.fillText(`👤 ${t('shareCard.toifaCandidate', 'Pedagog')}: ${userName || t('shareCard.certDefaultUser', 'Zehin foydalanuvchisi')}`, 52, 640);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 14px Inter, system-ui, sans-serif';
+    const localizedDate = new Date().toLocaleDateString(locale);
+    ctx.fillText(`📅 ${localizedDate}   ·   📋 ${total} ta savol (×2 ball = 100 ball)`, 52, 666);
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = 'italic 500 12px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.toifaDisclaimer', '* Ushbu natija varaqasi Zehin attestatsiya simulyatori diagnostik xulosasidir.'), 52, 692);
+
+    ctx.save();
+    ctx.translate(W - 108, 650);
+    ctx.rotate(-0.18);
+    ctx.strokeStyle = 'rgba(14, 151, 224, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 38, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 32, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(14, 151, 224, 0.75)';
+    ctx.textAlign = 'center';
+    ctx.font = '900 9px Inter, system-ui, sans-serif';
+    ctx.fillText('ZEHIN PLATFORMASI', 0, -10);
+    ctx.font = '900 11px Inter, system-ui, sans-serif';
+    ctx.fillText('MALAKA TOIFA', 0, 4);
+    ctx.font = '700 8px Inter, system-ui, sans-serif';
+    ctx.fillText('SINOV NATIJASI', 0, 17);
+    ctx.restore();
+
+    // ── 9. Pastki chiziq + shaxsiy referal URL ──
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = 'rgba(15, 41, 66, 0.15)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(52, 714);
+    ctx.lineTo(W - 52, 714);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0E97E0';
+    ctx.font = '800 17px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.tryToo', { url: displayUrl }), W / 2, 746);
+    if (activeRefCode) {
+      ctx.fillStyle = '#059669';
+      ctx.font = '700 12px Inter, system-ui, sans-serif';
+      ctx.fillText(t('shareCard.referralBonusLine', "🎁 Ushbu havola orqali ro'yxatdan o'tishda 50% chegirma beriladi"), W / 2, 766);
+    }
   };
 
   const drawStandard = async (ctx, W, H) => {
@@ -455,9 +800,13 @@ export default function ResultShareCard({
     ctx.lineTo(W - 80, 710);
     ctx.stroke();
     ctx.fillStyle = '#1180B8';
-    ctx.font = '800 19px Inter, system-ui, sans-serif';
-    const url = (APP_URL || '').replace(/^https?:\/\//, '');
-    ctx.fillText(t('shareCard.tryToo', { url }), W / 2, 748);
+    ctx.font = '800 18px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.tryToo', { url: displayUrl }), W / 2, 746);
+    if (activeRefCode) {
+      ctx.fillStyle = '#1F9D55';
+      ctx.font = '700 12px Inter, system-ui, sans-serif';
+      ctx.fillText(t('shareCard.referralBonusLine', "🎁 Ushbu havola orqali ro'yxatdan o'tishda 50% chegirma beriladi"), W / 2, 768);
+    }
   };
 
   const draw = async (canvas) => {
@@ -470,6 +819,8 @@ export default function ResultShareCard({
 
     if (isNationalCert) {
       await drawNationalCert(ctx, W, H);
+    } else if (isToifaCert) {
+      await drawToifaCert(ctx, W, H);
     } else {
       await drawStandard(ctx, W, H);
     }
@@ -480,7 +831,11 @@ export default function ResultShareCard({
     canvasRef.current.toBlob(resolve, 'image/png');
   });
 
-  const fileName = isNationalCert ? 'zehin-milliy-sertifikat.png' : 'zehin-natija.png';
+  const fileName = isNationalCert
+    ? 'zehin-milliy-sertifikat.png'
+    : isToifaCert
+      ? 'zehin-malaka-toifa.png'
+      : 'zehin-natija.png';
 
   const handleShareImage = async () => {
     try {
@@ -489,12 +844,15 @@ export default function ResultShareCard({
       const file = new File([blob], fileName, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         AnalyticsEvents.shareClick('result', 'native');
+        const refSuffix = activeRefCode ? `\n🎁 50% chegirma havolasi: ${shareUrl}` : `\n👉 ${shareUrl}`;
         await navigator.share({
           files: [file],
           title: t('shareCard.shareTitle'),
-          text: isNationalCert
+          text: (isNationalCert
             ? `🏅 Milliy Sertifikat simulyatorida ${raschVal} ball (${grade || '—'} daraja) oldim!`
-            : t('shareCard.shareImageText', { mode: modeLabel.toLowerCase(), pct }),
+            : isToifaCert
+              ? `🏅 Malaka toifa attestatsiyasi simulyatorida ${toifaScore} / 100 ball (${toifaGrade || 'sinov natijasi'}) oldim!`
+              : t('shareCard.shareImageText', { mode: modeLabel.toLowerCase(), pct })) + refSuffix,
         });
       } else {
         handleDownload();
@@ -516,17 +874,20 @@ export default function ResultShareCard({
 
   const handleTelegram = () => {
     AnalyticsEvents.shareClick('result', 'telegram');
-    const text = isNationalCert
+    const refBonusNote = activeRefCode ? '\n🎁 Havola orqali kirgan hamkasblarga 50% chegirma beriladi!' : '';
+    const text = (isNationalCert
       ? `🏅 Zehin — Milliy Sertifikat simulyatorida ${raschVal} / 75.0 ball (${grade ? `${grade} daraja` : 'sinov natijasi'}) oldim!\n✅ To'g'ri javoblar: ${score}/${total} (${pct}%)${title ? `\n📚 Fan: ${title}` : ''}`
-      : t('shareCard.telegramText', {
-          emoji: tone.emoji,
-          mode: modeLabel.toLowerCase(),
-          score,
-          total,
-          pct,
-          titleLine: title ? `\n📚 ${title}` : '',
-        });
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(text)}`, '_blank');
+      : isToifaCert
+        ? `🏅 Zehin — Malaka toifa attestatsiyasi simulyatorida ${toifaScore} / 100 ball (${toifaGrade || 'sinov natijasi'}) oldim!\n✅ To'g'ri javoblar: ${score}/${total} (${pct}%)${title ? `\n📚 Fan: ${title}` : ''}`
+        : t('shareCard.telegramText', {
+            emoji: tone.emoji,
+            mode: modeLabel.toLowerCase(),
+            score,
+            total,
+            pct,
+            titleLine: title ? `\n📚 ${title}` : '',
+          })) + refBonusNote;
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (

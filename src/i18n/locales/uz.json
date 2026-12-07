@@ -391,7 +391,10 @@
       "oktabr",
       "noyabr",
       "dekabr"
-    ]
+    ],
+    "batchSizeLabel": "Blok hajmi",
+    "batchQuick15": "15 tezkor",
+    "batchFull50": "50 blok"
   },
   "exam": {
     "daysLeft": "{{count}} kun qoldi",
@@ -516,7 +519,13 @@
     "paceOnTrack": "Jadval bo'yicha ketyapsiz",
     "certEasy": "OSON",
     "certMedium": "O'RTA",
-    "certHard": "QIYIN"
+    "certHard": "QIYIN",
+    "historyLast": "Oxirgi sinov",
+    "historyBest": "Rekord",
+    "trajectoryTitle": "Sinov imtihonlari dinamikasi",
+    "vsPrev": "oldingi sinovga nisbatan",
+    "firstBaseline": "1-tayanch ko'rsatkich saqlandi",
+    "quick15Btn": "15 savol mashq"
   },
   "review": {
     "toastLoadError": "Savollarni yuklashda xatolik",
@@ -1684,7 +1693,15 @@
     "certDefaultUser": "Zehin foydalanuvchisi",
     "certDateMeta": "Sana: {{date}}   ·   ⏱ 45 ta savol / {{min}} daqiqa",
     "certDisclaimer": "* Ushbu sertifikat Zehin platformasining Milliy sertifikat simulyatori natijasidir.",
-    "modeNationalCert": "Milliy Sertifikat"
+    "modeNationalCert": "Milliy Sertifikat",
+    "referralBonusLine": "🎁 Ushbu havola orqali ro'yxatdan o'tishda 50% chegirma beriladi",
+    "toifaHeader": "PEDAGOG KADRLAR MALAKA TOIFA ATTESTATSIYASI",
+    "toifaSubBadge": "VM 572-SON NIZOM SIMULYATORI · 100 BALLIK RASMIY SHKALA",
+    "toifaSubjectLabel": "ATTESTATSIYA FANI YO'NALISHI",
+    "toifaScoreLabel": "RASMIY ATTESTATSIYA BALLI",
+    "toifaVazirLine": "🏅 +70% Vazir jamg'armasi ustamasi nomzodlik me'yori (86+)",
+    "toifaCandidate": "Pedagog",
+    "toifaDisclaimer": "* Ushbu natija varaqasi Zehin attestatsiya simulyatori diagnostik xulosasidir."
   },
   "aboutPage": {
     "title": "Biz haqimizda",
@@ -1888,7 +1905,8 @@
     "marginLabel": "Xatolik chegarasi",
     "trendWeeks": "{{count}} hafta",
     "staleChip": "{{count}} bo'lim eskirgan",
-    "rushedChip": "{{count}} bo'limda shoshilinch javob"
+    "rushedChip": "{{count}} bo'limda shoshilinch javob",
+    "newMockExam": "Yangi sinov"
   },
   "trajectory": {
     "retentionTitle": "Takror navbatini yopish",
@@ -1929,7 +1947,8 @@
     "compactTitle": "Qisqacha eslatma",
     "compactMeta": "{{n}} ta asosiy fakt · ~{{min}} daq",
     "compactMetaShort": "~{{min}} daqiqalik o'qish",
-    "openFull": "To'liq konspekt"
+    "openFull": "To'liq konspekt",
+    "shortBtn": "Konspekt"
   },
   "pace": {
     "daysLeft": "Imtihongacha {{count}} kun",

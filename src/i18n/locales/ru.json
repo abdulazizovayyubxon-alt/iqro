@@ -391,7 +391,10 @@
       "октября",
       "ноября",
       "декабря"
-    ]
+    ],
+    "batchSizeLabel": "Размер блока",
+    "batchQuick15": "15 блиц",
+    "batchFull50": "50 блок"
   },
   "exam": {
     "daysLeft": "Осталось {{count}} дн.",
@@ -516,7 +519,13 @@
     "paceOnTrack": "Идёте по графику",
     "certEasy": "ЛЁГКИЙ",
     "certMedium": "СРЕДНИЙ",
-    "certHard": "СЛОЖНЫЙ"
+    "certHard": "СЛОЖНЫЙ",
+    "historyLast": "Последний тест",
+    "historyBest": "Рекорд",
+    "trajectoryTitle": "Динамика пробных экзаменов",
+    "vsPrev": "к прошлой попытке",
+    "firstBaseline": "1-й базовый результат сохранён",
+    "quick15Btn": "15 вопр. блиц"
   },
   "review": {
     "toastLoadError": "Ошибка при загрузке вопросов",
@@ -1684,7 +1693,15 @@
     "certDefaultUser": "Пользователь Zehin",
     "certDateMeta": "Дата: {{date}}   ·   ⏱ 45 вопросов / {{min}} минут",
     "certDisclaimer": "* Данный сертификат является результатом симулятора Национального сертификата на платформе Zehin.",
-    "modeNationalCert": "Национальный сертификат"
+    "modeNationalCert": "Национальный сертификат",
+    "referralBonusLine": "🎁 Скидка 50% при регистрации по этой ссылке",
+    "toifaHeader": "КВАЛИФИКАЦИОННАЯ АТТЕСТАЦИЯ ПЕДАГОГИЧЕСКИХ КАДРОВ",
+    "toifaSubBadge": "СИМУЛЯТОР ПОЛОЖЕНИЯ ПКМ №572 · 100-БАЛЛЬНАЯ ШКАЛА",
+    "toifaSubjectLabel": "НАПРАВЛЕНИЕ АТТЕСТАЦИИ",
+    "toifaScoreLabel": "ОФИЦИАЛЬНЫЙ БАЛЛ АТТЕСТАЦИИ",
+    "toifaVazirLine": "🏅 Порог кандидата на +70% надбавку Фонда министра (86+)",
+    "toifaCandidate": "Педагог",
+    "toifaDisclaimer": "* Данный лист результатов является диагностическим заключением симулятора Zehin."
   },
   "aboutPage": {
     "title": "О нас",
@@ -1888,7 +1905,8 @@
     "marginLabel": "Погрешность",
     "trendWeeks": "{{count}} нед.",
     "staleChip": "{{count}} разд. устарело",
-    "rushedChip": "{{count}} разд. с поспешными ответами"
+    "rushedChip": "{{count}} разд. с поспешными ответами",
+    "newMockExam": "Новый экзамен"
   },
   "trajectory": {
     "retentionTitle": "Закрыть очередь повторений",
@@ -1929,7 +1947,8 @@
     "compactTitle": "Краткая памятка",
     "compactMeta": "{{n}} ключевых фактов · ~{{min}} мин",
     "compactMetaShort": "~{{min}} мин чтения",
-    "openFull": "Полный конспект"
+    "openFull": "Полный конспект",
+    "shortBtn": "Конспект"
   },
   "pace": {
     "daysLeft": "До экзамена {{count}} дн.",

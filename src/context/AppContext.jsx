@@ -8,7 +8,7 @@ import { TOPICS } from '../data/mockData';
 import { setPedUser } from '../data/pedAudience';
 import { readContract, questionsForMinutes } from '../services/studyContract';
 import { examAtMs } from '../utils/examDate';
-import { mergePartnerSets, mergeActiveCategory } from '../utils/mergeRules';
+import { mergePartnerSets, mergeActiveCategory, mergeExamHistory, EXAM_HISTORY_MAX } from '../utils/mergeRules';
 import { getSettings } from '../utils/settingsCache';
 import {
   BUILTIN_CATEGORY_RESET_AT,
@@ -185,6 +185,7 @@ const buildDefaultState = () => {
     earlyQuestions: 0,
     perfectExamsCount: 0,
     examStreak90: 0,                        // ketma-ket 90%+ natijali testlar (sinov yo'nalishi)
+    examHistory: [],                        // oxirgi 20 ta sinov imtihoni tarixi (Toifa 100 ball / Milliy sertifikat 75 ball)
     achievements: { ami: 0, unvonTier: 1, unvonSince: null, tracks: {} }, // akademik yutuqlar: daraja + unvon (tracks.js)
     amiWeekly: { weekId, startAmi: 0 },     // haftalik AMI o'sishi uchun boshlang'ich nuqta (AmiCard «+N shu hafta»)
     categoryResets: {},                     // fan kesimida qo'llangan reset vaqtlari ({ chqbt: ms })
@@ -347,6 +348,9 @@ const mergeCloudAndLocal = (cloud, rawLocal) => {
   // g'olib — qoida `utils/mergeRules.js` da, testi bilan.
   const mergedCategory = mergeActiveCategory(cloud, local);
   if (mergedCategory) Object.assign(merged, mergedCategory);
+
+  const mergedExams = mergeExamHistory(cloud.examHistory, local.examHistory, EXAM_HISTORY_MAX);
+  if (mergedExams) merged.examHistory = mergedExams;
 
   // ⚠️ AUDIT 2026-08-06, T-15 BAND — `spacedCards` va `customMnemonics`
   // BIRLASHTIRILMASDI: `merged = {...cloud}` tufayli bulut nusxasi g'olib edi.
@@ -790,7 +794,8 @@ export const AppProvider = ({ children }) => {
               (backup.totalAnswered || 0) > (cloudData.totalAnswered || 0) ||
               (backup.totalScore || 0) > (cloudData.totalScore || 0) ||
               (backup.dailyStreak || 0) > (cloudData.dailyStreak || 0) ||
-              (backup.activeCategoryAt || 0) > (cloudData.activeCategoryAt || 0)
+              (backup.activeCategoryAt || 0) > (cloudData.activeCategoryAt || 0) ||
+              (backup.examHistory?.length || 0) > (cloudData.examHistory?.length || 0)
             ))
           );
           needsCloudWriteRef.current = hasUnsyncedLocal;
@@ -1486,6 +1491,12 @@ export const AppProvider = ({ children }) => {
       newState.activeDays = days;
 
       newState.lastActiveAt = new Date().toISOString();
+
+      // Sinov imtihoni urinishi (ExamPage) — alohida Firestore yozuvi qilmasdan shu paketda saqlanadi
+      if (results.examAttempt && typeof results.examAttempt === 'object') {
+        const nextExams = mergeExamHistory(prev.examHistory, [results.examAttempt], EXAM_HISTORY_MAX);
+        if (nextExams) newState.examHistory = nextExams;
+      }
 
       // Haftalik AMI o'sishi: hafta almashganda commit-dan OLDINGI AMI
       // boshlang'ich nuqta qilib yoziladi.

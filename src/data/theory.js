@@ -157,6 +157,33 @@ export const MATCH_DOMINANCE = 1.6;
 /** Va shu absolyut chegaradan yuqori — umuman aloqasiz bandni ko'rsatmaslik uchun. */
 export const MATCH_FLOOR = 0.16;
 
+// O'zbek va rus savollaridagi umumiy yordamchi so'zlar — ular mavzu o'zagini bildirmaydi
+const STOP_STEMS = new Set([
+  'qaysi', 'qanda', 'quyid', 'hisob', 'deyil', 'ifoda', 'togri', 'notog',
+  'javob', 'beril', 'topin', 'aniql', 'barch', 'uchun', 'bilan', 'asosi',
+  'jaray', 'holat', 'tushu', 'bolad', 'kerak', 'mumki', 'emas', ' qism',
+  'nima ', 'qacho', 'nechc', 'necha', 'iborat', 'kirad', 'kirma', 'taall',
+  'какой', 'какая', 'какие', 'когда', 'ответ', 'верны', 'являе', 'назыв',
+]);
+
+/**
+ * Agglyutinativ o'zbek qo'shimchalariga (-ning, -dagi, -lardan, -sining) chidamli
+ * o'zak (5 harfli stem) ajratuvchi. Masalan: "Vigotskiyning" -> "vigot",
+ * "zonasida" -> "zonas".
+ */
+function extractStems(normText) {
+  const stems = new Set();
+  if (!normText) return stems;
+  for (const token of normText.split(' ')) {
+    if (token.length < 4) continue;
+    const stem = token.slice(0, 5);
+    if (!STOP_STEMS.has(stem)) {
+      stems.add(stem);
+    }
+  }
+  return stems;
+}
+
 /**
  * @param {string} questionText  savol matni (+ to'g'ri javob bo'lsa yaxshiroq)
  * @param {object} theory        normalizeTheory natijasi
@@ -166,10 +193,41 @@ export function matchKeyPoint(questionText, theory) {
   const points = theory?.keyPoints || [];
   if (points.length === 0) return null;
 
-  const qSet = trigrams(normalizeText(questionText));
+  const qNorm = normalizeText(questionText);
+  const qSet = trigrams(qNorm);
   if (qSet.size === 0) return null;
+  const qStems = extractStems(qNorm);
 
-  const scores = points.map(p => jaccard(qSet, trigrams(normalizeText(`${p.t} ${p.d}`))));
+  const scores = points.map((p) => {
+    const titleNorm = normalizeText(p.t);
+    const fullNorm = normalizeText(`${p.t} ${p.d}`);
+    const triScore = jaccard(qSet, trigrams(fullNorm));
+
+    if (qStems.size === 0) return triScore;
+    const bodyStems = extractStems(fullNorm);
+    if (bodyStems.size === 0) return triScore;
+
+    let bodyHits = 0;
+    for (const s of qStems) {
+      if (bodyStems.has(s)) bodyHits += 1;
+    }
+    // Hech bo'lmasa bitta ma'noli o'zak mos kelmasa, umumiy qo'shimcha trigramlariga aldanmaymiz
+    if (bodyHits === 0) return triScore;
+
+    const stemCosine = bodyHits / Math.sqrt(qStems.size * bodyStems.size);
+    const titleStems = extractStems(titleNorm);
+    let titleHits = 0;
+    for (const s of titleStems) {
+      if (qStems.has(s)) titleHits += 1;
+    }
+    // Sarlavha aniq atama bo'lgani uchun (kamida 2 o'zak yoki 1 ta aniq atama + tana mosligi) mo''tadil ustama
+    const titleBonus = (titleStems.size > 0 && titleHits > 0 && (titleHits >= 2 || bodyHits >= 2))
+      ? 0.08 * (titleHits / titleStems.size)
+      : 0;
+
+    return Math.max(triScore, 0.45 * triScore + 0.55 * stemCosine + titleBonus);
+  });
+
   let bestIdx = 0;
   for (let i = 1; i < scores.length; i++) if (scores[i] > scores[bestIdx]) bestIdx = i;
   const best = scores[bestIdx];

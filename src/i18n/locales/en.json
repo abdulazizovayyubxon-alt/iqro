@@ -391,7 +391,10 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "batchSizeLabel": "Batch size",
+    "batchQuick15": "15 quick",
+    "batchFull50": "50 block"
   },
   "exam": {
     "daysLeft": "{{count}} days left",
@@ -516,7 +519,13 @@
     "paceOnTrack": "On schedule",
     "certEasy": "EASY",
     "certMedium": "MEDIUM",
-    "certHard": "HARD"
+    "certHard": "HARD",
+    "historyLast": "Last mock",
+    "historyBest": "Best",
+    "trajectoryTitle": "Mock exam trajectory",
+    "vsPrev": "vs previous attempt",
+    "firstBaseline": "Baseline attempt saved",
+    "quick15Btn": "15-q drill"
   },
   "review": {
     "toastLoadError": "Failed to load questions",
@@ -1684,7 +1693,15 @@
     "certDefaultUser": "Zehin User",
     "certDateMeta": "Date: {{date}}   ·   ⏱ 45 questions / {{min}} minutes",
     "certDisclaimer": "* This certificate is a result of the National Certificate Simulator on the Zehin platform.",
-    "modeNationalCert": "National Certificate"
+    "modeNationalCert": "National Certificate",
+    "referralBonusLine": "🎁 50% discount when registering via this link",
+    "toifaHeader": "TEACHER QUALIFICATION CATEGORY ATTESTATION",
+    "toifaSubBadge": "CM REG. NO. 572 SIMULATOR · OFFICIAL 100-POINT SCALE",
+    "toifaSubjectLabel": "ATTESTATION SUBJECT",
+    "toifaScoreLabel": "OFFICIAL ATTESTATION SCORE",
+    "toifaVazirLine": "🏅 Eligible for +70% Minister's Fund bonus nomination (86+)",
+    "toifaCandidate": "Educator",
+    "toifaDisclaimer": "* This score sheet is a diagnostic summary from the Zehin attestation simulator."
   },
   "aboutPage": {
     "title": "About Us",
@@ -1888,7 +1905,8 @@
     "marginLabel": "Margin of error",
     "trendWeeks": "{{count}} weeks",
     "staleChip": "{{count}} sections stale",
-    "rushedChip": "{{count}} sections answered in a rush"
+    "rushedChip": "{{count}} sections answered in a rush",
+    "newMockExam": "New mock"
   },
   "trajectory": {
     "retentionTitle": "Clear the review queue",
@@ -1929,7 +1947,8 @@
     "compactTitle": "Quick recap",
     "compactMeta": "{{n}} key facts · ~{{min}} min",
     "compactMetaShort": "~{{min}} min read",
-    "openFull": "Full summary"
+    "openFull": "Full summary",
+    "shortBtn": "Summary"
   },
   "pace": {
     "daysLeft": "{{count}} days until the exam",

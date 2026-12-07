@@ -11,7 +11,7 @@ import { useAdmin } from '../hooks/useAdmin';
 import { TOPICS, SUBJECTS, isComingSoon } from '../data/mockData';
 import { topicsOfCategory } from '../data/pedAudience';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, ChevronLeft, ChevronRight, Flag, MessageCircle, Eye, EyeOff, Share2, GraduationCap, FileText, BookOpen, ClipboardList, Crosshair, Check, BadgeCheck, CalendarDays, Lock, Award } from 'lucide-react';
+import { Clock, ChevronLeft, ChevronRight, Flag, MessageCircle, Eye, EyeOff, Share2, GraduationCap, FileText, BookOpen, ClipboardList, Crosshair, Check, BadgeCheck, CalendarDays, Lock, Award, TrendingUp, Zap } from 'lucide-react';
 import { reconcileAchievements, nextMilestones } from '../data/tracks';
 import NextMilestoneLine from '../components/achievements/NextMilestoneLine';
 import { useMilestoneAction } from '../hooks/useMilestoneAction';
@@ -27,6 +27,7 @@ import QuestionWatermark from '../components/shared/QuestionWatermark';
 import QuestionMedia from '../components/QuestionMedia';
 import ExamTimer from '../components/test/ExamTimer';
 import ExamRulesModal from '../components/test/ExamRulesModal';
+import TheoryModal from '../components/theory/TheoryModal';
 import {
   deadlineFromSession, sessionHasTime, shouldFinalizeExpired,
 } from '../utils/examClock';
@@ -167,6 +168,7 @@ const ExamPage = () => {
   //   `4/17` hisoblagichi turadi.
   const [reviewQueue, setReviewQueue] = useState([]);
   const [showShareCard, setShowShareCard] = useState(false);
+  const [theoryTopic, setTheoryTopic] = useState(null); // { id, name } | null
   const EXAM_FONT_SCALES = [1, 1.15, 1.3, 1.45];
 const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token}) * ${scale}), ${maxPx}px)` : `var(${token})`);
   const [fontScale, setFontScale] = useState(() => {
@@ -1055,6 +1057,26 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
     // Wall-clock (Date.now - startTime) resume'dan keyin noto'g'ri bo'lardi
     // (ilovadan tashqarida o'tgan vaqtni ham qo'shib yuborardi).
     results.sessionTime = Object.values(questionTimesRef.current).reduce((a, b) => a + b, 0);
+    // Kamida 1 ta savolga javob berilgan sinov imtihonini tarixga muhrlaymiz (0 extra Firestore write)
+    if (Object.keys(answers).length > 0 && questions.length > 0) {
+      const isNat = examType === 'national_cert';
+      const certSnap = isNat ? calculateMilliyCertResult(questions, answers, cat) : null;
+      const toifaSnap = !isNat ? calculateToifaResult(questions, answers) : null;
+      results.examAttempt = {
+        id: `${startTimeMs}_${cat}`,
+        at: Date.now(),
+        cat,
+        mode: examType,
+        score: isNat ? certSnap.raschScore : toifaSnap.score100,
+        maxScore: isNat ? certSnap.maxRaschScore : toifaSnap.maxScore,
+        grade: isNat
+          ? (certSnap.grade || null)
+          : (toifaSnap.shortLabel && toifaSnap.shortLabel !== '—' ? toifaSnap.shortLabel : null),
+        correct: results.correctCount,
+        total: questions.length,
+        sec: results.sessionTime || 0,
+      };
+    }
     const commitResult = batchCommitResults(results);
     setExamEarnedPoints(commitResult?.earnedPoints || 0);
     setExamGained(commitResult?.gained || []);
@@ -1438,6 +1460,47 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
               </label>
             </div>
           )}
+
+          {/* 📈 Oldingi sinov imtihonlari ko'rsatkichi (shu fan va format bo'yicha) */}
+          {(() => {
+            const past = (state.examHistory || []).filter(
+              h => h && h.cat === cat && (isNationalCertMode ? h.mode === 'national_cert' : h.mode !== 'national_cert')
+            );
+            if (past.length === 0) return null;
+            const latest = past[past.length - 1];
+            const bestScore = Math.max(...past.map(p => Number(p.score) || 0));
+            const firstScore = Number(past[0].score) || 0;
+            const delta = Math.round(((Number(latest.score) || 0) - firstScore) * 10) / 10;
+            return (
+              <div style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap',
+                padding: '11px 14px', borderRadius: 13, marginBottom: 16,
+                background: 'var(--bg2)', border: '1px solid var(--border)', textAlign: 'left',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <TrendingUp size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text2)', lineHeight: 1.4 }}>
+                    <strong style={{ color: 'var(--text)' }}>{t('exam.historyLast', 'Oxirgi sinov')}:</strong>{' '}
+                    {latest.score}/{latest.maxScore} {t('exam.certBall', 'ball')}
+                    {latest.grade ? ` (${latest.grade})` : ''}
+                    {' · '}
+                    <span style={{ color: 'var(--text3)' }}>
+                      {t('exam.historyBest', 'Rekord')}: <strong>{bestScore}</strong>
+                    </span>
+                  </div>
+                </div>
+                {past.length >= 2 && (
+                  <span style={{
+                    fontSize: 'var(--fs-2xs)', fontWeight: 800, padding: '3px 8px', borderRadius: 7,
+                    background: delta >= 0 ? 'var(--green-bg)' : 'var(--amber-bg)',
+                    color: delta >= 0 ? 'var(--green)' : 'var(--amber)',
+                  }}>
+                    {delta >= 0 ? `+${delta}` : delta} {t('exam.certBall', 'ball')} ({past.length}×)
+                  </span>
+                )}
+              </div>
+            );
+          })()}
 
           <motion.button
             whileHover={{ scale: 1.01, y: -1 }}
@@ -1825,6 +1888,70 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
             </div>
           )}
 
+          {/* 📈 SINOV IMTIHONLARI O'SISH DINAMIKASI */}
+          {(() => {
+            const isNat = examType === 'national_cert';
+            const sameHistory = (state.examHistory || []).filter(
+              h => h && h.cat === cat && (isNat ? h.mode === 'national_cert' : h.mode !== 'national_cert')
+            );
+            if (sameHistory.length === 0) return null;
+            const recent = sameHistory.slice(-5);
+            const cur = recent[recent.length - 1];
+            const prev = recent.length >= 2 ? recent[recent.length - 2] : null;
+            const diff = prev ? Math.round(((Number(cur.score) || 0) - (Number(prev.score) || 0)) * 10) / 10 : null;
+            return (
+              <div style={{
+                background: 'var(--bg2)', border: '1px solid var(--border)',
+                borderRadius: 16, padding: '14px 18px', marginBottom: 16, textAlign: 'left',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <TrendingUp size={16} style={{ color: 'var(--accent)' }} />
+                    <strong style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)', fontWeight: 800 }}>
+                      {t('exam.trajectoryTitle', 'Sinov imtihonlari dinamikasi')}
+                    </strong>
+                  </div>
+                  {diff !== null ? (
+                    <span style={{
+                      fontSize: 'var(--fs-xs)', fontWeight: 800, padding: '3px 9px', borderRadius: 8,
+                      background: diff > 0 ? 'var(--green-bg)' : diff < 0 ? 'var(--amber-bg)' : 'var(--bg3)',
+                      color: diff > 0 ? 'var(--green)' : diff < 0 ? 'var(--amber)' : 'var(--text2)',
+                    }}>
+                      {diff > 0 ? `+${diff}` : diff} {t('exam.certBall', 'ball')} {t('exam.vsPrev', 'oldingi sinovga nisbatan')}
+                    </span>
+                  ) : (
+                    <span style={{ fontSize: 'var(--fs-2xs)', fontWeight: 700, color: 'var(--text3)' }}>
+                      {t('exam.firstBaseline', '1-tayanch ko\'rsatkich saqlandi')}
+                    </span>
+                  )}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  {recent.map((att, idx) => {
+                    const isLatest = idx === recent.length - 1;
+                    const attemptNo = sameHistory.length - recent.length + idx + 1;
+                    return (
+                      <React.Fragment key={att.id || idx}>
+                        <div style={{
+                          padding: '5px 10px', borderRadius: 9,
+                          background: isLatest ? 'var(--blue-bg)' : 'var(--bg3)',
+                          border: isLatest ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+                          fontSize: 'var(--fs-xs)', fontWeight: isLatest ? 800 : 600,
+                          color: isLatest ? 'var(--accent)' : 'var(--text2)',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}>
+                          #{attemptNo}: {att.score}{att.grade ? ` · ${att.grade}` : ''}
+                        </div>
+                        {idx < recent.length - 1 && (
+                          <span style={{ color: 'var(--text3)', fontSize: 'var(--fs-xs)', fontWeight: 700 }}>→</span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
+
           {/* Sessiyada olingan darajalar + keyingi bosqich (akademik sokin) */}
           {(examGained.length > 0 || nextMs) && (
             <div style={{
@@ -1959,10 +2086,45 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
                       <div style={{ height: 4, background: 'var(--bg3)', borderRadius: 2, overflow: 'hidden' }}>
                         <div style={{ height: '100%', width: `${w.accuracy}%`, background: color, borderRadius: 2 }} />
                       </div>
-                      <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', marginTop: 4 }}>
-                        {w.enough
-                          ? t('exam.weakLoss', { count: lost })
-                          : t('results.notEnoughData')}
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
+                        <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)' }}>
+                          {w.enough
+                            ? t('exam.weakLoss', { count: lost })
+                            : t('results.notEnoughData')}
+                        </div>
+                        {typeof w.topicId === 'number' && w.topicId >= 0 && (
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                            <button
+                              type="button"
+                              onClick={() => setTheoryTopic({ id: w.topicId, name: w.name })}
+                              style={{
+                                display: 'inline-flex', alignItems: 'center', gap: 4,
+                                padding: '4px 9px', borderRadius: 7,
+                                background: 'var(--bg2)', border: '1px solid var(--border)',
+                                color: 'var(--text2)', fontSize: 'var(--fs-2xs)', fontWeight: 700,
+                                cursor: 'pointer', fontFamily: 'inherit',
+                              }}
+                            >
+                              <BookOpen size={11} /> {t('theory.shortBtn', 'Konspekt')}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                updateState({ topicId: w.topicId, testMode: 'exam', topicSubset: null });
+                                navigate('/test', { state: { batchSize: 15, freshDrill: true } });
+                              }}
+                              style={{
+                                display: 'inline-flex', alignItems: 'center', gap: 4,
+                                padding: '4px 9px', borderRadius: 7,
+                                background: 'var(--accent)', border: 'none',
+                                color: '#fff', fontSize: 'var(--fs-2xs)', fontWeight: 700,
+                                cursor: 'pointer', fontFamily: 'inherit',
+                              }}
+                            >
+                              <Zap size={11} /> {t('exam.quick15Btn', '15 savol mashq')}
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   );
@@ -2165,8 +2327,16 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
           certGrade={certResult?.grade}
           raschScore={certResult?.raschScore}
           certResult={certResult}
+          toifaResult={toifaResult}
           userName={user?.displayName}
           showToast={showToast}
+        />
+
+        <TheoryModal
+          open={!!theoryTopic}
+          onClose={() => setTheoryTopic(null)}
+          topicId={theoryTopic?.id}
+          topicName={theoryTopic?.name}
         />
       </motion.div>
     );

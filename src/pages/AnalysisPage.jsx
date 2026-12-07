@@ -20,7 +20,7 @@ import { usePedAudience } from '../data/pedAudience';
 import { examTotal } from '../config';
 import { useStudyContract } from '../hooks/useStudyContract';
 import { runStep } from '../hooks/useNextPlanStep';
-import { ClipboardList, BookOpen } from 'lucide-react';
+import { ClipboardList, BookOpen, TrendingUp, GraduationCap } from 'lucide-react';
 import TheoryModal from '../components/theory/TheoryModal';
 
 // Kunlik vaqt byudjeti endi o'quv shartnomasida (services/studyContract.js).
@@ -87,6 +87,12 @@ const AnalysisPage = () => {
   const trend = useMemo(
     () => readinessTrend((state.readinessHistory || {})[cat] || []),
     [state.readinessHistory, cat]
+  );
+
+  // Shu fan bo'yicha topshirilgan sinov imtihonlari tarixi
+  const catExams = useMemo(
+    () => (state.examHistory || []).filter(h => h && h.cat === cat),
+    [state.examHistory, cat]
   );
 
   // Byudjet o'zgarishi shartnomaga yoziladi — Firestore'ga ham ketadi va
@@ -185,6 +191,63 @@ const AnalysisPage = () => {
               </div>
             ))}
           </div>
+
+          {/* Sinov imtihonlari tarixi va o'sish ko'rsatkichi */}
+          {catExams.length > 0 && (
+            <div className="glass-panel" style={{ padding: '14px 16px', marginTop: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 'var(--fs-md)', fontWeight: 800, color: 'var(--text)' }}>
+                  <TrendingUp size={16} style={{ color: 'var(--accent)' }} />
+                  {t('exam.trajectoryTitle', 'Sinov imtihonlari dinamikasi')}
+                </div>
+                <button
+                  onClick={() => navigate('/exam')}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 5,
+                    background: 'var(--blue-bg)', color: 'var(--accent)', border: '1px solid var(--border)',
+                    borderRadius: 8, padding: '4px 10px', fontSize: 'var(--fs-2xs)', fontWeight: 800,
+                    cursor: 'pointer', fontFamily: 'inherit',
+                  }}
+                >
+                  <GraduationCap size={13} /> {t('analysis.newMockExam', 'Yangi sinov')}
+                </button>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+                {catExams.slice(-4).reverse().map((att) => (
+                  <div
+                    key={att.id}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+                      padding: '8px 10px', borderRadius: 10, background: 'var(--bg3)',
+                      fontSize: 'var(--fs-xs)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                      <span style={{ fontWeight: 700, color: 'var(--text)' }}>
+                        {att.mode === 'national_cert' ? 'Milliy sertifikat' : 'Toifa attestatsiyasi'}
+                      </span>
+                      <span style={{ color: 'var(--text3)', fontSize: 'var(--fs-2xs)' }}>
+                        {new Date(att.at).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+                      {att.grade && (
+                        <span style={{
+                          padding: '2px 7px', borderRadius: 6, background: 'var(--blue-bg)',
+                          color: 'var(--accent)', fontWeight: 800, fontSize: 'var(--fs-2xs)',
+                        }}>
+                          {att.grade}
+                        </span>
+                      )}
+                      <strong style={{ color: 'var(--text)', fontSize: 'var(--fs-sm)' }}>
+                        {att.score}/{att.maxScore}
+                      </strong>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Bo'limlar bo'yicha batafsil jadval */}
           <div style={{

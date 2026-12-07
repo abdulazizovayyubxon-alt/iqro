@@ -91,3 +91,52 @@ export function mergeActiveCategory(cloud, local) {
   // (faqat lokalda bor yoki ikkalasida ham yo'q) lokal nusxa ustun.
   return pick(cAt ? c : l);
 }
+
+export const EXAM_HISTORY_MAX = 20;
+
+/**
+ * Sinov imtihonlari tarixini (`examHistory`) bulut va lokal zaxiradan birlashtiradi.
+ *
+ * Qoida:
+ *   - Har bir tugallangan imtihon o'zgarmas hodisa (`id` yoki `at_cat_mode` bo'yicha union);
+ *   - Xronologik tartiblanadi (`at` o'sish tartibida);
+ *   - `userStats` hujjati shishib ketmasligi uchun faqat oxirgi `maxItems` (20 ta, ~1.8 KB) saqlanadi;
+ *   - Ikkala manba ham bo'sh bo'lsa `null` qaytaradi.
+ *
+ * @param {Array} [cloudList]
+ * @param {Array} [localList]
+ * @param {number} [maxItems=20]
+ * @returns {Array|null}
+ */
+export function mergeExamHistory(cloudList, localList, maxItems = EXAM_HISTORY_MAX) {
+  const c = Array.isArray(cloudList) ? cloudList : [];
+  const l = Array.isArray(localList) ? localList : [];
+  if (c.length === 0 && l.length === 0) return null;
+
+  const byId = new Map();
+  for (const item of [...c, ...l]) {
+    if (!item || typeof item !== 'object') continue;
+    const at = Number(item.at) || 0;
+    if (!item.cat || at <= 0) continue;
+    const key = String(item.id || `${at}_${item.cat}_${item.mode || 'standard'}`);
+    const prev = byId.get(key);
+    if (!prev || (Number(item.score) || 0) >= (Number(prev.score) || 0)) {
+      byId.set(key, {
+        id: key,
+        at,
+        cat: String(item.cat),
+        mode: String(item.mode || 'standard'),
+        score: Number(item.score) || 0,
+        maxScore: Number(item.maxScore) || (item.mode === 'national_cert' ? 75 : 100),
+        grade: item.grade ? String(item.grade) : null,
+        correct: Number(item.correct) || 0,
+        total: Number(item.total) || 0,
+        sec: Number(item.sec) || 0,
+      });
+    }
+  }
+
+  if (byId.size === 0) return null;
+  const sorted = [...byId.values()].sort((a, b) => a.at - b.at);
+  return sorted.slice(-Math.max(1, maxItems));
+}

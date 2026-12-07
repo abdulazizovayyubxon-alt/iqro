@@ -16,7 +16,7 @@ import { TOPICS, SUBJECTS, isComingSoon } from '../data/mockData';
 import { topicsOfCategory, usePedAudience } from '../data/pedAudience';
 import ComingSoonNotice from '../components/ComingSoonNotice';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RefreshCw, ArrowLeft, X } from 'lucide-react';
+import { RefreshCw, ArrowLeft, X, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { prefersReducedMotion } from '../utils/motion';
 import ObjectionModal from '../components/shared/ObjectionModal';
@@ -34,6 +34,7 @@ import { buildMistakeDrill, mistakeKey } from '../engine/mistakeQueue';
 import { loadFreshCategoryBank, reconcileReviewDataWithBank, looseQuestionKey } from '../utils/syncUserReviewCache';
 import { examAtMs } from '../utils/examDate';
 import { getOrCreateDeviceId } from '../utils/phone';
+import { shuffleQuestionOptions } from '../utils/optionShuffle';
 import { AnalyticsEvents } from '../services/analytics';
 import { submitQuestionRequest, hasRequested } from '../services/questionRequests';
 import { reportEmptyTopic, reportExhaustedTopic } from '../services/contentGaps';
@@ -103,6 +104,18 @@ const readTimerMode = () => {
     return TIMER_MODES.includes(v) ? v : 'stopwatch';
   } catch {
     return 'stopwatch';
+  }
+};
+
+const BATCH_SIZE_KEY = 'zehin_batch_size';
+const QUICK_BATCH_SIZE = 15;
+const readPreferredBatchSize = (overrideSize) => {
+  if (overrideSize === QUICK_BATCH_SIZE || overrideSize === BATCH_SIZE) return overrideSize;
+  try {
+    const saved = Number(localStorage.getItem(BATCH_SIZE_KEY));
+    return saved === QUICK_BATCH_SIZE ? QUICK_BATCH_SIZE : BATCH_SIZE;
+  } catch {
+    return BATCH_SIZE;
   }
 };
 
@@ -193,6 +206,14 @@ const TestPage = () => {
   const [gainedTiers, setGainedTiers] = useState([]); // shu sessiyada olingan track darajalari (muhr-qator)
   const [reward, setReward] = useState({ points: 0, freezes: 0 }); // daraja uchun berilgan ball/zaxira
   const [selectedBatch, setSelectedBatch] = useState(0);
+  const [activeBatchSize, setActiveBatchSize] = useState(() => readPreferredBatchSize(location.state?.batchSize));
+  const freshDrillRef = useRef(location.state?.freshDrill === true);
+  const handleBatchSizeChange = (nextSize) => {
+    if (nextSize === activeBatchSize) return;
+    setActiveBatchSize(nextSize);
+    setSelectedBatch(0);
+    try { localStorage.setItem(BATCH_SIZE_KEY, String(nextSize)); } catch { /* ignore */ }
+  };
   const [showBlockPicker, setShowBlockPicker] = useState(false); // Blok tanlash oynasi (blok chipi orqali)
 
   // New States: Difficulty Filter and Timer Mode
@@ -277,6 +298,7 @@ const TestPage = () => {
       topicSubset,
       poolStamp: poolStampRef.current,
       selectedBatch,
+      batchSize: activeBatchSize,
       currentQ,
       answers,
       comboCount,
@@ -384,8 +406,8 @@ const TestPage = () => {
       return;
     }
     if (fullPool.length > 0) {
-      const start = selectedBatch * BATCH_SIZE;
-      setQuestions(fullPool.slice(start, start + BATCH_SIZE));
+      const start = selectedBatch * activeBatchSize;
+      setQuestions(fullPool.slice(start, start + activeBatchSize));
       setCurrentQ(0);
       setFcFlipped(false);
       setAnswers({});
@@ -402,17 +424,17 @@ const TestPage = () => {
       setCurrentQ(0);
       setAnswers({});
     }
-  }, [selectedBatch, fullPool]);
+  }, [selectedBatch, fullPool, activeBatchSize]);
 
   // Dashboard'dagi blok chipidan kelinganda (navigate state.openBlocks) — hovuz
   // yuklangach blok tanlagichni bir marta avtomatik ochamiz.
   const blockIntentRef = useRef(location.state?.openBlocks === true);
   useEffect(() => {
-    if (blockIntentRef.current && fullPool.length > BATCH_SIZE && mode !== 'mistakes') {
+    if (blockIntentRef.current && fullPool.length > activeBatchSize && mode !== 'mistakes') {
       blockIntentRef.current = false;
       setShowBlockPicker(true);
     }
-  }, [fullPool, mode]);
+  }, [fullPool, mode, activeBatchSize]);
 
   const generateFullPool = async () => {
     const currentReq = ++generateReqRef.current;
@@ -422,6 +444,10 @@ const TestPage = () => {
     if (!sessionCheckedRef.current) {
       sessionCheckedRef.current = true;
       const uid = user?.uid;
+      if (freshDrillRef.current) {
+        freshDrillRef.current = false;
+        if (uid) localforage.removeItem(sessionKeyFor(uid)).catch(() => {});
+      } else {
       try {
         // Tizimga kirmagan holatda tiklash UMUMAN qilinmaydi: egasi aniq
         // bo'lmagan sessiya begona qurilmada ochilmasligi kerak.
@@ -450,14 +476,16 @@ const TestPage = () => {
           const poolOk = pool && pool.length > 0 && p.stamp === s.poolStamp && versionOk;
 
           if (poolOk && currentReq === generateReqRef.current) {
+            const savedBatchSize = s.batchSize === QUICK_BATCH_SIZE ? QUICK_BATCH_SIZE : BATCH_SIZE;
             const batch = s.selectedBatch || 0;
-            const start = batch * BATCH_SIZE;
+            const start = batch * savedBatchSize;
             // `questions` saqlanmaydi — hovuzdan aynan shu formula bilan
             // qayta hosil qilinadi (blok effekti ham shuni ishlatadi).
-            const restored = pool.slice(start, start + BATCH_SIZE);
+            const restored = pool.slice(start, start + savedBatchSize);
             if (restored.length > 0) {
               isResumingRef.current = true;
               poolStampRef.current = s.poolStamp;
+              setActiveBatchSize(savedBatchSize);
               setFullPool(pool);
               setSelectedBatch(batch);
               setQuestions(restored);
@@ -477,6 +505,7 @@ const TestPage = () => {
         }
       } catch (err) {
         console.error("Load test session error:", err);
+      }
       }
     }
 
@@ -598,7 +627,7 @@ const TestPage = () => {
               opts: [`A) ${m.correct}`, 'B) —', 'C) —', 'D) —'],
               correct: 0,
             };
-          }).filter(q => q && q.correct >= 0);
+          }).filter(q => q && q.correct >= 0).map(q => shuffleQuestionOptions(q));
         }
       } else {
         // 1. Savol bazasi versiyasi — bitta hujjat (settings/version).
@@ -1184,13 +1213,14 @@ const TestPage = () => {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ maxWidth: 720, margin: '0 auto', padding: '12px 16px 80px' }}>
       {questions.length === 0 && <FreeMonthBanner onPayClick={() => setShowPremiumModal(true)} />}
 
-      {/* Header — fan + mavzu + blok chiplari (Dashboard bilan bir xil), pastida jami savol soni */}
+      {/* Header — fan + mavzu + blok chiplari (Dashboard bilan bir xil), pastida jami savol soni va 15/50 blok hajmi */}
       {(() => {
-        const totalBatches = Math.ceil(fullPool.length / BATCH_SIZE);
+        const totalBatches = Math.ceil(fullPool.length / activeBatchSize);
         const hasBlocks = mode !== 'mistakes' && totalBatches > 1;
-        const rangeStart = selectedBatch * BATCH_SIZE + 1;
-        const rangeEnd = Math.min((selectedBatch + 1) * BATCH_SIZE, fullPool.length);
+        const rangeStart = selectedBatch * activeBatchSize + 1;
+        const rangeEnd = Math.min((selectedBatch + 1) * activeBatchSize, fullPool.length);
         const openBlockPicker = () => setShowBlockPicker(true);
+        const canSwitchBatchSize = mode !== 'mistakes' && fullPool.length > QUICK_BATCH_SIZE;
         return (
           <div style={{ paddingBottom: 12, borderBottom: '1px solid var(--border)', marginBottom: 12 }}>
             <SubjectTopicChips
@@ -1199,17 +1229,55 @@ const TestPage = () => {
               SUBJECTS={SUBJECTS}
               TOPICS={TOPICS}
               setTopicId={setTopicId}
-              // Blok endi yuqorida uchinchi chip emas — savollar oralig'i yozuvining
-              // o'zi bosiladigan qatorga aylandi (bloklar bo'lmasa oddiy matn qoladi)
               belowRow={fullPool.length > 0 && mode !== 'mistakes' ? (
-                <BlockRow
-                  label={hasBlocks ? t('selector.blockOf', { n: selectedBatch + 1, total: totalBatches }) : null}
-                  hint={hasBlocks
-                    ? `${t('test.questionRange', { start: rangeStart, end: rangeEnd })} · ${t('test.totalAvailable', { count: formatCount(fullPool.length) })}`
-                    : t('test.totalAvailable', { count: formatCount(fullPool.length) })}
-                  onClick={hasBlocks ? openBlockPicker : undefined}
-                  ariaLabel={t('test.selectBlock')}
-                />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: 160 }}>
+                    <BlockRow
+                      label={hasBlocks ? t('selector.blockOf', { n: selectedBatch + 1, total: totalBatches }) : null}
+                      hint={hasBlocks
+                        ? `${t('test.questionRange', { start: rangeStart, end: rangeEnd })} · ${t('test.totalAvailable', { count: formatCount(fullPool.length) })}`
+                        : t('test.totalAvailable', { count: formatCount(fullPool.length) })}
+                      onClick={hasBlocks ? openBlockPicker : undefined}
+                      ariaLabel={t('test.selectBlock')}
+                    />
+                  </div>
+                  {canSwitchBatchSize && (
+                    <div
+                      role="group"
+                      aria-label={t('test.batchSizeLabel', 'Blok hajmi')}
+                      style={{
+                        display: 'inline-flex', background: 'var(--bg3)', borderRadius: 10,
+                        padding: 2, gap: 2, border: '1px solid var(--border)', flexShrink: 0,
+                      }}
+                    >
+                      {[
+                        { size: QUICK_BATCH_SIZE, label: t('test.batchQuick15', '15 tezkor'), icon: true },
+                        { size: BATCH_SIZE, label: t('test.batchFull50', '50 blok'), icon: false },
+                      ].map(opt => {
+                        const active = activeBatchSize === opt.size;
+                        return (
+                          <button
+                            key={opt.size}
+                            type="button"
+                            onClick={() => handleBatchSizeChange(opt.size)}
+                            style={{
+                              display: 'inline-flex', alignItems: 'center', gap: 3,
+                              padding: '4px 9px', borderRadius: 8, border: 'none',
+                              background: active ? 'var(--bg2)' : 'transparent',
+                              color: active ? 'var(--accent)' : 'var(--text3)',
+                              fontWeight: active ? 800 : 600, fontSize: 'var(--fs-2xs)',
+                              cursor: 'pointer', fontFamily: 'inherit',
+                              boxShadow: active ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+                            }}
+                          >
+                            {opt.icon && <Zap size={11} />}
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               ) : null}
             />
           </div>
@@ -1247,9 +1315,9 @@ const TestPage = () => {
               </div>
               <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px 30px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))', gap: 8 }}>
-                  {Array.from({ length: Math.ceil(fullPool.length / BATCH_SIZE) }).map((_, i) => {
-                    const start = i * BATCH_SIZE + 1;
-                    const end = Math.min((i + 1) * BATCH_SIZE, fullPool.length);
+                  {Array.from({ length: Math.ceil(fullPool.length / activeBatchSize) }).map((_, i) => {
+                    const start = i * activeBatchSize + 1;
+                    const end = Math.min((i + 1) * activeBatchSize, fullPool.length);
                     const isSel = selectedBatch === i;
                     return (
                       <button
@@ -1516,19 +1584,7 @@ const TestPage = () => {
                 if (isFreeLimitReached) { setShowPremiumModal(true); return; }
                 const wrongList = questions
                   .filter((q, idx) => answers[idx] !== q?.correct)
-                  .map((q) => {
-                    if (!Array.isArray(q.opts) || q.opts.length < 2 || typeof q.correct !== 'number') return q;
-                    const pairs = q.opts.map((opt, idx) => ({ opt, isCorrect: idx === q.correct }));
-                    for (let i = pairs.length - 1; i > 0; i--) {
-                      const j = Math.floor(Math.random() * (i + 1));
-                      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
-                    }
-                    return {
-                      ...q,
-                      opts: pairs.map(p => p.opt),
-                      correct: pairs.findIndex(p => p.isCorrect),
-                    };
-                  });
+                  .map((q) => shuffleQuestionOptions(q));
                 if (wrongList.length === 0) return;
                 setQuestions(wrongList);
                 setCurrentQ(0);
@@ -1544,13 +1600,13 @@ const TestPage = () => {
               generateQuestions={generateQuestions}
               showToast={showToast}
               nextBatchLabel={(() => {
-                const totalBatches = Math.ceil(fullPool.length / BATCH_SIZE);
+                const totalBatches = Math.ceil(fullPool.length / activeBatchSize);
                 if (selectedBatch >= totalBatches - 1) return null;
-                const start = (selectedBatch + 1) * BATCH_SIZE + 1;
-                const end = Math.min((selectedBatch + 2) * BATCH_SIZE, fullPool.length);
+                const start = (selectedBatch + 1) * activeBatchSize + 1;
+                const end = Math.min((selectedBatch + 2) * activeBatchSize, fullPool.length);
                 return `${start}–${end}`;
               })()}
-              onNextBatch={selectedBatch < Math.ceil(fullPool.length / BATCH_SIZE) - 1 ? () => {
+              onNextBatch={selectedBatch < Math.ceil(fullPool.length / activeBatchSize) - 1 ? () => {
                 setSelectedBatch(prev => prev + 1);
                 setShowResults(false);
               } : null}
