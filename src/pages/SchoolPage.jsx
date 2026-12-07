@@ -6,10 +6,11 @@ import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { ToastContext } from '../context/ToastContext';
 import { joinSchool, fetchSchoolStats, SCHOOL_ERRORS } from '../services/school';
+import { downloadMonitoringCsv, printMonitoringReport } from '../utils/reportExport';
 import { SUPPORT_URL, isPlayBuild } from '../config';
 import {
   School, Users, TrendingUp, ShieldCheck, LogIn, Send,
-  AlertTriangle, EyeOff, CheckCircle2, Building2, Loader2,
+  AlertTriangle, EyeOff, CheckCircle2, Building2, Loader2, Download, Printer,
 } from 'lucide-react';
 
 const inputStyle = {
@@ -213,9 +214,47 @@ const SchoolPage = () => {
             <span>{t('school.privacyNote')}</span>
           </div>
 
-          {/* O'qituvchilar ro'yxati — tayyorligi past birinchi */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 11, fontSize: 'var(--fs-lg)', fontWeight: 800, color: 'var(--text)' }}>
-            <Users size={17} style={{ color: 'var(--accent)' }} /> {t('school.membersTitle')}
+          {/* O'qituvchilar ro'yxati — tayyorligi past birinchi + Excel / PDF eksport */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 11 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 'var(--fs-lg)', fontWeight: 800, color: 'var(--text)' }}>
+              <Users size={17} style={{ color: 'var(--accent)' }} /> {t('school.membersTitle')}
+            </div>
+            {report.members.length > 0 && (
+              <div style={{ display: 'inline-flex', gap: 7, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  onClick={() => downloadMonitoringCsv(report.members, { orgName: report.school?.name || 'maktab' })}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 5,
+                    padding: '6px 11px', borderRadius: 9, border: '1px solid var(--border)',
+                    background: 'var(--bg2)', color: 'var(--text2)', fontSize: 'var(--fs-xs)',
+                    fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+                  }}
+                >
+                  <Download size={13} /> {t('school.exportCsv', 'Excel (CSV)')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const ok = printMonitoringReport({
+                      orgName: report.school?.name || "Ta'lim muassasasi",
+                      subtitle: [report.school?.region, report.school?.district].filter(Boolean).join(', ') || 'Attestatsiya monitoringi hisoboti',
+                      summary: report.summary || {},
+                      members: report.members,
+                    });
+                    if (!ok) showToast(t('exam.toastError'), 'error');
+                  }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 5,
+                    padding: '6px 11px', borderRadius: 9, border: '1px solid var(--accent)',
+                    background: 'var(--blue-bg)', color: 'var(--accent)', fontSize: 'var(--fs-xs)',
+                    fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                  }}
+                >
+                  <Printer size={13} /> {t('school.exportPdf', 'PDF hisobot')}
+                </button>
+              </div>
+            )}
           </div>
 
           {report.members.length === 0 ? (

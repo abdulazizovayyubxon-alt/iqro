@@ -8,6 +8,7 @@ import { ArrowLeft, Eye, EyeOff, ShieldCheck, RefreshCw } from 'lucide-react';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useAppUpdate } from '../hooks/useAppUpdate';
 import BrandLogo from '../components/shared/BrandLogo';
+import PublicDemoModal from '../components/landing/PublicDemoModal';
 import { SUPPORT_URL } from '../config';
 import { prefersReducedMotion } from '../utils/motion';
 import { getPendingReferralCode } from '../services/referral';
@@ -412,6 +413,13 @@ export default function LoginPage() {
   // Telegramga o'tish tugma emas, HAQIQIY `<a href>`: Play ilovasi (TWA)
   // ichida `window.open` ba'zan jimgina bloklanadi.
   const [forgotOpen, setForgotOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('demo') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   const handleForgotPassword = () => {
     setAuthError('');
@@ -545,6 +553,34 @@ export default function LoginPage() {
                   </div>
                   {errorField === 'phone' && <p id="err-phone" role="alert" style={s.fieldError}>{authError}</p>}
                   <p style={s.phoneHelp}>{t('login.phoneSubtitle')}</p>
+
+                  {/* Interaktiv Vitrina — yangi mehmon ro'yxatdan o'tmasdan 5 ta savol va ustama kalkulyatorini sinab ko'ra oladi */}
+                  <button
+                    type="button"
+                    onClick={() => setDemoOpen(true)}
+                    style={{
+                      marginTop: 18, width: '100%', padding: '12px 14px', borderRadius: 14,
+                      background: 'var(--blue-bg)', border: '1.5px dashed var(--accent)',
+                      color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit',
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+                      textAlign: 'left',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, color: 'var(--accent)' }}>
+                        🎯 {t('demo.loginCtaTitle', "Avval 5 ta real savolni sinab ko'ring")}
+                      </div>
+                      <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text2)', marginTop: 2, fontWeight: 600 }}>
+                        {t('demo.loginCtaSub', "Ro'yxatdan o'tmasdan · Ilmiy izohlar va oylik ustama kalkulyatori")}
+                      </div>
+                    </div>
+                    <span style={{
+                      padding: '5px 10px', borderRadius: 9, background: 'var(--accent)',
+                      color: '#fff', fontSize: 'var(--fs-2xs)', fontWeight: 800, flexShrink: 0,
+                    }}>
+                      {t('demo.loginCtaBtn', 'Sinash →')}
+                    </span>
+                  </button>
                 </>
               )}
 
@@ -893,6 +929,15 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+
+      <PublicDemoModal
+        open={demoOpen}
+        onClose={() => setDemoOpen(false)}
+        onStartSignup={() => {
+          setDemoOpen(false);
+          setTimeout(() => phoneRef.current?.focus(), 120);
+        }}
+      />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAdmin } from '../hooks/useAdmin';
 import { ToastContext } from '../context/ToastContext';
 import { fetchPartnerStats, removePartnerMember, PARTNER_ERRORS, REMOVE_REASONS } from '../services/partner';
+import { downloadMonitoringCsv, printMonitoringReport } from '../utils/reportExport';
 import ConfirmDialog from '../components/shared/ConfirmDialog';
 import { SUBJECTS } from '../data/mockData';
 import { avatarUrl } from '../data/avatars';
@@ -12,7 +13,7 @@ import { APP_URL } from '../config';
 import {
   Users, TrendingUp, Share2, Copy, Check, Search, Zap, RefreshCw,
   Ticket, ArrowUpRight, Sparkles, UserCheck, Activity, ShieldAlert, BookOpen,
-  HelpCircle, ChevronDown, Link2, AlertCircle, Trophy, Crown, Medal, UserMinus
+  HelpCircle, ChevronDown, Link2, AlertCircle, Trophy, Crown, Medal, UserMinus, Download, Printer
 } from 'lucide-react';
 
 const GUIDE_KEY = 'zehin_partner_guide';
@@ -877,25 +878,69 @@ export default function PartnerPage() {
                 )}
               </div>
 
-              {/* Qidiruv inputi */}
-              <div style={{ position: 'relative', minWidth: 220 }}>
-                <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text3)' }} />
-                <input
-                  type="text"
-                  placeholder="Ism yoki ID bo'yicha qidirish..."
-                  value={searchQuery}
-                  onChange={e => { setSearchQuery(e.target.value); setVisibleCount(25); }}
-                  style={{
-                    width: '100%',
-                    padding: '8px 12px 8px 30px',
-                    borderRadius: 10,
-                    fontSize: 'var(--fs-xs)',
-                    border: '1.5px solid var(--border)',
-                    background: 'var(--bg2)',
-                    color: 'var(--text)',
-                    outline: 'none',
-                  }}
-                />
+              {/* Eksport + Qidiruv inputi */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                {filteredMembers.length > 0 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => downloadMonitoringCsv(filteredMembers, {
+                        orgName: data.promo?.campaign || data.promo?.code || 'guruh',
+                        hasSubject,
+                        subjectLabel,
+                      })}
+                      style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 5,
+                        padding: '8px 11px', borderRadius: 10, border: '1.5px solid var(--border)',
+                        background: 'var(--bg2)', color: 'var(--text2)', fontSize: 'var(--fs-xs)',
+                        fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
+                      }}
+                    >
+                      <Download size={13} /> Excel (CSV)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => printMonitoringReport({
+                        orgName: data.promo?.campaign || (data.promo?.code ? `Guruh: ${data.promo.code}` : 'Hamkor guruhi'),
+                        subtitle: hasSubject ? `${subjectLabel} fani bo'yicha o'zlashtirish monitoringi` : "Guruh ustozlari faolligi va natijalari",
+                        summary: {
+                          total: filteredMembers.length,
+                          active7d: data.summary?.active7d ?? '—',
+                          avgAccuracy: hasSubject ? data.summary?.subjectAvgAccuracy : data.summary?.avgAccuracy,
+                        },
+                        members: filteredMembers,
+                        hasSubject,
+                      })}
+                      style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 5,
+                        padding: '8px 11px', borderRadius: 10, border: '1.5px solid var(--accent)',
+                        background: 'var(--blue-bg)', color: 'var(--accent)', fontSize: 'var(--fs-xs)',
+                        fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit',
+                      }}
+                    >
+                      <Printer size={13} /> PDF hisobot
+                    </button>
+                  </>
+                )}
+                <div style={{ position: 'relative', minWidth: 220 }}>
+                  <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text3)' }} />
+                  <input
+                    type="text"
+                    placeholder="Ism yoki ID bo'yicha qidirish..."
+                    value={searchQuery}
+                    onChange={e => { setSearchQuery(e.target.value); setVisibleCount(25); }}
+                    style={{
+                      width: '100%',
+                      padding: '8px 12px 8px 30px',
+                      borderRadius: 10,
+                      fontSize: 'var(--fs-xs)',
+                      border: '1.5px solid var(--border)',
+                      background: 'var(--bg2)',
+                      color: 'var(--text)',
+                      outline: 'none',
+                    }}
+                  />
+                </div>
               </div>
             </div>
 

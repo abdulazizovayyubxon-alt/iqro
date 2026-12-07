@@ -14,8 +14,10 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Share2, Send } from 'lucide-react';
 import { APP_URL } from '../../config';
+import { useAuth } from '../../context/AuthContext';
 import { AnalyticsEvents } from '../../services/analytics';
 import { drawZehinLockup } from '../shared/BrandLogo';
+import { resolveShareLinks } from '../shared/ResultShareCard';
 
 const roundRect = (ctx, x, y, w, h, r) => {
   ctx.beginPath();
@@ -47,15 +49,18 @@ const drawPips = (ctx, x, y, tier, size = 7, gap = 5) => {
 };
 
 export default function PassportShareCard({
-  open, onClose, ami = 0, unvon = '', tracks = [], streak = 0, userName, showToast,
+  open, onClose, ami = 0, unvon = '', tracks = [], streak = 0, userName, referralCode, showToast,
 }) {
   const { t } = useTranslation();
+  const authCtx = useAuth();
+  const effectiveRefCode = referralCode ?? authCtx?.userDoc?.referralCode ?? null;
+  const { code: activeRefCode, shareUrl, displayUrl } = resolveShareLinks(APP_URL, effectiveRefCode);
   const canvasRef = useRef(null);
 
   useEffect(() => {
     if (open && canvasRef.current) draw(canvasRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, ami, unvon, streak]);
+  }, [open, ami, unvon, streak, displayUrl]);
 
   const draw = async (canvas) => {
     const W = 640, H = 800;
@@ -150,9 +155,13 @@ export default function PassportShareCard({
     ctx.lineTo(W - 80, 710);
     ctx.stroke();
     ctx.fillStyle = '#1180B8';
-    ctx.font = '800 19px Inter, system-ui, sans-serif';
-    const url = (APP_URL || '').replace(/^https?:\/\//, '');
-    ctx.fillText(t('shareCard.tryToo', { url }), W / 2, 748);
+    ctx.font = '800 18px Inter, system-ui, sans-serif';
+    ctx.fillText(t('shareCard.tryToo', { url: displayUrl }), W / 2, 746);
+    if (activeRefCode) {
+      ctx.fillStyle = '#1F9D55';
+      ctx.font = '700 12px Inter, system-ui, sans-serif';
+      ctx.fillText(t('shareCard.referralBonusLine', "🎁 Ushbu havola orqali ro'yxatdan o'tishda 50% chegirma beriladi"), W / 2, 768);
+    }
   };
 
   const getBlob = () => new Promise((resolve) => {
@@ -167,10 +176,11 @@ export default function PassportShareCard({
       const file = new File([blob], 'zehin-pasport.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         AnalyticsEvents.shareClick('passport', 'native');
+        const refSuffix = activeRefCode ? `\n🎁 50% chegirma havolasi: ${shareUrl}` : `\n👉 ${shareUrl}`;
         await navigator.share({
           files: [file],
           title: t('tracks.passportShareTitle'),
-          text: t('tracks.passportShareText', { ami, unvon }),
+          text: t('tracks.passportShareText', { ami, unvon }) + refSuffix,
         });
       } else {
         handleDownload();
@@ -192,8 +202,9 @@ export default function PassportShareCard({
 
   const handleTelegram = () => {
     AnalyticsEvents.shareClick('passport', 'telegram');
-    const text = t('tracks.passportShareText', { ami, unvon });
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(text)}`, '_blank');
+    const refBonusNote = activeRefCode ? '\n🎁 Havola orqali kirgan hamkasblarga 50% chegirma beriladi!' : '';
+    const text = t('tracks.passportShareText', { ami, unvon }) + refBonusNote;
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank');
   };
 
   return (

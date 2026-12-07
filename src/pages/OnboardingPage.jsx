@@ -389,7 +389,16 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
   const [step, setStep] = useState(0); // 0=maqsad 1=fan 2=vaqt 3=loading 4=tabrik
   const [dir, setDir] = useState(1);
   const [goal, setGoal]     = useState(null);
-  const [subject, setSubject] = useState(null);
+  const [subject, setSubject] = useState(() => {
+    try {
+      const fromDemo = localStorage.getItem('zehin_demo_subject');
+      if (fromDemo) {
+        localStorage.removeItem('zehin_demo_subject');
+        if (DATA_SUBJECTS.some(s => s.id === fromDemo && !s.comingSoon)) return fromDemo;
+      }
+    } catch { /* ignore */ }
+    return null;
+  });
   const [time, setTime]     = useState(null);
   const [, setSaving] = useState(false);
   // Bulutga yozuv bajarilmadimi (tarmoq yo'q) — oxirgi ekranda jim qator

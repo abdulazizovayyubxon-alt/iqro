@@ -2064,6 +2064,17 @@
     "reqSubmit": "Send",
     "reqRequired": "Enter the school name and phone number",
     "reqSent": "Request sent — we will contact you soon",
-    "reqSentBox": "Your request has been received. An operator will contact you."
+    "reqSentBox": "Your request has been received. An operator will contact you.",
+    "exportCsv": "Excel (CSV)",
+    "exportPdf": "PDF report"
+  },
+  "demo": {
+    "title": "Experience Zehin before signing up",
+    "subtitle": "5 real attestation questions & salary bonus calculator",
+    "tabQuiz": "5-Question Demo",
+    "tabRoi": "Bonus Calculator",
+    "loginCtaTitle": "Try 5 real attestation questions first",
+    "loginCtaSub": "No signup needed · Detailed explanations & salary bonus calculator",
+    "loginCtaBtn": "Try now →"
   }
 }

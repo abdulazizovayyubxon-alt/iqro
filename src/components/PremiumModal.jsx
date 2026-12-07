@@ -284,6 +284,9 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
       lines.push(`${t('premium.friendBonus', { amount: fmt(usedBonus) })}${remainingBonusAfter > 0 ? ` (qoldiq: ${fmt(remainingBonusAfter)})` : ''}`);
     }
     lines.push(`${t('premium.toPay')}: ${fmt(finalPrice)}`);
+    if (user?.displayName) lines.push(`Ism: ${user.displayName}`);
+    const rawPhone = userDoc?.phone || user?.phone || (user?.email?.endsWith('@iqro.uz') ? user.email.split('@')[0] : '');
+    if (rawPhone) lines.push(`Tel: +${String(rawPhone).replace(/^\+/, '')}`);
     const idLabel = user?.shortId ? `${user.shortId} (${user?.uid || ''})` : (user?.uid || '');
     lines.push(`ID: ${idLabel}`);
     return lines.join('\n');
@@ -545,7 +548,7 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
                 </div>
 
                 {/* Toifa ROI — obuna o'zini qachon oqlaydi (tungi rejim uchun theme varianti) */}
-                <RoiBlock price={finalPrice > 0 ? finalPrice : selectedPlan?.price} variant="theme" />
+                <RoiBlock price={finalPrice > 0 ? finalPrice : selectedPlan?.price} variant="theme" interactive />
 
                 {/* 1-qadamda ham chegirma/bonus darhol ko'rinib tursin */}
                 {bonusBanner}
@@ -789,6 +792,16 @@ const PremiumModal = ({ isOpen, onClose, source = 'unknown' }) => {
                     <strong style={{ fontSize: 'var(--fs-2xl)', fontWeight: 900, color: 'var(--accent)' }}>{fmt(finalPrice)}</strong>
                   </span>
                 </div>
+
+                {orderCopied && payMethod === 'telegram' && (
+                  <div style={{
+                    padding: '10px 12px', borderRadius: 12, marginBottom: 10,
+                    background: 'var(--green-bg)', border: '1px solid rgba(16,185,129,0.3)',
+                    color: 'var(--green)', fontSize: 'var(--fs-xs)', fontWeight: 700, lineHeight: 1.4, textAlign: 'center',
+                  }}>
+                    {t('premium.tgPasteReminder', "✅ Buyurtma nusxalandi! Ochilgan Telegram chatga «Qo'yish (Paste)» qilib yuboring.")}
+                  </div>
+                )}
 
                 {/* To'lash */}
                 <motion.button

@@ -2064,6 +2064,17 @@
     "reqSubmit": "Yuborish",
     "reqRequired": "Maktab nomi va telefon raqamini kiriting",
     "reqSent": "So'rov yuborildi — tez orada bog'lanamiz",
-    "reqSentBox": "So'rovingiz qabul qilindi. Operator siz bilan bog'lanadi."
+    "reqSentBox": "So'rovingiz qabul qilindi. Operator siz bilan bog'lanadi.",
+    "exportCsv": "Excel (CSV)",
+    "exportPdf": "PDF hisobot"
+  },
+  "demo": {
+    "title": "Zehin imkoniyatlarini sinab ko'ring",
+    "subtitle": "Ro'yxatdan o'tmasdan 5 ta real savol va ustama hisobi",
+    "tabQuiz": "5 savollik sinov",
+    "tabRoi": "Ustama kalkulyatori",
+    "loginCtaTitle": "Avval 5 ta real savolni sinab ko'ring",
+    "loginCtaSub": "Ro'yxatdan o'tmasdan · Ilmiy izohlar va oylik ustama kalkulyatori",
+    "loginCtaBtn": "Sinash →"
   }
 }
