@@ -39,6 +39,7 @@ export const BUILTIN_CATEGORY_RESET_AT = {
   iqtisod: 1796579300000, // 2026-12-06 — Iqtisodiy bilim asoslari v3 3 878 talik «Haqiqiy Imtihon Standarti» bazasi
   maktab_logoped: 1796608600000, // 2026-12-07 — Maktab logopediyasi v3 3 747 talik «Haqiqiy Imtihon Standarti» bazasi
   defektologiya: 1796626000000, // 2026-12-07 — Defektologiya v3 3 824 talik «Haqiqiy Imtihon Standarti» bazasi
+  pedmahorat: 1796635000000, // 2026-12-07 — Pedagogik mahorat va kasb standarti v3 4 375 talik (MTT + Maktab) «Haqiqiy Imtihon Standarti» bazasi
 };
 
 /**

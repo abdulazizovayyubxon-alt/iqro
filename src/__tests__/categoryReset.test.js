@@ -139,6 +139,8 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
         { id: 'iqt_1', qHash: 'h6h', topicId: 231, q: 'Iqtisodiy bilim asoslari savoli', nextReview: 6995 },
         { id: 'mlog_1', qHash: 'h6i', topicId: 239, q: 'Maktab logopediyasi savoli', nextReview: 6998 },
         { id: 'def_1', qHash: 'h6j', topicId: 246, q: 'Defektologiya savoli', nextReview: 6999 },
+        { id: 'ped_mtt_1', qHash: 'h6k', topicId: 167, q: 'MTT pedmahorat savoli', nextReview: 6999 },
+        { id: 'ped_sch_1', qHash: 'h6l', topicId: 204, q: 'Maktab pedmahorat savoli', nextReview: 6999 },
         { id: 'unreset_1', qHash: 'h7', topicId: 9999, q: 'Reset bo\'lmagan fan savoli', nextReview: 7000 },
       ],
       savedAt: BUILTIN_CATEGORY_RESET_AT.chqbt - 60_000,
@@ -159,6 +161,7 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(strippedBoth.stats.iqtisod.totalAnswered).toBe(0);
     expect(strippedBoth.stats.maktab_logoped.totalAnswered).toBe(0);
     expect(strippedBoth.stats.defektologiya.totalAnswered).toBe(0);
+    expect(strippedBoth.stats.pedmahorat.totalAnswered).toBe(0);
     expect(strippedBoth.totalScore).toBe(4250);
 
     // Resetdan KEYIN saqlangan lokal zaxira esa saqlanib qoladi
@@ -195,6 +198,9 @@ describe('categoryReset — fan kesimida xavfsiz nolga qaytarish', () => {
     expect(BUILTIN_CATEGORY_RESET_AT.defektologiya).toBeGreaterThan(1700000000000);
     const defIds = getCategoryTopicIds('defektologiya');
     expect([...defIds].sort((a, b) => a - b)).toEqual([246, 247, 248, 249, 250, 251, 252, 253]);
+    expect(BUILTIN_CATEGORY_RESET_AT.pedmahorat).toBeGreaterThan(1700000000000);
+    const pedIds = getCategoryTopicIds('pedmahorat');
+    expect([...pedIds].sort((a, b) => a - b)).toEqual([167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 204, 205, 206, 207]);
     const infoIds = getCategoryTopicIds('info');
     expect([...infoIds].sort((a, b) => a - b)).toEqual([39, 40, 41, 42, 43, 44, 45, 46]);
     const sportIds = getCategoryTopicIds('sport');
