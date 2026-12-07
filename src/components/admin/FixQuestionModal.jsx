@@ -4,11 +4,13 @@ import {
   doc, getDoc, updateDoc, collection, query, where, getDocs,
   writeBatch, addDoc,
 } from 'firebase/firestore';
+import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db } from '../../firebase';
-import { AlertTriangle, CheckCircle, Info, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Info, Sparkles, Trash2 } from 'lucide-react';
 import { useModalA11y } from '../../hooks/useModalA11y';
 import { logAdminAction } from '../../services/adminLog';
 import { qHashOf } from '../../utils/qHash';
+import { compressImage } from '../../utils/compressImage';
 
 export const REASON_LABELS = {
   wrong_answer: "Javob noto'g'ri",
@@ -57,6 +59,54 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
   const [loadError, setLoadError] = useState(null);
   const [replyNote, setReplyNote] = useState('');
   const [confirmRetire, setConfirmRetire] = useState(false);
+  const [uploadingImg, setUploadingImg] = useState(false);
+
+  const uploadFixImage = async (rawFile) => {
+    if (!rawFile) return;
+    if (!rawFile.type?.startsWith('image/')) {
+      showToast('Faqat rasm fayllari qabul qilinadi', 'error');
+      return;
+    }
+    setUploadingImg(true);
+    try {
+      const file = await compressImage(rawFile);
+      let finalUrl = null;
+      try {
+        const storageInstance = getStorage();
+        const ext = file.type === 'image/webp' ? 'webp' : (rawFile.name?.split('.').pop() || 'img');
+        const storageRef = ref(storageInstance, `questions/${Date.now()}.${ext}`);
+        await Promise.race([
+          uploadBytes(storageRef, file),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('storage_timeout')), 10000)),
+        ]);
+        finalUrl = await getDownloadURL(storageRef);
+      } catch {
+        const compactFile = await compressImage(rawFile, { maxEdge: 800, quality: 0.72 });
+        if (compactFile.size > 120 * 1024) {
+          throw new Error(`Rasm hajmi ≤120 KB bo'lishi kerak (hozir ${Math.round(compactFile.size / 1024)} KB) — rasmni qirqing yoki URL kiriting.`);
+        }
+        finalUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error("Rasmni o'qib bo'lmadi"));
+          reader.readAsDataURL(compactFile);
+        });
+      }
+      setDraft(prev => (prev ? { ...prev, image: finalUrl } : prev));
+      showToast('Rasm yuklandi!', 'success');
+    } catch (err) {
+      showToast('Rasm yuklashda xatolik: ' + err.message, 'error');
+    } finally {
+      setUploadingImg(false);
+    }
+  };
+
+  const handleFixPaste = (e) => {
+    const item = [...(e.clipboardData?.items || [])].find(i => i.type?.startsWith('image/'));
+    if (!item) return;
+    e.preventDefault();
+    uploadFixImage(item.getAsFile());
+  };
 
   const safeClose = useCallback(() => {
     if (!busy) onClose();
@@ -89,6 +139,7 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
             correct: Number.isInteger(q.correct) ? q.correct : 0,
             explanation: q.explanation || '',
             mnemonic: q.mnemonic || '',
+            image: q.image || '',
           });
         }
         if (sSnap && sSnap.exists()) setStats(sSnap.data());
@@ -174,6 +225,7 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
               options: [...modQ.opts],
               correct: modQ.correct,
               explanation: modQ.explanation,
+              image: modQ.image || '',
             };
           })
         : [];
@@ -237,6 +289,9 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
     if (draft.explanation.trim() !== String(question.explanation || '').trim()) {
       changes.push('ilmiy izoh boyitildi');
     }
+    if ((draft.image || '').trim() !== String(question.image || '').trim()) {
+      changes.push(draft.image?.trim() ? 'savol rasmi yangilandi' : 'nosoz rasm olib tashlandi');
+    }
     const summary = changes.length > 0
       ? changes.join('; ')
       : "savol va javob variantlari tekshirilib, me'yoriy manbaga moslashtirildi";
@@ -264,6 +319,7 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
       const cleanOpts = draft.opts.map(o => o.trim());
       const cleanExp = draft.explanation.trim();
       const cleanMnem = (draft.mnemonic || '').trim();
+      const cleanImg = (draft.image || '').trim();
       const nextHash = qHashOf(cleanQ);
 
       const savedPatch = {
@@ -272,6 +328,7 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
         correct: draft.correct,
         explanation: cleanExp,
         mnemonic: cleanMnem,
+        image: cleanImg,
         // K-3: savol matni o'zgardi — dublikat kaliti ham yangilanishi shart,
         // aks holda keyingi import bu savolni topa olmay dublikat yozardi.
         qHash: nextHash,
@@ -497,8 +554,50 @@ const FixQuestionModal = ({ objection, onClose, onResolved, showToast, adminEmai
                     style={{ minHeight: 70 }}
                     value={draft.q}
                     onChange={e => setDraft({ ...draft, q: e.target.value })}
+                    onPaste={handleFixPaste}
                     aria-label="Savol matni"
                   />
+                  <div style={{ marginTop: 6, marginBottom: 6 }}>
+                    {draft.image && (
+                      <div style={{ position: 'relative', display: 'inline-block', maxWidth: 180, marginBottom: 6 }}>
+                        <img
+                          src={draft.image}
+                          alt="Savol rasmi"
+                          style={{ width: '100%', maxHeight: 120, objectFit: 'contain', borderRadius: 8, border: '1px solid var(--border)' }}
+                        />
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline"
+                          style={{ position: 'absolute', top: 4, right: 4, padding: 4, background: 'var(--bg)', color: 'var(--red)' }}
+                          onClick={() => setDraft({ ...draft, image: '' })}
+                          title="Rasmni olib tashlash"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <input
+                        className="modal-input"
+                        style={{ flex: '1 1 180px' }}
+                        placeholder="Rasm URL yoki Ctrl+V (ixtiyoriy)"
+                        value={draft.image && !draft.image.startsWith('data:') ? draft.image : ''}
+                        onChange={e => setDraft({ ...draft, image: e.target.value.trim() })}
+                        onPaste={handleFixPaste}
+                        aria-label="Rasm manzili"
+                      />
+                      <label className="btn btn-sm btn-outline" style={{ cursor: uploadingImg ? 'wait' : 'pointer', margin: 0 }}>
+                        {uploadingImg ? 'Yuklanmoqda…' : '🖼️ Rasm'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          style={{ display: 'none' }}
+                          disabled={uploadingImg}
+                          onChange={e => { uploadFixImage(e.target.files?.[0]); e.target.value = ''; }}
+                        />
+                      </label>
+                    </div>
+                  </div>
                   {draft.opts.map((o, i) => (
                     <div key={i} className="admin-fix-opt-row">
                       <button

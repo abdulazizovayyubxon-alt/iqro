@@ -68,6 +68,7 @@ export const ADMIN_ACTIONS = {
   // beradi va eski seanslarni uzadi. Jurnalda ajralib turishi shart: "hisobim
   // o'g'irlandi" degan shikoyatda birinchi qaraladigan yozuv aynan shu.
   'user.reset_password': { label: 'Vaqtinchalik parol berildi', group: 'access', danger: true },
+  'user.clear_devices': { label: 'Faol qurilmalar tozalandi (0/2)', group: 'access' },
   'premium.grant': { label: 'Pro berildi', group: 'access' },
   'premium.revoke': { label: 'Pro bekor qilindi', group: 'access' },
   'partner.assign_code': { label: 'Hamkor kodi biriktirildi', group: 'access' },
@@ -123,6 +124,8 @@ export const ADMIN_ACTIONS = {
   // ── Tizim ──
   'log.resolve_group': { label: 'Xatolar guruhi belgilandi', group: 'system' },
   'log.delete': { label: "Xato yozuvi o'chirildi", group: 'system', danger: true },
+  'leaderboard.rebuild': { label: "Reyting surati qayta yig'ildi (30-fan ligasi)", group: 'system' },
+  'leaderboard.clean_user': { label: 'Foydalanuvchi reytingdan tozalandi', group: 'system', danger: true },
 };
 
 /**

@@ -25,6 +25,60 @@ import { EXAM_GOAL_SCORE, BATCH_SIZE } from '../config';
 
 const KEY = 'zehin_study_contract_v1';
 export const CONTRACT_EVENT = 'zehin:study-contract';
+const PENDING_ONBOARDING_KEY = (uid) => `zehin_pending_onboarding_${uid}`;
+
+/**
+ * Tarmoq uzilganda onboarding yozuvini navbatga qo'yish va keyingi kirishda yuborish.
+ * Alohida modulda turadi — `OnboardingPage.jsx` faqat komponent eksport qiladi (Fast Refresh toza)
+ * va `App.jsx` katta sahifa chunk'ini yuklamasdan sinxronlay oladi.
+ */
+export function queuePendingOnboarding(uid, payload) {
+  if (!uid || !payload) return;
+  try {
+    localStorage.setItem(PENDING_ONBOARDING_KEY(uid), JSON.stringify(payload));
+  } catch { /* private rejim */ }
+}
+
+export async function flushPendingOnboarding(uid) {
+  if (!uid) return false;
+  let raw = null;
+  try { raw = localStorage.getItem(PENDING_ONBOARDING_KEY(uid)); } catch { return false; }
+  if (!raw) return false;
+  try {
+    const payload = JSON.parse(raw);
+    await setDoc(doc(db, 'users', uid), payload, { merge: true });
+    localStorage.removeItem(PENDING_ONBOARDING_KEY(uid));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const CYR_MAP = {
+  а: 'a', б: 'b', в: 'v', г: 'g', ғ: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j',
+  з: 'z', и: 'i', й: 'y', к: 'k', қ: 'q', л: 'l', м: 'm', н: 'n', о: 'o',
+  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ў: 'o', ф: 'f', х: 'x', ҳ: 'h',
+  ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya',
+};
+
+/**
+ * Fan qidiruvi uchun Kirill ↔ Lotin va apostroflarni yagona shaklga keltiradi.
+ * Masalan: «математика» → «matematika», «бошланғич» → «boshlangich», «o'zbek» → «ozbek».
+ */
+export function normalizeOnboardingSearch(str) {
+  const lower = String(str || '').toLowerCase();
+  let out = '';
+  for (const ch of lower) {
+    if (ch in CYR_MAP) out += CYR_MAP[ch];
+    else out += ch;
+  }
+  return out
+    .replace(/['`‘’ʼʻ"]/g, '')
+    .replace(/o\+/g, 'o')
+    .replace(/g\+/g, 'g')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 /**
  * Maqsad foizi — malaka toifasi bo'yicha.
@@ -111,13 +165,7 @@ const readRaw = () => {
   }
 };
 
-/**
- * Amaldagi shartnoma.
- * @returns {{ toifa: string|null, dailyMinutes: number|null, targetScore: number,
- *             targetIsCustom: boolean, examQuestions: number }}
- */
-export const readContract = () => {
-  const c = readRaw();
+const buildContractView = (c = {}) => {
   const toifa = c.toifa || null;
   const custom = clampScore(c.targetScore);
   return {
@@ -130,11 +178,19 @@ export const readContract = () => {
 };
 
 /**
- * Shartnomani yangilash (qisman). Firestore'ga yozish uid berilganda bo'ladi.
+ * Amaldagi shartnoma.
+ * @returns {{ toifa: string|null, dailyMinutes: number|null, targetScore: number,
+ *             targetIsCustom: boolean }}
+ */
+export const readContract = () => buildContractView(readRaw());
+
+/**
+ * Shartnomani yangilash (qisman). Firestore'ga yozish uid berilganda va skipRemote=false bo'lganda bo'ladi.
  * @param {object} patch  { toifa?, dailyMinutes?, targetScore? }
  * @param {string} [uid]
+ * @param {{ skipRemote?: boolean }} [opts]
  */
-export const writeContract = (patch, uid) => {
+export const writeContract = (patch, uid, { skipRemote = false } = {}) => {
   const next = { ...readRaw() };
   if (uid) next.uid = uid;
   if ('toifa' in patch) next.toifa = patch.toifa || null;
@@ -146,14 +202,15 @@ export const writeContract = (patch, uid) => {
   // BOSHQA tablarda ishlaydi, shuning uchun o'z hodisamiz kerak)
   try { window.dispatchEvent(new Event(CONTRACT_EVENT)); } catch { /* SSR */ }
 
-  if (uid) {
+  if (uid && !skipRemote) {
     setDoc(doc(db, 'users', uid), {
       teacherCategory: next.toifa || '',
       studyDailyMinutes: next.dailyMinutes ?? null,
       studyTargetScore: next.targetScore ?? null,
     }, { merge: true }).catch(e => console.warn('Shartnoma sinxronlash xatosi:', e));
   }
-  return readContract();
+  // Private rejimda localStorage yopiq bo'lsa ham hisoblangan qiymat qaytariladi!
+  return buildContractView(next);
 };
 
 /**

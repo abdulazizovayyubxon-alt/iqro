@@ -19,7 +19,7 @@ import {
   ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Search, Plus, Edit3, FileText, Zap,
   Bell, Send, CheckCircle2, AlertCircle, Info, ArrowLeft, UploadCloud,
   Download, Crown, Database, RefreshCw, Inbox, School, CreditCard, Ticket, X,
-  Activity, Layers, Sparkles, MoreVertical, KeyRound, CalendarDays, Copy, Check, Flame
+  Activity, Layers, Sparkles, MoreVertical, KeyRound, CalendarDays, Copy, Check, Flame, Trophy, Smartphone
 } from 'lucide-react';
 
 import './AdminPage.css';
@@ -239,7 +239,20 @@ const getCategoryFromTopicId = (topicId) => {
 // OnboardingPage.jsx:366 va EditProfileModal.jsx:82. Shu sabab aggregatsiya
 // so'rovlarini to'g'ridan-to'g'ri `id` bo'yicha yuritsa bo'ladi.
 const SUBJECT_NAMES = Object.fromEntries(SUBJECTS.map(s => [s.id, s.name]));
+const SUBJECT_MAP = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
 const subjectName = (id) => (id ? (SUBJECT_NAMES[id] || id) : null);
+
+const formatAdminUserIdentity = (u) => {
+  if (!u) return "Identifikator yo'q";
+  const iqroMatch = typeof u.email === 'string' ? /^(\d{9,15})@iqro\.uz$/i.exec(u.email.trim()) : null;
+  const rawDigits = String(u.phone || u.phoneNumber || iqroMatch?.[1] || '').replace(/\D/g, '');
+  if (/^998\d{9}$/.test(rawDigits)) {
+    return `+998 ${rawDigits.slice(3, 5)} ${rawDigits.slice(5, 8)} ${rawDigits.slice(8, 10)} ${rawDigits.slice(10, 12)}`;
+  }
+  if (rawDigits.length >= 9) return `+${rawDigits}`;
+  if (u.email && !iqroMatch) return u.email;
+  return u.email || "Identifikator yo'q";
+};
 
 // EditProfileModal.jsx:16 dagi TOIFALAR bilan bir xil lug'at. ATAYLAB nusxa:
 // o'sha fayldan import qilish butun profil modalini (DateInput, i18n va h.k.)
@@ -334,6 +347,7 @@ const AdminPage = () => {
     if (!isAdmin || tab !== 'journal') return;
     if (errorLogs.length > 0 || errorsError) return;
     loadErrorLogs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
 
   const visibleErrorLogs = errorsShowResolved ? errorLogs : errorLogs.filter(e => !e.resolved);
@@ -467,6 +481,7 @@ const AdminPage = () => {
     if (!isAdmin || tab !== 'journal' || journalView !== 'actions') return;
     if (adminActions.length > 0 || actionsError) return;
     loadAdminActions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, journalView, isAdmin]);
 
   // ── Jurnal filtri ──
@@ -569,6 +584,7 @@ const AdminPage = () => {
   useEffect(() => {
     if (!isAdmin || tab !== 'payments') return;
     loadPayments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
 
   // ── Hisobni o'chirish arizalari (B-2) ──
@@ -607,6 +623,7 @@ const AdminPage = () => {
   useEffect(() => {
     if (!isAdmin || tab !== 'deletions') return;
     loadDeletionRequests();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
   const newDeletionRequests = deletionRequests.filter(r => r.status === 'pending').length;
   const doneDeletionRequests = deletionRequests.length - newDeletionRequests;
@@ -717,6 +734,9 @@ const AdminPage = () => {
   // ishlamagan). Farq muhim: ikkinchisi nosozlik, birinchisi shunchaki kutish.
   const [cronHealth, setCronHealth] = useState(undefined);
   const [cronTriggering, setCronTriggering] = useState(false);
+  const [lbRebuilding, setLbRebuilding] = useState(false);
+  const [objTopicRows, setObjTopicRows] = useState(null);
+  const [objTopicLoading, setObjTopicLoading] = useState(false);
   const [tgBotInfo, setTgBotInfo] = useState(undefined);
   const [tgBotConnecting, setTgBotConnecting] = useState(false);
 
@@ -764,6 +784,17 @@ const AdminPage = () => {
     entry.upserts.delete(String(id));
     entry.deletes.add(String(id));
   }, []);
+
+  // Yuborilmagan savol o'zgarishlari (dirtyBundleOpsRef) turganda tabni tasodifan yopishdan himoya
+  useEffect(() => {
+    if (!pendingPublish) return undefined;
+    const onBeforeUnload = (e) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [pendingPublish]);
   const [loading, setLoading] = useState(true);
   const [objectionsError, setObjectionsError] = useState(null);
   // E'tirozlar ro'yxati oynasi: listener shu chegara bilan ishlaydi (T-8),
@@ -880,7 +911,7 @@ const AdminPage = () => {
       // badge'idagi raqam FAQAT yuklangan 200 ta e'tirozdan hisoblanardi
       // (limit(200)) — go'yo jami son bo'lib ko'rinardi. Aggregatsiya
       // so'rovi 1000 hujjatga 1 o'qish, ya'ni deyarli bepul.
-      const [u, p, q, r, o, oAll, v, dr] = await Promise.all([
+      const [u, p, q, r, o, oAll, v, dr, sr] = await Promise.all([
         getCountFromServer(collection(db, 'users')),
         getCountFromServer(query(collection(db, 'users'), where('isPremium', '==', true))),
         getCountFromServer(collection(db, 'questions')),
@@ -896,6 +927,8 @@ const AdminPage = () => {
         // aks holda tab nishoni ochilmaguncha 0 bo'lib turardi (ya'ni yangi
         // ariza ko'zga tashlanmasdi).
         getCountFromServer(query(collection(db, 'deletionRequests'), where('status', '==', 'pending'))).catch(() => null),
+        // B2B Maktab so'rovlari — yangi direktor murojaati tab ochilmasdan ham ko'zga tashlansin
+        getCountFromServer(query(collection(db, 'schoolRequests'), where('status', '==', 'new'))).catch(() => null),
       ]);
       const unsolvedVal = o.data().count;
       const totalObjVal = oAll ? oAll.data().count : null;
@@ -907,6 +940,7 @@ const AdminPage = () => {
         unsolvedObjections: unsolvedVal,
         totalObjections: totalObjVal,
         pendingDeletions: dr ? dr.data().count : null,
+        newSchoolRequests: sr ? sr.data().count : 0,
       });
       if (totalObjVal !== null) {
         setObjCounts({ total: totalObjVal, unsolved: unsolvedVal });
@@ -1010,6 +1044,7 @@ const AdminPage = () => {
     if (!isAdmin || tab !== 'stats') return;
     if (subjectStats || subjectStatsLoading) return;
     loadSubjectStats();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
 
   // ── Kunlik faollik tarixi ────────────────────────────────────────────────
@@ -1133,6 +1168,124 @@ const AdminPage = () => {
       showToast(err?.message || "Cron'ni ishga tushirishda xatolik", 'error');
     } finally {
       setCronTriggering(false);
+    }
+  };
+
+  const handleRebuildLeaderboard = async () => {
+    if (lbRebuilding) return;
+    setLbRebuilding(true);
+    try {
+      const idToken = await auth.currentUser?.getIdToken();
+      if (!idToken) {
+        showToast("Tizimga qayta kiring (admin token topilmadi)", 'error');
+        return;
+      }
+      const resp = await fetch('/api/notify-admin?action=clean-leaderboard', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ rebuild: true }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        throw new Error(data?.error || `Server xatosi: ${resp.status}`);
+      }
+      logAdminAction('leaderboard.rebuild', 'settings/leaderboard', {
+        fanlar: data.subjects ?? 0,
+        top: data.all ?? 0,
+      });
+      showToast(`🏆 Reyting yangilandi (${data.subjects ?? 0} ta fan ligasi + Top-${data.all ?? 0})!`, 'success');
+    } catch (err) {
+      console.error('Rebuild leaderboard error:', err);
+      showToast(err?.message || 'Reytingni yangilashda xatolik', 'error');
+    } finally {
+      setLbRebuilding(false);
+    }
+  };
+
+  const handleCleanUserFromLeaderboard = (u) => {
+    if (!u?.id) return;
+    const label = u.displayName || u.shortId || u.email || u.id;
+    confirmAction(
+      `"${label}" foydalanuvchining ball va natijalarini umumiy reyting hamda 30-fan ligasidan tozalaysizmi?\n\n(Foydalanuvchining kirish hisobi va Pro obunasi O'CHMAYDI — faqat reyting/userStats tozalanadi.)`,
+      async () => {
+        try {
+          const idToken = await auth.currentUser?.getIdToken();
+          if (!idToken) throw new Error('Sessiya topilmadi — qaytadan kiring');
+          const resp = await fetch('/api/notify-admin?action=clean-leaderboard', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({ uid: u.id }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data?.error || `HTTP ${resp.status}`);
+          }
+          logAdminAction('leaderboard.clean_user', u.id, { kim: label });
+          showToast('🧹 Foydalanuvchi reyting va fan ligasidan tozalandi!', 'success');
+        } catch (err) {
+          showToast('Xatolik: ' + (err?.message || err), 'error');
+        }
+      }
+    );
+  };
+
+  const handleClearUserDevices = (u) => {
+    if (!u?.id) return;
+    const label = u.displayName || u.shortId || u.email || u.id;
+    confirmAction(
+      `"${label}" hisobiga bog'langan barcha faol qurilmalar ro'yxatini (0/2) tozalaysizmi?\n\nFoydalanuvchi o'zining yangi qurilmasidan bemalol kira oladi.`,
+      async () => {
+        try {
+          await withWriteTimeout(updateDoc(doc(db, 'users', u.id), { activeDevices: [] }));
+          syncUserLists(u.id, { activeDevices: [] });
+          setUserCard(prev => (prev?.id === u.id ? { ...prev, activeDevices: [] } : prev));
+          logAdminAction('user.clear_devices', u.id, { kim: label });
+          showToast('📱 Faol qurilmalar ro\'yxati tozalandi (0/2)!', 'success');
+        } catch (err) {
+          showToast(describeFirebaseError(err), 'error');
+        }
+      }
+    );
+  };
+
+  const loadObjTopicBreakdown = async () => {
+    if (objTopicLoading) return;
+    setObjTopicLoading(true);
+    try {
+      // GEMINI.md 1-qoida: faqat ochiq (`solved == false`) e'tirozlarni o'qiymiz;
+      // agar E'tirozlar tabida allaqachon yuklangan bo'lsa — 0 qo'shimcha Firestore read!
+      let openList = objections.filter(o => !o.solved);
+      if (openList.length === 0 && (unsolvedCount > 0)) {
+        const snap = await getDocs(
+          query(collection(db, 'objections'), where('solved', '==', false), limit(LIST_PAGE_SIZE))
+        );
+        openList = snap.docs.map(d => d.data());
+      }
+      const counts = {};
+      openList.forEach(o => {
+        const subLabel = SUBJECT_MAP[o.category]?.name || o.category || '';
+        const key = [subLabel, o.topic || 'Boshqa'].filter(Boolean).join(' · ');
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      const total = openList.length;
+      const rows = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([topic, count]) => ({
+          topic,
+          count,
+          pct: total > 0 ? Math.round((count / total) * 100) : 0,
+        }));
+      setObjTopicRows({ rows, total });
+    } catch (err) {
+      showToast("Mavzular kesimini yuklashda xatolik: " + (err?.message || err), 'error');
+    } finally {
+      setObjTopicLoading(false);
     }
   };
 
@@ -1537,17 +1690,17 @@ const AdminPage = () => {
 
   useEffect(() => {
     if (!isAdmin) return undefined;
-    // GEMINI.md 1-qoida: boshqa tablarda e'tirozlar o'qilmaydi (hisoblagichlar loadOverview da olingan).
-    if (tab !== 'objections' && tab !== 'stats') return undefined;
+    // GEMINI.md 1-qoida: boshqa tablarda (jumladan `stats` tabida!) e'tirozlar
+    // o'qilmaydi — hisoblagichlar `loadOverview` / `objCounts` da 2 o'qishda olingan.
+    if (tab !== 'objections') return undefined;
 
     setLoading(true);
     // Kompozit indeks talab qilmaslik uchun tenglik filtri (`where('solved', ...)`)
     // bilan `orderBy` qo'shilmaydi — tartiblash xotirada bajariladi.
     // Shu orqali 200 ta yopilgan e'tiroz ortida qolib ketgan eski ochiq e'tirozlar ham 100% topiladi!
-    const effectiveFilter = tab === 'stats' ? 'all' : filterSolved;
-    const q = effectiveFilter === 'unsolved'
+    const q = filterSolved === 'unsolved'
       ? query(collection(db, 'objections'), where('solved', '==', false), limit(objLimit))
-      : effectiveFilter === 'solved'
+      : filterSolved === 'solved'
         ? query(collection(db, 'objections'), where('solved', '==', true), limit(objLimit))
         : query(collection(db, 'objections'), orderBy('timestamp', 'desc'), limit(objLimit));
 
@@ -1656,6 +1809,7 @@ const AdminPage = () => {
   useEffect(() => {
     if (!isAdmin || tab !== 'requests') return;
     loadContentGaps();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, tab]);
 
   // Savollar inventari — FAQAT tugma bosilganda. Har mavzu uchun bitta
@@ -1771,6 +1925,7 @@ const AdminPage = () => {
   useEffect(() => {
     if (!isAdmin || tab !== 'premium') return;
     loadProUsers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, tab]);
 
   // Har obunachi uchun: muddat, qolgan kun va JIMLIK muddati.
@@ -2115,6 +2270,7 @@ const AdminPage = () => {
     // "Xabarlar" tabi ham shu ro'yxatga tayanadi (A-4)
     if (tab !== 'users' && tab !== 'notifications') return;
     loadUsers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
 
   // ── Savollar bazasini yuklash — ATAYLAB, QO'LDA ──────────────────────────
@@ -2347,6 +2503,7 @@ const AdminPage = () => {
   useEffect(() => {
     if (!isAdmin || tab !== 'referrals') return;
     loadReferrals();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, isAdmin]);
 
   // Bitta referral yozuvini LOKAL yangilaydi va jamlanmani qayta hisoblaydi.
@@ -3231,12 +3388,13 @@ const AdminPage = () => {
 
   const exportUsers = () => {
     exportCSV('foydalanuvchilar',
-      ['ID', 'Ism', 'Email', 'Telefon', 'Fan', 'Toifa', 'Pro', 'Rol', "Ro'yxatdan o'tgan", 'Oxirgi faollik'],
+      ['ID', 'Ism', 'Email', 'Telefon', 'TG tasdiq', 'Fan', 'Toifa', 'Pro', 'Rol', "Ro'yxatdan o'tgan", 'Oxirgi faollik'],
       filteredUsers.map(u => [
         u.shortId || '',
         u.displayName || '',
         u.email || '',
         u.phone || u.phoneNumber || '',
+        u.phoneVerified ? 'Ha' : "Yo'q",
         subjectName(u.subject) || '',
         TOIFA_NAMES[u.teacherCategory] || u.teacherCategory || '',
         u.isPremium ? 'Ha' : "Yo'q",
@@ -3964,7 +4122,7 @@ try {
     { key: 'notifications', label: 'Xabarlar', Icon: Bell, badge: 0 },
     { key: 'referrals', label: 'Referral', Icon: Users, badge: 0 },
     { key: 'promos', label: 'Promo', Icon: Ticket, badge: 0 },
-    { key: 'schools', label: 'Maktablar', Icon: School, badge: 0 },
+    { key: 'schools', label: 'Maktablar', Icon: School, badge: overview?.newSchoolRequests ?? 0 },
     { key: 'partnerSets', label: "Hamkor to'plamlari", Icon: CalendarDays, badge: 0 },
     { key: 'journal', label: 'Jurnal', Icon: AlertTriangle, badge: unresolvedErrorCount },
   ];
@@ -4079,6 +4237,37 @@ try {
           </button>
         )}
       </div>
+
+      {/* Global B-6 ogohlantirish tasmasi: admin qaysi tabda (masalan, E'tirozlar)
+          savolni tuzatgan bo'lsa ham, sahifadan chiqib ketmasdan oldin 1 bosishda
+          paket va dbVersion ni foydalanuvchilarga yuborishi ko'z o'ngida turadi! */}
+      {pendingPublish && (
+        <div
+          className="admin-info-box admin-info-box--warn"
+          style={{
+            marginBottom: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 12,
+          }}
+        >
+          <div style={{ flex: 1, minWidth: 220 }}>
+            <div className="admin-info-title">
+              <AlertTriangle size={15} /> Yuborilmagan savol o&apos;zgarishlari bor
+              {dirtyBundleOpsRef.current.size > 0 && ` (${dirtyBundleOpsRef.current.size} ta fan)`}
+            </div>
+            <div className="admin-info-text">
+              Savol tuzatildi, lekin foydalanuvchilar keshiga (<code>questionBundles</code> + <code>dbVersion</code>) hali yuborilmadi.
+              Sahifani yopishdan oldin yuborish tugmasini bosing.
+            </div>
+          </div>
+          <button className="btn btn-primary" onClick={handlePublishBundles} disabled={isSyncing}>
+            <UploadCloud size={14} /> {isSyncing ? 'Yuborilmoqda...' : '🚀 Hoziroq yuborish'}
+          </button>
+        </div>
+      )}
 
       {tab === 'leads' && (
         <LeadsTab
@@ -4442,15 +4631,60 @@ try {
             pu?.displayName, pu?.shortId, pu?.phone, pu?.phoneNumber, pu?.email,
           ].some(v => String(v || '').toLowerCase().includes(qPay));
         });
+        const okPayments = visiblePayments.filter(p => {
+          const mismatch = Number.isFinite(p.paidAmount)
+            && Number.isFinite(p.expectedAmount)
+            && p.paidAmount !== p.expectedAmount;
+          return !mismatch && p.status === 'success';
+        });
+        const totalRevenueSum = okPayments.reduce((sum, p) => sum + (Number(p.paidAmount) || 0), 0);
+        const exportPaymentsCsv = () => {
+          exportCSV(
+            'tolovlar',
+            ['Sana', 'Usul', 'ID', 'Ism', 'Telefon', 'Tarif', 'Muddat (oy)', 'Promo', 'Kutilgan', "To'langan", 'Tugash sanasi', 'Holat', 'Tranzaksiya ID'],
+            visiblePayments.map(p => {
+              const pu = paymentUsers[p.uid];
+              const mismatch = Number.isFinite(p.paidAmount)
+                && Number.isFinite(p.expectedAmount)
+                && p.paidAmount !== p.expectedAmount;
+              return [
+                p.createdAt ? new Date(p.createdAt).toLocaleString('uz-UZ') : '',
+                p.provider || '',
+                pu?.shortId || p.uid || '',
+                pu?.displayName || '',
+                pu ? formatAdminUserIdentity(pu) : '',
+                p.planId || '',
+                p.durationMonths ?? '',
+                p.promoCode ? `${p.promoCode}${p.promoPercent ? ` (-${p.promoPercent}%)` : ''}` : '',
+                p.expectedAmount ?? '',
+                p.paidAmount ?? '',
+                p.premiumExpire ? new Date(p.premiumExpire).toLocaleDateString('uz-UZ') : '',
+                mismatch ? 'SUMMA MOS EMAS' : (p.status || ''),
+                p.transId || p.id,
+              ];
+            })
+          );
+        };
         return (
         <div className="admin-stack">
-          <div className="admin-row-between">
-            <div className="admin-section-title admin-section-title--flush">
-              <CreditCard size={18} style={{ color: 'var(--blue)' }} /> To&apos;lovlar ({paymentSearch.trim() || paymentFilter !== 'all' ? `${visiblePayments.length} / ${payments.length}` : payments.length})
+          <div className="admin-row-between" style={{ flexWrap: 'wrap', gap: 8 }}>
+            <div className="admin-section-title admin-section-title--flush" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <CreditCard size={18} style={{ color: 'var(--blue)' }} />
+              <span>To&apos;lovlar ({paymentSearch.trim() || paymentFilter !== 'all' ? `${visiblePayments.length} / ${payments.length}` : payments.length})</span>
+              {okPayments.length > 0 && (
+                <span className="admin-chip admin-chip--green">
+                  💰 {totalRevenueSum.toLocaleString('uz-UZ')} so&apos;m ({okPayments.length} ta)
+                </span>
+              )}
             </div>
-            <button className="btn btn-sm btn-outline" onClick={() => loadPayments({ force: true })} disabled={paymentsLoading}>
-              <RefreshCw size={14} className={paymentsLoading ? 'spin' : ''} /> Yangilash
-            </button>
+            <div className="admin-row--tight">
+              <button className="btn btn-sm btn-outline" onClick={exportPaymentsCsv} disabled={!visiblePayments.length} title="To'lovlarni CSV formatida yuklab olish">
+                <Download size={14} /> CSV
+              </button>
+              <button className="btn btn-sm btn-outline" onClick={() => loadPayments({ force: true })} disabled={paymentsLoading}>
+                <RefreshCw size={14} className={paymentsLoading ? 'spin' : ''} /> Yangilash
+              </button>
+            </div>
           </div>
 
           <div className="admin-info-box">
@@ -4774,7 +5008,11 @@ try {
                             {REASON_LABELS[obj.reason] || obj.reason}
                           </span>
                         )}
-                        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600' }}>{obj.category === 'art' ? '🎨' : '🎖️'} {obj.topic}</span>
+                        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600' }}>
+                          {SUBJECT_MAP[obj.category]?.icon || '📘'}{' '}
+                          {SUBJECT_MAP[obj.category]?.name || obj.category || ''}
+                          {obj.topic ? `${(SUBJECT_MAP[obj.category]?.name || obj.category) ? ' · ' : ''}${obj.topic}` : ''}
+                        </span>
                         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)' }}>{obj.date}</span>
 
                         {/* Foydalanuvchi: faqat ID va Ism-familiya */}
@@ -5372,24 +5610,6 @@ try {
             </div>
           )}
 
-          {/* B-6: savol tahriri va publish o'rtasidagi bog'lanish.
-              Bu tasmasiz admin savolni tuzatib publish qilishni unutsa,
-              foydalanuvchilar eski keshdagi savolni ko'raverardi. */}
-          {pendingPublish && (
-            <div className="admin-info-box admin-info-box--warn">
-              <div style={{ flex: 1, minWidth: 200 }}>
-                <div className="admin-info-title"><AlertTriangle size={15} /> Yuborilmagan o'zgarishlar bor</div>
-                <div className="admin-info-text">
-                  Savollar o'zgardi, lekin foydalanuvchilarning ilovasidagi kesh hali eski.
-                  «Yangilanishni yuborish» tugmasini bosmaguningizcha ular <strong>eski savollarni</strong> ko'radi.
-                </div>
-              </div>
-              <button className="btn btn-primary" onClick={handlePublishBundles} disabled={isSyncing}>
-                <UploadCloud size={14} /> {isSyncing ? 'Yuborilmoqda...' : 'Hoziroq yuborish'}
-              </button>
-            </div>
-          )}
-
           {/* ── Savol paketi holati ────────────────────────────────────── */}
           {bundleInfo && bundleInfo.fanlar > 0 && (
             <div className="admin-info-box">
@@ -5744,6 +5964,11 @@ try {
                       <div className="admin-user-name-line">
                         <span className="admin-user-name-sm">{u.displayName || '—'}</span>
                         {u.shortId && <span className="admin-chip admin-chip--muted">{u.shortId}</span>}
+                        {u.phoneVerified && (
+                          <span className="admin-chip admin-chip--green" title="Telegram orqali tasdiqlangan telefon raqam">
+                            ✓ TG
+                          </span>
+                        )}
                         {u.isPremium && (
                           <span className={`admin-chip ${expired ? 'admin-chip--red' : 'admin-chip--amber'}`}>
                             {expired ? 'PRO — MUDDATI TUGAGAN' : exp ? `PRO · ${exp.toLocaleDateString('uz-UZ')}` : 'PRO · MUDDATSIZ'}
@@ -5757,7 +5982,7 @@ try {
                         )}
                       </div>
                       <div className="admin-user-subtext">
-                        {u.email || u.phoneNumber || 'Identifikator yo\'q'}
+                        {formatAdminUserIdentity(u)}
                         {/* Fan — platformadagi har bir foydalanuvchi o'qituvchi,
                             shuning uchun bu ism/telefondan keyingi eng foydali
                             belgi. Bo'sh bo'lsa = onboarding tugallanmagan. */}
@@ -5905,6 +6130,15 @@ try {
               <Activity size={18} style={{ color: 'var(--blue)' }} /> Kunlik faollik
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                className="btn btn-sm btn-outline"
+                onClick={handleRebuildLeaderboard}
+                disabled={lbRebuilding}
+                title="Umumiy Top-50 va barcha 30 ta fan ligasini (settings/leaderboard) hoziroq qayta yig'ish"
+              >
+                <Trophy size={14} className={lbRebuilding ? 'spin' : ''} style={{ color: 'var(--amber)' }} />{' '}
+                {lbRebuilding ? 'Yangilanmoqda...' : 'Reytingni yangilash (30 fan)'}
+              </button>
               <button
                 className="btn btn-sm btn-primary"
                 onClick={handleTriggerCronDaily}
@@ -6070,7 +6304,7 @@ try {
                     umuman ishlamayotganda ham. Endi sabab yuqoridagi holat
                     qutisida turadi, bu yerda faqat kutilayotgan holat. */}
                 Har kun bitta qator qo'shiladi: jami, Pro, kunlik va haftalik faol
-                foydalanuvchilar. Yozuvni kunlik cron (soat 11:00, Toshkent) qo'shadi —
+                foydalanuvchilar. Yozuvni kunlik cron (soat 14:00, Toshkent) qo'shadi —
                 uning holati yuqorida ko'rsatilgan.
               </div>
             </div>
@@ -6329,31 +6563,42 @@ try {
           </div>
 
           <div className="glass-panel" style={{ padding: '24px' }}>
-            <div style={{ fontWeight: '700', fontSize: 'var(--fs-xl)', marginBottom: objectionsTruncated ? '6px' : '20px', color: 'var(--text)' }}>Mavzu bo'yicha e'tirozlar</div>
-            {/* Kesim yuklangan ro'yxatdan quriladi — jami son bilan adashtirilmasin. */}
-            {objectionsTruncated && (
-              <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text3)', marginBottom: '16px' }}>
-                Eng yangi {objections.length} ta e'tiroz bo'yicha · bazada jami {totalObjections} ta
-              </div>
-            )}
-            {Object.entries(
-              objections.reduce((acc, o) => {
-                const key = o.topic || 'Boshqa';
-                acc[key] = (acc[key] || 0) + 1;
-                return acc;
-              }, {})
-            ).sort((a, b) => b[1] - a[1]).map(([topic, count]) => {
-              const pct = Math.round((count / objections.length) * 100);
-              return (
-                <div key={topic} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                  <div style={{ minWidth: '100px', fontSize: 'var(--fs-md)', color: 'var(--text2)', fontWeight: '500', flex: '0 0 auto' }}>{topic}</div>
-                  <div style={{ flex: 1, height: '8px', background: 'var(--bg3)', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${pct}%`, height: '100%', background: 'var(--blue)', borderRadius: '4px', transition: 'width 0.6s ease' }} />
-                  </div>
-                  <div style={{ minWidth: '50px', textAlign: 'right', fontSize: 'var(--fs-md)', fontWeight: '700', color: 'var(--text2)' }}>{count} ta</div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: objTopicRows ? 16 : 0 }}>
+              <div>
+                <div style={{ fontWeight: '700', fontSize: 'var(--fs-xl)', color: 'var(--text)' }}>
+                  Ochiq e&apos;tirozlar — fan va mavzu kesimida
                 </div>
-              );
-            })}
+                <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', marginTop: 2 }}>
+                  Kvotani tejash uchun faqat ochiq (<code>solved == false</code>) e&apos;tirozlar va faqat so&apos;rov bo&apos;yicha hisoblanadi
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline"
+                onClick={loadObjTopicBreakdown}
+                disabled={objTopicLoading}
+              >
+                <RefreshCw size={13} className={objTopicLoading ? 'spin' : ''} />{' '}
+                {objTopicLoading ? 'Yuklanmoqda...' : (objTopicRows ? 'Yangilash' : "Kesimni ko'rsatish")}
+              </button>
+            </div>
+            {objTopicRows && (
+              objTopicRows.rows.length === 0 ? (
+                <div className="admin-info-text" style={{ color: 'var(--green)', fontWeight: 600 }}>
+                  🎉 Hozircha ochiq e&apos;tirozlar yo&apos;q!
+                </div>
+              ) : (
+                objTopicRows.rows.map(({ topic, count, pct }) => (
+                  <div key={topic} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                    <div style={{ minWidth: '140px', fontSize: 'var(--fs-md)', color: 'var(--text2)', fontWeight: '500', flex: '0 0 auto' }}>{topic}</div>
+                    <div style={{ flex: 1, height: '8px', background: 'var(--bg3)', borderRadius: '4px', overflow: 'hidden' }}>
+                      <div style={{ width: `${pct}%`, height: '100%', background: 'var(--blue)', borderRadius: '4px', transition: 'width 0.6s ease' }} />
+                    </div>
+                    <div style={{ minWidth: '50px', textAlign: 'right', fontSize: 'var(--fs-md)', fontWeight: '700', color: 'var(--text2)' }}>{count} ta</div>
+                  </div>
+                ))
+              )
+            )}
           </div>
         </div>
       )}
@@ -7468,6 +7713,22 @@ try {
             </div>
 
             <div className="admin-modal-actions" style={{ flexWrap: 'wrap', gap: 8 }}>
+              {Array.isArray(userCard.activeDevices) && userCard.activeDevices.length > 0 && (
+                <button
+                  className="btn btn-outline"
+                  onClick={() => handleClearUserDevices(userCard)}
+                  title="Bog'langan faol qurilmalar ro'yxatini (0/2) tozalash"
+                >
+                  <Smartphone size={14} /> Qurilmalarni uzish ({userCard.activeDevices.length}/2)
+                </button>
+              )}
+              <button
+                className="btn btn-outline"
+                onClick={() => handleCleanUserFromLeaderboard(userCard)}
+                title="Hisobni o'chirmasdan reyting va 30-fan ligasidan tozalash"
+              >
+                <Trophy size={14} /> Reytingdan tozalash
+              </button>
               <button className="btn btn-outline" onClick={() => handleSetPartnerCode(userCard.id, userCard.partnerCode)}>
                 <Sparkles size={14} /> {userCard.partnerCode ? `Hamkor: ${userCard.partnerCode}` : "Hamkor kodi berish"}
               </button>

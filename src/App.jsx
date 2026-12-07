@@ -375,7 +375,7 @@ function App() {
     try {
       if (!localStorage.getItem(`zehin_pending_onboarding_${user.uid}`)) return;
     } catch { return; }
-    import('./pages/OnboardingPage')
+    import('./services/studyContract')
       .then(({ flushPendingOnboarding }) => flushPendingOnboarding(user.uid))
       .catch(() => {});
   }, [user?.uid]);
@@ -599,23 +599,26 @@ function App() {
           // (yoki oqim boshqa sababdan uzilsa ham) tanlangan fan aynan o'zi
           // bo'lib qoladi va fan tanlash oynasida "Faol" bo'lib turadi.
           onSubjectChosen={(subject) => {
-            if (subject && subject !== 'multi') {
+            if (subject) {
               appContext.updateState({ activeCategory: subject, topicId: -1 });
             }
           }}
-          onComplete={(subject) => {
+          onComplete={(subject, opts = {}) => {
             try { localStorage.setItem(`iqro_onboarding_${user.uid}`, '1'); } catch { /* ignore */ }
             appContext.updateState({
-              ...(subject && subject !== 'multi' ? { activeCategory: subject } : {}),
+              ...(subject ? { activeCategory: subject } : {}),
               topicId: -1,
               testMode: 'exam',
               topicSubset: null,
             });
             setNeedsOnboarding(false);
-            // Yangi ro'yxatdan o'tgan ustozni 50 talik og'ir blokka emas, fanning barcha
-            // bo'limlarini tekis qamrab oluvchi 15 savollik Kirish Diagnostikasiga yo'naltiramiz
-            // (ichida ixtiyoriy «O'tkazib yuborish» tugmasi ham bor).
-            navigate('/test', { state: { placement: true, batchSize: 15, freshDrill: true } });
+            if (opts?.skipPlacement) {
+              navigate('/dashboard');
+            } else {
+              // Yangi ro'yxatdan o'tgan ustozni fanning barcha bo'limlarini tekis
+              // qamrab oluvchi 15 savollik Kirish Diagnostikasiga yo'naltiramiz.
+              navigate('/test', { state: { placement: true, batchSize: 15, freshDrill: true } });
+            }
           }}
         />
       </Suspense>

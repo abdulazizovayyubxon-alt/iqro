@@ -1,6 +1,6 @@
 /**
- * OnboardingPage.jsx — Namuna uslubida qayta yozilgan
- * Oq fon, katta sarlavha, vertikal kartochkalar, pastda yopishgan tugma
+ * OnboardingPage.jsx — O'qituvchining 3 qadamli shaxsiy kirish sozlamasi
+ * Qadamlar tartibi: 1) Fan (30 ta rasmiy fan) → 2) Maqsad (Toifa / Milliy sert.) → 3) Kunlik vaqt
  * Desktop: markazlashgan karta | Mobil: to'liq ekran
  */
 import React, { useState, useEffect, useRef } from 'react';
@@ -15,15 +15,24 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import BrandLogo from '../components/shared/BrandLogo';
 import { comingSoonWhen } from '../utils/comingSoon';
 import { SUBJECTS as DATA_SUBJECTS, isComingSoon, isTestModeSubject } from '../data/mockData';
+import { supportsMilliyCert } from '../utils/milliySertifikat';
 import {
-  writeContract, ONBOARDING_TOIFA, targetScoreFor, targetQuestions, DAILY_MINUTE_OPTIONS,
+  writeContract,
+  ONBOARDING_TOIFA,
+  targetScoreFor,
+  targetQuestions,
+  questionsForMinutes,
+  DAILY_MINUTE_OPTIONS,
+  queuePendingOnboarding,
+  flushPendingOnboarding,
+  normalizeOnboardingSearch,
 } from '../services/studyContract';
 import { examTotal } from '../config';
 
-// Tema-xavfsiz: tun/sepia da --accent avtomatik o'zgaradi (qattiq-kodlangan ko'k emas)
+// Tema-xavfsiz: tun/sepia da --accent avtomatik o'zgaradi
 const PRIMARY = 'var(--accent)';
 
-// Qisqa harf/belgi nishoni: fanlar ro'yxati mockData.js SUBJECTS dan olinadi (dublikatsiz).
+// Qisqa harf/belgi nishoni: fanlar ro'yxati mockData.js SUBJECTS dan olinadi (30 ta rasmiy fan).
 const SUBJECT_BADGES = {
   chqbt: 'Q',
   art: 'S',
@@ -57,64 +66,23 @@ const SUBJECT_BADGES = {
   maktab_psixolog: 'MP',
 };
 
-const SUBJECTS = [
-  ...DATA_SUBJECTS.map((s) => ({
-    id: s.id,
-    group: s.group || 'school',
-    badge: SUBJECT_BADGES[s.id] || s.name.slice(0, 2),
-  })),
-  { id: 'multi', group: 'other', badge: '✦' },
-];
+const SUBJECTS = DATA_SUBJECTS.map((s) => ({
+  id: s.id,
+  rawName: s.name,
+  group: s.group || 'school',
+  badge: SUBJECT_BADGES[s.id] || s.name.slice(0, 2),
+}));
 
-// ── Bajarilmagan onboarding yozuvi navbati ──────────────────────────────────
-// Tarmoq uzilganda yozuv shu yerda saqlanadi va keyingi ishga tushishda yoki
-// tarmoq qaytganda qayta yuboriladi. `localStorage` ATAYLAB: navbat kichik
-// (bitta obyekt) va `localforage` ning async ochilishini kutish kerak emas —
-// yozuv aynan ilova yopilayotgan lahzada ham kirib qolishi mumkin.
-const PENDING_KEY = (uid) => `zehin_pending_onboarding_${uid}`;
-
-// «Reja tuzilmoqda» ekranining davomiyligi. Progress bar ham, checklist ham
-// SHU qiymatdan hisoblanadi — aks holda bar ekrandan oldin to'lib qotib turardi.
-// Tanlovdan keyingi kechikish 350ms edi; 180ms da animatsiya baribir ko'rinadi,
-// lekin uch qadamda ~0.5 soniya tejaladi.
 const LOADING_MS = 1500;
 const SELECT_DELAY_MS = 180;
-
-function queuePendingOnboarding(uid, payload) {
-  try {
-    localStorage.setItem(PENDING_KEY(uid), JSON.stringify(payload));
-  } catch { /* private rejim — navbat ishlamaydi, yozuv keyingi urinishda ketadi */ }
-}
-
-/**
- * Navbatdagi onboarding yozuvini yuborishga urinadi.
- * Muvaffaqiyatli bo'lsa navbat tozalanadi. Xato bo'lsa navbatda qoladi.
- * Eksport qilingan: `App.jsx` ilova ishga tushganda ham chaqirishi mumkin.
- */
-export async function flushPendingOnboarding(uid) {
-  if (!uid) return false;
-  let raw = null;
-  try { raw = localStorage.getItem(PENDING_KEY(uid)); } catch { return false; }
-  if (!raw) return false;
-  try {
-    const payload = JSON.parse(raw);
-    await setDoc(doc(db, 'users', uid), payload, { merge: true });
-    localStorage.removeItem(PENDING_KEY(uid));
-    return true;
-  } catch {
-    return false; // navbatda qoladi
-  }
-}
 
 const GOALS = [
   { id: 'second_category', badge: '🥈' },
   { id: 'first_category',  badge: '🥇' },
   { id: 'highest_category',badge: '🏆' },
-  { id: 'national_cert',   badge: '🎖️' },
+  { id: 'national_cert',   badge: '🎖️', requiresMilliyCert: true },
   { id: 'professional',    badge: '🎯' },
 ];
-
-
 
 // Reja sahifasidagi byudjet tugmalari bilan bir manbadan (studyContract.js)
 const TIMES = DAILY_MINUTE_OPTIONS.map(m => ({ id: String(m), badge: String(m) }));
@@ -125,6 +93,7 @@ function renderListItem(item, selected, onSelect, ss) {
   return (
     <motion.button
       key={item.id}
+      type="button"
       style={{
         ...ss.listItem,
         border: isActive ? `2px solid ${PRIMARY}` : '1px solid var(--border)',
@@ -162,19 +131,68 @@ function renderListItem(item, selected, onSelect, ss) {
   );
 }
 
-function ListStep({ title, subtitle, items, selected, onSelect, isMobile, searchable, searchPlaceholder, groups }) {
+function ListStep({
+  title,
+  subtitle,
+  items,
+  selected,
+  onSelect,
+  onContinuePreselected,
+  isMobile,
+  searchable,
+  searchPlaceholder,
+  groups,
+}) {
   const { t } = useTranslation();
   const ss = getStyles(isMobile);
   const [query, setQuery] = useState('');
-  const q = query.trim().toLowerCase();
-  // Faqat fan bosqichida (14 ta element) qidiruv — boshqalarda ro'yxat to'liq qoladi.
-  const visibleItems = searchable && q
-    ? items.filter(it => `${it.title} ${it.desc || ''}`.toLowerCase().includes(q))
+  const normQ = searchable ? normalizeOnboardingSearch(query) : '';
+  const visibleItems = searchable && normQ
+    ? items.filter((it) => {
+        const hay = normalizeOnboardingSearch(`${it.title} ${it.desc || ''} ${it.rawName || ''} ${it.id || ''}`);
+        return hay.includes(normQ);
+      })
     : items;
+
+  const selectedObj = searchable && selected ? items.find(it => it.id === selected) : null;
+
   return (
     <>
       <h1 style={ss.title}>{title}</h1>
       {subtitle && <p style={ss.subtitle}>{subtitle}</p>}
+
+      {/* Demo-Vitrinadan yoki ortga qaytishdan tayyor tanlangan fan bo'lsa —
+          30 ta fan ostida ko'rinmay qolmasligi uchun eng tepada tezkor davom etish tugmasi chiqadi */}
+      {selectedObj && onContinuePreselected && !normQ && (
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.98 }}
+          onClick={() => onContinuePreselected(selectedObj.id)}
+          style={{
+            width: '100%',
+            padding: '13px 16px',
+            marginBottom: 12,
+            borderRadius: 14,
+            border: `1.5px solid ${PRIMARY}`,
+            background: 'var(--blue-bg)',
+            color: PRIMARY,
+            fontWeight: 800,
+            fontSize: 'var(--fs-md)',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+          }}
+        >
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8, textAlign: 'left' }}>
+            <CheckCircle size={18} style={{ flexShrink: 0 }} />
+            <span>{t('onboarding.continueSelectedSubject', { subject: selectedObj.title })}</span>
+          </span>
+        </motion.button>
+      )}
+
       {searchable && (
         <div style={ss.searchWrap}>
           <Search size={18} style={ss.searchIcon} />
@@ -191,7 +209,7 @@ function ListStep({ title, subtitle, items, selected, onSelect, isMobile, search
         <p style={ss.searchEmpty}>{t('onboarding.searchEmpty')}</p>
       )}
       <div style={ss.list}>
-        {(groups && !q)
+        {(groups && !normQ)
           ? groups.map(g => {
               const groupItems = visibleItems.filter(it => it.group === g.id);
               if (!groupItems.length) return null;
@@ -215,10 +233,6 @@ function LoadingStep({ isMobile }) {
   const [progress, setProgress] = React.useState(0);
   const ss = getStyles(isMobile);
 
-  // ⚠️ AUDIT 2026-08-17 — bar tezligi ekran davomiyligiga MOSLANGAN.
-  // Avval `40ms × 25 = 1000ms` da 100% ga yetardi, ekran esa 1500ms turardi:
-  // bar to'lib yarim soniya qotib turardi va foydalanuvchi ilovani buzuq deb
-  // o'ylardi. Endi ikkalasi ham `LOADING_MS` dan hisoblanadi — yagona manba.
   React.useEffect(() => {
     const TICKS = 50;
     const prog = setInterval(
@@ -234,7 +248,6 @@ function LoadingStep({ isMobile }) {
 
   return (
     <div style={{ textAlign: 'center', padding: '40px 0' }}>
-      {/* Animated icon */}
       <div style={ss.loaderCircle}>
         <div style={ss.loaderInner}>
           <span style={{ fontSize: 'var(--fs-7xl)' }}>✦</span>
@@ -248,16 +261,14 @@ function LoadingStep({ isMobile }) {
         {t('onboarding.loadingSubtitle')}
       </p>
 
-      {/* Progress bar */}
       <div style={{ background: 'var(--border)', borderRadius: 4, height: 6, marginBottom: 6, overflow: 'hidden' }}>
         <motion.div
           animate={{ width: `${progress}%` }}
           style={{ height: '100%', background: PRIMARY, borderRadius: 4 }}
         />
       </div>
-      <p style={{ fontSize: 'var(--fs-sm)', color: 'var(--text3)', textAlign: 'right', marginBottom: 24 }}>{progress}%</p>
+      <p style={{ fontSize: 'var(--fs-sm)', color: 'var(--text3)', textAlign: 'right', marginBottom: 24 }}>{Math.round(progress)}%</p>
 
-      {/* Checklist */}
       <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {LOADING_STEPS.map((text, i) => (
           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -278,45 +289,71 @@ function LoadingStep({ isMobile }) {
   );
 }
 
-function WelcomeStep({ goal, time, subject, isMobile }) {
+function WelcomeStep({ goal, time, subject, subjectMeta, isMobile }) {
   const { t } = useTranslation();
   const goalObj = GOALS.find(g => g.id === goal);
   const timeObj = TIMES.find(x => x.id === time);
+  const subjObj = SUBJECTS.find(s => s.id === subject);
   const ss = getStyles(isMobile);
   const toifaVal = goalObj ? ONBOARDING_TOIFA[goalObj.id] : null;
-  const totalQ = examTotal(subject === 'multi' ? 'chqbt' : (subject || 'chqbt'), toifaVal);
+  const totalQ = examTotal(subject || 'chqbt', toifaVal);
+  const dailyQ = time ? questionsForMinutes(Number(time)) : null;
+  const qCount = subjectMeta?.[subject]?.count || 0;
 
   return (
-    <div style={{ textAlign: 'center', padding: '10px 0 20px' }}>
-      <div style={{ fontSize: 'var(--fs-hero-lg)', marginBottom: 16 }}>🎉</div>
+    <div style={{ textAlign: 'center', padding: '10px 0 16px' }}>
+      <div style={{ fontSize: 'var(--fs-hero-lg)', marginBottom: 12 }}>🎉</div>
       <h1 style={{ ...ss.title, textAlign: 'center', fontSize: 'var(--fs-8xl)', fontWeight: 900, marginBottom: 6 }}>{t('onboarding.doneTitle')}</h1>
-      <p style={{ ...ss.subtitle, textAlign: 'center', fontSize: 'var(--fs-lg)', color: 'var(--text3)', marginBottom: 24 }}>{t('onboarding.doneSubtitle')}</p>
+      <p style={{ ...ss.subtitle, textAlign: 'center', fontSize: 'var(--fs-lg)', color: 'var(--text3)', marginBottom: 20 }}>{t('onboarding.doneSubtitle')}</p>
 
       <div style={{
         background: 'var(--bg2)',
         border: '1px solid var(--border)',
         borderRadius: 20,
-        padding: '24px 20px',
-        marginBottom: 24,
+        padding: '20px 18px',
+        marginBottom: 18,
         textAlign: 'left',
         boxShadow: 'var(--sh-md)'
       }}>
-        {goalObj && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18, borderBottom: '1px solid var(--border)', paddingBottom: 14 }}>
+        {subjObj && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16, borderBottom: '1px solid var(--border)', paddingBottom: 14 }}>
             <div style={{
               width: 38, height: 38, borderRadius: 12,
               background: 'var(--blue-bg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 'var(--fs-2xl)', color: 'var(--accent)'
+              fontSize: 'var(--fs-base)', fontWeight: 800, color: 'var(--accent)', flexShrink: 0,
+            }}>
+              {subjObj.badge}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 2 }}>
+                {t('onboarding.yourSubject')}
+              </span>
+              <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)' }}>
+                {t(`onboarding.subjects.${subjObj.id}.title`)}
+              </span>
+              {qCount > 0 && (
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--green)', fontWeight: 700, marginTop: 2 }}>
+                  {t('onboarding.meta', { count: formatCount(qCount) })}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+
+        {goalObj && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16, borderBottom: '1px solid var(--border)', paddingBottom: 14 }}>
+            <div style={{
+              width: 38, height: 38, borderRadius: 12,
+              background: 'var(--blue-bg)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 'var(--fs-2xl)', color: 'var(--accent)', flexShrink: 0,
             }}>
               {goalObj.badge}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 2 }}>{t('onboarding.yourCategory')}</span>
               <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)' }}>{t(`onboarding.goals.${goalObj.id}.title`)}</span>
-              {/* Tanlangan toifa maqsad foizini belgilaydi — foydalanuvchi buni
-                  shu yerdayoq ko'radi, keyin Dashboardda «nega 70?» degan
-                  savol tug'ilmaydi */}
               <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--accent)', fontWeight: 700, marginTop: 3 }}>
                 {t('onboarding.goalTarget', {
                   count: targetQuestions(targetScoreFor(toifaVal), totalQ),
@@ -326,28 +363,35 @@ function WelcomeStep({ goal, time, subject, isMobile }) {
             </div>
           </div>
         )}
+
         {timeObj && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18, borderBottom: '1px solid var(--border)', paddingBottom: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16, borderBottom: '1px solid var(--border)', paddingBottom: 14 }}>
             <div style={{
               width: 38, height: 38, borderRadius: 12,
               background: 'rgba(16, 185, 129, 0.12)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 'var(--fs-2xl)', color: '#10B981'
+              fontSize: 'var(--fs-2xl)', color: '#10B981', flexShrink: 0,
             }}>
               ⏱
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 2 }}>{t('onboarding.dailyPlan')}</span>
               <span style={{ fontSize: 'var(--fs-lg)', fontWeight: 700, color: 'var(--text)' }}>{t(`onboarding.times.${timeObj.id}.title`)}</span>
+              {dailyQ && (
+                <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', fontWeight: 600, marginTop: 2 }}>
+                  {t('onboarding.dailyQuestionsHint', { count: dailyQ })}
+                </span>
+              )}
             </div>
           </div>
         )}
+
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{
             width: 38, height: 38, borderRadius: 12,
             background: 'rgba(245, 158, 11, 0.12)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 'var(--fs-2xl)', color: '#F59E0B'
+            fontSize: 'var(--fs-2xl)', color: '#F59E0B', flexShrink: 0,
           }}>
             ⭐
           </div>
@@ -362,10 +406,10 @@ function WelcomeStep({ goal, time, subject, isMobile }) {
         background: 'linear-gradient(90deg, rgba(14, 151, 224, 0.08) 0%, rgba(14, 151, 224, 0.03) 100%)',
         border: '1px solid rgba(14, 151, 224, 0.15)',
         borderRadius: 14,
-        padding: '14px 18px',
+        padding: '13px 16px',
         fontSize: 'var(--fs-md)',
         color: 'var(--text2)',
-        marginBottom: 24,
+        marginBottom: 8,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -385,25 +429,33 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
   const { user } = useAuth();
   const isMobile = useIsMobile();
   const ss = getStyles(isMobile);
-  
-  const [step, setStep] = useState(0); // 0=maqsad 1=fan 2=vaqt 3=loading 4=tabrik
+  const contentRef = useRef(null);
+
+  // Qadamlar: 0=fan (30 ta rasmiy fan) → 1=maqsad (toifa/sert.) → 2=vaqt → 3=loading → 4=tabrik
+  const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
-  const [goal, setGoal]     = useState(null);
   const [subject, setSubject] = useState(() => {
     try {
       const fromDemo = localStorage.getItem('zehin_demo_subject');
-      if (fromDemo) {
-        localStorage.removeItem('zehin_demo_subject');
-        if (DATA_SUBJECTS.some(s => s.id === fromDemo && !s.comingSoon)) return fromDemo;
+      if (fromDemo && DATA_SUBJECTS.some(s => s.id === fromDemo && !s.comingSoon)) {
+        return fromDemo;
       }
     } catch { /* ignore */ }
     return null;
   });
-  const [time, setTime]     = useState(null);
+  const [goal, setGoal] = useState(null);
+  const [time, setTime] = useState(null);
   const [, setSaving] = useState(false);
-  // Bulutga yozuv bajarilmadimi (tarmoq yo'q) — oxirgi ekranda jim qator
-  // ko'rsatiladi. Yolg'on "hammasi tayyor" ko'rsatmaslik uchun.
   const [syncPending, setSyncPending] = useState(false);
+
+  // Qadam almashganda ichki scroll va oyna scrollini har doim tepaga qaytaramiz
+  useEffect(() => {
+    window.scrollTo?.(0, 0);
+    if (contentRef.current) {
+      try { contentRef.current.scrollTo({ top: 0, behavior: 'instant' }); }
+      catch { contentRef.current.scrollTop = 0; }
+    }
+  }, [step]);
 
   // Tarmoq qaytganda navbatdagi yozuvni yuborishga urinamiz
   useEffect(() => {
@@ -415,17 +467,17 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
     return () => window.removeEventListener('online', retry);
   }, [syncPending, user?.uid]);
 
-  // Tanlangan fan DARHOL ilova holatiga qo'llanadi (oxirgi tugmani kutmasdan).
-  // Foydalanuvchi orqaga qaytib boshqa fan tanlasa — yangisi qo'llanadi.
+  // Tanlangan fan DARHOL ilova holatiga qo'llanadi; Milliy sertifikat yo'q fanga o'tilsa moslanadi
   useEffect(() => {
-    if (subject) onSubjectChosen?.(subject);
+    if (!subject) return;
+    onSubjectChosen?.(subject);
+    if (goal === 'national_cert' && !supportsMilliyCert(subject)) {
+      setGoal(null);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subject]);
 
-  // Fan bo'yicha savol soni (ishonch badge) — AdminPage «Yangilanishni yuborish» yozadi
   const [questionMeta, setQuestionMeta] = useState(null);
-  // Kesh 6 soat (utils/settingsCache) — avval `version` tekshiriladi,
-  // shunda yangi savol joylanganda Dashboard va Onboarding darhol bir xil sonni ko'rsatadi.
   useEffect(() => {
     let cancelled = false;
     getFreshQuestionMeta().then(data => {
@@ -434,7 +486,8 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
     return () => { cancelled = true; };
   }, []);
 
-  const goalsItems = GOALS.map(g => ({ ...g, title: t(`onboarding.goals.${g.id}.title`), desc: t(`onboarding.goals.${g.id}.desc`) }));
+  const availableGoals = GOALS.filter(g => !g.requiresMilliyCert || !subject || supportsMilliyCert(subject));
+  const goalsItems = availableGoals.map(g => ({ ...g, title: t(`onboarding.goals.${g.id}.title`), desc: t(`onboarding.goals.${g.id}.desc`) }));
   const timesItems = TIMES.map(tm => ({ ...tm, title: t(`onboarding.times.${tm.id}.title`), desc: t(`onboarding.times.${tm.id}.desc`) }));
   const subjectsWithMeta = SUBJECTS.map(s => {
     const m = questionMeta?.[s.id];
@@ -444,8 +497,6 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
       const cnt = m?.count > 0 ? ` · ${t('onboarding.meta', { count: formatCount(m.count) })}` : '';
       return { ...base, meta: `${t('common.testModeBadge', 'Test rejimida')}${cnt}`, metaTone: 'test' };
     }
-    // Savollari hali joylanmagan fan ham ro'yxatda — o'qituvchi o'z fanini
-    // topadi, lekin «tasdiqlangan savol» o'rniga muddat ko'rsatiladi.
     if (isComingSoon(s.id)) return { ...base, meta: t('onboarding.metaComingSoon', { when: comingSoonWhen(t) }), metaTone: 'soon' };
     return m?.count > 0 ? { ...base, meta: t('onboarding.meta', { count: formatCount(m.count) }) } : base;
   });
@@ -453,11 +504,10 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
   const SUBJECT_GROUPS = [
     { id: 'common', label: t('onboarding.commonGroup', 'Barcha pedagoglar uchun') },
     { id: 'school', label: t('onboarding.schoolGroup', 'Maktab fanlari') },
-    { id: 'mtt', label: t('onboarding.mttGroup', "Maktabgacha · MTT") },
-    { id: 'other', label: t('onboarding.otherGroup', 'Boshqa') },
+    { id: 'mtt', label: t('onboarding.mttGroup', 'Maktabgacha · MTT') },
   ];
 
-  const TOTAL_STEPS = 3; // 0,1,2
+  const TOTAL_STEPS = 3; // 0, 1, 2
   const progress = step >= 3 ? 1 : (step + 1) / (TOTAL_STEPS + 1);
   const selectTimerRef = useRef(null);
   const finishingRef = useRef(false);
@@ -483,14 +533,18 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
     const minutes = (typeof finalTimeVal === 'string' ? finalTimeVal : time);
     const toifa = ONBOARDING_TOIFA[goal] || null;
 
-    writeContract({ toifa, dailyMinutes: minutes }, user?.uid);
+    // Lokal o'quv shartnomasi yangilanadi (`skipRemote: true` — pastda YAGONA setDoc bilan birga yozamiz!)
+    const contract = writeContract({ toifa, dailyMinutes: minutes }, user?.uid, { skipRemote: true });
+    try { localStorage.removeItem('zehin_demo_subject'); } catch { /* ignore */ }
 
     if (user?.uid) {
       const payload = {
         onboardingDone: true,
-        onboardingSubject: subject,
+        onboardingSubject: subject || '',
         teacherCategory: toifa || '',
         subject: subject || '',
+        studyDailyMinutes: contract.dailyMinutes ?? null,
+        studyTargetScore: contract.targetScore ?? null,
       };
       try {
         await Promise.race([
@@ -498,7 +552,7 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
           new Promise((_, reject) => setTimeout(() => reject(new Error('write-timeout')), 6000)),
         ]);
       } catch (e) {
-        console.error('Onboarding yozuvi bajarilmadi, navbatga qo\'yildi:', e);
+        console.error("Onboarding yozuvi bajarilmadi, navbatga qo'yildi:", e);
         setSyncPending(true);
         queuePendingOnboarding(user.uid, payload);
       }
@@ -506,11 +560,39 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
     setTimeout(() => { setStep(4); setSaving(false); }, LOADING_MS);
   };
 
+  const stepData = [
+    {
+      key: 'subject',
+      title: t('onboarding.subjectTitle'),
+      subtitle: t('onboarding.subjectSubtitle'),
+      items: subjectsWithMeta,
+      val: subject,
+      set: setSubject,
+      searchable: true,
+      groups: SUBJECT_GROUPS,
+    },
+    {
+      key: 'goal',
+      title: t('onboarding.goalTitle'),
+      subtitle: t('onboarding.goalSubtitle'),
+      items: goalsItems,
+      val: goal,
+      set: setGoal,
+    },
+    {
+      key: 'time',
+      title: t('onboarding.timeTitle'),
+      subtitle: t('onboarding.timeSubtitle'),
+      items: timesItems,
+      val: time,
+      set: setTime,
+    },
+  ];
+
   const handleSelect = (val) => {
     if (step > 2 || finishingRef.current) return;
     const currentStep = step;
     stepData[currentStep].set(val);
-    // Double-tap himoyasi: oldingi taymerni bekor qilib, aniq keyingi qadamga o'tamiz
     if (selectTimerRef.current) clearTimeout(selectTimerRef.current);
     selectTimerRef.current = setTimeout(() => {
       selectTimerRef.current = null;
@@ -522,12 +604,6 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
       }
     }, SELECT_DELAY_MS);
   };
-
-  const stepData = [
-    { title: t('onboarding.goalTitle'), subtitle: t('onboarding.goalSubtitle'), items: goalsItems, val: goal, set: setGoal },
-    { title: t('onboarding.subjectTitle'), subtitle: t('onboarding.subjectSubtitle'), items: subjectsWithMeta, val: subject, set: setSubject, searchable: true, groups: SUBJECT_GROUPS },
-    { title: t('onboarding.timeTitle'), subtitle: t('onboarding.timeSubtitle'), items: timesItems, val: time, set: setTime },
-  ];
 
   return (
     <div style={ss.pageOuter}>
@@ -541,13 +617,11 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
             padding: '16px 20px 8px',
           }}>
             {step > 0 ? (
-              <motion.button whileTap={{ scale: 0.9 }} style={ss.backBtn} onClick={goBack}>
+              <motion.button type="button" whileTap={{ scale: 0.9 }} style={ss.backBtn} onClick={goBack} aria-label="Orqaga">
                 <ArrowLeft size={22} />
               </motion.button>
             ) : <div style={{ width: 36 }} />}
 
-            {/* Centered logo lockup — kirish sahifasi bilan bir xil yumshoq
-                havorang plashka (LoginPage `logoTint` izohiga qarang). */}
             <div style={{
               display: 'inline-flex', alignItems: 'center',
               padding: '10px 22px', borderRadius: 999,
@@ -560,7 +634,7 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
           </div>
         )}
 
-        {/* Progress bar (under the header) */}
+        {/* Progress bar */}
         {step < 3 && (
           <div style={ss.progressTrack}>
             <motion.div
@@ -571,57 +645,70 @@ export default function OnboardingPage({ onComplete, onSubjectChosen }) {
           </div>
         )}
 
-        {/* Content — mode="wait" olib tashlandi (mobil fon rejimida qotish oldini olish) */}
-        <div style={ss.content}>
+        {/* Content */}
+        <div ref={contentRef} style={ss.content}>
           <motion.div
             key={step}
             initial={{ x: dir > 0 ? 32 : -32, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
           >
-              {step < 3 && (
-                <ListStep
-                  title={stepData[step].title}
-                  subtitle={stepData[step].subtitle}
-                  items={stepData[step].items}
-                  selected={stepData[step].val}
-                  onSelect={handleSelect}
+            {step < 3 && (
+              <ListStep
+                key={stepData[step].key}
+                title={stepData[step].title}
+                subtitle={stepData[step].subtitle}
+                items={stepData[step].items}
+                selected={stepData[step].val}
+                onSelect={handleSelect}
+                onContinuePreselected={step === 0 ? handleSelect : null}
+                isMobile={isMobile}
+                searchable={stepData[step].searchable}
+                searchPlaceholder={t('onboarding.searchPlaceholder')}
+                groups={stepData[step].groups}
+              />
+            )}
+            {step === 3 && <LoadingStep isMobile={isMobile} />}
+            {step === 4 && (
+              <>
+                <WelcomeStep
+                  goal={goal}
+                  time={time}
+                  subject={subject}
+                  subjectMeta={questionMeta}
                   isMobile={isMobile}
-                  searchable={stepData[step].searchable}
-                  searchPlaceholder={t('onboarding.searchPlaceholder')}
-                  groups={stepData[step].groups}
                 />
-              )}
-              {step === 3 && <LoadingStep isMobile={isMobile} />}
-              {step === 4 && (
-                <>
-                  <WelcomeStep goal={goal} time={time} subject={subject} onDone={() => onComplete(subject)} isMobile={isMobile} />
-                  {/* Yozuv bulutga tushmagan bo'lsa halol aytamiz — lekin oqimni
-                      to'xtatmaymiz: sozlamalar lokal saqlangan va tarmoq
-                      qaytganda o'zi sinxronlanadi. */}
-                  {syncPending && (
-                    <p style={{
-                      fontSize: 'var(--fs-sm)', color: 'var(--text3)',
-                      textAlign: 'center', margin: '0 0 16px', lineHeight: 1.45,
-                    }}>
-                      {t('onboarding.syncPending', "Sozlamalar shu qurilmada saqlandi va internet qaytganda avtomatik sinxronlanadi.")}
-                    </p>
-                  )}
-                </>
-              )}
-            </motion.div>
+                {syncPending && (
+                  <p style={{
+                    fontSize: 'var(--fs-sm)', color: 'var(--text3)',
+                    textAlign: 'center', margin: '0 0 12px', lineHeight: 1.45,
+                  }}>
+                    {t('onboarding.syncPending', "Sozlamalar shu qurilmada saqlandi va internet qaytganda avtomatik sinxronlanadi.")}
+                  </p>
+                )}
+              </>
+            )}
+          </motion.div>
         </div>
 
         {/* Footer */}
         {step === 4 && (
           <div style={ss.footer}>
             <motion.button
+              type="button"
               style={ss.primaryBtn}
-              onClick={() => onComplete(subject)}
+              onClick={() => onComplete(subject, { skipPlacement: false })}
               whileTap={{ scale: 0.98 }}
             >
               {t('onboarding.startBtn')}
             </motion.button>
+            <button
+              type="button"
+              style={ss.secondaryBtn}
+              onClick={() => onComplete(subject, { skipPlacement: true })}
+            >
+              {t('onboarding.goDashboardBtn')}
+            </button>
           </div>
         )}
       </div>
@@ -699,13 +786,20 @@ const getStyles = (isMobile) => ({
   footer: {
     padding: '12px 20px calc(16px + env(safe-area-inset-bottom))',
     borderTop: '1px solid var(--border)', background: isMobile ? 'var(--bg2)' : 'transparent',
+    display: 'flex', flexDirection: 'column', gap: 8,
   },
   primaryBtn: {
-    width: '100%', padding: '16px', borderRadius: 16,
+    width: '100%', padding: '15px 16px', borderRadius: 16,
     background: 'var(--grad-primary)', color: '#fff',
-    border: 'none', fontWeight: 700, fontSize: 'var(--fs-xl)',
+    border: 'none', fontWeight: 700, fontSize: 'var(--fs-lg)',
     cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s',
     boxShadow: '0 8px 20px rgba(14, 151, 224, 0.28)',
+  },
+  secondaryBtn: {
+    width: '100%', padding: '10px 14px', borderRadius: 12,
+    background: 'transparent', color: 'var(--text3)',
+    border: 'none', fontWeight: 700, fontSize: 'var(--fs-md)',
+    cursor: 'pointer', fontFamily: 'inherit',
   },
   loaderCircle: {
     width: 90, height: 90, borderRadius: '50%',
@@ -728,9 +822,5 @@ const getStyles = (isMobile) => ({
     borderTopColor: 'var(--accent)',
     animation: 'spin 0.8s linear infinite',
     flexShrink: 0,
-  },
-  summaryRow: {
-    display: 'flex', alignItems: 'center', gap: 12,
-    padding: '8px 0', borderBottom: '1px solid var(--border)',
   },
 });
