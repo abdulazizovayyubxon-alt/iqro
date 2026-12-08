@@ -54,6 +54,9 @@ import { useModalBackButton } from '../components/profile/useModalBackButton';
 import { fetchPartnerSets, fetchSetQuestions, qulfHolatini, PARTNER_SET_ERRORS } from '../services/partnerSets';
 import ComingSoonNotice from '../components/ComingSoonNotice';
 import PedAudienceToggle from '../components/PedAudienceToggle';
+import { readScopedStorage, writeScopedStorage } from '../utils/userStorage';
+
+const EXAM_GUIDE_SEEN_KEY = 'zehin_exam_guide_seen_v2';
 
 /**
  * Mutaxassislik bloki — imtihonning 1–35-savollari. `pedmahorat` da 0: u sinov
@@ -153,6 +156,14 @@ const ExamPage = () => {
   const [showObjectionModal, setShowObjectionModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
+  const [sessionRestoreChecked, setSessionRestoreChecked] = useState(false);
+  const [guideSeen, setGuideSeen] = useState(() => readScopedStorage(EXAM_GUIDE_SEEN_KEY, user?.uid) === '1');
+  const [pendingStartAfterGuide, setPendingStartAfterGuide] = useState(false);
+  const autoOpenedGuideRef = useRef(false);
+
+  useEffect(() => {
+    setGuideSeen(readScopedStorage(EXAM_GUIDE_SEEN_KEY, user?.uid) === '1');
+  }, [user?.uid]);
   const [reviewMode, setReviewMode] = useState(false);
   // ⚠️ AUDIT 2026-08-19, T-14 BAND — «XATOLARIM» OQIMI.
   //
@@ -450,8 +461,24 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
       // Bayroq qo'yamiz, pastdagi effekt tiklanish TUGAGACH ishga tushiradi.
       finalizeOnRestoreRef.current = expired;
       setExamStarted(true);
-    })().catch(e => console.error("Error restoring exam session:", e));
+    })()
+      .catch(e => console.error("Error restoring exam session:", e))
+      .finally(() => setSessionRestoreChecked(true));
   }, [cat, user?.uid, examStarted]);
+
+  // Birinchi marta imtihon bo'limiga kirganda qoidalar va layfxaklar qo'llanmasini avtomatik ochish
+  useEffect(() => {
+    if (!sessionRestoreChecked || examStarted || loading) return;
+    if (!user?.uid) return;
+    if (isComingSoon(cat) || isFreeLimitReached) return;
+    if (autoOpenedGuideRef.current) return;
+    const alreadySeen = readScopedStorage(EXAM_GUIDE_SEEN_KEY, user.uid) === '1';
+    setGuideSeen(alreadySeen);
+    if (!alreadySeen) {
+      autoOpenedGuideRef.current = true;
+      setShowRulesModal(true);
+    }
+  }, [sessionRestoreChecked, examStarted, loading, user?.uid, cat, isFreeLimitReached]);
 
   // ── Muddati o'tgan sessiyani avto-yakunlash (X-4) ──
   // Tiklangan holat commit bo'lgandan KEYIN ishlaydi, shuning uchun
@@ -480,6 +507,23 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
       localforage.removeItem(examPoolKey(uid)).catch(() => {});
     }
     localforage.removeItem(EXAM_SESSION_KEY).catch(() => {});
+  };
+
+  const handleCloseRulesModal = () => {
+    setShowRulesModal(false);
+    setPendingStartAfterGuide(false);
+  };
+
+  const handleConfirmRulesModal = () => {
+    writeScopedStorage(EXAM_GUIDE_SEEN_KEY, user?.uid, '1');
+    setGuideSeen(true);
+    setShowRulesModal(false);
+    if (pendingStartAfterGuide) {
+      setPendingStartAfterGuide(false);
+      clearSavedSession();
+      setExamStarted(true);
+      AnalyticsEvents.examStart();
+    }
   };
 
   // ⚠️ AUDIT 2026-08-17, X-4 BAND — bu yerda `resumeExam()` va u bilan
@@ -1297,17 +1341,29 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
               safar emas. Naqsh mashq rejimidan tanish: «o'qing» tugmasi →
               pastdan ko'tariladigan varaq. */}
           <button
-            onClick={() => setShowRulesModal(true)}
+            type="button"
+            onClick={() => {
+              setPendingStartAfterGuide(false);
+              setShowRulesModal(true);
+            }}
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 7,
-              margin: '0 auto 18px', padding: '9px 14px', borderRadius: 11,
-              border: '1px solid var(--border)', background: 'var(--bg2)',
+              display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center',
+              margin: '0 auto 18px', padding: '10px 14px', borderRadius: 12,
+              border: !guideSeen ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+              background: !guideSeen ? 'var(--blue-bg)' : 'var(--bg2)',
               color: 'var(--accent)', fontSize: 'var(--fs-sm)', fontWeight: 700,
               cursor: 'pointer', fontFamily: 'inherit',
             }}
           >
-            <BookOpen size={14} />
-            {t('exam.rulesButton')}
+            <BookOpen size={15} style={{ flexShrink: 0 }} />
+            <span>{t('exam.rulesButton')}</span>
+            <span style={{
+              padding: '2px 7px', borderRadius: 6,
+              background: 'var(--amber-bg)', color: 'var(--amber)',
+              fontSize: 'var(--fs-2xs)', fontWeight: 800,
+            }}>
+              7 ta layfxak
+            </span>
           </button>
 
           {/* Rejim tanlash */}
@@ -1512,6 +1568,13 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
                 showToast(t('exam.weeklyPickFirst'), 'error');
                 return;
               }
+              // Birinchi marta imtihon topshirayotgan foydalanuvchi qo'llanmani hali
+              // tasdiqlamagan bo'lsa, avval qo'llanma bilan tanishishni so'raymiz.
+              if (!guideSeen) {
+                setPendingStartAfterGuide(true);
+                setShowRulesModal(true);
+                return;
+              }
               // Yangi imtihon boshlansa, eski tugallanmagan sessiya bekor qilinadi
               clearSavedSession();
               setExamStarted(true);
@@ -1525,7 +1588,12 @@ const examFontSize = (token, scale, maxPx) => (scale > 1 ? `min(calc(var(${token
 
         <ExamRulesModal
           open={showRulesModal}
-          onClose={() => setShowRulesModal(false)}
+          onClose={handleCloseRulesModal}
+          onConfirm={handleConfirmRulesModal}
+          isFirstVisit={!guideSeen}
+          confirmLabel={pendingStartAfterGuide
+            ? t('exam.rulesConfirmAndStart', "Qo'llanma bilan tanishdim — Imtihonni boshlash →")
+            : null}
           subjectName={subjName}
           durationMin={durationMin}
           perQMin={perQMin}

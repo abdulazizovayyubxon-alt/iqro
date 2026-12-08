@@ -85,4 +85,36 @@ describe('Phase 5 — Admin Panel Audit, Quota Guard & New Controls', () => {
     expect(adminSrc).toContain('handleClearUserDevices');
     expect(adminSrc).toContain('newSchoolRequests');
   });
+
+  it('never renders Lucide forwardRef subject icons directly as bare React children in AdminPage (React #31 guard)', () => {
+    const adminSrc = fs.readFileSync(
+      path.resolve('src/pages/AdminPage.jsx'),
+      'utf8'
+    );
+    expect(adminSrc).not.toContain("{SUBJECT_MAP[obj.category]?.icon || '📘'}");
+    expect(adminSrc).not.toMatch(/<option[^>]*>\{s\.icon/);
+    expect(adminSrc).toContain('<SubjIcon size={14}');
+  });
+
+  it('provides 7 test-solving lifehacks, 3-pass time tactics, and first-visit onboarding in ExamRulesModal & ExamPage', () => {
+    const rulesSrc = fs.readFileSync(
+      path.resolve('src/components/test/ExamRulesModal.jsx'),
+      'utf8'
+    );
+    expect(rulesSrc).toContain('1-LAYFXAK');
+    expect(rulesSrc).toContain('7-LAYFXAK');
+    expect(rulesSrc).toContain('1-AYLANISH');
+    expect(rulesSrc).toContain('3-AYLANISH');
+    expect(rulesSrc).toContain('isFirstVisit');
+    expect(rulesSrc).toContain('onConfirm');
+
+    const examSrc = fs.readFileSync(
+      path.resolve('src/pages/ExamPage.jsx'),
+      'utf8'
+    );
+    expect(examSrc).toContain("const EXAM_GUIDE_SEEN_KEY = 'zehin_exam_guide_seen_v2'");
+    expect(examSrc).toContain('sessionRestoreChecked');
+    expect(examSrc).toContain('handleConfirmRulesModal');
+    expect(examSrc).toContain('pendingStartAfterGuide');
+  });
 });

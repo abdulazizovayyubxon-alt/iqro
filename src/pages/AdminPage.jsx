@@ -5016,10 +5016,17 @@ try {
                             {REASON_LABELS[obj.reason] || obj.reason}
                           </span>
                         )}
-                        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600' }}>
-                          {SUBJECT_MAP[obj.category]?.icon || '📘'}{' '}
-                          {SUBJECT_MAP[obj.category]?.name || obj.category || ''}
-                          {obj.topic ? `${(SUBJECT_MAP[obj.category]?.name || obj.category) ? ' · ' : ''}${obj.topic}` : ''}
+                        <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--blue)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          {(() => {
+                            const SubjIcon = SUBJECT_MAP[obj.category]?.icon;
+                            if (typeof SubjIcon === 'string') return <span>{SubjIcon}</span>;
+                            if (SubjIcon) return <SubjIcon size={14} style={{ flexShrink: 0 }} />;
+                            return <span>📘</span>;
+                          })()}
+                          <span>
+                            {SUBJECT_MAP[obj.category]?.name || obj.category || ''}
+                            {obj.topic ? `${(SUBJECT_MAP[obj.category]?.name || obj.category) ? ' · ' : ''}${obj.topic}` : ''}
+                          </span>
                         </span>
                         <span style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)' }}>{obj.date}</span>
 
@@ -5675,7 +5682,7 @@ try {
                 >
                   <option value="all">Barchasi (fan tanlang)</option>
                   {SUBJECTS.map(s => (
-                    <option key={s.id} value={s.id}>{s.icon || ''} {s.name}</option>
+                    <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
                 </select>
               </div>
