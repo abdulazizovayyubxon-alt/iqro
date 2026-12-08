@@ -1073,7 +1073,7 @@
     "termsLink": "Foydalanish Shartlari",
     "policyP2": "ga rozi bo'lasiz.",
     "dataSecure": "Ma'lumotlaringiz xavfsiz himoyalangan",
-    "passwordRemember": "Parolni o'zingiz o'ylab topasiz — eslab qoling yoki yozib qo'ying. SMS yoki email orqali tiklash yo'q.",
+    "passwordRemember": "Parolni unutib qo'ysangiz, Telegram bot yoki @zehinuz orqali tiklashingiz mumkin.",
     "forgotStep1": "Parolni administrator tiklaydi. Telegramda @zehinuz ga shu raqamni yuboring:",
     "forgotOpenTelegram": "Telegramda yozish",
     "forgotStep2": "Sizga vaqtinchalik parol beriladi. Kirganingizdan so'ng uni Sozlamalar → Parolni o'zgartirish bo'limidan almashtiring.",

@@ -5,6 +5,7 @@ import {
   signOut,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithCustomToken,
   createUserWithEmailAndPassword,
   deleteUser,
   updateProfile,
@@ -764,17 +765,22 @@ export const AuthProvider = ({ children }) => {
     return info.exists;
   };
 
-  // ── Telegram Bot orqali telefon raqamni tasdiqlash va parol tiklash ──
-  const startTelegramVerification = async (phone, purpose = 'register') => {
+  // ── Telegram Bot orqali telefon raqamni tasdiqlash, parolsiz kirish va parol tiklash ──
+  const startTelegramVerification = async (phone, purpose = 'auth', name = '') => {
     const cleanPhone = cleanUzPhone(phone);
     if (!cleanPhone) {
       return { ok: false, error: 'invalid_phone' };
     }
+    const cleanName = String(name || '').trim();
     try {
       const res = await fetch('/api/check-user?action=tg-start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: cleanPhone, purpose }),
+        body: JSON.stringify({
+          phone: cleanPhone,
+          purpose,
+          ...(cleanName ? { name: cleanName } : {}),
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
@@ -799,6 +805,72 @@ export const AuthProvider = ({ children }) => {
       return { ok: true, status: data.status };
     } catch {
       return { ok: false, status: 'pending' };
+    }
+  };
+
+  const completeTelegramPasswordlessAuth = async ({ token, name = '' }) => {
+    setAuthError('');
+    const cleanName = String(name || '').trim();
+    const deviceId = getOrCreateDeviceId();
+    const deviceLabel = getDeviceLabel();
+    registrationInFlight = true;
+    deviceRegisteringRef.current = true;
+
+    try {
+      const res = await fetch('/api/check-user?action=complete-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token,
+          name: cleanName,
+          deviceId,
+          deviceLabel,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        registrationInFlight = false;
+        deviceRegisteringRef.current = false;
+        if (data.error === 'name_required') {
+          setAuthError("Ism va familiyangizni kiriting.");
+          return { success: false, nameRequired: true };
+        }
+        if (data.error === 'verification_expired' || data.error === 'verification_invalid') {
+          setAuthError("Tasdiqlash muddati tugagan. Telegram orqali qaytadan bosing.");
+          return { success: false, verificationExpired: true };
+        }
+        if (data.error === 'account_banned') {
+          setAuthError("Hisobingiz bloklangan. Yordam uchun @zehinuz ga murojaat qiling.");
+          return { success: false };
+        }
+        setAuthError("Tizimga kirishda xatolik yuz berdi. Qaytadan urinib ko'ring.");
+        return { success: false };
+      }
+
+      localStorage.setItem(`zehin_dev_reg_${data.uid}_${deviceId}`, '1');
+      resetLoginAttempts();
+
+      const userCred = await signInWithCustomToken(auth, data.customToken);
+
+      if (data.isNewUser) {
+        const referralApplied = await applyReferralAfterRegister(userCred.user.uid, cleanName)
+          .catch(e => { console.warn('Referral ulashda xato:', e); return false; });
+        if (referralApplied) {
+          localStorage.setItem(`zehin_referral_welcome_${userCred.user.uid}`, 'true');
+          localStorage.removeItem('iqro_referral_welcome');
+        }
+        AnalyticsEvents.register('telegram_phone');
+      }
+
+      registrationInFlight = false;
+      deviceRegisteringRef.current = false;
+      return { success: true, isNewUser: Boolean(data.isNewUser) };
+    } catch (e) {
+      console.error('completeTelegramPasswordlessAuth xatosi:', e);
+      registrationInFlight = false;
+      deviceRegisteringRef.current = false;
+      setAuthError("Internet aloqasi sekin yoki uzildi. Qaytadan urinib ko'ring.");
+      return { success: false, retryable: true };
     }
   };
 
@@ -1474,6 +1546,7 @@ export const AuthProvider = ({ children }) => {
       checkUserInfo,
       startTelegramVerification,
       pollTelegramVerification,
+      completeTelegramPasswordlessAuth,
       completeVerifiedRegistration,
       completeVerifiedPasswordReset,
       resetPassword,

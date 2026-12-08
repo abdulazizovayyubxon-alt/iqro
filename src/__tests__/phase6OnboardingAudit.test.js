@@ -74,12 +74,16 @@ describe('Phase 6 — Onboarding Audit, Cyrillic Search & Single-Write Flow', ()
     expect(setDocCalls).toBe(1);
   });
 
-  it('renders Name, Password, and Telegram verification together on a single LoginPage registration screen', () => {
+  it('renders single-screen passwordless Telegram LoginPage with inline Name for new users and emergency Password fallback', () => {
     const loginSrc = fs.readFileSync(path.resolve('src/pages/LoginPage.jsx'), 'utf8');
-    // Avvalgi 2-bosqichli ternary («tgSession?.status !== 'verified' ? ... : ...») olib tashlangan
-    expect(loginSrc).not.toContain("effectiveTgEnabled && tgSession?.status !== 'verified' ? t('login.tgVerifyTitle')");
+    expect(loginSrc).toContain('completeTelegramPasswordlessAuth');
+    expect(loginSrc).toContain('id="login-phone-input"');
     expect(loginSrc).toContain('id="register-name-input"');
-    expect(loginSrc).toContain('id="register-pass-input"');
+    expect(loginSrc).toContain('id="login-telegram-cta"');
+    expect(loginSrc).toContain('id="login-password-input"');
+    expect(loginSrc).toContain('Parol orqali kirish');
     expect(loginSrc).toContain('autoSubmitLockRef');
+    // Eskirgan chalg'ituvchi matn yo'q
+    expect(loginSrc).not.toContain("SMS yoki email orqali tiklash yo'q");
   });
 });

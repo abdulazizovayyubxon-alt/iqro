@@ -8,7 +8,7 @@ import {
   MAX_ACTIVE_DEVICES,
 } from '../utils/phone.js';
 import { normalizePhone } from '../../api/_sms.js';
-import { processTelegramUpdate, deriveWebhookSecret } from '../../api/_tgAuth.js';
+import { processTelegramUpdate, deriveWebhookSecret, handleCompleteAuth } from '../../api/_tgAuth.js';
 import { isPlausibleLeaderboardRow } from '../../api/notify-admin.js';
 
 /** Xotiradagi mini-Firestore mock (`phoneVerifications` va `phoneVerificationChats` uchun) */
@@ -255,6 +255,39 @@ describe('Telegram Bot kontakt tasdiqlash — anti-spoofing va moslik himoyasi',
   it('webhook secret deterministik va Telegram formatiga mos', () => {
     const sec = deriveWebhookSecret('1234567:ABC-DEF1234ghIkl-zyx57W2v1u123ew11');
     expect(sec).toMatch(/^[A-Za-z0-9_-]{24,64}$/);
+  });
+
+  it('parolsiz yagona kirish (purpose=auth) oqimida toza xabar qaytaradi va handleCompleteAuth eksport qilingan', async () => {
+    expect(typeof handleCompleteAuth).toBe('function');
+    const db = createMockDb({
+      phoneVerifications: {
+        [TOKEN]: {
+          phone: '998901234567',
+          purpose: 'auth',
+          status: 'pending',
+          consumed: false,
+          createdAtMs: NOW,
+          expiresAtMs: NOW + 600_000,
+        },
+      },
+      phoneVerificationChats: {
+        '999': { token: TOKEN, phone: '998901234567', purpose: 'auth', updatedAtMs: NOW },
+      },
+    });
+    const messages = [];
+    const sendMsg = async (m) => messages.push(m);
+
+    const res = await processTelegramUpdate(db, {
+      message: {
+        chat: { id: 999 },
+        from: { id: 999, username: 'ustoz_auth' },
+        contact: { phone_number: '+998901234567', user_id: 999 },
+      },
+    }, sendMsg, NOW + 2000);
+
+    expect(res.action).toBe('verified');
+    expect(messages[0].text).toContain('hisobingiz avtomatik ochiladi');
+    expect(messages[0].text).not.toContain('Zaxira kod');
   });
 });
 

@@ -1,108 +1,71 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Eye, EyeOff, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Eye, EyeOff, ShieldCheck, RefreshCw, CheckCircle2, KeyRound, MessageCircle } from 'lucide-react';
 
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useAppUpdate } from '../hooks/useAppUpdate';
 import BrandLogo from '../components/shared/BrandLogo';
 import PublicDemoModal from '../components/landing/PublicDemoModal';
 import { SUPPORT_URL } from '../config';
-import { prefersReducedMotion } from '../utils/motion';
 import { getPendingReferralCode, previewReferralCode } from '../services/referral';
-import { isValidUzPhone, isValidDisplayName } from '../utils/phone';
+import { isValidUzPhone, isValidDisplayName, cleanUzPhone } from '../utils/phone';
+import { validatePassword } from '../utils/passwordPolicy';
 
-const STEPS = {
-  PHONE: 'phone',
-  CHECKING: 'checking',  // Fonda raqam ro'yxatdan o'tganmi tekshiriladi
-  AUTH: 'auth',          // Parol kiritish + (kerak bo'lsa) ro'yxatdan o'tish — bitta moslashuvchan ekran
-};
-
-const PRIMARY = 'var(--accent)';
+const TelegramIcon = ({ size = 19 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.54l-2.95-.924c-.64-.203-.658-.64.136-.954l11.57-4.46c.538-.194 1.006.131.837.948z" />
+  </svg>
+);
 
 export default function LoginPage() {
   const { t } = useTranslation();
   const {
     signInWithPhone,
-    authError, setAuthError, checkLockout,
-    tgAuthEnabled,
+    authError,
+    setAuthError,
+    checkLockout,
     checkUserInfo,
     startTelegramVerification,
     pollTelegramVerification,
-    completeVerifiedRegistration,
+    completeTelegramPasswordlessAuth,
     completeVerifiedPasswordReset,
   } = useAuth();
 
   const isMobile = useIsMobile();
   const s = getStyles(isMobile);
-
-  // ── Yangi versiya taklifi ────────────────────────────────────────────────
-  //
-  // ⚠️ 2026-08-29 — NEGA AYNAN SHU YERDA HAM KERAK:
-  // Ilova PWA, `registerType: 'prompt'` va `skipWaiting: false` (vite.config.js).
-  // Ya'ni yangi versiya o'rnatiladi-yu, "waiting" holatida turadi va ESKI
-  // service worker eski `index.html` ni keshdan berishda davom etadi. Yangilash
-  // taklifi esa `InterruptHost` ichida edi, u App.jsx da `if (!user) return
-  // <LoginPage />` dan KEYIN turadi — demak tizimga KIRA OLMAGAN odam uni hech
-  // qachon ko'rmasdi.
-  //
-  // Aynan shu odamlar muhim: kirish ekranida qotib qolgan foydalanuvchi eski
-  // buzuq versiyani ko'rib turaveradi va uni yangilashning yo'li yo'q edi
-  // (ilovani butunlay yopib qayta ochishdan boshqa). Tugma shuning uchun shu
-  // yerda ham bor.
   const { updateReady, applyUpdate, applying } = useAppUpdate();
 
-  const [step, setStep] = useState(STEPS.PHONE);
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
   const [phone, setPhone] = useState('+998');
   const [name, setName] = useState('');
+  // accountState: 'idle' | 'checking' | 'existing' | 'new'
+  const [accountState, setAccountState] = useState('idle');
+  // tgSession: { purpose: 'auth'|'reset', forPhone, token, botUrl, botUsername, isNewUser, status: 'loading'|'pending'|'verified'|'expired' }
+  const [tgSession, setTgSession] = useState(null);
+  const [tgOpened, setTgOpened] = useState(false);
+  const [tgAvailable, setTgAvailable] = useState(!import.meta.env.DEV);
+  const [loading, setLoading] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  // Zaxira parol rejimi (Admin va Telegrami yo'q 1% foydalanuvchilar uchun)
+  const [usePasswordMode, setUsePasswordMode] = useState(Boolean(import.meta.env.DEV));
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [tgEnabledHere, setTgEnabledHere] = useState(false);
-  // tgSession: { purpose: 'register'|'reset', token, botUrl, botUsername, status: 'loading'|'pending'|'verified'|'expired' }
-  const [tgSession, setTgSession] = useState(null);
+  const [forgotOpen, setForgotOpen] = useState(false);
   const [resetNewPass, setResetNewPass] = useState('');
-  const [tgHint, setTgHint] = useState('');
   const [lockoutTimer, setLockoutTimer] = useState(null);
-  const [featureIdx, setFeatureIdx] = useState(0);
-  // Foydalanuvchi formaga tegdimi (karuselni to'xtatish uchun)
-  const [userEngaged, setUserEngaged] = useState(false);
-  // Xato bo'lganda fokus AYNAN muammoli maydonga qaytishi uchun
+  const [fieldErrTarget, setFieldErrTarget] = useState(null); // 'phone' | 'name' | 'password' | null
+
   const phoneRef = useRef(null);
   const nameRef = useRef(null);
   const passRef = useRef(null);
-  const tgBtnRef = useRef(null);
   const autoSubmitLockRef = useRef(false);
-  const latestRegFieldsRef = useRef({ name: '', password: '' });
-  latestRegFieldsRef.current = { name, password };
+  const latestNameRef = useRef('');
+  latestNameRef.current = name;
 
-  // ⚠️ Reklama karuseli — nima o'zgardi (2026-09-09):
-  //   · Ilgari u SHARTSIZ, 3 soniyada bir aylanardi. Har aylanish 0.3s chiqish
-  //     + 0.3s kirish animatsiyasi, ya'ni siklning ~20% i xira holatda o'tardi:
-  //     raqam kiritayotgan odamning ko'z qirasida doim nimadir qimirlardi.
-  //   · Endi foydalanuvchi maydonga tegishi bilan (raqam terish yoki fokus)
-  //     karusel butunlay to'xtaydi — diqqat vazifaga qaytadi.
-  //   · Tizimda "harakatni kamaytirish" yoqilgan bo'lsa umuman aylanmaydi:
-  //     bu framer-motion animatsiyasi, CSS'dagi global reduce qoidasi
-  //     JS bilan boshqariladigan animatsiyani to'xtatmaydi.
-  useEffect(() => {
-    if (step !== STEPS.PHONE) return undefined;
-    if (userEngaged || prefersReducedMotion()) return undefined;
-    const int = setInterval(() => {
-      setFeatureIdx(prev => (prev + 1) % 3);
-    }, 3000);
-    return () => clearInterval(int);
-  }, [step, userEngaged]);
-
-  const FEATURES = [
-    { icon: '🚀', title: t('login.f1Title'), desc: t('login.f1Desc') },
-    { icon: '🧠', title: t('login.f2Title'), desc: t('login.f2Desc') },
-    { icon: '📵', title: t('login.f3Title'), desc: t('login.f3Desc') }
-  ];
-
+  // ── Do'st taklifi (Social Proof) ──
   const pendingRefCode = useMemo(() => getPendingReferralCode(), []);
   const hasPendingRef = Boolean(pendingRefCode);
   const [refPreviewName, setRefPreviewName] = useState(null);
@@ -118,6 +81,7 @@ export default function LoginPage() {
     return () => { alive = false; };
   }, [pendingRefCode]);
 
+  // ── Parol qulfi taymeri ──
   useEffect(() => {
     const sync = () => {
       const st = checkLockout();
@@ -132,10 +96,8 @@ export default function LoginPage() {
   }, [checkLockout, authError]);
 
   const handlePhoneChange = (e) => {
-    // Raqam terila boshladi — reklama karuseli to'xtaydi (yuqoridagi izoh)
-    setUserEngaged(true);
     setAuthError('');
-    // Faqat raqamlarni olamiz — `+998` ustiga `+998901234567` paste qilinganda buzilmasin
+    setFieldErrTarget(null);
     let digits = e.target.value.replace(/\D/g, '');
     if (digits.startsWith('998998') && digits.length >= 15) {
       digits = digits.slice(3);
@@ -143,85 +105,101 @@ export default function LoginPage() {
     if (!digits.startsWith('998')) {
       digits = '998' + digits;
     }
-    const v = '+' + digits.slice(0, 12);
-    setPhone(v);
+    const nextPhone = '+' + digits.slice(0, 12);
+    setPhone(nextPhone);
+
+    const cleaned = cleanUzPhone(nextPhone);
+    if (!cleaned || tgSession?.forPhone !== cleaned) {
+      setTgSession(null);
+      setTgOpened(false);
+      autoSubmitLockRef.current = false;
+      if (!cleaned) setAccountState('idle');
+    }
   };
 
-  // ── Xato qaysi maydonga tegishli ────────────────────────────────────────
-  // ⚠️ Ilgari BARCHA xatolar formaning eng ostida, «Hisobingiz bormi? Kirish»
-  // qatoridan ham keyin — muammoli maydondan ~250px pastda chiqardi. Maydonning
-  // o'zida na qizil chegara, na `aria-invalid` bor edi, fokus ham qaytmasdi.
-  // Endi maydonga tegishli xatolar AYNI maydon ostida turadi; qolganlari
-  // (server/tarmoq xatolari) avvalgidek umumiy joyda qoladi.
-  const errorField = useMemo(() => {
-    if (!authError) return null;
-    if (authError === t('login.errPhone') || authError === t('login.errEnterPhone')) return 'phone';
-    if (authError === t('login.errName')) return 'name';
-    if (authError === t('login.errPassword') || authError === t('login.errEnterPass')) return 'password';
-    return null;
-  }, [authError, t]);
+  // ── 9 ta raqam to'liq kiritilgan zahoti fonda hisob bormi tekshiramiz va bot havolasini tayyorlaymiz ──
+  const prepareAuthSession = useCallback(async (targetPhone) => {
+    const cleaned = cleanUzPhone(targetPhone);
+    if (!cleaned) return null;
 
-  // Xato chiqqach fokusni o'sha maydonga qaytaramiz — odam qayerni
-  // tuzatishi kerakligini qidirmasin.
-  useEffect(() => {
-    if (!errorField) return;
-    const el = errorField === 'phone' ? phoneRef.current
-      : errorField === 'name' ? nameRef.current
-      : passRef.current;
-    el?.focus?.();
-  }, [errorField, authError]);
-
-  const isPhoneValid = () => isValidUzPhone(phone);
-
-  const effectiveTgEnabled = tgEnabledHere || tgAuthEnabled;
-
-  const initTgVerification = async (purpose) => {
-    setAuthError('');
-    setTgHint('');
-    setTgSession({ purpose, token: null, botUrl: '', status: 'loading' });
-    const res = await startTelegramVerification(phone, purpose);
-    if (!res.ok) {
-      if (res.error === 'already_registered') {
-        setTgSession(null);
-        setAuthMode('login');
-        setForgotOpen(true);
-        setAuthError(t('login.errAlreadyReg'));
-        return;
-      }
-      if (res.error === 'user_not_found') {
-        setTgSession(null);
-        setAuthMode('register');
-        setForgotOpen(false);
-        setAuthError(t('login.errNotReg'));
-        return;
-      }
-      if (res.error === 'tg_not_configured') {
-        setTgEnabledHere(false);
-        setTgSession(null);
-        return;
-      }
-      setTgSession({ purpose, token: null, botUrl: '', status: 'expired' });
-      setAuthError(t('login.tgTimeout'));
-      return;
+    setAccountState('checking');
+    if (import.meta.env.DEV) {
+      const info = await checkUserInfo(targetPhone);
+      setAccountState(info.exists ? 'existing' : 'new');
+      setTgAvailable(false);
+      setUsePasswordMode(true);
+      return null;
     }
-    setTgSession({
-      purpose,
+
+    setTgSession({ purpose: 'auth', forPhone: cleaned, token: null, botUrl: '', status: 'loading' });
+    const res = await startTelegramVerification(targetPhone, 'auth', latestNameRef.current);
+    if (!res.ok) {
+      if (res.error === 'tg_not_configured') {
+        const info = await checkUserInfo(targetPhone);
+        setAccountState(info.exists ? 'existing' : 'new');
+        setTgAvailable(false);
+        setUsePasswordMode(true);
+        setTgSession(null);
+        return null;
+      }
+      setAccountState('idle');
+      setTgSession({ purpose: 'auth', forPhone: cleaned, token: null, botUrl: '', status: 'expired' });
+      return null;
+    }
+
+    setTgAvailable(true);
+    setAccountState(res.isNewUser ? 'new' : 'existing');
+    const sessionObj = {
+      purpose: 'auth',
+      forPhone: cleaned,
       token: res.token,
       botUrl: res.botUrl,
       botUsername: res.botUsername,
+      isNewUser: Boolean(res.isNewUser),
       status: 'pending',
-    });
-  };
+    };
+    setTgSession(sessionObj);
+    return sessionObj;
+  }, [checkUserInfo, startTelegramVerification]);
 
-  // Yangi ro'yxatdan o'tish ekraniga o'tilganda Telegram tasdiq havolasini avtomatik tayyorlaymiz
   useEffect(() => {
-    if (step !== STEPS.AUTH || authMode !== 'register' || !effectiveTgEnabled) return;
-    if (tgSession && tgSession.purpose === 'register') return;
-    initTgVerification('register');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, authMode, effectiveTgEnabled]);
+    if (!isValidUzPhone(phone)) return undefined;
+    const cleaned = cleanUzPhone(phone);
+    if (tgSession && tgSession.forPhone === cleaned && tgSession.purpose === 'auth') return undefined;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      if (!cancelled) prepareAuthSession(phone);
+    }, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [phone, tgSession, prepareAuthSession]);
 
-  // Telegram tasdiq holatini fonda va ilovaga qaytilganda darhol tekshirish
+  // ── Telegram bot tasdig'ini fonda va ilovaga qaytilganda darhol tekshirish ──
+  const finalizePasswordlessLogin = useCallback(async (tokenToUse) => {
+    if (!tokenToUse || autoSubmitLockRef.current) return;
+    autoSubmitLockRef.current = true;
+    setLoading(true);
+    const res = await completeTelegramPasswordlessAuth({
+      token: tokenToUse,
+      name: latestNameRef.current,
+    });
+    if (!res.success) {
+      setLoading(false);
+      autoSubmitLockRef.current = false;
+      if (res.nameRequired) {
+        setAccountState('new');
+        setFieldErrTarget('name');
+        setTimeout(() => nameRef.current?.focus(), 60);
+      } else if (res.verificationExpired) {
+        setTgSession(null);
+        setTgOpened(false);
+        prepareAuthSession(phone);
+      }
+    }
+  }, [completeTelegramPasswordlessAuth, phone, prepareAuthSession]);
+
   useEffect(() => {
     if (!tgSession?.token || tgSession.status !== 'pending') return undefined;
     let cancelled = false;
@@ -230,803 +208,526 @@ export default function LoginPage() {
       const res = await pollTelegramVerification(tgSession.token);
       if (cancelled || !res.ok) return;
       if (res.status === 'verified') {
-        setTgHint('');
-        setAuthError('');
-        setTgSession(prev => (prev && prev.token === tgSession.token ? { ...prev, status: 'verified' } : prev));
-
-        // Agar foydalanuvchi Telegramga o'tishdan OLDIN ism-familiya va parolni to'ldirib
-        // qo'ygan bo'lsa — qaytganda ortiqcha tugma bosmasdan avtomatik ro'yxatdan o'tkazamiz!
-        if (tgSession.purpose === 'register' && !autoSubmitLockRef.current) {
-          const curName = latestRegFieldsRef.current.name;
-          const curPass = latestRegFieldsRef.current.password;
-          if (isValidDisplayName(curName) && curPass && curPass.length >= 6) {
-            autoSubmitLockRef.current = true;
-            setLoading(true);
-            try {
-              const regRes = await completeVerifiedRegistration({
-                token: tgSession.token,
-                name: curName.trim(),
-                password: curPass,
-              });
-              if (regRes && !regRes.success && regRes.hasCustomPassword) {
-                setTgSession(null);
-                setAuthMode('login');
-                setForgotOpen(true);
-                setAuthError(t('login.errAlreadyReg'));
-              } else if (regRes && !regRes.success && regRes.verificationExpired) {
-                setTgSession(null);
-                await initTgVerification('register');
-              }
-            } catch {
-              setAuthError(t('login.errRegisterFail'));
-            } finally {
-              autoSubmitLockRef.current = false;
-              setLoading(false);
-            }
-          } else if (!isValidDisplayName(curName)) {
-            setTimeout(() => nameRef.current?.focus?.(), 80);
+        const purpose = tgSession.purpose;
+        const verifiedToken = tgSession.token;
+        setTgSession(prev => (prev ? { ...prev, status: 'verified' } : prev));
+        if (purpose === 'auth') {
+          if (tgSession.isNewUser && !isValidDisplayName(latestNameRef.current)) {
+            setAccountState('new');
+            setFieldErrTarget('name');
+            setAuthError(t('login.errName'));
+            setTimeout(() => nameRef.current?.focus(), 60);
           } else {
-            setTimeout(() => passRef.current?.focus?.(), 80);
+            finalizePasswordlessLogin(verifiedToken);
           }
         }
       } else if (res.status === 'expired' || res.status === 'consumed') {
-        setTgSession(prev => (prev && prev.token === tgSession.token ? { ...prev, status: 'expired' } : prev));
+        setTgSession(prev => (prev ? { ...prev, status: 'expired' } : prev));
       }
     };
 
-    const interval = setInterval(checkStatus, 2500);
-    const onVisible = () => {
+    const interval = setInterval(checkStatus, 2200);
+    const onFocusOrVisible = () => {
       if (document.visibilityState === 'visible') checkStatus();
     };
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('focus', checkStatus);
+    window.addEventListener('focus', onFocusOrVisible);
+    document.addEventListener('visibilitychange', onFocusOrVisible);
 
     return () => {
       cancelled = true;
       clearInterval(interval);
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('focus', checkStatus);
+      window.removeEventListener('focus', onFocusOrVisible);
+      document.removeEventListener('visibilitychange', onFocusOrVisible);
     };
-  }, [tgSession?.token, tgSession?.status, pollTelegramVerification, setAuthError]);
+  }, [tgSession?.token, tgSession?.status, tgSession?.purpose, tgSession?.isNewUser, pollTelegramVerification, finalizePasswordlessLogin, t]);
 
-  const handleManualTgCheck = async () => {
-    if (!tgSession?.token) {
-      await initTgVerification(tgSession?.purpose || 'register');
-      return;
-    }
-    setLoading(true);
-    setTgHint('');
-    const res = await pollTelegramVerification(tgSession.token);
-    setLoading(false);
-    if (res.ok && res.status === 'verified') {
-      setTgSession(prev => (prev ? { ...prev, status: 'verified' } : prev));
-    } else if (res.ok && (res.status === 'expired' || res.status === 'consumed')) {
-      setTgSession(prev => (prev ? { ...prev, status: 'expired' } : prev));
-      setAuthError(t('login.tgTimeout'));
-    } else {
-      setTgHint(t('login.tgNotYet'));
-    }
-  };
-
-  // ── TELEFON RAQAM KIRITILGANDA ──
-  const handlePhoneNext = async () => {
+  // ── Asosiy Telegram tugmasi bosilganda tekshiruv ──
+  const handleTelegramCtaClick = async (e) => {
     setAuthError('');
-    setTgHint('');
-    setTgSession(null);
-    if (!isPhoneValid()) {
+    setFieldErrTarget(null);
+
+    if (!isValidUzPhone(phone)) {
+      e.preventDefault();
+      setFieldErrTarget('phone');
       setAuthError(t('login.errPhone'));
-      return;
-    }
-    setStep(STEPS.CHECKING);
-    try {
-      const info = await checkUserInfo(phone);
-      setTgEnabledHere(Boolean(info.tgEnabled));
-      setAuthMode(info.exists ? 'login' : 'register');
-    } catch (e) {
-      console.warn('Raqamni tekshirishda xatolik:', e);
-      setAuthMode('login'); // zaxira: parol ekrani (havoladan ro'yxatga o'tsa bo'ladi)
-    } finally {
-      setStep(STEPS.AUTH);
-    }
-  };
-
-  // Login ↔ Register rejimini almashtirish (AUTH ekranidagi havola)
-  const switchAuthMode = (mode) => {
-    setAuthError('');
-    setTgHint('');
-    setForgotOpen(false);
-    setPassword('');
-    setResetNewPass('');
-    setTgSession(null);
-    setAuthMode(mode);
-  };
-
-  // ── DAVOM ETISH / KIRISH / RO'YXATDAN O'TISH TUGMASI ──
-  const handleContinue = async () => {
-    if (step === STEPS.CHECKING || loading) return;
-    setAuthError('');
-
-    if (step === STEPS.PHONE) {
-      await handlePhoneNext();
+      phoneRef.current?.focus();
       return;
     }
 
-    // ── AUTH ekrani (Ism-familiya + Parol + Telegram tasdiq — hammasi 1 ta oynada) ──
-    if (authMode === 'register') {
-      if (!isValidDisplayName(name)) {
+    if (accountState === 'new' && !isValidDisplayName(name.trim())) {
+      e.preventDefault();
+      setFieldErrTarget('name');
+      setAuthError(t('login.errName'));
+      nameRef.current?.focus();
+      return;
+    }
+
+    // Agar botdan allaqachon tasdiqlab qaytgan bo'lsa (faqat ismini endi yozgan bo'lsa) — darhol kiritamiz
+    if (tgSession?.purpose === 'auth' && tgSession.status === 'verified' && tgSession.token) {
+      e.preventDefault();
+      await finalizePasswordlessLogin(tgSession.token);
+      return;
+    }
+
+    // Agar bot havolasi tayyor bo'lsa, `<a href target="_blank">` o'zi bloklanmasdan ochadi!
+    if (tgSession?.purpose === 'auth' && tgSession.status === 'pending' && tgSession.botUrl) {
+      setTgOpened(true);
+      return;
+    }
+
+    // Hali tayyorlanayotgan yoki muddati tugagan bo'lsa — yangisini olib yo'naltiramiz
+    e.preventDefault();
+    setLoading(true);
+    const fresh = await prepareAuthSession(phone);
+    setLoading(false);
+    if (fresh?.botUrl) {
+      setTgOpened(true);
+      window.open(fresh.botUrl, '_blank', 'noopener,noreferrer');
+    } else if (!authError) {
+      setAuthError(t('login.tgTimeout'));
+    }
+  };
+
+  // ── Zaxira: Parol orqali kirish (Admin yoki Telegram'siz foydalanuvchi) ──
+  const handlePasswordSubmit = async () => {
+    if (loading || lockoutTimer) return;
+    setAuthError('');
+    setFieldErrTarget(null);
+
+    if (!isValidUzPhone(phone)) {
+      setFieldErrTarget('phone');
+      setAuthError(t('login.errPhone'));
+      phoneRef.current?.focus();
+      return;
+    }
+
+    if (accountState === 'new' && !tgAvailable) {
+      if (!isValidDisplayName(name.trim())) {
+        setFieldErrTarget('name');
         setAuthError(t('login.errName'));
+        nameRef.current?.focus();
         return;
       }
-      if (!password || password.length < 6) {
-        setAuthError(t('login.errPassword'));
+      const pwErr = validatePassword(password);
+      if (pwErr) {
+        setFieldErrTarget('password');
+        setAuthError(pwErr);
+        passRef.current?.focus();
         return;
       }
-
-      let activeToken = tgSession?.token || null;
-      if (effectiveTgEnabled) {
-        if (!tgSession || tgSession.purpose !== 'register' || tgSession.status === 'expired') {
-          await initTgVerification('register');
-          setTgHint(t('login.tgNotYet'));
-          return;
-        }
-        if (tgSession.status !== 'verified') {
-          setLoading(true);
-          setTgHint('');
-          const pollRes = await pollTelegramVerification(tgSession.token);
-          setLoading(false);
-          if (pollRes.ok && pollRes.status === 'verified') {
-            activeToken = tgSession.token;
-            setTgSession(prev => (prev ? { ...prev, status: 'verified' } : prev));
-          } else if (pollRes.ok && (pollRes.status === 'expired' || pollRes.status === 'consumed')) {
-            setTgSession(prev => (prev ? { ...prev, status: 'expired' } : prev));
-            setAuthError(t('login.tgTimeout'));
-            return;
-          } else {
-            setTgHint(t('login.tgNotYet'));
-            tgBtnRef.current?.focus?.();
-            tgBtnRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-            return;
-          }
-        }
-      }
-
       setLoading(true);
-      try {
-        const res = effectiveTgEnabled && activeToken
-          ? await completeVerifiedRegistration({ token: activeToken, name: name.trim(), password })
-          : await signInWithPhone(name.trim(), phone, password, true, '', '');
-        if (res && !res.success && res.hasCustomPassword) {
-          setTgSession(null);
-          setAuthMode('login');
-          setForgotOpen(true);
-          setAuthError(t('login.errAlreadyReg'));
-        } else if (res && !res.success && res.verificationExpired) {
-          setTgSession(null);
-          await initTgVerification('register');
-        }
-      } catch (e) {
-        console.error("Register xatosi:", e);
-        setAuthError(t('login.errRegisterFail'));
-      } finally {
-        setLoading(false);
-      }
+      await signInWithPhone(name.trim(), phone, password, true);
+      setLoading(false);
       return;
     }
 
-    // authMode === 'login'
-    if (!password) { setAuthError(t('login.errEnterPass')); return; }
+    if (!password) {
+      setFieldErrTarget('password');
+      setAuthError(t('login.errEnterPass'));
+      passRef.current?.focus();
+      return;
+    }
+
     setLoading(true);
-    try {
-      const res = await signInWithPhone('', phone, password, false);
-      if (res && !res.success && res.notRegistered) {
-        setAuthMode('register');
-        setForgotOpen(false);
+    await signInWithPhone('', phone, password, false);
+    setLoading(false);
+  };
+
+  // ── Zaxira parolni Telegram bot orqali yangilash ──
+  const handleStartReset = async () => {
+    setAuthError('');
+    if (!isValidUzPhone(phone)) {
+      setFieldErrTarget('phone');
+      setAuthError(t('login.errPhone'));
+      phoneRef.current?.focus();
+      return;
+    }
+    const cleaned = cleanUzPhone(phone);
+    setTgSession({ purpose: 'reset', forPhone: cleaned, token: null, botUrl: '', status: 'loading' });
+    const res = await startTelegramVerification(phone, 'reset');
+    if (!res.ok) {
+      setTgSession(null);
+      if (res.error === 'user_not_found') {
         setAuthError(t('login.errNotReg'));
+      } else if (res.error === 'cannot_reset_admin') {
+        setAuthError("Admin paroli bu yo'l bilan tiklanmaydi.");
+      } else {
+        setAuthError(t('login.tgTimeout'));
       }
-    } catch (e) {
-      console.error("Login xatosi:", e);
-      setAuthError(t('login.errLoginFail'));
-    } finally {
-      setLoading(false);
+      return;
     }
+    setTgSession({
+      purpose: 'reset',
+      forPhone: cleaned,
+      token: res.token,
+      botUrl: res.botUrl,
+      botUsername: res.botUsername,
+      status: 'pending',
+    });
   };
 
-  const handleResetSave = async () => {
-    if (!tgSession?.token || tgSession.purpose !== 'reset' || tgSession.status !== 'verified') return;
-    if (!resetNewPass || resetNewPass.length < 6) {
-      setAuthError(t('login.errPassword'));
+  const handleSaveResetPassword = async () => {
+    if (!tgSession?.token || loading) return;
+    const pwErr = validatePassword(resetNewPass);
+    if (pwErr) {
+      setAuthError(pwErr);
       return;
     }
     setLoading(true);
-    setAuthError('');
-    try {
-      const res = await completeVerifiedPasswordReset({
-        token: tgSession.token,
-        newPassword: resetNewPass,
-      });
-      if (res && !res.success && res.verificationExpired) {
-        setTgSession(null);
-      }
-    } finally {
-      setLoading(false);
-    }
+    await completeVerifiedPasswordReset({ token: tgSession.token, newPassword: resetNewPass });
+    setLoading(false);
   };
 
-  const handleBack = () => {
-    setAuthError('');
-    setTgHint('');
-    setForgotOpen(false);
-    setPassword('');
-    setResetNewPass('');
-    setTgSession(null);
-    if (step === STEPS.AUTH) {
-      setStep(STEPS.PHONE);
-      setAuthMode('login');
-    }
-  };
-
-  // ── Parolni unutdim → @zehinuz direkt chati ──
-  // Foydalanuvchi parolini O'ZI tiklay olmaydi: Firebase Auth emaili soxta
-  // (`<telefon>@iqro.uz` — AuthContext.jsx `phoneToEmail`), demak tiklash xati
-  // boradigan pochta qutisi yo'q. Yagona yo'l — admin vaqtinchalik parol beradi
-  // (admin paneli → foydalanuvchi ⋮ → «Parolni tiklash»).
-  //
-  // ⚠️ 2026-08-29 — NEGA IKKI QADAM:
-  // Ilgari bu bitta `<a>` edi: bosilishi bilan Telegram OCHILARDI, ko'rsatma
-  // esa ilova ekranida qolib ketardi. Odam Telegramda bo'sh chat oldida turib,
-  // nima yozishni bilmay, tugmada o'qigan yagona so'zni yozardi — «Parol».
-  // Direktga aynan shunday xabarlar oqimi shundan edi.
-  //
-  // Endi birinchi bosishda EKRANDA ko'rsatma va o'z raqami chiqadi, Telegram
-  // esa ikkinchi, ataylab bosiladigan qadam. Chat matnini oldindan to'ldirib
-  // bo'lmaydi — `t.me` da DM uchun bunday parametr yo'q (`?text=` faqat
-  // `t.me/share/url` bilan ishlaydi va u chat TANLAGICHINI ochadi).
-  //
-  // Telegramga o'tish tugma emas, HAQIQIY `<a href>`: Play ilovasi (TWA)
-  // ichida `window.open` ba'zan jimgina bloklanadi.
-  const [forgotOpen, setForgotOpen] = useState(false);
-  const [demoOpen, setDemoOpen] = useState(() => {
-    try {
-      return new URLSearchParams(window.location.search).get('demo') === '1';
-    } catch {
-      return false;
-    }
-  });
-
-  const handleForgotPassword = () => {
-    setAuthError('');
-    setForgotOpen(true);
-  };
-
-  const progressMap = {
-    [STEPS.PHONE]: 0.45,
-    [STEPS.CHECKING]: 0.7,
-    [STEPS.AUTH]: 1,
-  };
-  const progress = progressMap[step] || 0.4;
+  const showNameField = accountState === 'new';
+  const isVerifiedReady = tgSession?.purpose === 'auth' && tgSession.status === 'verified';
+  const activeBotUrl = (tgSession?.purpose === 'auth' && tgSession.status === 'pending' && tgSession.botUrl)
+    ? tgSession.botUrl
+    : '#';
 
   return (
     <div style={s.pageOuter}>
-      <div style={{ ...s.page, zIndex: 1 }}>
-
-        {/* Yangi versiya — butun chiziq bosiladi (telefonda nishonga olish oson) */}
+      <div style={s.page}>
         {updateReady && (
-          <button type="button" style={s.updateBar} onClick={applyUpdate} disabled={applying}>
+          <button type="button" onClick={applyUpdate} disabled={applying} style={s.updateBar}>
             <RefreshCw size={14} className={applying ? 'spin' : ''} />
             <span style={s.updateBarText}>{t('offline.updateReady')}</span>
             <span style={s.updateBarCta}>{t('offline.update')}</span>
           </button>
         )}
 
-        {/* Progress bar */}
-          <div style={s.progressTrack}>
-            <motion.div
-              animate={{ width: `${progress * 100}%` }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
-              style={s.progressFill}
-            />
-          </div>
-
-        {/* Header — faqat orqaga qaytish tugmasi */}
-          <div style={s.header}>
-            {step === STEPS.AUTH ? (
-              <motion.button whileTap={{ scale: 0.9 }} style={s.backBtn} onClick={handleBack}>
-                <ArrowLeft size={22} />
-              </motion.button>
-            ) : <div style={{ width: 48 }} />}
-            <div style={s.logoTint}>
-              <BrandLogo size={34} />
-            </div>
-            {/* Bo'sh joylar orqaga tugmasi kengligida (48px) — aks holda parol
-                bosqichida logo markazdan 6px siljirdi. */}
-            <div style={{ width: 48 }} />
-          </div>
-
-        {/* ── Content ──
-            ⚠️ 2026-08-29 — BU YERDA `AnimatePresence mode="wait"` BO'LMASIN.
-            Bosqichlar (PHONE → CHECKING → AUTH) shu qobiq bilan almashardi,
-            `mode="wait"` esa YANGI bolani faqat ESKISINING chiqish animatsiyasi
-            TUGAGACH ulaydi. Animatsiya `requestAnimationFrame`ga tayanadi:
-            brauzer tabi fonga o'tsa yoki telefon sekin bo'lsa, rAF to'xtaydi —
-            chiqish hech qachon tugamaydi va ekran RAQAM bosqichida QOTIB
-            qoladi, pastdagi tugma esa allaqachon «Kirish»/«Hisob yaratish»
-            deb turadi va hech narsa qilmaydi. Sinovda 100% takrorlandi.
-            Endi bosqichlar oddiy shart bilan almashadi — animatsiyasiz, lekin
-            HAR DOIM ishlaydi. */}
         <div style={s.content}>
           <div style={s.contentInner}>
+            {/* ── Brend sarlavhasi (ixcham va toza) ── */}
+            <div style={{ textAlign: 'center', marginBottom: 22 }}>
+              <div style={s.logoTint}>
+                <BrandLogo size={34} />
+              </div>
+              <h1 style={s.heroTitle}>
+                {showNameField ? "Xush kelibsiz!" : "Tizimga kirish"}
+              </h1>
+              <p style={s.heroSub}>
+                Attestatsiya va Milliy sertifikatga aqlli tayyorgarlik
+              </p>
+            </div>
 
-              {/* ── STEP: PHONE ── */}
-              {step === STEPS.PHONE && (
-                <>
-                  {/* ⚠️ BU YERDA HAM `AnimatePresence mode="wait"` BO'LMASIN —
-                      yuqoridagi bosqichlar izohidagi AYNI sabab. Karusel unda
-                      qolib ketgandi va oqibati jonli tekshiruvda ko'rindi:
-                      brauzer tabi fonga o'tsa (yoki telefonda boshqa ilovaga
-                      chiqilsa) rAF to'xtaydi → chiqish animatsiyasi tugamaydi →
-                      slayd 0.48 shaffoflikda QOTIB qoladi va boshqa umuman
-                      almashmaydi. Ya'ni ekranda doimiy yarim so'ngan matn.
-                      Endi `AnimatePresence` yo'q: `key` o'zgarganda eski blok
-                      darhol yo'qoladi, yangisi kirish animatsiyasi bilan keladi.
-                      Chiqish animatsiyasi yo'q, lekin HAR DOIM ishlaydi. */}
-                  <div style={{ marginBottom: 24, minHeight: 80, display: 'flex', alignItems: 'center' }} aria-hidden="true">
-                      <div
-                        key={featureIdx}
-                        className="login-feature"
-                        style={{ display: 'flex', alignItems: 'center', gap: 16 }}
-                      >
-                        <div style={{ fontSize: 'var(--fs-12xl)', filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))' }}>
-                          {FEATURES[featureIdx].icon}
-                        </div>
-                        <div>
-                          {/* ⚠️ Ilgari bu <h1> edi — ya'ni sahifaning ASOSIY
-                              sarlavhasi har 3 soniyada o'zgarib turadigan reklama
-                              matni bo'lardi, sahifaning haqiqiy maqsadi
-                              ("Telefon raqamingiz") esa oddiy label bo'lib qolardi.
-                              Endi bu dekorativ blok; sahifa sarlavhasi quyida. */}
-                          <div style={{ ...s.title, marginBottom: 6, fontSize: 'var(--fs-5xl)', lineHeight: 1.1 }}>{FEATURES[featureIdx].title}</div>
-                          <p style={{ ...s.subtitle, marginBottom: 0, fontSize: 'var(--fs-md)', lineHeight: 1.4 }}>{FEATURES[featureIdx].desc}</p>
-                        </div>
-                      </div>
-                  </div>
-                  {/* Ko'rsatma — ilgari bu ekranda UMUMAN matn yo'q edi: faqat
-                      aylanuvchi reklama va yalang'och `+998`. Yangi odam nima
-                      bo'layotganini (hisob YARATILISHINI va parolni O'ZI o'ylab
-                      topishini) bilmasdi. */}
-                  {hasPendingRef && (
-                    <div style={{
-                      marginBottom: 14, padding: '11px 14px', borderRadius: 12,
-                      background: 'var(--green-bg)', border: '1.5px solid var(--green)',
-                      color: 'var(--green)', fontSize: 'var(--fs-sm)', fontWeight: 700, lineHeight: 1.45,
-                    }}>
-                      {refPreviewName
-                        ? `🎁 Hamkasbingiz ${refPreviewName} sizga birinchi to'lovda -50% (30 000 so'mgacha) chegirma sovg'a qildi!`
-                        : t('login.referralActiveBanner')}
-                    </div>
+            {/* ── Do'st sovg'asi (Social Proof, faqat ?ref= bilan kelganda) ── */}
+            {hasPendingRef && accountState !== 'existing' && (
+              <div style={s.refBanner}>
+                {refPreviewName
+                  ? `🎁 ${refPreviewName} sizga -50% (30 000 so'mgacha) chegirma sovg'a qildi!`
+                  : t('login.referralActiveBanner')}
+              </div>
+            )}
+
+            {/* ── Asosiy Yagona Forma Kartasi ── */}
+            <div style={s.formCard}>
+              {/* 1. Telefon raqami */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                  <label style={s.fieldLabel} htmlFor="login-phone-input">
+                    {t('login.phoneTitle', 'Telefon raqamingiz')}
+                  </label>
+                  {accountState === 'checking' && (
+                    <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text3)', fontWeight: 600 }}>Tekshirilmoqda…</span>
                   )}
-                  <h1 style={s.stepTitle} id="login-phone-label">{t('login.phoneTitle')}</h1>
-                  <div style={s.phoneWrap}>
-                    <input
-                      id="login-phone-input"
-                      ref={phoneRef}
-                      style={errorField === 'phone'
-                        ? { ...s.phoneInput, borderBottom: '2.5px solid var(--red)' }
-                        : s.phoneInput}
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      aria-labelledby="login-phone-label"
-                      aria-invalid={errorField === 'phone' || undefined}
-                      aria-describedby={errorField === 'phone' ? 'err-phone' : undefined}
-                      value={phone}
-                      onChange={handlePhoneChange}
-                      onFocus={() => setUserEngaged(true)}
-                      placeholder="+998 00 000 00 00"
-                      onKeyDown={e => e.key === 'Enter' && handlePhoneNext()}
-                    />
-                  </div>
-                  {errorField === 'phone' && <p id="err-phone" role="alert" style={s.fieldError}>{authError}</p>}
-                  <p style={s.phoneHelp}>{t('login.phoneSubtitle')}</p>
+                  {accountState === 'existing' && (
+                    <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--green)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <CheckCircle2 size={12} /> Hisob topildi
+                    </span>
+                  )}
+                  {accountState === 'new' && (
+                    <span style={{ fontSize: 'var(--fs-2xs)', color: 'var(--accent)', fontWeight: 700 }}>
+                      ✨ Yangi hisob
+                    </span>
+                  )}
+                </div>
 
-                  {/* Interaktiv Vitrina — yangi mehmon ro'yxatdan o'tmasdan 5 ta savol va ustama kalkulyatorini sinab ko'ra oladi */}
-                  <button
-                    type="button"
-                    onClick={() => setDemoOpen(true)}
+                <input
+                  id="login-phone-input"
+                  ref={phoneRef}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+998 90 123 45 67"
+                  value={phone}
+                  onChange={handlePhoneChange}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && usePasswordMode) handlePasswordSubmit();
+                  }}
+                  aria-invalid={fieldErrTarget === 'phone' || undefined}
+                  style={{
+                    ...s.input,
+                    fontSize: 'var(--fs-2xl)',
+                    fontWeight: 800,
+                    letterSpacing: 0.8,
+                    ...(fieldErrTarget === 'phone' ? { borderColor: 'var(--red)' } : {}),
+                  }}
+                />
+              </div>
+
+              {/* 2. Ism va familiya — faqat YANGI raqam kiritilganda shu oynaning o'zida ochiladi */}
+              {showNameField && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                  style={{ marginTop: 12 }}
+                >
+                  <label style={s.fieldLabel} htmlFor="register-name-input">
+                    {t('login.nameLabel', 'Ism va familiya')}
+                  </label>
+                  <input
+                    id="register-name-input"
+                    ref={nameRef}
+                    type="text"
+                    autoComplete="name"
+                    placeholder={t('login.namePlaceholder', 'Masalan: Malika Karimova')}
+                    value={name}
+                    onChange={(e) => {
+                      setAuthError('');
+                      setFieldErrTarget(null);
+                      setName(e.target.value);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && isVerifiedReady) finalizePasswordlessLogin(tgSession.token);
+                    }}
+                    aria-invalid={fieldErrTarget === 'name' || undefined}
                     style={{
-                      marginTop: 18, width: '100%', padding: '12px 14px', borderRadius: 14,
-                      background: 'var(--blue-bg)', border: '1.5px dashed var(--accent)',
-                      color: 'var(--text)', cursor: 'pointer', fontFamily: 'inherit',
-                      display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-                      textAlign: 'left',
+                      ...s.input,
+                      ...(fieldErrTarget === 'name' ? { borderColor: 'var(--red)' } : {}),
+                    }}
+                  />
+                </motion.div>
+              )}
+
+              {/* ── ASOSIY REJIM: Parolsiz Telegram orqali 1 bosishda kirish ── */}
+              {!usePasswordMode && tgAvailable && (
+                <div style={{ marginTop: 16 }}>
+                  <a
+                    id="login-telegram-cta"
+                    href={activeBotUrl}
+                    target={activeBotUrl !== '#' ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    onClick={handleTelegramCtaClick}
+                    style={{
+                      ...s.primaryTelegramBtn,
+                      opacity: loading ? 0.65 : 1,
+                      pointerEvents: loading ? 'none' : 'auto',
                     }}
                   >
-                    <div>
-                      <div style={{ fontSize: 'var(--fs-sm)', fontWeight: 800, color: 'var(--accent)' }}>
-                        🎯 {t('demo.loginCtaTitle', "Avval 5 ta real savolni sinab ko'ring")}
-                      </div>
-                      <div style={{ fontSize: 'var(--fs-2xs)', color: 'var(--text2)', marginTop: 2, fontWeight: 600 }}>
-                        {t('demo.loginCtaSub', "Ro'yxatdan o'tmasdan · Ilmiy izohlar va oylik ustama kalkulyatori")}
-                      </div>
-                    </div>
-                    <span style={{
-                      padding: '5px 10px', borderRadius: 9, background: 'var(--accent)',
-                      color: '#fff', fontSize: 'var(--fs-2xs)', fontWeight: 800, flexShrink: 0,
-                    }}>
-                      {t('demo.loginCtaBtn', 'Sinash →')}
+                    <TelegramIcon size={20} />
+                    <span>
+                      {loading
+                        ? t('login.pleaseWait', 'Kuting...')
+                        : isVerifiedReady
+                          ? 'Davom etish →'
+                          : showNameField
+                            ? 'Telegram orqali boshlash'
+                            : 'Telegram orqali kirish'}
                     </span>
-                  </button>
-                </>
+                  </a>
+
+                  {/* Bot ochilgandan keyingi sokin 1 qatorli yo'riqnoma */}
+                  {tgOpened && tgSession?.purpose === 'auth' && tgSession.status === 'pending' && (
+                    <div style={s.waitingPill}>
+                      <span>⏳</span>
+                      <span>
+                        Telegramda <strong>«📱 Telefon raqamni tasdiqlash»</strong> tugmasini bosing — sahifa o&apos;zi avtomatik ochiladi
+                        {tgSession.botUsername ? ` (@${tgSession.botUsername})` : ''}.
+                      </span>
+                    </div>
+                  )}
+
+                  {isVerifiedReady && (
+                    <div style={s.verifiedPill}>
+                      ✅ Raqamingiz tasdiqlandi! {showNameField && !isValidDisplayName(name) ? "Ismingizni yozib «Davom etish»ni bosing." : "Tizimga kirilmoqda…"}
+                    </div>
+                  )}
+                </div>
               )}
 
-              {/* ── STEP: CHECKING — fonda raqam tekshirilmoqda ── */}
-              {step === STEPS.CHECKING && (
-                <>
-                  <h1 style={s.title}>{t('login.checking')}</h1>
-                  <p style={s.subtitle}>
-                    <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong>
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'center', padding: '32px 0' }}>
-                    <div style={{ width: 44, height: 44, border: `3px solid var(--border)`, borderTopColor: PRIMARY, borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
-                  </div>
-                </>
-              )}
-
-              {/* ── STEP: AUTH — kirish yoki ro'yxatdan o'tish (bitta ekran) ── */}
-              {step === STEPS.AUTH && authMode === 'login' && (
-                <>
-                  <h1 style={s.title}>{t('login.loginTitle')}</h1>
-                  <p style={s.subtitle}>
-                    <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong> {t('login.loginSubtitleSuffix')}
-                  </p>
-
-                  <div style={{ position: 'relative', marginBottom: 12 }}>
+              {/* ── ZAXIRA REJIM: Parol orqali kirish (Admin / Telegram yo'q holat) ── */}
+              {usePasswordMode && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  style={{ marginTop: 12 }}
+                >
+                  <label style={s.fieldLabel} htmlFor="login-password-input">
+                    {showNameField && !tgAvailable ? t('login.passwordLabel', 'Parol yarating') : 'Parolingiz'}
+                  </label>
+                  <div style={{ position: 'relative' }}>
                     <input
                       id="login-password-input"
                       ref={passRef}
+                      type={showPass ? 'text' : 'password'}
+                      autoComplete={showNameField && !tgAvailable ? 'new-password' : 'current-password'}
+                      placeholder={showNameField && !tgAvailable ? t('login.passwordCreatePlaceholder') : t('login.passwordPlaceholder', 'Parolni kiriting')}
+                      value={password}
+                      onChange={(e) => {
+                        setAuthError('');
+                        setFieldErrTarget(null);
+                        setPassword(e.target.value);
+                      }}
+                      onKeyDown={(e) => e.key === 'Enter' && handlePasswordSubmit()}
                       style={{
                         ...s.input,
-                        marginBottom: 0,
-                        paddingRight: 52,
-                        ...(errorField === 'password' ? { borderColor: 'var(--red)' } : {}),
+                        paddingRight: 48,
+                        ...(fieldErrTarget === 'password' ? { borderColor: 'var(--red)' } : {}),
                       }}
-                      type={showPass ? 'text' : 'password'}
-                      placeholder={t('login.passwordPlaceholder')}
-                      aria-invalid={errorField === 'password' || undefined}
-                      aria-describedby={errorField === 'password' ? 'err-login-password' : undefined}
-                      value={password}
-                      onChange={e => { setAuthError(''); setPassword(e.target.value); }}
-                      autoFocus
-                      onKeyDown={e => e.key === 'Enter' && handleContinue()}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPass(!showPass)}
                       style={s.eyeBtn}
                       tabIndex={-1}
-                      aria-label={showPass ? t('common.hide', 'Yashirish') : t('common.show', "Ko'rsatish")}
+                      aria-label={showPass ? 'Yashirish' : "Ko'rsatish"}
                     >
                       {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
                   </div>
-                  {errorField === 'password' && <p id="err-login-password" role="alert" style={s.fieldError}>{authError}</p>}
 
-                  {!forgotOpen ? (
-                    <button type="button" style={s.forgotBtn} onClick={handleForgotPassword}>
-                      {t('login.forgot')}
+                  <button
+                    id="login-submit-btn"
+                    type="button"
+                    onClick={handlePasswordSubmit}
+                    disabled={loading || !!lockoutTimer}
+                    style={{
+                      ...s.primaryBtn,
+                      marginTop: 12,
+                      opacity: loading || lockoutTimer ? 0.6 : 1,
+                    }}
+                  >
+                    {loading
+                      ? t('login.pleaseWait', 'Kuting...')
+                      : lockoutTimer
+                        ? t('login.wait', { sec: lockoutTimer })
+                        : showNameField && !tgAvailable
+                          ? t('login.createAccountBtn', 'Hisob yaratish')
+                          : t('login.signIn', 'Kirish')}
+                  </button>
+
+                  {/* Parolni tiklash (Bot yoki @zehinuz direct orqali) */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, flexWrap: 'wrap', gap: 8 }}>
+                    {tgAvailable && (
+                      <button
+                        type="button"
+                        onClick={() => { setUsePasswordMode(false); setForgotOpen(false); setAuthError(''); }}
+                        style={s.linkBtn}
+                      >
+                        ← Parolsiz Telegram orqali kirish
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForgotOpen((v) => !v);
+                        setAuthError('');
+                      }}
+                      style={s.linkBtn}
+                    >
+                      {t('login.forgot', 'Parolni unutdingizmi?')}
                     </button>
-                  ) : (
-                    <div style={s.forgotPanel}>
-                      {effectiveTgEnabled ? (
+                  </div>
+
+                  {forgotOpen && (
+                    <div style={s.resetBox}>
+                      {tgAvailable ? (
                         <>
                           {(!tgSession || tgSession.purpose !== 'reset') && (
-                            <>
-                              <p style={s.forgotHint}>{t('login.tgResetDesc')}</p>
-                              <button
-                                type="button"
-                                style={{ ...s.telegramBtn, marginBottom: 10 }}
-                                onClick={() => initTgVerification('reset')}
-                              >
-                                {t('login.tgResetStartBtn')}
-                              </button>
-                            </>
-                          )}
-
-                          {tgSession?.purpose === 'reset' && tgSession.status === 'loading' && (
-                            <p style={s.forgotHint}>{t('login.tgPreparing')}</p>
-                          )}
-
-                          {tgSession?.purpose === 'reset' && tgSession.status === 'pending' && (
-                            <>
-                              <p style={s.forgotHint}>{t('login.tgWaiting')}</p>
-                              <a
-                                href={tgSession.botUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ ...s.telegramBtn, marginBottom: 10 }}
-                              >
-                                {t('login.tgOpenBotBtn')}
-                              </a>
-                              <button
-                                type="button"
-                                style={{ ...s.outlineBtn, padding: '12px', fontSize: 'var(--fs-md)' }}
-                                onClick={handleManualTgCheck}
-                                disabled={loading}
-                              >
-                                {t('login.tgCheckNowBtn')}
-                              </button>
-                              {tgHint && <p style={{ ...s.forgotNote, color: 'var(--amber, #d97706)', fontWeight: 600 }}>{tgHint}</p>}
-                            </>
-                          )}
-
-                          {tgSession?.purpose === 'reset' && tgSession.status === 'expired' && (
-                            <button
-                              type="button"
-                              style={{ ...s.telegramBtn, marginBottom: 10 }}
-                              onClick={() => initTgVerification('reset')}
-                            >
-                              {t('login.tgRestartBtn')}
+                            <button type="button" onClick={handleStartReset} style={s.secondaryTgBtn}>
+                              <TelegramIcon size={16} /> Telegram botda yangi parol o&apos;rnatish
                             </button>
                           )}
-
+                          {tgSession?.purpose === 'reset' && tgSession.status === 'pending' && (
+                            <a href={tgSession.botUrl} target="_blank" rel="noopener noreferrer" style={s.secondaryTgBtn}>
+                              <TelegramIcon size={16} /> Botni ochib tasdiqlash
+                            </a>
+                          )}
                           {tgSession?.purpose === 'reset' && tgSession.status === 'verified' && (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                              <div style={{
-                                padding: '8px 12px', borderRadius: 10,
-                                background: 'var(--green-bg)', color: 'var(--green)',
-                                fontSize: 'var(--fs-sm)', fontWeight: 700,
-                              }}>
-                                {t('login.tgVerifiedBadge')}
-                              </div>
-                              <label style={s.fieldLabel} htmlFor="reset-new-pass-input">
-                                {t('login.tgResetNewPassLabel')}
-                              </label>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                               <input
-                                id="reset-new-pass-input"
-                                style={{ ...s.input, marginBottom: 0 }}
                                 type={showPass ? 'text' : 'password'}
-                                autoComplete="new-password"
-                                placeholder={t('login.passwordCreatePlaceholder')}
+                                placeholder="Yangi parol (kamida 8 belgi)"
                                 value={resetNewPass}
-                                onChange={e => { setAuthError(''); setResetNewPass(e.target.value); }}
-                                onKeyDown={e => e.key === 'Enter' && handleResetSave()}
-                                autoFocus
+                                onChange={(e) => setResetNewPass(e.target.value)}
+                                style={s.input}
                               />
-                              <button
-                                type="button"
-                                style={{ ...s.primaryBtn, marginBottom: 0, padding: '14px' }}
-                                onClick={handleResetSave}
-                                disabled={loading}
-                              >
-                                {loading ? t('login.pleaseWait') : t('login.tgResetSaveBtn')}
+                              <button type="button" onClick={handleSaveResetPassword} disabled={loading} style={s.primaryBtn}>
+                                Saqlash va kirish
                               </button>
                             </div>
                           )}
-
-                          <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
-                            <a
-                              href={SUPPORT_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ color: 'var(--text3)', fontSize: 'var(--fs-xs)', textDecoration: 'underline' }}
-                            >
-                              {t('login.tgSupportFallback')}
-                            </a>
-                          </div>
                         </>
-                      ) : (
-                        <>
-                          <p style={s.forgotHint}>{t('login.forgotStep1')}</p>
-                          <div style={s.forgotPhone}>{phone}</div>
-                          <a
-                            href={SUPPORT_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={s.telegramBtn}
-                          >
-                            {t('login.forgotOpenTelegram')}
-                          </a>
-                          <p style={s.forgotNote}>{t('login.forgotStep2')}</p>
-                        </>
-                      )}
+                      ) : null}
+                      <a
+                        href={SUPPORT_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: tgAvailable ? 8 : 0, fontSize: 'var(--fs-xs)', color: 'var(--accent2)', fontWeight: 600 }}
+                      >
+                        <MessageCircle size={13} /> Yoki Telegram direct (@zehinuz) ga yozish
+                      </a>
                     </div>
                   )}
-
-                  {/* Yangi foydalanuvchi uchun havola */}
-                  <div style={s.switchRow}>
-                    <span style={{ color: 'var(--text3)' }}>{t('login.noAccount')}</span>
-                    <button type="button" style={s.switchLink} onClick={() => switchAuthMode('register')}>
-                      {t('login.createAccount')}
-                    </button>
-                  </div>
-                </>
+                </motion.div>
               )}
 
-              {step === STEPS.AUTH && authMode === 'register' && (
-                <>
-                  {hasPendingRef && (
-                    <div style={{
-                      marginBottom: 12, padding: '10px 13px', borderRadius: 12,
-                      background: 'var(--green-bg)', border: '1.5px solid var(--green)',
-                      color: 'var(--green)', fontSize: 'var(--fs-xs)', fontWeight: 700, lineHeight: 1.4,
-                    }}>
-                      {refPreviewName
-                        ? `🎁 ${refPreviewName} sovg'a qilgan -50% chegirmangiz tasdiqlashdan so'ng avtomatik faollashadi!`
-                        : "🎁 Ro'yxatdan o'tishni yakunlasangiz -50% do'st chegirmangiz avtomatik faollashadi!"}
-                    </div>
-                  )}
-                  <h1 style={s.title}>{t('login.registerTitle')}</h1>
-                  <p style={{ ...s.subtitle, marginBottom: isMobile ? 14 : 20 }}>
-                    <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{phone}</strong>{' '}
-                    {t('login.registerSubtitleSuffix')}
-                  </p>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '6px' }}>
-                    <div>
-                      <label style={s.fieldLabel} htmlFor="register-name-input">{t('login.nameLabel')}</label>
-                      <input
-                        id="register-name-input"
-                        ref={nameRef}
-                        style={{
-                          ...s.input,
-                          marginBottom: 0,
-                          ...(errorField === 'name' ? { borderColor: 'var(--red)' } : {}),
-                        }}
-                        type="text"
-                        autoComplete="name"
-                        aria-invalid={errorField === 'name' || undefined}
-                        aria-describedby={errorField === 'name' ? 'err-name' : undefined}
-                        placeholder={t('login.namePlaceholder')}
-                        value={name}
-                        onChange={e => { setAuthError(''); setName(e.target.value); }}
-                        autoFocus
-                      />
-                      {errorField === 'name' && <p id="err-name" role="alert" style={s.fieldError}>{authError}</p>}
-                    </div>
-
-                    <div>
-                      <label style={s.fieldLabel} htmlFor="register-pass-input">{t('login.passwordLabel')}</label>
-                      <div style={{ position: 'relative' }}>
-                        <input
-                          id="register-pass-input"
-                          ref={passRef}
-                          style={{
-                            ...s.input,
-                            marginBottom: 0,
-                            paddingRight: 52,
-                            ...(errorField === 'password' ? { borderColor: 'var(--red)' } : {}),
-                          }}
-                          type={showPass ? 'text' : 'password'}
-                          autoComplete="new-password"
-                          aria-invalid={errorField === 'password' || undefined}
-                          aria-describedby={errorField === 'password' ? 'err-pass' : undefined}
-                          placeholder={t('login.passwordCreatePlaceholder')}
-                          value={password}
-                          onChange={e => { setAuthError(''); setPassword(e.target.value); }}
-                          onKeyDown={e => e.key === 'Enter' && handleContinue()}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPass(!showPass)}
-                          style={s.eyeBtn}
-                          tabIndex={-1}
-                          aria-label={showPass ? t('common.hide', 'Yashirish') : t('common.show', "Ko'rsatish")}
-                        >
-                          {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
-                        </button>
-                      </div>
-                      {errorField === 'password' && <p id="err-pass" role="alert" style={s.fieldError}>{authError}</p>}
-                      <p style={s.passwordNote}>{t('login.passwordRemember')}</p>
-                    </div>
-
-                    {/* Telegram tasdiqlash — alohida oyna EMAS, aynan shu oynaning ichida ixcham blok */}
-                    {effectiveTgEnabled && (
-                      tgSession?.status === 'verified' ? (
-                        <div style={{
-                          padding: '11px 14px', borderRadius: 14,
-                          background: 'var(--green-bg)', border: '1.5px solid var(--green)',
-                          color: 'var(--green)', fontSize: 'var(--fs-sm)', fontWeight: 700,
-                        }}>
-                          {t('login.tgVerifiedBadge')}
-                        </div>
-                      ) : (
-                        <div style={{
-                          ...s.forgotPanel,
-                          marginTop: 2,
-                          padding: '12px 14px',
-                          border: tgHint ? '1.5px solid var(--amber, #d97706)' : '1px solid var(--border)',
-                        }}>
-                          {(!tgSession || tgSession.status === 'loading') && (
-                            <p style={{ ...s.forgotHint, marginBottom: 0, fontSize: 'var(--fs-sm)' }}>
-                              {t('login.tgPreparing')}
-                            </p>
-                          )}
-
-                          {tgSession?.status === 'pending' && (
-                            <>
-                              <p style={{ ...s.forgotHint, fontSize: 'var(--fs-sm)', marginBottom: 8 }}>
-                                {t('login.tgVerifyDesc')}
-                              </p>
-                              <a
-                                ref={tgBtnRef}
-                                href={tgSession.botUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ ...s.telegramBtn, padding: '12px 14px', fontSize: 'var(--fs-md)' }}
-                              >
-                                {t('login.tgOpenBotBtn')}
-                              </a>
-                              {tgHint && (
-                                <p role="alert" style={{ ...s.forgotNote, marginTop: 8, color: 'var(--amber, #d97706)', fontWeight: 700 }}>
-                                  {tgHint}
-                                </p>
-                              )}
-                            </>
-                          )}
-
-                          {tgSession?.status === 'expired' && (
-                            <button
-                              type="button"
-                              style={{ ...s.telegramBtn, padding: '12px 14px', fontSize: 'var(--fs-md)' }}
-                              onClick={() => initTgVerification('register')}
-                            >
-                              {t('login.tgRestartBtn')}
-                            </button>
-                          )}
-                        </div>
-                      )
-                    )}
-                  </div>
-
-                  {/* Mavjud foydalanuvchi uchun havola */}
-                  <div style={s.switchRow}>
-                    <span style={{ color: 'var(--text3)' }}>{t('login.haveAccount')}</span>
-                    <button type="button" style={s.switchLink} onClick={() => switchAuthMode('login')}>
-                      {t('login.signIn')}
-                    </button>
-                  </div>
-                </>
+              {/* Xato xabari — ixcham, aniq bitta joyda */}
+              {authError && (
+                <p role="alert" style={s.errorBanner}>
+                  {authError}
+                </p>
               )}
-
-              {/* Umumiy xato — server/tarmoq kabi biror maydonga tegishli
-                  BO'LMAGAN holatlar. Maydon xatolari yuqorida, o'z maydoni
-                  ostida chiqadi (errorField izohiga qarang). */}
-              {authError && !errorField && (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                  <p role="alert" style={s.errorText}>
-                    {authError}
-                  </p>
-                </div>
-              )}
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div style={s.footer}>
-          <motion.button
-            id="login-submit-btn"
-            style={{
-              ...s.primaryBtn,
-              opacity: loading || step === STEPS.CHECKING || lockoutTimer ? 0.6 : 1
-            }}
-            onClick={handleContinue}
-            disabled={loading || step === STEPS.CHECKING || !!lockoutTimer}
-            whileTap={{ scale: 0.98 }}
-          >
-            {loading || step === STEPS.CHECKING ? t('login.pleaseWait')
-              : lockoutTimer ? t('login.wait', { sec: lockoutTimer })
-              : step === STEPS.PHONE ? t('login.continuePhone')
-              : authMode === 'register' ? t('login.createAccountBtn') : t('login.signIn')}
-          </motion.button>
-
-
-          {/* Trust Badges & Policies */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', marginTop: '24px' }}>
-            <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', textAlign: 'center', maxWidth: 280, lineHeight: 1.5 }}>
-              {t('login.policyP1')} <Link to="/privacy" style={{color: 'var(--accent2)', textDecoration: 'none', fontWeight: 600}}>{t('login.privacyLink')}</Link> {t('login.policyMid')} <Link to="/terms" style={{color: 'var(--accent2)', textDecoration: 'none', fontWeight: 600}}>{t('login.termsLink')}</Link>{t('login.policyP2')}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', opacity: 0.6 }}>
-              <ShieldCheck size={16} color="var(--text)" />
-              <span style={{ fontSize: 'var(--fs-sm)', color: 'var(--text)', fontWeight: 500 }}>{t('login.dataSecure')}</span>
+
+            {/* ── Mehmon Demo: Ro'yxatdan o'tmasdan 5 ta savolni yechib ko'rish ── */}
+            <button
+              type="button"
+              onClick={() => setDemoOpen(true)}
+              style={s.demoBtn}
+            >
+              <span>🎯 {t('demo.loginCtaTitle', "Avval 5 ta real savolni sinab ko'ring")}</span>
+              <span style={s.demoBadge}>{t('demo.loginCtaBtn', 'Sinash →')}</span>
+            </button>
+
+            {/* ── Pastki ixcham yordamchi qator: Zaxira parol + Telegram direct ── */}
+            <div style={s.helperRow}>
+              {!usePasswordMode && tgAvailable && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => { setUsePasswordMode(true); setAuthError(''); }}
+                    style={s.helperLink}
+                  >
+                    <KeyRound size={13} /> Parol orqali kirish
+                  </button>
+                  <span style={{ color: 'var(--border)' }}>•</span>
+                </>
+              )}
+              <a
+                href={SUPPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={s.helperLink}
+              >
+                <MessageCircle size={13} /> Yordam (@zehinuz)
+              </a>
+            </div>
+
+            {/* ── Shartlar va Xavfsizlik ── */}
+            <div style={s.legalFooter}>
+              <div>
+                {t('login.policyP1')}{' '}
+                <Link to="/privacy" style={s.legalLink}>{t('login.privacyLink')}</Link>{' '}
+                {t('login.policyMid')}{' '}
+                <Link to="/terms" style={s.legalLink}>{t('login.termsLink')}</Link>
+                {t('login.policyP2')}
+              </div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 6, opacity: 0.7 }}>
+                <ShieldCheck size={14} />
+                <span>{t('login.dataSecure')}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1044,196 +745,273 @@ export default function LoginPage() {
   );
 }
 
-// ── Styles ──
 const getStyles = (isMobile) => ({
   pageOuter: {
     minHeight: isMobile ? '100dvh' : '100vh',
     background: isMobile ? 'var(--bg)' : 'radial-gradient(circle at top left, var(--bg) 0%, var(--bg3) 100%)',
-    display: isMobile ? 'block' : 'flex',
+    display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: isMobile ? 0 : '40px 20px',
+    padding: isMobile ? 0 : '32px 20px',
     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
     color: 'var(--text)',
   },
   page: {
     width: '100%',
-    maxWidth: 460,
+    maxWidth: 440,
     minHeight: isMobile ? '100dvh' : 'auto',
-    background: isMobile ? 'var(--bg2)' : 'var(--glass-bg)',
+    background: isMobile ? 'var(--bg)' : 'var(--glass-bg)',
     backdropFilter: isMobile ? 'none' : 'blur(20px)',
     WebkitBackdropFilter: isMobile ? 'none' : 'blur(20px)',
     border: isMobile ? 'none' : '1px solid var(--glass-border)',
     borderRadius: isMobile ? 0 : 24,
-    boxShadow: isMobile ? 'none' : '0 24px 80px rgba(0,0,0,0.06)',
+    boxShadow: isMobile ? 'none' : '0 24px 70px rgba(0,0,0,0.07)',
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden',
   },
-  // Yangilash chizig'i — eng tepada, progress'dan ham yuqorida: bu ilovaning
-  // O'ZI haqidagi xabar, kirish oqimining bir qadami emas.
   updateBar: {
     display: 'flex', alignItems: 'center', gap: 10, width: '100%',
-    padding: '10px 16px', border: 'none', borderRadius: 0,
+    padding: '10px 16px', border: 'none',
     background: 'var(--blue-bg)', color: 'var(--accent2)',
-    fontFamily: 'inherit', fontSize: 'var(--fs-md)', fontWeight: 600,
+    fontFamily: 'inherit', fontSize: 'var(--fs-sm)', fontWeight: 600,
     cursor: 'pointer', textAlign: 'left', flexShrink: 0,
     borderBottom: '1px solid var(--border)',
   },
   updateBarText: { flex: 1, lineHeight: 1.4 },
-  updateBarCta: {
-    fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 3,
-    whiteSpace: 'nowrap',
+  updateBarCta: { fontWeight: 800, textDecoration: 'underline', whiteSpace: 'nowrap' },
+  content: {
+    flex: 1,
+    padding: isMobile
+      ? '24px 18px calc(20px + env(safe-area-inset-bottom))'
+      : '32px 26px 28px',
+    overflowY: 'auto',
+    display: 'flex',
+    flexDirection: 'column',
   },
-  progressTrack: { height: 4, background: 'var(--border)', flexShrink: 0 },
-  progressFill: { height: '100%', background: 'var(--accent)', borderRadius: '0 2px 2px 0' },
-  header: {
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    padding: isMobile ? '16px 16px 0' : '20px 20px 0',
-  },
-  // 2026-09-12: logo 22px edi — brend kitobining 24px minimumidan ham past.
-  // To'q navy blok ham sinab ko'rildi — och sahifada og'ir va qo'pol ko'rindi.
-  // Endi yumshoq havorang plashka: `--blue-bg` temaga o'zi moslashadi, logo
-  // rangi ham avtomatik (kunduzi navy, tunda oq — tungi ko'rinish).
-  // Padding ≥ 1X («i» nuqtasi diametri) — himoya maydoni.
+  contentInner: { margin: 'auto 0', width: '100%' },
   logoTint: {
     display: 'inline-flex', alignItems: 'center',
-    padding: '10px 22px', borderRadius: 999,
-    background: 'var(--blue-bg)',
+    padding: '9px 20px', borderRadius: 999,
+    background: 'var(--blue-bg)', marginBottom: 14,
   },
-  backBtn: {
-    background: 'none', border: 'none', cursor: 'pointer',
-    color: 'var(--text)', width: '48px', height: '48px',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
-    transition: 'background 0.2s',
+  heroTitle: {
+    fontSize: 'var(--fs-6xl)',
+    fontWeight: 800,
+    color: 'var(--text)',
+    margin: '0 0 4px',
+    lineHeight: 1.2,
   },
-  // `margin: auto 0` (contentInner) bilan birgalikda: kontent kalta bo'lsa
-  // vertikal markazga tushadi, uzun bo'lsa (klaviatura ochiq, xatolar bor)
-  // odatdagidek tepadan skroll qilinadi va HECH NARSA qirqilmaydi.
-  // Ilgari blok doim tepaga yopishardi va telefon ekranida forma bilan
-  // pastdagi tugma orasida ~350px bo'sh joy qolardi.
-  content: { flex: 1, padding: isMobile ? '16px 20px 8px' : '28px 24px 16px', overflowY: 'auto', display: 'flex', flexDirection: 'column' },
-  contentInner: { margin: 'auto 0', width: '100%' },
-  title: { fontSize: 'var(--fs-8xl)', fontWeight: 800, lineHeight: 1.2, marginBottom: 8, color: 'var(--text)' },
-  subtitle: { fontSize: 'var(--fs-lg)', color: 'var(--text3)', lineHeight: 1.6, marginBottom: isMobile ? 16 : 28 },
-  phoneWrap: { marginBottom: 8 },
-  phoneInput: {
-    width: '100%', fontSize: 'var(--fs-8xl)', fontWeight: 800,
-    color: 'var(--text)', border: 'none', outline: 'none',
-    background: 'transparent', fontFamily: 'inherit',
-    caretColor: PRIMARY, letterSpacing: 1,
-    paddingBottom: 8, borderBottom: `2.5px solid ${PRIMARY}`,
+  heroSub: {
+    fontSize: 'var(--fs-sm)',
+    color: 'var(--text3)',
+    margin: 0,
+    lineHeight: 1.45,
+  },
+  refBanner: {
+    marginBottom: 14,
+    padding: '10px 13px',
+    borderRadius: 14,
+    background: 'var(--green-bg)',
+    border: '1.5px solid var(--green)',
+    color: 'var(--green)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    lineHeight: 1.45,
+    textAlign: 'center',
+  },
+  formCard: {
+    background: 'var(--bg2)',
+    border: '1.5px solid var(--border)',
+    borderRadius: 20,
+    padding: isMobile ? '18px 16px' : '20px 18px',
+    boxShadow: '0 6px 24px rgba(15, 27, 45, 0.04)',
+  },
+  fieldLabel: {
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    color: 'var(--text2)',
+    display: 'block',
+    marginBottom: 6,
   },
   input: {
-    width: '100%', padding: '16px 18px', fontSize: 'var(--fs-input)',
-    border: '1.5px solid var(--border)', borderRadius: 16,
-    background: 'var(--bg3)', color: 'var(--text)', fontFamily: 'inherit',
-    outline: 'none', marginBottom: 12, transition: 'all 0.25s ease',
+    width: '100%',
+    padding: '14px 15px',
+    fontSize: 'var(--fs-input)',
+    border: '1.5px solid var(--border)',
+    borderRadius: 14,
+    background: 'var(--bg3)',
+    color: 'var(--text)',
+    fontFamily: 'inherit',
+    outline: 'none',
+    transition: 'border-color 0.2s ease',
     boxSizing: 'border-box',
-    boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.01)',
   },
   eyeBtn: {
-    position: 'absolute', right: '4px', top: '50%', transform: 'translateY(-50%)',
+    position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)',
     background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text3)',
-    width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center',
   },
-  forgotBtn: {
-    background: 'none', border: 'none', color: 'var(--accent2)',
-    fontSize: 'var(--fs-base)', fontWeight: 600, cursor: 'pointer',
-    fontFamily: 'inherit', marginTop: '6px', padding: '12px 0px',
-    textDecoration: 'underline', textUnderlineOffset: 3,
-    display: 'inline-block', minHeight: '44px',
-  },
-  // Ko'rsatma — XATO EMAS, shuning uchun qizil `errorText` ishlatilmaydi:
-  // yordam so'ragan odamga qizil matn "nimadir buzildi" deb ko'rinadi.
-  forgotHint: {
-    marginTop: 0, marginBottom: 10, fontSize: 'var(--fs-md)',
-    color: 'var(--text2)', lineHeight: 1.5, fontWeight: 500,
-  },
-  // Tiklash paneli — Telegramga o'tishdan OLDIN ko'rinadigan qadam.
-  forgotPanel: {
-    marginTop: 10, padding: '14px 16px',
-    background: 'var(--bg3)', border: '1px solid var(--border)',
-    borderRadius: 16,
-  },
-  // Foydalanuvchi Telegramga aynan shu raqamni yuborishi kerak — shuning
-  // uchun u ko'chirib olsa bo'ladigan darajada yirik va ajratilgan.
-  forgotPhone: {
-    fontSize: 'var(--fs-3xl)', fontWeight: 800, color: 'var(--text)',
-    letterSpacing: 0.5, marginBottom: 12, userSelect: 'all',
-  },
-  forgotNote: {
-    marginTop: 10, marginBottom: 0, fontSize: 'var(--fs-sm)',
-    color: 'var(--text3)', lineHeight: 1.5,
-  },
-  // Raqam maydoni ostidagi tushuntirish — yangi odam uchun asosiy ko'rsatma.
-  phoneHelp: {
-    marginTop: 10, marginBottom: 0, fontSize: 'var(--fs-md)',
-    color: 'var(--text3)', lineHeight: 1.5,
-  },
-  passwordNote: {
-    marginTop: 8, marginBottom: 0, fontSize: 'var(--fs-sm)',
-    color: 'var(--text3)', lineHeight: 1.45,
-  },
-  errorText: { marginTop: 10, fontSize: 'var(--fs-md)', color: 'var(--red)', fontWeight: 500 },
-  // Maydon ostidagi xato — muammoli maydonga TEGIB turadi
-  fieldError: { margin: '6px 0 12px', fontSize: 'var(--fs-md)', color: 'var(--red)', fontWeight: 600, lineHeight: 1.4 },
-  // Bosqich sarlavhasi: sahifaning HAQIQIY h1'i (aylanuvchi reklama emas)
-  stepTitle: {
-    fontSize: 'var(--fs-md)', fontWeight: 600, color: 'var(--text2)',
-    marginBottom: 6, marginTop: 0, display: 'block',
-  },
-  footer: { 
-    padding: isMobile 
-      ? '12px 20px calc(12px + env(safe-area-inset-bottom))' 
-      : '16px 24px calc(24px + env(safe-area-inset-bottom))', 
-    borderTop: '1px solid var(--border)', 
-    background: isMobile ? 'var(--bg2)' : 'transparent' 
+  primaryTelegramBtn: {
+    width: '100%',
+    padding: '15px 18px',
+    borderRadius: 15,
+    background: 'var(--cta)',
+    color: '#fff',
+    border: 'none',
+    fontWeight: 800,
+    fontSize: 'var(--fs-lg)',
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    textDecoration: 'none',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    boxSizing: 'border-box',
+    boxShadow: '0 6px 18px rgba(14, 151, 224, 0.25)',
+    transition: 'transform 0.15s ease, opacity 0.2s ease',
   },
   primaryBtn: {
-    width: '100%', padding: '16px', borderRadius: 16,
-    /* a11y: accent (~3.2:1) o'rniga --cta — oq matn bilan har temada ≥4.5:1 */
-    background: 'var(--cta)', color: '#fff', border: 'none',
-    fontWeight: 700, fontSize: 'var(--fs-xl)', cursor: 'pointer',
-    fontFamily: 'inherit', transition: 'all 0.2s', marginBottom: isMobile ? 8 : 12,
-    boxShadow: '0 4px 15px rgba(14, 151, 224, 0.2)',
+    width: '100%',
+    padding: '14px 18px',
+    borderRadius: 14,
+    background: 'var(--cta)',
+    color: '#fff',
+    border: 'none',
+    fontWeight: 800,
+    fontSize: 'var(--fs-lg)',
+    cursor: 'pointer',
+    fontFamily: 'inherit',
   },
-  orRow: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: isMobile ? 8 : 12 },
-  orLine: { flex: 1, height: 1, background: 'var(--border)' },
-  orText: { fontSize: 'var(--fs-md)', color: 'var(--text3)', fontWeight: 500 },
-  outlineBtn: {
-    width: '100%', padding: '16px', borderRadius: 16,
-    border: '1.5px solid var(--border)', background: 'var(--bg2)',
-    color: 'var(--text)', fontWeight: 600, fontSize: 'var(--fs-lg)',
-    cursor: 'pointer', fontFamily: 'inherit',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-    marginBottom: isMobile ? 0 : 10, transition: 'all 0.2s',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+  waitingPill: {
+    marginTop: 10,
+    padding: '10px 12px',
+    borderRadius: 12,
+    background: 'var(--blue-bg)',
+    border: '1px solid rgba(14,151,224,0.25)',
+    color: 'var(--text2)',
+    fontSize: 'var(--fs-xs)',
+    lineHeight: 1.45,
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: 8,
   },
-  // Telegram — ikkinchi darajali, lekin azure rangi bilan sezilarli.
-  // `<a>` sifatida ishlatiladi (TWA'da `window.open` bloklanishi mumkin),
-  // shuning uchun havola tagchizig'i o'chiriladi.
-  telegramBtn: {
-    width: '100%', padding: '15px', borderRadius: 16,
-    border: '1.5px solid var(--accent)', background: 'var(--blue-bg)',
-    color: 'var(--accent2)', fontWeight: 700, fontSize: 'var(--fs-lg)',
-    cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-    transition: 'all 0.2s', boxSizing: 'border-box',
+  verifiedPill: {
+    marginTop: 10,
+    padding: '10px 12px',
+    borderRadius: 12,
+    background: 'var(--green-bg)',
+    border: '1px solid var(--green)',
+    color: 'var(--green)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    lineHeight: 1.45,
   },
-  // ── AUTH step styles ──
-  fieldLabel: {
-    fontSize: 'var(--fs-md)', fontWeight: 600, color: 'var(--text2)',
-    marginBottom: '6px', display: 'block',
+  errorBanner: {
+    margin: '12px 0 0',
+    padding: '9px 12px',
+    borderRadius: 11,
+    background: 'rgba(239, 68, 68, 0.09)',
+    border: '1px solid rgba(239, 68, 68, 0.3)',
+    color: 'var(--red)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    lineHeight: 1.4,
   },
-  switchRow: {
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    gap: 6, marginTop: 18, fontSize: 'var(--fs-base)', flexWrap: 'wrap',
+  linkBtn: {
+    background: 'none',
+    border: 'none',
+    padding: '4px 0',
+    color: 'var(--accent2)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    cursor: 'pointer',
+    fontFamily: 'inherit',
   },
-  switchLink: {
-    background: 'none', border: 'none', color: 'var(--accent2)',
-    fontSize: 'var(--fs-base)', fontWeight: 700, cursor: 'pointer',
-    fontFamily: 'inherit', padding: '4px 2px',
-    textDecoration: 'underline', textUnderlineOffset: 3,
+  resetBox: {
+    marginTop: 10,
+    padding: '12px',
+    borderRadius: 12,
+    background: 'var(--bg3)',
+    border: '1px solid var(--border)',
+  },
+  secondaryTgBtn: {
+    width: '100%',
+    padding: '11px 12px',
+    borderRadius: 11,
+    border: '1.5px solid var(--accent)',
+    background: 'var(--blue-bg)',
+    color: 'var(--accent2)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 800,
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    textDecoration: 'none',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    boxSizing: 'border-box',
+  },
+  demoBtn: {
+    marginTop: 14,
+    width: '100%',
+    padding: '12px 14px',
+    borderRadius: 15,
+    background: 'var(--bg2)',
+    border: '1.5px dashed var(--border)',
+    color: 'var(--text2)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 700,
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  demoBadge: {
+    padding: '4px 10px',
+    borderRadius: 8,
+    background: 'var(--blue-bg)',
+    color: 'var(--accent)',
+    fontSize: 'var(--fs-2xs)',
+    fontWeight: 800,
+    flexShrink: 0,
+  },
+  helperRow: {
+    marginTop: 16,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    flexWrap: 'wrap',
+  },
+  helperLink: {
+    background: 'none',
+    border: 'none',
+    padding: '4px 2px',
+    color: 'var(--text3)',
+    fontSize: 'var(--fs-xs)',
+    fontWeight: 600,
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    textDecoration: 'none',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 5,
+  },
+  legalFooter: {
+    marginTop: 18,
+    textAlign: 'center',
+    fontSize: 'var(--fs-2xs)',
+    color: 'var(--text3)',
+    lineHeight: 1.5,
+  },
+  legalLink: {
+    color: 'var(--accent2)',
+    textDecoration: 'none',
+    fontWeight: 600,
   },
 });

@@ -196,8 +196,9 @@ export async function handleTgStart(db, authAdmin, req, res) {
     return res.status(400).json({ ok: false, error: 'invalid_phone' });
   }
 
-  const purpose = req.body?.purpose === 'reset' ? 'reset' : 'register';
-  if (rateLimit(`tgstart_ph:${cleanPhone}`, 6, 10 * 60_000).limited) {
+  const rawPurpose = req.body?.purpose;
+  const purpose = rawPurpose === 'reset' ? 'reset' : (rawPurpose === 'auth' ? 'auth' : 'register');
+  if (rateLimit(`tgstart_ph:${cleanPhone}`, 10, 10 * 60_000).limited) {
     return res.status(429).json({ ok: false, error: 'too_many_requests' });
   }
 
@@ -235,10 +236,12 @@ export async function handleTgStart(db, authAdmin, req, res) {
 
   const token = crypto.randomBytes(16).toString('hex');
   const nowMs = Date.now();
+  const hintName = clip(req.body?.name, 60)?.trim() || '';
 
   await db.collection('phoneVerifications').doc(token).set({
     phone: cleanPhone,
     purpose,
+    ...(hintName ? { name: hintName } : {}),
     status: 'pending',
     consumed: false,
     createdAtMs: nowMs,
@@ -248,6 +251,7 @@ export async function handleTgStart(db, authAdmin, req, res) {
   return res.status(200).json({
     ok: true,
     token,
+    isNewUser: !existingUser,
     botUsername,
     botUrl: `https://t.me/${botUsername}?start=v_${token}`,
     expiresInSec: Math.floor(VERIF_TTL_MS / 1000),
@@ -313,7 +317,9 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
 
     const purposeLabel = vData.purpose === 'reset'
       ? 'Parolni tiklash uchun raqamingizni tasdiqlang'
-      : "Ro'yxatdan o'tish uchun raqamingizni tasdiqlang";
+      : vData.purpose === 'auth'
+        ? 'Tizimga kirish uchun raqamingizni tasdiqlang'
+        : "Ro'yxatdan o'tish uchun raqamingizni tasdiqlang";
 
     await sendMsg({
       chat_id: chatId,
@@ -408,9 +414,13 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
 
     await chatRef.delete().catch(() => {});
 
+    const confirmText = vData.purpose === 'auth'
+      ? '✅ <b>Raqamingiz tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — hisobingiz avtomatik ochiladi.'
+      : `✅ <b>Raqamingiz muvaffaqiyatli tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — keyingi bosqich avtomatik ochiladi.\n\n🔑 Zaxira kod: <code>${otpCode}</code>`;
+
     await sendMsg({
       chat_id: chatId,
-      text: `✅ <b>Raqamingiz muvaffaqiyatli tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — keyingi bosqich avtomatik ochiladi.\n\n🔑 Zaxira kod: <code>${otpCode}</code>`,
+      text: confirmText,
       parse_mode: 'HTML',
       reply_markup: { remove_keyboard: true },
     });
@@ -600,6 +610,220 @@ export async function handleCompleteRegister(db, authAdmin, req, res) {
     uid: userRecord.uid,
     shortId,
     phone: verifInfo.phone,
+  });
+}
+
+// ── 4b. Parolsiz yagona kirish va ro'yxatdan o'tish (`action=complete-auth`) ──
+// Mavjud foydalanuvchi bo'lsa — Custom Token orqali to'g'ridan-to'g'ri kiritadi;
+// Yangi foydalanuvchi bo'lsa — Ism bilan hisob yaratib, Custom Token qaytaradi.
+export async function handleCompleteAuth(db, authAdmin, req, res) {
+  if (rateLimit(`tgauth:${clientIp(req)}`, 12, 10 * 60_000).limited) {
+    return res.status(429).json({ ok: false, error: 'too_many_requests' });
+  }
+
+  const token = String(req.body?.token || '').trim();
+  const bodyName = String(req.body?.name || '').trim();
+  const deviceId = clip(req.body?.deviceId, 64)?.trim() || '';
+  const deviceLabel = clip(req.body?.deviceLabel, 64)?.trim() || 'Qurilma';
+
+  if (!/^[a-f0-9]{24,40}$/.test(token)) {
+    return res.status(400).json({ ok: false, error: 'invalid_token' });
+  }
+
+  const vRef = db.collection('phoneVerifications').doc(token);
+  const preSnap = await vRef.get();
+  if (!preSnap.exists) {
+    return res.status(400).json({ ok: false, error: 'verification_invalid' });
+  }
+  const preData = preSnap.data() || {};
+  const nowMs = Date.now();
+  if (preData.consumed || preData.status !== 'verified' || (preData.purpose !== 'auth' && preData.purpose !== 'register')) {
+    return res.status(400).json({ ok: false, error: 'verification_invalid' });
+  }
+  if (nowMs > Number(preData.verifiedAtMs || preData.expiresAtMs || 0) + COMPLETE_GRACE_MS) {
+    return res.status(410).json({ ok: false, error: 'verification_expired' });
+  }
+
+  const internalEmail = `${preData.phone}@iqro.uz`;
+  let existingUser = null;
+  try {
+    existingUser = await authAdmin.getUserByEmail(internalEmail);
+  } catch (err) {
+    if (err?.code !== 'auth/user-not-found') throw err;
+  }
+
+  const rawName = bodyName || String(preData.name || '').trim();
+  // MUHIM: Yangi foydalanuvchi ismini hali yozmagan bo'lsa, tokenni KUydirmaymiz (`consumed` qilinmaydi),
+  // shunda u ismini yozib "Davom etish"ni bosganda qayta Telegramga o'tmasdan 0.2s da kiradi!
+  if (!existingUser && !isValidDisplayName(rawName)) {
+    return res.status(400).json({ ok: false, error: 'name_required' });
+  }
+
+  let verifInfo;
+  try {
+    verifInfo = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(vRef);
+      if (!snap.exists) {
+        const err = new Error('verif_not_found');
+        err.code = 'VERIF_INVALID';
+        throw err;
+      }
+      const d = snap.data();
+      if ((d.purpose !== 'auth' && d.purpose !== 'register') || d.status !== 'verified' || d.consumed) {
+        const err = new Error('verif_not_verified');
+        err.code = 'VERIF_INVALID';
+        throw err;
+      }
+      if (nowMs > Number(d.verifiedAtMs || d.expiresAtMs || 0) + COMPLETE_GRACE_MS) {
+        const err = new Error('verif_expired');
+        err.code = 'VERIF_EXPIRED';
+        throw err;
+      }
+      tx.update(vRef, { consumed: true, consumedAtMs: nowMs });
+      return {
+        phone: d.phone,
+        telegramId: d.telegramId || null,
+        telegramUsername: d.telegramUsername || null,
+      };
+    });
+  } catch (err) {
+    if (err?.code === 'VERIF_EXPIRED') {
+      return res.status(410).json({ ok: false, error: 'verification_expired' });
+    }
+    if (err?.code === 'VERIF_INVALID') {
+      return res.status(400).json({ ok: false, error: 'verification_invalid' });
+    }
+    throw err;
+  }
+
+  const nowIso = new Date().toISOString();
+
+  // ── A) MAVJUD FOYDALANUVCHI: Parolsiz Custom Token bilan kirish ──
+  if (existingUser) {
+    const userRef = db.collection('users').doc(existingUser.uid);
+    const uSnap = await userRef.get();
+    const uData = uSnap.exists ? uSnap.data() : null;
+
+    if (uData?.isBanned === true) {
+      return res.status(403).json({ ok: false, error: 'account_banned' });
+    }
+
+    const isExemptAdmin = PLATFORM_ADMIN_EMAILS.includes(internalEmail) || uData?.role === 'admin';
+    const prevDevices = Array.isArray(uData?.activeDevices) ? uData.activeDevices : [];
+    const nextDevices = (!isExemptAdmin && deviceId)
+      ? upsertActiveDevice(prevDevices, { id: deviceId, label: deviceLabel, lastSeenAt: nowIso }, MAX_ACTIVE_DEVICES)
+      : prevDevices;
+
+    if (uSnap.exists) {
+      await userRef.set({
+        phoneVerified: true,
+        ...(verifInfo.telegramId ? { telegramId: verifInfo.telegramId } : {}),
+        ...(verifInfo.telegramUsername ? { telegramUsername: verifInfo.telegramUsername } : {}),
+        ...(!isExemptAdmin && deviceId ? { activeDevices: nextDevices } : {}),
+      }, { merge: true });
+    } else {
+      const healedName = existingUser.displayName || rawName || verifInfo.phone;
+      await userRef.set({
+        uid: existingUser.uid,
+        email: internalEmail,
+        phone: verifInfo.phone,
+        phoneVerified: true,
+        ...(verifInfo.telegramId ? { telegramId: verifInfo.telegramId } : {}),
+        ...(verifInfo.telegramUsername ? { telegramUsername: verifInfo.telegramUsername } : {}),
+        displayName: healedName,
+        role: 'user',
+        isPremium: false,
+        activeDevices: nextDevices,
+        createdAt: FieldValue.serverTimestamp(),
+        searchTokens: buildUserSearchTokens({ displayName: healedName, email: internalEmail }),
+      }, { merge: true });
+    }
+
+    await Promise.all([
+      ensureShortIdAdmin(db, existingUser.uid).catch(() => null),
+      ensureReferralCodeAdmin(db, existingUser.uid, uData?.displayName || existingUser.displayName || '').catch(() => null),
+    ]);
+
+    const customToken = await authAdmin.createCustomToken(existingUser.uid);
+    return res.status(200).json({
+      ok: true,
+      isNewUser: false,
+      uid: existingUser.uid,
+      phone: verifInfo.phone,
+      customToken,
+    });
+  }
+
+  // ── B) YANGI FOYDALANUVCHI: Parolsiz hisob yaratish + Custom Token ──
+  const randomInternalPassword = `${crypto.randomBytes(18).toString('base64url')}Az9!`;
+  let userRecord;
+  try {
+    userRecord = await authAdmin.createUser({
+      email: internalEmail,
+      password: randomInternalPassword,
+      displayName: rawName,
+      emailVerified: true,
+    });
+  } catch (err) {
+    if (err?.code === 'auth/email-already-in-use') {
+      const racedUser = await authAdmin.getUserByEmail(internalEmail);
+      const customToken = await authAdmin.createCustomToken(racedUser.uid);
+      return res.status(200).json({
+        ok: true,
+        isNewUser: false,
+        uid: racedUser.uid,
+        phone: verifInfo.phone,
+        customToken,
+      });
+    }
+    throw err;
+  }
+
+  const activeDevices = deviceId
+    ? upsertActiveDevice([], { id: deviceId, label: deviceLabel, lastSeenAt: nowIso }, MAX_ACTIVE_DEVICES)
+    : [];
+
+  try {
+    await db.collection('users').doc(userRecord.uid).set({
+      uid: userRecord.uid,
+      email: internalEmail,
+      phone: verifInfo.phone,
+      phoneVerified: true,
+      authMethod: 'telegram',
+      ...(verifInfo.telegramId ? { telegramId: verifInfo.telegramId } : {}),
+      ...(verifInfo.telegramUsername ? { telegramUsername: verifInfo.telegramUsername } : {}),
+      displayName: rawName,
+      role: 'user',
+      isPremium: false,
+      activeDevices,
+      registerNotified: true,
+      createdAt: FieldValue.serverTimestamp(),
+      searchTokens: buildUserSearchTokens({ displayName: rawName, email: internalEmail }),
+    }, { merge: true });
+  } catch (writeErr) {
+    await authAdmin.deleteUser(userRecord.uid).catch(() => {});
+    throw writeErr;
+  }
+
+  const [shortId] = await Promise.all([
+    ensureShortIdAdmin(db, userRecord.uid).catch(() => null),
+    ensureReferralCodeAdmin(db, userRecord.uid, rawName).catch(() => null),
+  ]);
+  await notifyAdminNewUser(db, {
+    displayName: rawName,
+    phone: verifInfo.phone,
+    shortId,
+    uid: userRecord.uid,
+  });
+
+  const customToken = await authAdmin.createCustomToken(userRecord.uid);
+  return res.status(200).json({
+    ok: true,
+    isNewUser: true,
+    uid: userRecord.uid,
+    shortId,
+    phone: verifInfo.phone,
+    customToken,
   });
 }
 

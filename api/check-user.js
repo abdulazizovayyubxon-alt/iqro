@@ -20,6 +20,7 @@ import {
   handleTgStart,
   handleTgWebhook,
   handleTgStatus,
+  handleCompleteAuth,
   handleCompleteRegister,
   handleCompleteReset,
   handleRegisterDevice,
@@ -71,6 +72,7 @@ export default async function handler(req, res) {
       if (action === 'tg-webhook') return await handleTgWebhook(db, req, res);
       if (action === 'tg-start') return await handleTgStart(db, authAdmin, req, res);
       if (action === 'tg-status') return await handleTgStatus(db, req, res);
+      if (action === 'complete-auth') return await handleCompleteAuth(db, authAdmin, req, res);
       if (action === 'complete-register') return await handleCompleteRegister(db, authAdmin, req, res);
       if (action === 'complete-reset') return await handleCompleteReset(db, authAdmin, req, res);
       if (action === 'register-device') return await handleRegisterDevice(db, authAdmin, req, res);
