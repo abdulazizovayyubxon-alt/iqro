@@ -82,6 +82,7 @@ import {
 import { TEXT as SMS_TEXT, normalizePhone, sendQueue, activeProvider, segments, isSmsEnabled } from './_sms.js';
 import { effectiveReferralDiscount, REFERRAL_DISCOUNT_DAYS, isAsciiReferralCode } from './_referralDiscount.js';
 import { buildLeaderboardSnapshot } from './_leaderboardBuild.js';
+import { resolveAuthBotToken, sendTelegramBotNotification } from './_tgAuth.js';
 
 const FREE_TRIAL_DAYS = 7;
 
@@ -235,10 +236,11 @@ export default async function handler(req, res) {
     push: { granted: 0, denied: 0, default: 0, unknown: 0, tokens: 0, errored: 0 },
     notify: {
       queued: { welcome: 0, trialEnd: 0, expired: 0, referralEnd: 0 },
-      // Kanal bo'yicha taqsimot — push bepul, sms pullik
-      channel: { push: 0, sms: 0 },
+      // Kanal bo'yicha taqsimot — push va telegram bepul, sms pullik
+      channel: { push: 0, telegram: 0, sms: 0 },
       skipped: { noChannel: 0, optOut: 0, alreadySent: 0, capped: 0 },
       pushSent: 0,
+      telegramSent: 0,
       smsSent: 0,
       failed: 0,
       smsProvider: activeProvider(),
@@ -263,6 +265,7 @@ export default async function handler(req, res) {
   // bo'lib qoladi: panel aynan shundan "uzilib qolgan" holatni taniydi.
   // Quruq rejim hech narsa yozmaydi — uning shartnomasi "faqat O'QIYDI".
   if (!dryRun) await cronHeartbeat(db, 'daily', { startedAt: now.toISOString() });
+  const tgBotToken = await resolveAuthBotToken(db).catch(() => '');
 
   /**
    * Navbatga qo'shish — kanal tanlash va barcha umumiy tekshiruvlar shu yerda.
@@ -284,15 +287,20 @@ export default async function handler(req, res) {
     if (queue.length >= NOTIFY_MAX_PER_RUN) { results.notify.skipped.capped++; return; }
 
     const tokens = Array.isArray(data.fcmTokens) ? data.fcmTokens.filter(Boolean) : [];
+    const tgChatId = (tgBotToken && !data.telegramBotBlocked && data.telegramId) ? String(data.telegramId) : null;
+    const lang = PUSH_TEXT[data.pushLang] ? data.pushLang : 'uz';
+    const tpl = PUSH_TEXT[lang][kind];
 
     if (tokens.length > 0) {
-      const lang = PUSH_TEXT[data.pushLang] ? data.pushLang : 'uz';
-      const tpl = PUSH_TEXT[lang][kind];
       // Play ilovasidan ro'yxatdan o'tgan tokenga tashqi to'lov kanalini
       // YUBORMAYMIZ — matn ilova ichidagi /premium ekraniga yo'naltiradi.
       const contact = data.pushIsPlay === true ? '' : CONTACT;
-      queue.push({ uid, kind, flag, channel: 'push', tokens, title: tpl.title, body: tpl.body(contact) });
+      queue.push({ uid, kind, flag, channel: 'push', tokens, tgChatId, title: tpl.title, body: tpl.body(contact) });
       results.notify.channel.push++;
+    } else if (tgChatId) {
+      // Web-Push yo'q qurilmalarda (iOS, Telegram/Instagram brauzeri) 100% bepul Telegram Bot kanali!
+      queue.push({ uid, kind, flag, channel: 'telegram', tgChatId, title: tpl.title, body: tpl.body(CONTACT) });
+      results.notify.channel.telegram++;
     } else if (isSmsEnabled() && typeof SMS_TEXT[kind] === 'function') {
       const phone = normalizePhone(data.phone);
       if (!phone) { results.notify.skipped.noChannel++; return; }
@@ -301,7 +309,7 @@ export default async function handler(req, res) {
       results.notify.channel.sms++;
       results.notify.smsParts += segments(text);
     } else {
-      // Push tokeni yo'q, SMS esa o'chiq — hozircha yetkazib bo'lmaydi.
+      // Push va Telegram yo'q, SMS esa o'chiq — hozircha yetkazib bo'lmaydi.
       results.notify.skipped.noChannel++;
       return;
     }
@@ -650,11 +658,30 @@ export default async function handler(req, res) {
     // bayroq qo'yilib, odamlar xabarni umuman olmasdi.
     if (queue.length > 0 && !dryRun) {
       const pushItems = queue.filter(q => q.channel === 'push');
+      const tgItems = queue.filter(q => q.channel === 'telegram');
       const smsItems = queue.filter(q => q.channel === 'sms');
 
-      // ── Push ──
-      // Matn foydalanuvchiga xos, shuning uchun multicast bitta odamning
-      // qurilmalari bo'yicha guruhlanadi (cron-reminder.js bilan bir xil naqsh).
+      const sendViaTelegramHelper = async (item) => {
+        const isWelcome = item.kind === 'welcome';
+        const tgRes = await sendTelegramBotNotification(tgBotToken, item.tgChatId, {
+          title: item.title,
+          body: item.body,
+          buttonText: isWelcome ? '🚀 Shaxsiy rejani ochish →' : "💎 Pro obunani ko'rish →",
+          path: isWelcome ? '/dashboard' : '/premium',
+          includeOptOutHint: true,
+        });
+        if (tgRes.ok) {
+          results.notify.telegramSent++;
+          await db.collection('users').doc(item.uid).update(item.flag);
+          return true;
+        }
+        if (tgRes.blocked) {
+          await db.collection('users').doc(item.uid).update({ telegramBotBlocked: true }).catch(() => {});
+        }
+        return false;
+      };
+
+      // ── Push (token rad etilsa va tgChatId bo'lsa — avtomatik Telegram zaxirasi!) ──
       if (pushItems.length > 0) {
         const messaging = getMessaging();
         await runInChunks(pushItems, CONCURRENCY, async (item) => {
@@ -664,8 +691,6 @@ export default async function handler(req, res) {
               const resp = await messaging.sendEachForMulticast({
                 tokens: item.tokens.slice(i, i + FCM_BATCH),
                 notification: { title: item.title, body: item.body },
-                // Uchala xabar ham obuna haqida — to'g'ridan-to'g'ri Pro ekraniga.
-                // Play build'da bu "yopiq holat" + promokod maydoni bo'ladi.
                 data: { link: '/premium' },
                 webpush: { fcmOptions: { link: '/premium' } },
               });
@@ -674,9 +699,10 @@ export default async function handler(req, res) {
             if (ok > 0) {
               results.notify.pushSent++;
               await db.collection('users').doc(item.uid).update(item.flag);
+            } else if (item.tgChatId && tgBotToken) {
+              const sentTg = await sendViaTelegramHelper(item);
+              if (!sentTg) results.notify.failed++;
             } else {
-              // Barcha token rad etildi (eskirgan/o'chirilgan qurilma).
-              // Bayroq qo'yilmaydi — odam push'ni qayta yoqsa xabarni oladi.
               results.notify.failed++;
             }
           } catch (e) {
@@ -686,7 +712,20 @@ export default async function handler(req, res) {
         });
       }
 
-      // ── SMS (zaxira) ──
+      // ── Telegram Bot (bepul, iOS/WebView uchun 100% yetib boruvchi kanal) ──
+      if (tgItems.length > 0 && tgBotToken) {
+        await runInChunks(tgItems, 10, async (item) => {
+          try {
+            const sentTg = await sendViaTelegramHelper(item);
+            if (!sentTg) results.notify.failed++;
+          } catch (e) {
+            results.notify.failed++;
+            if (results.errors.length < 40) results.errors.push(`TG ${item.uid}: ${e.message}`);
+          }
+        });
+      }
+
+      // ── SMS (pullik zaxira — faqat Push va Telegram yo'qlar uchun) ──
       if (smsItems.length > 0) {
         const r = await sendQueue(smsItems, {
           onSent: (item) => db.collection('users').doc(item.uid).update(item.flag),

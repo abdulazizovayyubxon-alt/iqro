@@ -104,6 +104,164 @@ const escapeHtml = (s) => String(s ?? '')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
 
+export function resolvePublicAppUrl() {
+  const raw = (process.env.PUBLIC_APP_URL || 'https://zehin.uz').trim().replace(/\/+$/, '');
+  return raw.startsWith('http://') || raw.startsWith('https://') ? raw : 'https://zehin.uz';
+}
+
+/**
+ * Telegram profilidan xavfsiz ism-familiyani ajratib oladi.
+ * Reklama/URL/@handle bo'lsa yoki isValidDisplayName dan o'tmasa '' qaytaradi.
+ */
+export function extractSafeTelegramName(from, contact = null) {
+  const rawParts = [
+    from?.first_name || contact?.first_name || '',
+    from?.last_name || contact?.last_name || '',
+  ]
+    .map((p) => String(p || '').trim())
+    .filter(Boolean);
+
+  if (rawParts.length === 0) return '';
+
+  const cleaned = rawParts
+    .join(' ')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/t\.me\/\S+/gi, '')
+    .replace(/@\S+/g, '')
+    .replace(/[^\p{L}\p{M}\s'`‘’ʻʼ.-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60);
+
+  return isValidDisplayName(cleaned) ? cleaned : '';
+}
+
+export const BOT_MENU_BTN = {
+  LOGIN: '🚀 Platformaga kirish',
+  ACCOUNT: '📊 Mening hisobim',
+  DEVICES: '📱 Qurilmalarni tozalash',
+  HELP: '💬 Yordam',
+  CONFIRM_CLEAR_DEVICES: '🧹 Ha, qurilmalarni tozalash (0/2)',
+  CANCEL_MENU: '⬅️ Orqaga (Menyu)',
+};
+
+export function buildHelperMenuKeyboard() {
+  return {
+    keyboard: [
+      [{ text: BOT_MENU_BTN.LOGIN }, { text: BOT_MENU_BTN.ACCOUNT }],
+      [{ text: BOT_MENU_BTN.DEVICES }, { text: BOT_MENU_BTN.HELP }],
+    ],
+    resize_keyboard: true,
+    is_persistent: true,
+  };
+}
+
+const SUBJECT_NAMES_UZ = {
+  chqbt: 'CHQBT',
+  art: "Tasviriy san'at va chizmachilik",
+  tarix: 'Tarix',
+  sport: 'Jismoniy tarbiya',
+  boshlangich: "Boshlang'ich ta'lim",
+  info: 'Informatika va AT',
+  mtt: 'MTT tarbiyachisi',
+  mtt_rahbar: "MTT direktor o'rinbosari",
+  til: 'Ona tili va adabiyot',
+  biologiya: 'Biologiya',
+  geografiya: 'Geografiya',
+  mtt_logoped: 'MTT logopedi',
+  mtt_psixolog: 'MTT psixologi',
+  kimyo: 'Kimyo',
+  rus_tili: 'Rus tili',
+  ingliz: 'Ingliz tili',
+  mtt_jismoniy: "MTT jismoniy tarbiya yo'riqchisi",
+  matematika: 'Matematika',
+  tarbiya: 'Tarbiya',
+  pedmahorat: 'Pedagogik mahorat',
+  fizika: 'Fizika',
+  texnologiya_dizayn: 'Texnologiya (Dizayn)',
+  texnologiya_servis: 'Texnologiya (Servis)',
+  huquq: 'Davlat va huquq asoslari',
+  musiqa: 'Musiqa madaniyati',
+  iqtisod: 'Iqtisodiy bilim asoslari',
+  maktab_logoped: 'Maktab logopedi',
+  defektologiya: 'Defektologiya',
+  mtt_musiqa: 'MTT musiqa rahbari',
+  maktab_psixolog: 'Maktab psixologi',
+};
+
+async function findUserByTelegramId(db, telegramId) {
+  const numId = Number(telegramId);
+  if (!db || !Number.isFinite(numId) || numId <= 0) return null;
+  const usersCol = db.collection('users');
+  if (typeof usersCol.where !== 'function') return null;
+  const snap = await usersCol.where('telegramId', '==', numId).limit(1).get();
+  if (!snap || snap.empty || !snap.docs?.length) return null;
+  const docSnap = snap.docs[0];
+  return { uid: docSnap.id, ref: docSnap.ref, data: docSnap.data() || {} };
+}
+
+async function createInstantBrowserLoginUrl(db, { phone, telegramId, telegramUsername, telegramName, refCode = null }, nowMs = Date.now()) {
+  const token = crypto.randomBytes(16).toString('hex');
+  await db.collection('phoneVerifications').doc(token).set({
+    phone,
+    purpose: 'auth',
+    status: 'verified',
+    consumed: false,
+    createdAtMs: nowMs,
+    verifiedAtMs: nowMs,
+    expiresAtMs: nowMs + VERIF_TTL_MS,
+    telegramId: Number(telegramId),
+    telegramUsername: telegramUsername ? String(telegramUsername).slice(0, 64) : null,
+    ...(telegramName ? { telegramName } : {}),
+    ...(refCode ? { refCode } : {}),
+  });
+  const base = resolvePublicAppUrl();
+  const refSuffix = refCode ? `&ref=${encodeURIComponent(refCode)}` : '';
+  return {
+    token,
+    url: `${base}/login?tg_token=${token}${refSuffix}`,
+  };
+}
+
+/**
+ * Cron vazifalari (`cron-reminder.js` va `cron-daily.js`) uchun bepul Telegram bildirishnoma yuboruvchi.
+ * Web-Push ishlamaydigan qurilmalarda (iOS, Telegram/Instagram brauzeri) 100% yetib boradi.
+ */
+export async function sendTelegramBotNotification(botToken, telegramId, { title, body, buttonText = "🌐 Zehin'ni ochish →", path = '/dashboard', includeOptOutHint = true }) {
+  const chatId = String(telegramId || '').trim();
+  if (!botToken || !chatId) return { ok: false, reason: 'missing_params' };
+
+  const base = resolvePublicAppUrl();
+  const cleanPath = String(path || '/dashboard').startsWith('/') ? path : `/${path}`;
+  const targetUrl = `${base}${cleanPath}`;
+
+  let html = `<b>${escapeHtml(title)}</b>\n\n${escapeHtml(body)}`;
+  if (includeOptOutHint) {
+    html += '\n\n<i>🔕 Eslatmalarni o\'chirish: /eslatma_off</i>';
+  }
+
+  const resp = await tgApiCall(botToken, 'sendMessage', {
+    chat_id: chatId,
+    text: html,
+    parse_mode: 'HTML',
+    disable_web_page_preview: true,
+    reply_markup: {
+      inline_keyboard: [[{ text: buttonText, url: targetUrl }]],
+    },
+  });
+
+  const errCode = Number(resp.data?.error_code || resp.status || 0);
+  const desc = String(resp.data?.description || '').toLowerCase();
+  const blocked = errCode === 403 || desc.includes('blocked') || desc.includes('chat not found') || desc.includes('deactivated');
+
+  return {
+    ok: resp.ok,
+    blocked,
+    status: errCode,
+    description: resp.data?.description || null,
+  };
+}
+
 async function tgApiCall(botToken, method, payload) {
   const r = await fetch(`https://api.telegram.org/bot${botToken}/${method}`, {
     method: 'POST',
@@ -264,74 +422,170 @@ export async function handleTgStart(db, authAdmin, req, res) {
  * tekshirish uchun ajratilgan.
  */
 export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.now()) {
+  // ── 0) Inline callback_query (qurilmalarni tozalash / eslatmani boshqarish) ──
+  if (update?.callback_query) {
+    const cq = update.callback_query;
+    const cqChatId = cq.message?.chat?.id ? String(cq.message.chat.id) : null;
+    const cqFromId = cq.from?.id;
+    const cqData = String(cq.data || '').trim();
+    if (!cqChatId || !cqFromId) return { handled: false, reason: 'invalid_callback' };
+
+    if (cqData === 'tg_clear_devices_confirm') {
+      if (rateLimit(`tgclr:${cqFromId}`, 4, 60 * 60_000).limited) {
+        await sendMsg({ chat_id: cqChatId, text: '⏱ Juda ko\'p urinish. Birozdan so\'ng qaytadan urinib ko\'ring.' });
+        return { handled: true, action: 'clear_devices_rate_limited' };
+      }
+      const found = await findUserByTelegramId(db, cqFromId);
+      if (!found) {
+        await sendMsg({ chat_id: cqChatId, text: '⚠️ Bog\'langan hisob topilmadi. /start buyrug\'ini bosing.' });
+        return { handled: true, action: 'user_not_found' };
+      }
+      await found.ref.set({ activeDevices: [] }, { merge: true });
+      await sendMsg({
+        chat_id: cqChatId,
+        text: '✅ <b>Faol qurilmalar ro\'yxati tozalandi (0/2)!</b>\n\nEndi xohlagan telefon yoki kompyuteringizdan to\'siqsiz kirishingiz mumkin.',
+        parse_mode: 'HTML',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+      return { handled: true, action: 'devices_cleared', uid: found.uid };
+    }
+    return { handled: false, reason: 'unknown_callback' };
+  }
+
   const msg = update?.message;
   if (!msg || !msg.chat?.id) return { handled: false, reason: 'no_message' };
 
   const chatId = String(msg.chat.id);
   const fromId = msg.from?.id;
+  const appOrigin = resolvePublicAppUrl();
+  const textTrimmed = typeof msg.text === 'string' ? msg.text.trim() : '';
 
-  // ── A) `/start v_<token>` ──
-  if (typeof msg.text === 'string' && msg.text.trim().startsWith('/start')) {
-    const parts = msg.text.trim().split(/\s+/);
+  // ── A) `/start` (`v_<token>`, `ref_<CODE>` yoki to'g'ridan-to'g'ri Bot-First kirish) ──
+  if (textTrimmed.startsWith('/start')) {
+    const parts = textTrimmed.split(/\s+/);
     const payload = parts[1] || '';
 
-    if (!/^v_[a-f0-9]{24,40}$/.test(payload)) {
+    // A1) Saytdan kelgan `/start v_<token>` tasdiqlash oqimi
+    if (/^v_[a-f0-9]{24,40}$/.test(payload)) {
+      const token = payload.slice(2);
+      const vRef = db.collection('phoneVerifications').doc(token);
+      const vSnap = await vRef.get();
+
+      if (!vSnap.exists) {
+        await sendMsg({
+          chat_id: chatId,
+          text: '⏱ Tasdiqlash havolasi topilmadi yoki eskirgan. Pastdagi tugma orqali to\'g\'ridan-to\'g\'ri kirishingiz mumkin:',
+          reply_markup: {
+            keyboard: [[{ text: '📱 Raqamni ulashib boshlash', request_contact: true }]],
+            resize_keyboard: true,
+            one_time_keyboard: true,
+          },
+        });
+        await db.collection('phoneVerificationChats').doc(chatId).set({
+          mode: 'bot_direct',
+          refCode: null,
+          updatedAtMs: nowMs,
+        });
+        return { handled: true, action: 'token_not_found' };
+      }
+
+      const vData = vSnap.data();
+      if (vData.consumed || vData.status === 'verified' || nowMs > Number(vData.expiresAtMs || 0)) {
+        await sendMsg({
+          chat_id: chatId,
+          text: '⏱ Tasdiqlash havolasining muddati tugagan yoki u allaqachon ishlatilgan. Pastdagi tugmani bosib yangidan tasdiqlang:',
+          reply_markup: {
+            keyboard: [[{ text: '📱 Raqamni ulashib boshlash', request_contact: true }]],
+            resize_keyboard: true,
+            one_time_keyboard: true,
+          },
+        });
+        await db.collection('phoneVerificationChats').doc(chatId).set({
+          mode: 'bot_direct',
+          refCode: null,
+          updatedAtMs: nowMs,
+        });
+        return { handled: true, action: 'token_expired' };
+      }
+
+      await db.collection('phoneVerificationChats').doc(chatId).set({
+        mode: 'web_token',
+        token,
+        phone: vData.phone,
+        purpose: vData.purpose,
+        updatedAtMs: nowMs,
+      });
+
+      const purposeLabel = vData.purpose === 'reset'
+        ? 'Parolni tiklash uchun raqamingizni tasdiqlang'
+        : vData.purpose === 'auth'
+          ? 'Tizimga kirish uchun raqamingizni tasdiqlang'
+          : "Ro'yxatdan o'tish uchun raqamingizni tasdiqlang";
+
       await sendMsg({
         chat_id: chatId,
-        text: 'Assalomu alaykum! 👋\n\nBu <b>Zehin</b> platformasining rasmiy tasdiqlash boti.\n\nIlovada telefon raqamingizni kiritib, <b>«Telegram orqali tasdiqlash»</b> tugmasini bosing.',
+        text: `🔐 <b>Zehin — ${purposeLabel}</b>\n\nIlovada kiritilgan raqam: <b>${escapeHtml(formatPrettyPhone(vData.phone))}</b>\n\nTasdiqlash uchun pastdagi <b>«📱 Telefon raqamni tasdiqlash»</b> tugmasini bosing.`,
         parse_mode: 'HTML',
-        reply_markup: { remove_keyboard: true },
+        reply_markup: {
+          keyboard: [[{ text: '📱 Telefon raqamni tasdiqlash', request_contact: true }]],
+          resize_keyboard: true,
+          one_time_keyboard: true,
+        },
       });
-      return { handled: true, action: 'welcome' };
+      return { handled: true, action: 'requested_contact', token };
     }
 
-    const token = payload.slice(2);
-    const vRef = db.collection('phoneVerifications').doc(token);
-    const vSnap = await vRef.get();
+    // A2) Botning o'ziga to'g'ridan-to'g'ri `/start` yoki `/start ref_KOD` bosilganda (Bot-First Signup!)
+    const rawRef = payload.startsWith('ref_') ? payload.slice(4) : '';
+    const refCode = /^[A-Za-z0-9_-]{3,32}$/.test(rawRef) ? rawRef : null;
 
-    if (!vSnap.exists) {
+    const existingLinked = fromId ? await findUserByTelegramId(db, fromId) : null;
+    if (existingLinked && existingLinked.data?.phone && existingLinked.data?.isBanned !== true) {
+      const uName = existingLinked.data.displayName || extractSafeTelegramName(msg.from) || 'Ustoz';
+      const magic = await createInstantBrowserLoginUrl(db, {
+        phone: existingLinked.data.phone,
+        telegramId: fromId,
+        telegramUsername: msg.from?.username || null,
+        telegramName: uName,
+      }, nowMs);
+
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Tasdiqlash havolasi topilmadi yoki eskirgan. Ilovaga qaytib, qaytadan urinib ko\'ring.',
-        reply_markup: { remove_keyboard: true },
+        text: `Assalomu alaykum, <b>${escapeHtml(uName)}</b>! 👋\n\n<b>Zehin</b> hisobingiz tayyor. Brauzerda bir bosishda kirish uchun quyidagi tugmani bosing:`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [[{ text: "🌐 Brauzerda Zehin'ga kirish →", url: magic.url }]],
+        },
       });
-      return { handled: true, action: 'token_not_found' };
-    }
-
-    const vData = vSnap.data();
-    if (vData.consumed || vData.status === 'verified' || nowMs > Number(vData.expiresAtMs || 0)) {
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Tasdiqlash havolasining muddati tugagan yoki u allaqachon ishlatilgan. Ilovaga qaytib, qaytadan bosing.',
-        reply_markup: { remove_keyboard: true },
+        text: '👇 Pastdagi yordamchi menyu orqali istalgan payt hisobingiz va qurilmalaringizni boshqarishingiz mumkin:',
+        reply_markup: buildHelperMenuKeyboard(),
       });
-      return { handled: true, action: 'token_expired' };
+      return { handled: true, action: 'returning_user_magic_link', uid: existingLinked.uid };
     }
 
     await db.collection('phoneVerificationChats').doc(chatId).set({
-      token,
-      phone: vData.phone,
-      purpose: vData.purpose,
+      mode: 'bot_direct',
+      refCode,
       updatedAtMs: nowMs,
     });
 
-    const purposeLabel = vData.purpose === 'reset'
-      ? 'Parolni tiklash uchun raqamingizni tasdiqlang'
-      : vData.purpose === 'auth'
-        ? 'Tizimga kirish uchun raqamingizni tasdiqlang'
-        : "Ro'yxatdan o'tish uchun raqamingizni tasdiqlang";
+    const refLine = refCode
+      ? '\n🎁 <b>Do\'st taklifi faollashdi (-50% chegirma)!</b>\n'
+      : '';
 
     await sendMsg({
       chat_id: chatId,
-      text: `🔐 <b>Zehin — ${purposeLabel}</b>\n\nIlovada kiritilgan raqam: <b>${escapeHtml(formatPrettyPhone(vData.phone))}</b>\n\nTasdiqlash uchun pastdagi <b>«📱 Telefon raqamni tasdiqlash»</b> tugmasini bosing.`,
+      text: `Assalomu alaykum! 👋\n\n<b>Zehin</b> — Attestatsiya va Milliy sertifikatga aqlli tayyorgarlik platformasiga xush kelibsiz!\n📚 30 ta fan · 115 000+ savollar · <b>7 kun bepul sinov</b>${refLine}\n\n10 soniyada ro'yxatdan o'tish (yoki kirish) uchun pastdagi <b>«📱 Raqamni ulashib boshlash»</b> tugmasini bosing:`,
       parse_mode: 'HTML',
       reply_markup: {
-        keyboard: [[{ text: '📱 Telefon raqamni tasdiqlash', request_contact: true }]],
+        keyboard: [[{ text: '📱 Raqamni ulashib boshlash', request_contact: true }]],
         resize_keyboard: true,
         one_time_keyboard: true,
       },
     });
-    return { handled: true, action: 'requested_contact', token };
+    return { handled: true, action: 'bot_direct_welcome', refCode };
   }
 
   // ── B) Kontakt yuborilganda (`msg.contact`) ──
@@ -345,23 +599,56 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
       return { handled: true, action: 'spoofed_contact_rejected' };
     }
 
+    const sharedPhone = cleanUzPhone(msg.contact.phone_number);
+    const safeTgName = extractSafeTelegramName(msg.from, msg.contact);
+
     const chatRef = db.collection('phoneVerificationChats').doc(chatId);
     const chatSnap = await chatRef.get();
-    if (!chatSnap.exists) {
+    const chatData = chatSnap.exists ? chatSnap.data() : null;
+
+    // B1) Bot-First Signup (yoki chat sessiyasi bo'lmaganda ham o'z kontaktini ulashsa — yo'qotmasdan to'g'ri kiritamiz!)
+    if (!chatData || chatData.mode === 'bot_direct') {
+      if (!sharedPhone) {
+        await sendMsg({
+          chat_id: chatId,
+          text: '⚠️ Hozircha faqat O\'zbekiston (+998) mobil raqamlari qo\'llab-quvvatlanadi. Yordam uchun: @zehinuz',
+          reply_markup: { remove_keyboard: true },
+        });
+        return { handled: true, action: 'invalid_uz_phone' };
+      }
+
+      if (chatSnap.exists) await chatRef.delete().catch(() => {});
+
+      const magic = await createInstantBrowserLoginUrl(db, {
+        phone: sharedPhone,
+        telegramId: fromId,
+        telegramUsername: msg.from?.username || null,
+        telegramName: safeTgName,
+        refCode: chatData?.refCode || null,
+      }, nowMs);
+
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Faol tasdiqlash so\'rovi topilmadi. Ilovaga qaytib, «Telegram orqali tasdiqlash» tugmasini qaytadan bosing.',
-        reply_markup: { remove_keyboard: true },
+        text: `✅ <b>Raqamingiz tasdiqlandi!</b> (${escapeHtml(formatPrettyPhone(sharedPhone))})\n\nQuyidagi tugmani bosing — <b>Zehin</b> brauzerda darhol ochiladi va hisobingizga avtomatik kirasiz:`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [[{ text: "🌐 Brauzerda Zehin'ni ochish →", url: magic.url }]],
+        },
       });
-      return { handled: true, action: 'no_active_chat_session' };
+      await sendMsg({
+        chat_id: chatId,
+        text: '👇 Shaxsiy yordamchi menyu faollashdi:',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+      return { handled: true, action: 'bot_direct_verified', token: magic.token, phone: sharedPhone };
     }
 
-    const chatData = chatSnap.data();
+    // B2) Saytdan boshlangan `v_<token>` sessiyasi
     if (nowMs - Number(chatData.updatedAtMs || 0) > CHAT_BIND_TTL_MS) {
       await chatRef.delete().catch(() => {});
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Tasdiqlash vaqti tugadi. Ilovaga qaytib, qaytadan urinib ko\'ring.',
+        text: '⏱ Tasdiqlash vaqti tugadi. Ilovaga qaytib qaytadan urinib ko\'ring yoki /start ni bosing.',
         reply_markup: { remove_keyboard: true },
       });
       return { handled: true, action: 'chat_session_expired' };
@@ -373,7 +660,7 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
       await chatRef.delete().catch(() => {});
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Tasdiqlash so\'rovi topilmadi. Ilovadan qaytadan urinib ko\'ring.',
+        text: '⏱ Tasdiqlash so\'rovi topilmadi. /start buyrug\'ini bosib qaytadan kiring.',
         reply_markup: { remove_keyboard: true },
       });
       return { handled: true, action: 'token_missing' };
@@ -384,19 +671,18 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
       await chatRef.delete().catch(() => {});
       await sendMsg({
         chat_id: chatId,
-        text: '⏱ Tasdiqlash vaqti tugadi. Ilovadan qaytadan urinib ko\'ring.',
+        text: '⏱ Tasdiqlash vaqti tugadi. /start buyrug\'ini bosib qaytadan kiring.',
         reply_markup: { remove_keyboard: true },
       });
       return { handled: true, action: 'token_expired_on_contact' };
     }
 
-    const sharedPhone = cleanUzPhone(msg.contact.phone_number);
     if (!sharedPhone || sharedPhone !== vData.phone) {
       const rawDigits = String(msg.contact.phone_number || '').replace(/\D/g, '');
       await chatRef.delete().catch(() => {});
       await sendMsg({
         chat_id: chatId,
-        text: `❌ <b>Raqamlar mos kelmadi!</b>\n\nIlovada kiritilgan: <b>${escapeHtml(formatPrettyPhone(vData.phone))}</b>\nTelegram raqamingiz: <b>+${escapeHtml(rawDigits || '—')}</b>\n\nIltimos, ilovaga qaytib aynan Telegram ochilgan telefon raqamingizni kiriting.`,
+        text: `❌ <b>Raqamlar mos kelmadi!</b>\n\nIlovada kiritilgan: <b>${escapeHtml(formatPrettyPhone(vData.phone))}</b>\nTelegram raqamingiz: <b>+${escapeHtml(rawDigits || '—')}</b>\n\nIltimos, ilovaga qaytib aynan Telegram ochilgan telefon raqamingizni kiriting (yoki /start ni bosib shu raqam bilan kiring).`,
         parse_mode: 'HTML',
         reply_markup: { remove_keyboard: true },
       });
@@ -409,23 +695,265 @@ export async function processTelegramUpdate(db, update, sendMsg, nowMs = Date.no
       verifiedAtMs: nowMs,
       telegramId: Number(fromId),
       telegramUsername: msg.from?.username ? String(msg.from.username).slice(0, 64) : null,
+      ...(safeTgName ? { telegramName: safeTgName } : {}),
       otpHash: sha256Hex(otpCode),
     }, { merge: true });
 
     await chatRef.delete().catch(() => {});
 
-    const confirmText = vData.purpose === 'auth'
-      ? '✅ <b>Raqamingiz tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — hisobingiz avtomatik ochiladi.'
-      : `✅ <b>Raqamingiz muvaffaqiyatli tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — keyingi bosqich avtomatik ochiladi.\n\n🔑 Zaxira kod: <code>${otpCode}</code>`;
-
-    await sendMsg({
-      chat_id: chatId,
-      text: confirmText,
-      parse_mode: 'HTML',
-      reply_markup: { remove_keyboard: true },
-    });
+    if (vData.purpose === 'auth') {
+      const magicBrowserUrl = `${appOrigin}/login?tg_token=${chatData.token}`;
+      await sendMsg({
+        chat_id: chatId,
+        text: '✅ <b>Raqamingiz tasdiqlandi!</b>\n\nQuyidagi tugmani bosing (yoki ochiq brauzeringizga qayting) — <b>Zehin</b> hisobingiz avtomatik ochiladi:',
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [[{ text: "🌐 Brauzerda Zehin'ga o'tish →", url: magicBrowserUrl }]],
+        },
+      });
+      await sendMsg({
+        chat_id: chatId,
+        text: '👇 Shaxsiy yordamchi menyu orqali istalgan vaqt hisobingiz va qurilmalaringizni boshqarishingiz mumkin:',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+    } else {
+      const confirmText = `✅ <b>Raqamingiz muvaffaqiyatli tasdiqlandi!</b>\n\nEndi <b>Zehin</b> ilovasiga (yoki brauzerga) qayting — keyingi bosqich avtomatik ochiladi.\n\n🔑 Zaxira kod: <code>${otpCode}</code>`;
+      await sendMsg({
+        chat_id: chatId,
+        text: confirmText,
+        parse_mode: 'HTML',
+        reply_markup: { remove_keyboard: true },
+      });
+    }
 
     return { handled: true, action: 'verified', token: chatData.token, otpCode };
+  }
+
+  // ── C) Shaxsiy yordamchi menyu va tezkor buyruqlar ──
+  if (textTrimmed && fromId) {
+    // C1) Platformaga 1-bosishda kirish (Brauzerda)
+    if (textTrimmed === BOT_MENU_BTN.LOGIN || textTrimmed === '/kirish' || textTrimmed === '/login') {
+      if (rateLimit(`tgmenu_l:${fromId}`, 10, 10 * 60_000).limited) {
+        await sendMsg({ chat_id: chatId, text: '⏱ Biroz kutib qaytadan urinib ko\'ring.' });
+        return { handled: true, action: 'rate_limited' };
+      }
+      const found = await findUserByTelegramId(db, fromId);
+      if (!found || !found.data?.phone) {
+        await db.collection('phoneVerificationChats').doc(chatId).set({
+          mode: 'bot_direct',
+          refCode: null,
+          updatedAtMs: nowMs,
+        });
+        await sendMsg({
+          chat_id: chatId,
+          text: '📱 Hisobga kirish uchun avval telefon raqamingizni tasdiqlang:',
+          reply_markup: {
+            keyboard: [[{ text: '📱 Raqamni ulashib boshlash', request_contact: true }]],
+            resize_keyboard: true,
+            one_time_keyboard: true,
+          },
+        });
+        return { handled: true, action: 'prompt_link_phone' };
+      }
+      if (found.data.isBanned === true) {
+        await sendMsg({ chat_id: chatId, text: '⛔ Hisobingiz bloklangan. Yordam uchun @zehinuz ga murojaat qiling.' });
+        return { handled: true, action: 'banned' };
+      }
+      const magic = await createInstantBrowserLoginUrl(db, {
+        phone: found.data.phone,
+        telegramId: fromId,
+        telegramUsername: msg.from?.username || null,
+        telegramName: found.data.displayName || extractSafeTelegramName(msg.from),
+      }, nowMs);
+      await sendMsg({
+        chat_id: chatId,
+        text: '🚀 <b>Bir martalik kirish havolasi tayyor!</b>\n\nQuyidagi tugmani bossangiz, brauzerda parolsiz to\'g\'ri hisobingizga kirasiz (10 daqiqa amal qiladi):',
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [[{ text: "🌐 Brauzerda Zehin'ga kirish →", url: magic.url }]],
+        },
+      });
+      return { handled: true, action: 'menu_login_link', uid: found.uid };
+    }
+
+    // C2) Mening hisobim (ID, Fan, Pro muddati, Natijalar)
+    if (textTrimmed === BOT_MENU_BTN.ACCOUNT || textTrimmed === '/hisobim' || textTrimmed === '/me') {
+      if (rateLimit(`tgmenu_a:${fromId}`, 12, 10 * 60_000).limited) {
+        await sendMsg({ chat_id: chatId, text: '⏱ Biroz kutib qaytadan urinib ko\'ring.' });
+        return { handled: true, action: 'rate_limited' };
+      }
+      const found = await findUserByTelegramId(db, fromId);
+      if (!found) {
+        await sendMsg({
+          chat_id: chatId,
+          text: '⚠️ Siz hali raqamingizni ulamagansiz. Boshlash uchun /start buyrug\'ini bosing.',
+        });
+        return { handled: true, action: 'account_not_linked' };
+      }
+      const u = found.data;
+      const statsSnap = await db.collection('userStats').doc(found.uid).get().catch(() => null);
+      const st = statsSnap?.exists ? (statsSnap.data() || {}) : {};
+
+      const subjKey = st.activeCategory || u.subject || '';
+      const subjLabel = SUBJECT_NAMES_UZ[subjKey] || subjKey || 'Tanlanmagan';
+      const devCount = Array.isArray(u.activeDevices) ? u.activeDevices.length : 0;
+      const answered = Number(st.totalAnswered) || 0;
+      const streak = Number(st.dailyStreak) || 0;
+
+      // Obuna holati
+      let planLine = 'Bepul rejim';
+      if (u.isPremium === true) {
+        if (!u.premiumExpire) {
+          planLine = '💎 Cheksiz Pro faol';
+        } else {
+          const expMs = new Date(u.premiumExpire).getTime();
+          if (Number.isFinite(expMs) && expMs > nowMs) {
+            const dStr = new Date(expMs).toLocaleDateString('uz-UZ');
+            planLine = `💎 Pro faol (${dStr} gacha)`;
+          }
+        }
+      } else if (u.createdAt) {
+        const cDate = u.createdAt?.toDate ? u.createdAt.toDate() : new Date(u.createdAt);
+        if (Number.isFinite(cDate.getTime())) {
+          const left = 7 - Math.floor((nowMs - cDate.getTime()) / 86400000);
+          if (left > 0) planLine = `🎁 Bepul sinov (${left} kun qoldi)`;
+        }
+      }
+
+      const summary = `📊 <b>Sizning Zehin hisobingiz</b>\n\n`
+        + `👤 <b>Ism:</b> ${escapeHtml(u.displayName || '—')}\n`
+        + `🆔 <b>Shaxsiy ID:</b> <code>${escapeHtml(u.shortId || found.uid.slice(0, 8))}</code>\n`
+        + `📞 <b>Telefon:</b> ${escapeHtml(formatPrettyPhone(u.phone || ''))}\n`
+        + `📚 <b>Fan:</b> ${escapeHtml(subjLabel)}\n`
+        + `💳 <b>Holat:</b> ${escapeHtml(planLine)}\n`
+        + `✅ <b>Yechilgan savollar:</b> ${answered} ta\n`
+        + `🔥 <b>Kunlik zanjir:</b> ${streak} kun\n`
+        + `📱 <b>Faol qurilmalar:</b> ${devCount} / ${MAX_ACTIVE_DEVICES}`;
+
+      await sendMsg({
+        chat_id: chatId,
+        text: summary,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [[{ text: "🌐 Zehin'ni brauzerda ochish →", url: `${appOrigin}/dashboard` }]],
+        },
+      });
+      return { handled: true, action: 'menu_account', uid: found.uid };
+    }
+
+    // C3) Qurilmalarni ko'rish va tozalash (0/2)
+    if (textTrimmed === BOT_MENU_BTN.DEVICES || textTrimmed === '/qurilmalar' || textTrimmed === '/devices') {
+      const found = await findUserByTelegramId(db, fromId);
+      if (!found) {
+        await sendMsg({ chat_id: chatId, text: '⚠️ Avval /start buyrug\'i orqali hisobingizni ulang.' });
+        return { handled: true, action: 'account_not_linked' };
+      }
+      const devs = Array.isArray(found.data?.activeDevices) ? found.data.activeDevices : [];
+      if (devs.length === 0) {
+        await sendMsg({
+          chat_id: chatId,
+          text: `📱 <b>Faol qurilmalar: 0 / ${MAX_ACTIVE_DEVICES}</b>\n\nHisobingizda band qilingan qurilma yo'q — bemalol kirishingiz mumkin!`,
+          parse_mode: 'HTML',
+          reply_markup: buildHelperMenuKeyboard(),
+        });
+        return { handled: true, action: 'devices_already_empty', uid: found.uid };
+      }
+
+      const devLines = devs
+        .map((d, i) => `${i + 1}. ${escapeHtml(d?.label || 'Qurilma')}`)
+        .join('\n');
+
+      await sendMsg({
+        chat_id: chatId,
+        text: `📱 <b>Faol qurilmalar (${devs.length} / ${MAX_ACTIVE_DEVICES}):</b>\n${devLines}\n\nAgar yangi qurilmadan kirishda limitga urilgan bo'lsangiz, pastdagi tugma orqali eski qurilmalarni tozalab <b>0/${MAX_ACTIVE_DEVICES}</b> qilishingiz mumkin:`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          keyboard: [
+            [{ text: BOT_MENU_BTN.CONFIRM_CLEAR_DEVICES }],
+            [{ text: BOT_MENU_BTN.CANCEL_MENU }],
+          ],
+          resize_keyboard: true,
+          one_time_keyboard: true,
+        },
+      });
+      return { handled: true, action: 'devices_prompt_confirm', uid: found.uid };
+    }
+
+    if (textTrimmed === BOT_MENU_BTN.CONFIRM_CLEAR_DEVICES || textTrimmed === '/tozala') {
+      if (rateLimit(`tgclr:${fromId}`, 4, 60 * 60_000).limited) {
+        await sendMsg({
+          chat_id: chatId,
+          text: '⏱ Qurilmalar yaqinda tozalangan. Birozdan so\'ng qaytadan urinib ko\'ring.',
+          reply_markup: buildHelperMenuKeyboard(),
+        });
+        return { handled: true, action: 'clear_devices_rate_limited' };
+      }
+      const found = await findUserByTelegramId(db, fromId);
+      if (!found) {
+        await sendMsg({ chat_id: chatId, text: '⚠️ Avval /start orqali hisobingizni ulang.' });
+        return { handled: true, action: 'account_not_linked' };
+      }
+      await found.ref.set({ activeDevices: [] }, { merge: true });
+      await sendMsg({
+        chat_id: chatId,
+        text: `✅ <b>Barcha eski qurilmalar tozalandi (0 / ${MAX_ACTIVE_DEVICES})!</b>\n\nEndi telefon yoki kompyuteringizdan bemalol kirishingiz mumkin.`,
+        parse_mode: 'HTML',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+      return { handled: true, action: 'devices_cleared', uid: found.uid };
+    }
+
+    if (textTrimmed === BOT_MENU_BTN.CANCEL_MENU || textTrimmed === '/menyu') {
+      await sendMsg({
+        chat_id: chatId,
+        text: '👇 Kerakli bo\'limni tanlang:',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+      return { handled: true, action: 'menu_restored' };
+    }
+
+    // C4) Eslatmalarni o'chirish / yoqish
+    if (textTrimmed === '/eslatma_off' || textTrimmed === '/eslatma_on') {
+      const turnOn = textTrimmed === '/eslatma_on';
+      const found = await findUserByTelegramId(db, fromId);
+      if (!found) {
+        await sendMsg({ chat_id: chatId, text: '⚠️ Avval /start orqali hisobingizni ulang.' });
+        return { handled: true, action: 'account_not_linked' };
+      }
+      await found.ref.set({
+        dailyReminder: turnOn,
+        billingNotifyOptOut: !turnOn,
+        telegramBotBlocked: false,
+      }, { merge: true });
+      await sendMsg({
+        chat_id: chatId,
+        text: turnOn
+          ? '🔔 <b>Kunlik o\'quv eslatmalari qayta yoqildi!</b>'
+          : '🔕 <b>Telegram eslatmalari o\'chirildi.</b> Qayta yoqish uchun istalgan vaqt /eslatma_on buyrug\'ini bosing.',
+        parse_mode: 'HTML',
+        reply_markup: buildHelperMenuKeyboard(),
+      });
+      return { handled: true, action: turnOn ? 'reminders_enabled' : 'reminders_disabled', uid: found.uid };
+    }
+
+    // C5) Yordam va Qo'llab-quvvatlash (0 Firestore read!)
+    if (textTrimmed === BOT_MENU_BTN.HELP || textTrimmed === '/yordam' || textTrimmed === '/help') {
+      await sendMsg({
+        chat_id: chatId,
+        text: '💬 <b>Zehin — Tezkor yordam</b>\n\n'
+          + '• <b>Tizimga kirish:</b> «🚀 Platformaga kirish» tugmasini bossangiz, parolsiz to\'g\'ri brauzerda ochiladi.\n'
+          + '• <b>Qurilma to\'lib qolsa:</b> «📱 Qurilmalarni tozalash» orqali 1 bosishda 0/2 qilasiz.\n'
+          + '• <b>Pro obuna va to\'lov masalalari:</b> Rasmiy admin @zehinuz ga yozing.',
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '✉️ Admin bilan bog\'lanish (@zehinuz)', url: 'https://t.me/zehinuz' }],
+            [{ text: "🌐 zehin.uz saytiga o'tish", url: appOrigin }],
+          ],
+        },
+      });
+      return { handled: true, action: 'menu_help' };
+    }
   }
 
   return { handled: false, reason: 'ignored_message_type' };
@@ -479,7 +1007,12 @@ export async function handleTgStatus(db, req, res) {
   }
   if (data.status === 'verified') {
     const expiredAfterVerify = nowMs > Number(data.verifiedAtMs || data.expiresAtMs || 0) + COMPLETE_GRACE_MS;
-    return res.status(200).json({ ok: true, status: expiredAfterVerify ? 'expired' : 'verified' });
+    const suggestedName = String(data.name || data.telegramName || '').trim();
+    return res.status(200).json({
+      ok: true,
+      status: expiredAfterVerify ? 'expired' : 'verified',
+      ...(suggestedName ? { suggestedName } : {}),
+    });
   }
   if (nowMs > Number(data.expiresAtMs || 0)) {
     return res.status(200).json({ ok: true, status: 'expired' });
@@ -652,9 +1185,9 @@ export async function handleCompleteAuth(db, authAdmin, req, res) {
     if (err?.code !== 'auth/user-not-found') throw err;
   }
 
-  const rawName = bodyName || String(preData.name || '').trim();
-  // MUHIM: Yangi foydalanuvchi ismini hali yozmagan bo'lsa, tokenni KUydirmaymiz (`consumed` qilinmaydi),
-  // shunda u ismini yozib "Davom etish"ni bosganda qayta Telegramga o'tmasdan 0.2s da kiradi!
+  const rawName = bodyName || String(preData.name || preData.telegramName || '').trim();
+  // MUHIM: Yangi foydalanuvchi ismini hali yozmagan bo'lsa va Telegram profilidan ham yaroqli ism olinmagan bo'lsa,
+  // tokenni KUydirmaymiz (`consumed` qilinmaydi), shunda u ismini yozib "Davom etish"ni bosganda 0.2s da kiradi!
   if (!existingUser && !isValidDisplayName(rawName)) {
     return res.status(400).json({ ok: false, error: 'name_required' });
   }
@@ -823,6 +1356,7 @@ export async function handleCompleteAuth(db, authAdmin, req, res) {
     uid: userRecord.uid,
     shortId,
     phone: verifInfo.phone,
+    displayName: rawName,
     customToken,
   });
 }
@@ -1075,7 +1609,7 @@ export async function handleSetupWebhook(db, authAdmin, req, res) {
   const setRes = await tgApiCall(botToken, 'setWebhook', {
     url: webhookUrl,
     secret_token: secretToken,
-    allowed_updates: ['message'],
+    allowed_updates: ['message', 'callback_query'],
     drop_pending_updates: false,
   });
 
@@ -1141,7 +1675,7 @@ export async function handleSaveBotToken(db, authAdmin, req, res) {
   const setRes = await tgApiCall(newToken, 'setWebhook', {
     url: webhookUrl,
     secret_token: secretToken,
-    allowed_updates: ['message'],
+    allowed_updates: ['message', 'callback_query'],
     drop_pending_updates: false,
   });
 

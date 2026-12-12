@@ -31,6 +31,7 @@ import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
 import { verifySecret, extractSecret, cronHeartbeat } from './_shared.js';
+import { resolveAuthBotToken, sendTelegramBotNotification } from './_tgAuth.js';
 
 const TASHKENT_OFFSET_MS = 5 * 60 * 60 * 1000;  // UTC+5, yozgi vaqt yo'q
 const INACTIVE_DAYS = 30;                        // shundan uzoq jim turgan hisob
@@ -221,6 +222,7 @@ export default async function handler(req, res) {
     scanned: 0,
     eligible: 0,
     sent: 0,
+    channel: { push: 0, telegram: 0 },
     // `inactive` endi doim 0: nofaol hisob so'rovga umuman tushmaydi.
     // Maydon saqlab qolindi — panel va eski jurnal yozuvlari uni kutadi.
     // `noUserDoc` — statistikasi bor, lekin profil hujjati yo'q (hisob
@@ -260,6 +262,9 @@ export default async function handler(req, res) {
     // Zaxira o'qilmasa ham eslatma ishlaydi — shaxsiy sana yoki sanoqsiz matn
     out.errors.push(`settings/exam: ${e.message}`);
   }
+
+  // Telegram tasdiqlash boti tokeni (keshdan yoki +1 vault o'qish; qo'shimcha foydalanuvchi o'qishi = 0!)
+  const tgBotToken = await resolveAuthBotToken(db).catch(() => '');
 
   try {
     let lastDoc = null;
@@ -309,7 +314,8 @@ export default async function handler(req, res) {
         const u = userDoc.data();
 
         const tokens = Array.isArray(u.fcmTokens) ? u.fcmTokens.filter(Boolean) : [];
-        if (tokens.length === 0) { out.skipped.noToken++; continue; }
+        const tgChatId = (tgBotToken && !u.telegramBotBlocked && u.telegramId) ? String(u.telegramId) : null;
+        if (tokens.length === 0 && !tgChatId) { out.skipped.noToken++; continue; }
         if (u.dailyReminder === false) { out.skipped.optedOut++; continue; }
         if (u.lastDailyPush === today) { out.skipped.alreadySent++; continue; }
 
@@ -436,7 +442,7 @@ export default async function handler(req, res) {
         }
 
         out.eligible++;
-        queue.push({ uid, tokens, title, body, link, missStreak });
+        queue.push({ uid, tokens, tgChatId, title, body, link, missStreak });
       }
 
       lastDoc = page.docs[page.docs.length - 1];
@@ -447,30 +453,55 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, dryRun: true, sample: queue.slice(0, 5), ...out });
     }
 
-    // ── Yuborish ──
-    // Matn foydalanuvchiga xos, shuning uchun multicast bitta foydalanuvchining
-    // qurilmalari bo'yicha guruhlanadi. FCM chaqiruvlari 500 tokenlik bo'laklarda.
-    const messaging = getMessaging();
+    // ── Yuborish (1-ustuvorlik: Web-Push → 2-ustuvorlik: Bepul Telegram Bot) ──
+    const hasAnyFcm = queue.some((q) => q.tokens && q.tokens.length > 0);
+    const messaging = hasAnyFcm ? getMessaging() : null;
     for (const item of queue) {
       try {
+        const targetLink = item.link || '/analysis?tab=plan';
         let ok = 0;
-        for (let i = 0; i < item.tokens.length; i += FCM_BATCH) {
-          const targetLink = item.link || '/analysis?tab=plan';
-          const resp = await messaging.sendEachForMulticast({
-            tokens: item.tokens.slice(i, i + FCM_BATCH),
-            notification: { title: item.title, body: item.body },
-            // Havola xabar SABABIGA mos: zanjir → mashq, unvon → yutuqlar,
-            // reja → reja ro'yxati. Xabar nimani aytgan bo'lsa, o'sha ekran ochiladi.
-            data: { link: targetLink },
-            webpush: { fcmOptions: { link: targetLink } },
-          });
-          ok += resp.successCount;
+        let sentVia = null;
+
+        if (messaging && item.tokens && item.tokens.length > 0) {
+          for (let i = 0; i < item.tokens.length; i += FCM_BATCH) {
+            const resp = await messaging.sendEachForMulticast({
+              tokens: item.tokens.slice(i, i + FCM_BATCH),
+              notification: { title: item.title, body: item.body },
+              data: { link: targetLink },
+              webpush: { fcmOptions: { link: targetLink } },
+            });
+            ok += resp.successCount;
+          }
+          if (ok > 0) sentVia = 'push';
         }
+
+        // Agar Web-Push tokeni bo'lmasa (iOS/Telegram/Instagram brauzeri) yoki barcha token eskirgan bo'lsa —
+        // foydalanuvchining ro'yxatdan o'tgan Telegram botiga to'g'ridan-to'g'ri brauzer tugmasi bilan yuboramiz!
+        if (ok === 0 && item.tgChatId && tgBotToken) {
+          const btnText = targetLink.startsWith('/test')
+            ? '▶️ Mashqni boshlash →'
+            : targetLink.startsWith('/achievements')
+              ? "🏆 Unvonni ko'rish →"
+              : '📅 Bugungi rejani ochish →';
+          const tgRes = await sendTelegramBotNotification(tgBotToken, item.tgChatId, {
+            title: item.title,
+            body: item.body,
+            buttonText: btnText,
+            path: targetLink,
+            includeOptOutHint: true,
+          });
+          if (tgRes.ok) {
+            ok = 1;
+            sentVia = 'telegram';
+          } else if (tgRes.blocked) {
+            await db.collection('users').doc(item.uid).update({ telegramBotBlocked: true }).catch(() => {});
+          }
+        }
+
         if (ok > 0) {
           out.sent++;
-          // Kunlik qulf — qayta ishga tushirilsa ham ikkinchi marta yubormaydi.
-          // lastDailyPushAt va pushMissStreak SHU YERDA yoziladi — qo'shimcha
-          // yozuv EMAS, mavjud update ichida, ya'ni kvotaga ta'siri nol.
+          if (sentVia === 'push') out.channel.push++;
+          if (sentVia === 'telegram') out.channel.telegram++;
           await db.collection('users').doc(item.uid).update({
             lastDailyPush: today,
             lastDailyPushAt: new Date().toISOString(),
@@ -478,7 +509,7 @@ export default async function handler(req, res) {
           });
         }
       } catch (e) {
-        out.errors.push(`push ${item.uid}: ${e.message}`);
+        out.errors.push(`notify ${item.uid}: ${e.message}`);
       }
     }
   } catch (err) {

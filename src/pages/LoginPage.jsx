@@ -177,28 +177,72 @@ export default function LoginPage() {
   }, [phone, tgSession, prepareAuthSession]);
 
   // ── Telegram bot tasdig'ini fonda va ilovaga qaytilganda darhol tekshirish ──
-  const finalizePasswordlessLogin = useCallback(async (tokenToUse) => {
+  const finalizePasswordlessLogin = useCallback(async (tokenToUse, overrideName = '') => {
     if (!tokenToUse || autoSubmitLockRef.current) return;
     autoSubmitLockRef.current = true;
     setLoading(true);
+    const effectiveName = String(overrideName || latestNameRef.current || '').trim();
     const res = await completeTelegramPasswordlessAuth({
       token: tokenToUse,
-      name: latestNameRef.current,
+      name: effectiveName,
     });
     if (!res.success) {
       setLoading(false);
       autoSubmitLockRef.current = false;
       if (res.nameRequired) {
+        setTgAvailable(true);
+        setUsePasswordMode(false);
         setAccountState('new');
+        setTgSession(prev => ({
+          ...(prev || {}),
+          purpose: 'auth',
+          token: tokenToUse,
+          isNewUser: true,
+          status: 'verified',
+        }));
         setFieldErrTarget('name');
         setTimeout(() => nameRef.current?.focus(), 60);
       } else if (res.verificationExpired) {
         setTgSession(null);
         setTgOpened(false);
-        prepareAuthSession(phone);
+        if (isValidUzPhone(phone)) {
+          prepareAuthSession(phone);
+        }
       }
     }
   }, [completeTelegramPasswordlessAuth, phone, prepareAuthSession]);
+
+  // ── Telegram botdagi «🌐 Brauzerda Zehin'ga o'tish →» tugmasi (?tg_token=...) orqali 1-bosishda kirish ──
+  const magicTokenHandledRef = useRef(false);
+  useEffect(() => {
+    if (magicTokenHandledRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const urlToken = String(params.get('tg_token') || '').trim();
+    if (!/^[a-f0-9]{24,40}$/.test(urlToken)) return;
+
+    magicTokenHandledRef.current = true;
+    // Bir martalik tokenni brauzer tarixida va skrinshotlarda qoldirmaslik uchun URL'dan tozalaymiz (?ref= bo'lsa saqlanadi)
+    params.delete('tg_token');
+    const qs = params.toString();
+    const cleanUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`;
+    try {
+      window.history.replaceState({}, '', cleanUrl);
+    } catch {
+      /* ignore */
+    }
+
+    setTgAvailable(true);
+    setUsePasswordMode(false);
+    setTgSession({
+      purpose: 'auth',
+      forPhone: '',
+      token: urlToken,
+      botUrl: '',
+      isNewUser: false,
+      status: 'verified',
+    });
+    finalizePasswordlessLogin(urlToken);
+  }, [finalizePasswordlessLogin]);
 
   useEffect(() => {
     if (!tgSession?.token || tgSession.status !== 'pending') return undefined;
@@ -210,15 +254,20 @@ export default function LoginPage() {
       if (res.status === 'verified') {
         const purpose = tgSession.purpose;
         const verifiedToken = tgSession.token;
+        const autoName = String(latestNameRef.current || res.suggestedName || '').trim();
+        if (!latestNameRef.current && res.suggestedName) {
+          setName(res.suggestedName);
+          latestNameRef.current = res.suggestedName;
+        }
         setTgSession(prev => (prev ? { ...prev, status: 'verified' } : prev));
         if (purpose === 'auth') {
-          if (tgSession.isNewUser && !isValidDisplayName(latestNameRef.current)) {
+          if (tgSession.isNewUser && !isValidDisplayName(autoName)) {
             setAccountState('new');
             setFieldErrTarget('name');
             setAuthError(t('login.errName'));
             setTimeout(() => nameRef.current?.focus(), 60);
           } else {
-            finalizePasswordlessLogin(verifiedToken);
+            finalizePasswordlessLogin(verifiedToken, autoName);
           }
         }
       } else if (res.status === 'expired' || res.status === 'consumed') {
@@ -246,6 +295,20 @@ export default function LoginPage() {
     setAuthError('');
     setFieldErrTarget(null);
 
+    // Agar botdan allaqachon tasdiqlab qaytgan bo'lsa (?tg_token= yoki polling orqali) —
+    // telefon qayta talab qilinmaydi, faqat (zarur bo'lsa) ism tekshirilib darhol kiritiladi!
+    if (tgSession?.purpose === 'auth' && tgSession.status === 'verified' && tgSession.token) {
+      e.preventDefault();
+      if (accountState === 'new' && !isValidDisplayName(name.trim())) {
+        setFieldErrTarget('name');
+        setAuthError(t('login.errName'));
+        nameRef.current?.focus();
+        return;
+      }
+      await finalizePasswordlessLogin(tgSession.token, name.trim());
+      return;
+    }
+
     if (!isValidUzPhone(phone)) {
       e.preventDefault();
       setFieldErrTarget('phone');
@@ -254,22 +317,8 @@ export default function LoginPage() {
       return;
     }
 
-    if (accountState === 'new' && !isValidDisplayName(name.trim())) {
-      e.preventDefault();
-      setFieldErrTarget('name');
-      setAuthError(t('login.errName'));
-      nameRef.current?.focus();
-      return;
-    }
-
-    // Agar botdan allaqachon tasdiqlab qaytgan bo'lsa (faqat ismini endi yozgan bo'lsa) — darhol kiritamiz
-    if (tgSession?.purpose === 'auth' && tgSession.status === 'verified' && tgSession.token) {
-      e.preventDefault();
-      await finalizePasswordlessLogin(tgSession.token);
-      return;
-    }
-
     // Agar bot havolasi tayyor bo'lsa, `<a href target="_blank">` o'zi bloklanmasdan ochadi!
+    // (Ism kiritish majburiy emas — Telegram profilidan o'zi avtomatik olinadi!)
     if (tgSession?.purpose === 'auth' && tgSession.status === 'pending' && tgSession.botUrl) {
       setTgOpened(true);
       return;
@@ -481,7 +530,7 @@ export default function LoginPage() {
                     ref={nameRef}
                     type="text"
                     autoComplete="name"
-                    placeholder={t('login.namePlaceholder', 'Masalan: Malika Karimova')}
+                    placeholder={t('login.namePlaceholder', 'Masalan: Malika Karimova (ixtiyoriy — Telegramdan olinadi)')}
                     value={name}
                     onChange={(e) => {
                       setAuthError('');

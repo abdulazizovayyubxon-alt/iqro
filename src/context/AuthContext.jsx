@@ -802,7 +802,11 @@ export const AuthProvider = ({ children }) => {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) return { ok: false, status: 'pending' };
-      return { ok: true, status: data.status };
+      return {
+        ok: true,
+        status: data.status,
+        suggestedName: data.suggestedName ? String(data.suggestedName).trim() : '',
+      };
     } catch {
       return { ok: false, status: 'pending' };
     }
@@ -853,7 +857,8 @@ export const AuthProvider = ({ children }) => {
       const userCred = await signInWithCustomToken(auth, data.customToken);
 
       if (data.isNewUser) {
-        const referralApplied = await applyReferralAfterRegister(userCred.user.uid, cleanName)
+        const resolvedName = String(data.displayName || cleanName || '').trim();
+        const referralApplied = await applyReferralAfterRegister(userCred.user.uid, resolvedName)
           .catch(e => { console.warn('Referral ulashda xato:', e); return false; });
         if (referralApplied) {
           localStorage.setItem(`zehin_referral_welcome_${userCred.user.uid}`, 'true');
