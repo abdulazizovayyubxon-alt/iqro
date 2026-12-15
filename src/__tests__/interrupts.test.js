@@ -178,3 +178,31 @@ describe('interrupts — tg_channel taklifi', () => {
   });
 });
 
+describe('interrupts — hisob (uid) izolyatsiyasi', () => {
+  it('turli hisoblarning jimlik, so\'rov sanog\'i va sessiya holati aralashmaydi', async () => {
+    const {
+      snooze, isSnoozed,
+      bumpAsk, askCount,
+      dismissForever, isDismissedForever,
+      markShownThisSession, shownThisSession,
+      DAY,
+    } = await load();
+
+    snooze('subscription', DAY, 'uid_a');
+    expect(isSnoozed('subscription', 'uid_a')).toBe(true);
+    expect(isSnoozed('subscription', 'uid_b')).toBe(false);
+
+    bumpAsk('push', 'uid_a');
+    expect(askCount('push', 'uid_a')).toBe(1);
+    expect(askCount('push', 'uid_b')).toBe(0);
+
+    dismissForever('install', 'uid_a');
+    expect(isDismissedForever('install', 'uid_a')).toBe(true);
+    expect(isDismissedForever('install', 'uid_b')).toBe(false);
+
+    markShownThisSession('uid_a');
+    expect(shownThisSession('uid_a')).toBe(true);
+    expect(shownThisSession('uid_b')).toBe(false);
+  });
+});
+

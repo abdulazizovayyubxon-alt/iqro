@@ -24,7 +24,7 @@ const Header = ({ theme, toggleTheme }) => {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { toast, showToast } = useContext(ToastContext);
+  const { toast, showToast, dismissToast } = useContext(ToastContext);
   const { user, userDoc } = useAuth();
 
   const exam = useExamCountdown();
@@ -251,12 +251,7 @@ const Header = ({ theme, toggleTheme }) => {
           <motion.button
             className="user-avatar-btn"
             whileTap={{ scale: 0.95 }}
-            onClick={() => {
-              const order = ['light', 'sepia', 'dark'];
-              const next = order[(order.indexOf(theme) + 1) % order.length];
-              toggleTheme();
-              showToast(t('header.themeSwitched', { name: t(`theme.${next}`) }), 'info');
-            }}
+            onClick={() => toggleTheme()}
             title={theme === 'light' ? t('header.themeNextSepia') : theme === 'sepia' ? t('header.themeNextDark') : t('header.themeNextLight')}
             aria-label={theme === 'light' ? t('header.themeAriaSepia') : theme === 'sepia' ? t('header.themeAriaDark') : t('header.themeAriaLight')}
             style={{ width: btnSize, height: btnSize, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px', padding: 0, background: 'var(--bg2)' }}
@@ -312,17 +307,16 @@ const Header = ({ theme, toggleTheme }) => {
             transition={{ type: 'spring', stiffness: 380, damping: 28 }}
             className={`toast-capsule toast-capsule-${toast.type}`}
             key={toast.id}
+            role="status"
+            onClick={dismissToast}
             style={{
               position: 'fixed',
               // Pastki panel + «Imtihon» FAB band qiladigan zona 110px
-              // (BottomNav.jsx: BAR_H 82 + FAB top:-28). Ilgari bu yerda 90px
-              // turardi va toast FAB ustiga chiqib qolardi; safe-area ham
-              // hisobga olinmagandi — home-indicatorli iPhone'da xabar yana
-              // 34px pastga tushardi.
+              // (BottomNav.jsx: BAR_H 82 + FAB top:-28). Safe-area ham hisobga olinadi.
               bottom: isMobile ? 'calc(122px + env(safe-area-inset-bottom, 0px))' : '32px',
               left: '50%',
               transform: 'translateX(-50%)',
-              padding: isMobile ? '12px 18px' : '12px 24px',
+              padding: isMobile ? '11px 16px' : '11px 22px',
               borderRadius: isMobile ? '16px' : '99px',
               fontSize: 'var(--fs-base)',
               fontWeight: 700,
@@ -330,13 +324,14 @@ const Header = ({ theme, toggleTheme }) => {
               boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
               display: 'flex',
               alignItems: 'center',
-              gap: '8px',
+              gap: '10px',
               color: '#fff',
               background: toast.type === 'success' ? 'rgba(16, 185, 129, 0.92)' : toast.type === 'error' ? 'rgba(239, 68, 68, 0.92)' : 'rgba(11, 121, 184, 0.95)',
               backdropFilter: 'blur(10px)',
               WebkitBackdropFilter: 'blur(10px)',
               border: '1px solid rgba(255,255,255,0.15)',
-              pointerEvents: 'none',
+              pointerEvents: 'auto',
+              cursor: 'pointer',
               whiteSpace: 'normal',
               width: 'fit-content',
               maxWidth: 'calc(100vw - 32px)',
@@ -347,7 +342,33 @@ const Header = ({ theme, toggleTheme }) => {
               {toast.type === 'error' && '✗'}
               {toast.type === 'info' && 'ℹ'}
             </span>
-            <span style={{ textAlign: 'left' }}>{toast.message}</span>
+            <span style={{ textAlign: 'left', flex: 1 }}>{toast.message}</span>
+            {toast.actionLabel && toast.onAction && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const act = toast.onAction;
+                  dismissToast();
+                  act();
+                }}
+                style={{
+                  flexShrink: 0,
+                  padding: '5px 11px',
+                  borderRadius: '99px',
+                  border: 'none',
+                  background: 'rgba(255,255,255,0.22)',
+                  color: '#fff',
+                  fontSize: 'var(--fs-xs)',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {toast.actionLabel}
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

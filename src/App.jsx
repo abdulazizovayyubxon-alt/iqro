@@ -286,10 +286,15 @@ class ErrorBoundary extends React.Component {
 }
 
 function App() {
+  const { t } = useTranslation();
   const { user, userDoc, userDocLoaded, loading } = useAuth();
   const { showToast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
+  const navigateRef = React.useRef(navigate);
+  navigateRef.current = navigate;
+  const tRef = React.useRef(t);
+  tRef.current = t;
   const appContext = useContext(AppContext);
   const [theme, setTheme] = useState('light');
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
@@ -427,7 +432,20 @@ function App() {
       const title = payload?.notification?.title || payload?.data?.title || '';
       const body = payload?.notification?.body || payload?.data?.body || '';
       const text = [title, body].filter(Boolean).join(' — ');
-      if (text) showToast(text, 'info');
+      if (text) {
+        const targetUrl = payload?.data?.url;
+        showToast(text, 'info', {
+          actionLabel: tRef.current('common.view', "Ko'rish"),
+          duration: 6000,
+          onAction: () => {
+            if (targetUrl && typeof targetUrl === 'string' && targetUrl.startsWith('/')) {
+              navigateRef.current(targetUrl);
+            } else {
+              navigateRef.current('/dashboard');
+            }
+          },
+        });
+      }
     })
       .then((fn) => {
         // Effekt allaqachon tozalangan bo'lsa tinglovchini darhol bekor qilamiz

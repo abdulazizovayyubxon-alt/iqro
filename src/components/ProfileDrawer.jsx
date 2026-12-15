@@ -193,9 +193,13 @@ const ProfileDrawer = ({ open, onClose, user, openNotifs = false }) => {
   };
 
   const handleSaveProfile = async () => {
+    const dn = `${editForm.firstName || ''} ${editForm.lastName || ''}`.trim();
+    if (!dn) {
+      showToast(t('modals.errNameRequired', 'Ismingizni kiriting'), 'error');
+      return;
+    }
     setSavingEdit(true);
     try {
-      const dn = `${editForm.firstName || ''} ${editForm.lastName || ''}`.trim();
       await setDoc(doc(db, 'users', user.uid), {
         displayName: dn,
         firstName: editForm.firstName || '', lastName: editForm.lastName || '',

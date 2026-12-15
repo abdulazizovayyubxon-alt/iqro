@@ -18,12 +18,31 @@ export const ToastProvider = ({ children }) => {
   // faqat `toast` qiymati o'zgargandagina yangi kontekst qiymati beriladi.
   const timerRef = useRef(null);
 
-  const showToast = useCallback((message, type = 'success') => {
-    setToast({ message, type, id: Date.now() });
+  const dismissToast = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setToast(null);
+  }, []);
+
+  const showToast = useCallback((message, type = 'success', options = {}) => {
+    const duration = options?.duration
+      ?? (options?.actionLabel ? 6000 : type === 'error' ? 4500 : 2800);
+    setToast({
+      message,
+      type,
+      id: Date.now(),
+      actionLabel: options?.actionLabel || null,
+      onAction: typeof options?.onAction === 'function' ? options.onAction : null,
+    });
     // Eski taymerni bekor qilamiz: ketma-ket ikki toast bo'lsa, birinchisining
     // taymeri ikkinchisini muddatidan oldin o'chirib yuborardi.
     if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setToast(null), 5000);
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      setToast(null);
+    }, duration);
   }, []);
 
   // Komponent yo'q qilinganda osilgan taymer state yangilashiga urinmasin.
@@ -31,7 +50,7 @@ export const ToastProvider = ({ children }) => {
     if (timerRef.current) clearTimeout(timerRef.current);
   }, []);
 
-  const value = useMemo(() => ({ toast, showToast }), [toast, showToast]);
+  const value = useMemo(() => ({ toast, showToast, dismissToast }), [toast, showToast, dismissToast]);
 
   return (
     <ToastContext.Provider value={value}>

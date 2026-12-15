@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { RefreshCw, ArrowLeft, X, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { prefersReducedMotion } from '../utils/motion';
+import { vibrate } from '../utils/haptics';
 import ObjectionModal from '../components/shared/ObjectionModal';
 import ConfirmDialog from '../components/shared/ConfirmDialog';
 import { dedupQuestions, getPreparedBank, peekPreparedBank } from '../utils/questionBank';
@@ -977,6 +978,7 @@ const TestPage = () => {
 
     setAnswers(prev => ({ ...prev, [qIndex]: optIdx }));
     const q = questions[qIndex];
+    vibrate(q.correct === optIdx ? 12 : [20, 30, 20]);
 
     if (q.correct === optIdx) {
       const newCombo = comboCount + 1;

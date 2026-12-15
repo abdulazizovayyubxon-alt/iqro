@@ -1,25 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyRound, Eye, EyeOff } from 'lucide-react';
+import { KeyRound, Eye, EyeOff, Send, LogOut } from 'lucide-react';
 import SettingsSheet from '../shared/SettingsSheet';
 import { validatePassword } from '../../utils/passwordPolicy';
 
 /**
- * Parolni o'zgartirish — barcha forma holati shu komponent ichida.
- *
- * ⚠️ 2026-08-29: forma to'liq inline uslubda yozilgan edi, shuning uchun
- * maydonlar ilovaning boshqa formalaridan farq qilardi (boshqa balandlik,
- * boshqa fon) va "Saqlash" umumiy tugma klassidan foydalanmasdi. Endi
- * `pp-field` (profil formasi bilan bir xil) va `ss-btn` ishlatiladi.
- * Ko'z tugmasi ilgari faqat birinchi maydonda edi — endi ikkalasida ham.
+ * Parolni o'zgartirish / Zaxira parol o'rnatish — barcha forma holati shu komponent ichida.
  */
-export default function PasswordModal({ changePassword, showToast, onClose }) {
+export default function PasswordModal({
+  changePassword,
+  showToast,
+  onClose,
+  isTelegramAuth = false,
+  userPhone = '',
+  startTelegramReauth = null,
+  pollTelegramVerification = null,
+  finishTelegramReauth = null,
+  onRelogin = null,
+}) {
   const { t } = useTranslation();
   const [newPassword, setNewPassword] = useState('');
   const [newPassword2, setNewPassword2] = useState('');
   const [showNewPass, setShowNewPass] = useState(false);
   const [changingPass, setChangingPass] = useState(false);
   const [passError, setPassError] = useState('');
+  const [needsRecentLogin, setNeedsRecentLogin] = useState(false);
+  const [tgWaiting, setTgWaiting] = useState(false);
+  const pollRef = useRef(null);
+
+  const stopPoll = () => {
+    if (pollRef.current) {
+      clearInterval(pollRef.current);
+      pollRef.current = null;
+    }
+  };
+
+  useEffect(() => () => stopPoll(), []);
 
   const handleChangePassword = async () => {
     const policyError = validatePassword(newPassword);
@@ -33,6 +49,7 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
     }
     setChangingPass(true);
     setPassError('');
+    setNeedsRecentLogin(false);
     const result = await changePassword(newPassword);
     setChangingPass(false);
 
@@ -45,6 +62,7 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
           setPassError(t('modals.errWeak'));
           break;
         case 'requires_recent_login':
+          setNeedsRecentLogin(true);
           setPassError(t('modals.errRecent'));
           break;
         default:
@@ -53,9 +71,63 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
     }
   };
 
-  // ATAYLAB komponent EMAS, balki JSX qaytaruvchi funksiya: render ichida
-  // e'lon qilingan komponent har renderda YANGI tur bo'lib, React uni
-  // qayta o'rnatadi (fokus sakraydi).
+  const handleTelegramReauthAndSave = async () => {
+    if (!startTelegramReauth || !pollTelegramVerification || !finishTelegramReauth) return;
+    setChangingPass(true);
+    setPassError('');
+    stopPoll();
+    try {
+      const startRes = await startTelegramReauth();
+      if (!startRes?.ok || !startRes?.token) {
+        setChangingPass(false);
+        setPassError(t('modals.errGeneric'));
+        return;
+      }
+      if (startRes.botUrl && typeof window !== 'undefined') {
+        window.open(startRes.botUrl, '_blank', 'noopener,noreferrer');
+      }
+      setTgWaiting(true);
+      setChangingPass(false);
+
+      const startedAt = Date.now();
+      pollRef.current = setInterval(async () => {
+        if (Date.now() - startedAt > 5 * 60 * 1000) {
+          stopPoll();
+          setTgWaiting(false);
+          setPassError(t('modals.errGeneric'));
+          return;
+        }
+        const pollRes = await pollTelegramVerification(startRes.token);
+        if (pollRes?.status === 'verified') {
+          stopPoll();
+          setChangingPass(true);
+          setTgWaiting(false);
+          const doneRes = await finishTelegramReauth(startRes.token);
+          if (doneRes?.success) {
+            const retryRes = await changePassword(newPassword);
+            setChangingPass(false);
+            if (retryRes?.success) {
+              showToast(t('modals.passSuccess'), 'success');
+              onClose();
+              return;
+            }
+          }
+          setChangingPass(false);
+          setPassError(t('modals.errGeneric'));
+        } else if (pollRes?.status === 'expired' || pollRes?.status === 'rejected') {
+          stopPoll();
+          setTgWaiting(false);
+          setPassError(t('modals.errGeneric'));
+        }
+      }, 2500);
+    } catch {
+      setChangingPass(false);
+      setTgWaiting(false);
+      setPassError(t('modals.errGeneric'));
+    }
+  };
+
+  // ATAYLAB komponent EMAS, balki JSX qaytaruvchi funksiya: fokus sakramasligi uchun.
   const eyeBtn = () => (
     <button
       type="button"
@@ -70,13 +142,13 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
   return (
     <SettingsSheet
       icon={<KeyRound size={20} />}
-      title={t('modals.passTitle')}
+      title={isTelegramAuth ? t('modals.passBackupTitle', "Zaxira parol o'rnatish") : t('modals.passTitle')}
       sublabel={t('modals.passHint')}
       onClose={onClose}
       busy={changingPass}
       footer={
         <>
-          <button type="button" className="ss-btn" onClick={onClose} disabled={changingPass}>
+          <button type="button" className="ss-btn" onClick={() => { stopPoll(); onClose(); }} disabled={changingPass}>
             {t('common.cancel')}
           </button>
           <button
@@ -90,7 +162,11 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
         </>
       }
     >
-      <p className="ss-p">{t('modals.passDesc')}</p>
+      <p className="ss-p">
+        {isTelegramAuth
+          ? t('modals.passBackupDesc', "Telegram orqali kirish doim ishlaydi. Xohlasangiz Telegramsiz kirish uchun zaxira parol ham o'rnatishingiz mumkin.")
+          : t('modals.passDesc')}
+      </p>
 
       <div className="ss-block">
         <div className="pp-field">
@@ -101,7 +177,7 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
               type={showNewPass ? 'text' : 'password'}
               autoComplete="new-password"
               value={newPassword}
-              onChange={e => { setPassError(''); setNewPassword(e.target.value); }}
+              onChange={e => { setPassError(''); setNeedsRecentLogin(false); setNewPassword(e.target.value); }}
               placeholder={t('modals.passNewPh')}
             />
             {eyeBtn()}
@@ -116,7 +192,7 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
               type={showNewPass ? 'text' : 'password'}
               autoComplete="new-password"
               value={newPassword2}
-              onChange={e => { setPassError(''); setNewPassword2(e.target.value); }}
+              onChange={e => { setPassError(''); setNeedsRecentLogin(false); setNewPassword2(e.target.value); }}
               placeholder={t('modals.passRepeatPh')}
               onKeyDown={e => e.key === 'Enter' && handleChangePassword()}
             />
@@ -124,9 +200,37 @@ export default function PasswordModal({ changePassword, showToast, onClose }) {
           </div>
         </div>
 
-        {/* Xato maydonlar OSTIDA va o'qish dasturiga e'lon qilinadi */}
+        {/* Xato maydonlar OSTIDA */}
         {passError && (
           <div className="ss-note is-error" role="alert">{passError}</div>
+        )}
+
+        {needsRecentLogin && (
+          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {userPhone && startTelegramReauth ? (
+              <button
+                type="button"
+                className="ss-btn is-cta ss-btn--sm"
+                onClick={handleTelegramReauthAndSave}
+                disabled={changingPass}
+              >
+                <Send size={15} />
+                {tgWaiting
+                  ? t('modals.deleteTgWaiting', 'Telegram tasdiqlashi kutilmoqda…')
+                  : t('modals.passTgVerifyAndSave', 'Telegram orqali tasdiqlab saqlash')}
+              </button>
+            ) : null}
+            {typeof onRelogin === 'function' && (
+              <button
+                type="button"
+                className="ss-btn ss-btn--sm"
+                onClick={() => { stopPoll(); onClose(); onRelogin(); }}
+              >
+                <LogOut size={15} />
+                {t('modals.passReloginBtn', 'Hisobdan chiqib qayta kirish')}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </SettingsSheet>

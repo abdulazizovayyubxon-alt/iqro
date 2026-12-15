@@ -18,10 +18,10 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { enterSplash, exitSplash } from '../../utils/statusBar';
+import { vibrate } from '../../utils/haptics';
 
 const SPLASH_VIDEO_URL = '/videos/zehin-splash.mp4';
 export const SPLASH_SESSION_KEY = 'zehin-splash-shown';
-const VIBRATION_KEY = 'iqro-vibration';
 
 /**
  * SplashVideo komponenti.
@@ -40,10 +40,7 @@ export default function SplashVideo({ onComplete }) {
   const triggerVibration = useCallback(() => {
     if (vibrated.current) return;
     vibrated.current = true;
-    const vibrationEnabled = localStorage.getItem(VIBRATION_KEY) !== 'off';
-    if (vibrationEnabled && navigator.vibrate) {
-      try { navigator.vibrate(200); } catch (e) { /* ignore */ }
-    }
+    vibrate(200);
   }, []);
 
   // Video tugaganda — fade-out boshlash

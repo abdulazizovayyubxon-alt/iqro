@@ -1,38 +1,70 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Lock, Trash2, LogOut, LifeBuoy } from 'lucide-react';
+import { AlertTriangle, Lock, Trash2, LogOut, LifeBuoy, CheckCircle2, Send } from 'lucide-react';
 import SettingsSheet from '../shared/SettingsSheet';
 
 /**
  * Hisobni o'chirishni tasdiqlash — UCH BOSQICHLI oqim.
  *
- * NEGA shunday: hisobni o'chirish QAYTARILMAS amal. Ilgari bu bitta qizil tugma
- * edi — tasodifan bosilsa yoki telefon boshqa odam qo'lida ochiq qolsa, butun
- * statistika, obuna va natijalar bir bosishda yo'q bo'lardi.
- *
- * Yirik platformalar (Google, Apple, Meta) qo'llaydigan naqsh:
- *   1-bosqich  Nima yo'qolishini ANIQ ko'rsatish + xavfsizroq muqobillar
- *              (chiqish, yordamga murojaat) taklif qilish;
- *   2-bosqich  Shaxsni qayta tasdiqlash — parolni QAYTA kiritish;
+ *   1-bosqich  Nima yo'qolishini ANIQ ko'rsatish + xavfsizroq muqobillar;
+ *   2-bosqich  Shaxsni qayta tasdiqlash:
+ *              - parolli hisoblar: parolni qayta kiritish (yoki Telegramga o'tish)
+ *              - parolsiz Telegram hisoblar: so'nggi 9 daqiqada kirilgan bo'lsa
+ *                avtomatik tasdiqlanadi, aks holda Telegram bot orqali 1 bosishda tasdiqlash
  *   3-bosqich  Tasdiq so'zini QO'LDA yozish (tasodifiy bosishni imkonsiz qiladi).
- *
- * Google Play talabi buzilmaydi: o'chirish yo'li avvalgi joyida, ochiq va
- * to'siqsiz turibdi — faqat tasodifiy bajarilishdan himoyalangan.
- *
- * ⚠️ 2026-08-29: MANTIQQA TEGILMADI — bosqichlar, parol so'rash, tasdiq so'zi
- * va serverdagi tozalash avvalgidek. Faqat qobiq almashdi: fayl ilgari o'z
- * tugma uslublarini o'zi yasardi (ikkita lokal uslub obyekti) va 40 ta inline
- * uslub bor edi. Endi umumiy `ss-*` klasslari, bosqich ko'rsatkichi esa
- * sarlavha ostida ("1-bosqich · 3 tadan").
  */
 const TOTAL_STEPS = 3;
 
-export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPremium, premiumExpire }) {
+export default function ConfirmDeleteModal({
+  deleting,
+  onConfirm,
+  onClose,
+  isPremium,
+  premiumExpire,
+  isTelegramAuth = false,
+  userPhone = '',
+  checkIsRecentAuth = null,
+  startTelegramReauth = null,
+  pollTelegramVerification = null,
+  finishTelegramReauth = null,
+}) {
   const { t } = useTranslation();
   const [step, setStep] = useState(1);
+  const [authMode, setAuthMode] = useState(() => (isTelegramAuth ? 'telegram' : 'password'));
   const [password, setPassword] = useState('');
   const [typed, setTyped] = useState('');
   const [error, setError] = useState('');
+
+  // Telegram orqali qayta tasdiqlash holati
+  const [tgVerified, setTgVerified] = useState(false);
+  const [tgBusy, setTgBusy] = useState(false);
+  const [tgWaiting, setTgWaiting] = useState(false);
+  const [tgBotUrl, setTgBotUrl] = useState('');
+  const pollRef = useRef(null);
+
+  const stopPoll = () => {
+    if (pollRef.current) {
+      clearInterval(pollRef.current);
+      pollRef.current = null;
+    }
+  };
+
+  useEffect(() => () => stopPoll(), []);
+
+  // 2-bosqichga Telegram rejimida kirilganda so'nggi auth_time yangiligini tekshirish
+  useEffect(() => {
+    if (step !== 2 || authMode !== 'telegram' || tgVerified) return undefined;
+    let cancelled = false;
+    stopPoll();
+    setTgWaiting(false);
+    setError('');
+    if (typeof checkIsRecentAuth === 'function') {
+      checkIsRecentAuth().then((isRecent) => {
+        if (!cancelled && isRecent) setTgVerified(true);
+      }).catch(() => {});
+    }
+    return () => { cancelled = true; };
+  }, [step, authMode, tgVerified, checkIsRecentAuth]);
 
   // Tasdiq so'zi tarjima qilinadi — foydalanuvchi o'z tilida yozadi
   const CONFIRM_WORD = t('modals.deleteConfirmWord');
@@ -45,12 +77,74 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
     t('modals.deleteLoss4'),
   ];
 
+  const handleStartTelegramReauth = async () => {
+    if (!startTelegramReauth || !pollTelegramVerification || !finishTelegramReauth) {
+      setError(t('modals.deleteFailed'));
+      return;
+    }
+    setError('');
+    setTgBusy(true);
+    stopPoll();
+    try {
+      const startRes = await startTelegramReauth();
+      if (!startRes?.ok || !startRes?.token) {
+        setError(t('modals.deleteFailed'));
+        setTgBusy(false);
+        return;
+      }
+      if (startRes.botUrl) {
+        setTgBotUrl(startRes.botUrl);
+        if (typeof window !== 'undefined') {
+          window.open(startRes.botUrl, '_blank', 'noopener,noreferrer');
+        }
+      }
+      setTgWaiting(true);
+      setTgBusy(false);
+
+      const startedAt = Date.now();
+      pollRef.current = setInterval(async () => {
+        if (Date.now() - startedAt > 5 * 60 * 1000) {
+          stopPoll();
+          setTgWaiting(false);
+          setError(t('modals.deleteFailed'));
+          return;
+        }
+        const pollRes = await pollTelegramVerification(startRes.token);
+        if (pollRes?.status === 'verified') {
+          stopPoll();
+          setTgBusy(true);
+          const doneRes = await finishTelegramReauth(startRes.token);
+          setTgBusy(false);
+          setTgWaiting(false);
+          if (doneRes?.success) {
+            setTgVerified(true);
+            setError('');
+          } else {
+            setError(t('modals.deleteFailed'));
+          }
+        } else if (pollRes?.status === 'expired' || pollRes?.status === 'rejected') {
+          stopPoll();
+          setTgWaiting(false);
+          setError(t('modals.deleteFailed'));
+        }
+      }, 2500);
+    } catch {
+      setTgBusy(false);
+      setTgWaiting(false);
+      setError(t('modals.deleteFailed'));
+    }
+  };
+
   const handleFinal = async () => {
     setError('');
-    const res = await onConfirm(password);
+    const res = await onConfirm(password, { viaTelegram: authMode === 'telegram' });
     // onConfirm xato kodini qaytaradi (parol noto'g'ri / qayta kirish kerak)
     if (res?.error === 'wrong_password') {
       setError(t('modals.deleteWrongPassword'));
+      setStep(2);
+    } else if (res?.error === 'requires_recent_login') {
+      setTgVerified(false);
+      setError(t('modals.errRecent'));
       setStep(2);
     } else if (res?.error) {
       setError(t('modals.deleteFailed'));
@@ -65,6 +159,8 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
 
   const stepIcon = step === 2 ? <Lock size={20} /> : step === 3 ? <AlertTriangle size={20} /> : <Trash2 size={20} />;
 
+  const step2Ready = authMode === 'telegram' ? tgVerified : password.length >= 6;
+
   const footer = step === 1 ? (
     <>
       <button type="button" className="ss-btn is-cta" onClick={() => onClose()}>
@@ -77,14 +173,14 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
     </>
   ) : step === 2 ? (
     <>
-      <button type="button" className="ss-btn" onClick={() => setStep(1)}>
+      <button type="button" className="ss-btn" onClick={() => { stopPoll(); setStep(1); }}>
         {t('modals.deleteBack')}
       </button>
       <button
         type="button"
         className="ss-btn is-danger-solid"
-        disabled={password.length < 6}
-        onClick={() => setStep(3)}
+        disabled={!step2Ready}
+        onClick={() => { stopPoll(); setStep(3); }}
       >
         {t('modals.deleteStep2Continue')}
       </button>
@@ -112,14 +208,11 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
       title={stepTitle}
       sublabel={t('modals.stepOf', { step, total: TOTAL_STEPS })}
       label={t('modals.deleteTitle')}
-      // `busy` o'chirish jarayonida yopishni bloklaydi — natijani ko'rmay
-      // qolmasin. Qobiq `onClose` ni argumentsiz chaqiradi, ya'ni `intent`
-      // bo'lmaydi va sahifa shunchaki oynani yopadi.
       onClose={onClose}
-      busy={deleting}
+      busy={deleting || tgBusy}
       footer={footer}
     >
-      {/* Bosqich ko'rsatkichi — foydalanuvchi qayerdaligini bilsin */}
+      {/* Bosqich ko'rsatkichi */}
       <div className="ss-steps" aria-hidden="true">
         {[1, 2, 3].map(i => <i key={i} className={i <= step ? 'is-on' : ''} />)}
       </div>
@@ -136,7 +229,7 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
             </ul>
           </div>
 
-          {/* Faol obuna ogohlantirishi — pul yo'qolishi eng og'ir oqibat */}
+          {/* Faol obuna ogohlantirishi */}
           {isPremium && (
             <div className="ss-warn">
               {premiumExpire
@@ -147,8 +240,6 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
 
           <p className="ss-p ss-p--spaced">{t('modals.deleteAlternatives')}</p>
 
-          {/* Xavfsizroq muqobillar — ATAYLAB tanada, pastki tugmalarda emas:
-              pastda faqat ikkita asosiy yo'nalish turishi kerak. */}
           <div className="ss-alt-row">
             <button type="button" className="ss-btn ss-btn--sm" onClick={() => onClose('logout')}>
               <LogOut size={14} />
@@ -162,8 +253,8 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
         </>
       )}
 
-      {/* ─── 2-BOSQICH: parolni qayta kiritish ─── */}
-      {step === 2 && (
+      {/* ─── 2-BOSQICH: shaxsni qayta tasdiqlash ─── */}
+      {step === 2 && authMode === 'password' && (
         <>
           <p className="ss-p">{t('modals.deleteStep2Text')}</p>
           <div className="ss-block">
@@ -178,8 +269,86 @@ export default function ConfirmDeleteModal({ deleting, onConfirm, onClose, isPre
                 onChange={(e) => { setPassword(e.target.value); setError(''); }}
               />
             </div>
+            {userPhone && startTelegramReauth && (
+              <button
+                type="button"
+                onClick={() => { setError(''); setAuthMode('telegram'); }}
+                style={{
+                  background: 'none', border: 'none', padding: '4px 0 0',
+                  color: 'var(--accent)', fontSize: 'var(--fs-caption)', fontWeight: 700,
+                  cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
+                }}
+              >
+                {t('modals.deleteTgSwitchBtn', 'Parolni eslamayman — Telegram orqali tasdiqlash')}
+              </button>
+            )}
             {error && <div className="ss-note is-error" role="alert">{error}</div>}
           </div>
+        </>
+      )}
+
+      {step === 2 && authMode === 'telegram' && (
+        <>
+          {tgVerified ? (
+            <div className="ss-block" style={{
+              padding: '14px', borderRadius: 12,
+              background: 'var(--green-bg)', border: '1px solid var(--green)',
+              display: 'flex', alignItems: 'flex-start', gap: 10,
+            }}>
+              <CheckCircle2 size={20} style={{ color: 'var(--green)', flexShrink: 0, marginTop: 2 }} />
+              <div>
+                <div style={{ fontSize: 'var(--fs-md)', fontWeight: 800, color: 'var(--text)' }}>
+                  {t('modals.deleteTgVerifiedTitle', 'Shaxsingiz tasdiqlangan')}
+                </div>
+                <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--text2)', marginTop: 3, lineHeight: 1.45 }}>
+                  {t('modals.deleteTgVerifiedDesc', "Oxirgi kirishingiz faol. Keyingi bosqichga o'tishingiz mumkin.")}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="ss-block">
+              <p className="ss-p" style={{ marginBottom: 10 }}>
+                {t('modals.deleteTgNeedText', "Xavfsizlik uchun Telegram botimiz orqali hisobingiz egaligini tasdiqlang.")}
+              </p>
+              <button
+                type="button"
+                className="ss-btn is-cta"
+                onClick={handleStartTelegramReauth}
+                disabled={tgBusy}
+                style={{ width: '100%' }}
+              >
+                <Send size={16} />
+                {tgWaiting
+                  ? t('modals.deleteTgWaiting', 'Telegram tasdiqlashi kutilmoqda…')
+                  : t('modals.deleteTgStartBtn', 'Telegram orqali tasdiqlash')}
+              </button>
+              {tgWaiting && tgBotUrl && (
+                <a
+                  href={tgBotUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ss-note is-accent"
+                  style={{ display: 'inline-block', marginTop: 8 }}
+                >
+                  {t('modals.deleteTgReopen', 'Bot ochilmagan bo‘lsa, bu yerga bosing →')}
+                </a>
+              )}
+              {!isTelegramAuth && (
+                <button
+                  type="button"
+                  onClick={() => { stopPoll(); setTgWaiting(false); setError(''); setAuthMode('password'); }}
+                  style={{
+                    background: 'none', border: 'none', padding: '8px 0 0',
+                    color: 'var(--text3)', fontSize: 'var(--fs-caption)', fontWeight: 600,
+                    cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left',
+                  }}
+                >
+                  {t('modals.deletePassSwitchBtn', 'Parol bilan tasdiqlashga qaytish')}
+                </button>
+              )}
+            </div>
+          )}
+          {error && <div className="ss-note is-error" role="alert" style={{ marginTop: 10 }}>{error}</div>}
         </>
       )}
 

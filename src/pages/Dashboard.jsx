@@ -22,6 +22,8 @@ import { dueCardCount } from '../engine/SmartQuestionEngine';
 import { computeDiagnostics, buildPace } from '../engine/DiagnosticsEngine';
 import { useTopicTotals } from '../hooks/useTopicTotals';
 import { useExamCountdown } from '../hooks/useExamDaysLeft';
+import { useNextPlanStep } from '../hooks/useNextPlanStep';
+import { stepText } from '../engine/stepText';
 import {
   Play, Brain, GraduationCap,
   ChevronRight, Clock, Target,
@@ -58,7 +60,8 @@ const Dashboard = () => {
   // pedmahorat umumiy fan: bo'limlar va tayyorlik tanlangan yo'nalishdan olinadi
   const pedAudience = usePedAudience();
   const { showToast } = useContext(ToastContext);
-  const { isTrialExpired, daysLeft: trialDaysLeft } = useTrialExpiry();
+  const { isTrialExpired, daysLeft: trialDaysLeft, isUrgency, urgencyMs } = useTrialExpiry();
+  const nextPlan = useNextPlanStep();
   const todayAnsweredCount = getTodayAnswered(state.dailyGoal);
   const isFreeLimitReached = isTrialExpired && todayAnsweredCount >= FREE_DAILY_LIMIT;
   const questionsLeft = Math.max(0, FREE_DAILY_LIMIT - todayAnsweredCount);
@@ -250,6 +253,11 @@ const Dashboard = () => {
   ];
 
   const categoryTopics = topicsOfCategory(cat, pedAudience);
+  const canDismissExamBanner = !exam.hasDate || exam.daysLeft > 14;
+  const examBannerVisible = exam.enabled && !(canDismissExamBanner && Date.now() < examSnoozedUntil);
+  const nextPlanInfo = !isComingSoon(cat) && nextPlan.step && nextPlan.total > 0
+    ? stepText(nextPlan.step, t)
+    : null;
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="dashboard-page">
@@ -370,18 +378,10 @@ const Dashboard = () => {
       )}
 
       {/* ── IMTIHON SANOQI ──
-          Ilgari bu banner faqat config'dagi qattiq sanaga bog'liq edi va o'sha
-          sana o'tib ketgach hech kimga ko'rinmay qolgan. Endi sana ishonchli
-          bo'lgandagina raqam chiqadi; sana yo'q bo'lsa uni belgilash taklif
-          qilinadi. Yopish — abadiy emas, 7 kunga. */}
+          Sana ishonchli bo'lganda qolgan kunlarni ko'rsatadi; sana yo'q bo'lsa
+          belgilash taklif qilinadi. Yopish — abadiy emas, 7 kunga. */}
       {(() => {
-        if (!exam.enabled) return null;
-        // Umumiy (rasmiy) sana tasviriy san'at o'qituvchisiga to'g'ri kelmaydi —
-        // shaxsiy sana kiritilgan bo'lsa esa har fanda ko'rsatiladi.
-        if (exam.hasDate && !exam.isPersonal && cat === 'art') return null;
-
-        const canDismiss = !exam.hasDate || exam.daysLeft > 14;
-        if (canDismiss && Date.now() < examSnoozedUntil) return null;
+        if (!examBannerVisible) return null;
 
         const snooze = (e) => {
           e.stopPropagation();
@@ -430,7 +430,7 @@ const Dashboard = () => {
         const soon = exam.tone !== 'calm';
         return (
           <div className="dashboard-exam-banner" style={{ cursor: 'pointer' }} onClick={() => setShowExamModal(true)}>
-            {canDismiss && (
+            {canDismissExamBanner && (
               <button
                 aria-label={t('dashboard.bannerClose')}
                 style={{ position: 'absolute', top: 4, right: 4, background: 'transparent', border: 'none', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', cursor: 'pointer', borderRadius: '50%' }}
@@ -478,7 +478,11 @@ const Dashboard = () => {
             </div>
             <div style={{ textAlign: 'left' }}>
               <div style={{ fontSize: 'var(--fs-base)', fontWeight: 800, color: '#fff' }}>
-                {isTrialExpired ? t('dashboard.trialFreeLeft', { count: questionsLeft }) : (trialDaysLeft !== null ? t('dashboard.trialDaysLeft', { days: trialDaysLeft }) : t('dashboard.trialNoData'))}
+                {isUrgency && urgencyMs > 0
+                  ? t('dashboard.trialUrgencyHours', { hours: Math.max(1, Math.ceil(urgencyMs / 3600000)) })
+                  : isTrialExpired
+                    ? t('dashboard.trialFreeLeft', { count: questionsLeft })
+                    : (trialDaysLeft !== null ? t('dashboard.trialDaysLeft', { days: trialDaysLeft }) : t('dashboard.trialNoData'))}
               </div>
               <div style={{ fontSize: 'var(--fs-sm)', color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>
                 {/* Play build'da narx ko'rsatilmaydi — PremiumModal.jsx izohiga qarang */}
@@ -488,6 +492,62 @@ const Dashboard = () => {
           </div>
           <div className="dashboard-trial-btn">{t('common.activate')}</div>
         </motion.button>
+      )}
+
+      {/* ── SHOSHILINCH ZANJIR XAVFI (kechqurun eng yuqoriga chiqadi) ── */}
+      {risk && risk.urgent && (
+        <div style={{ marginBottom: 14 }}>
+          <StreakRiskCard risk={risk} onStart={() => handleNav(-1, 'exam')} compact />
+        </div>
+      )}
+
+      {/* ── BUGUNGI REJA — 1-QADAM (bir bosishda boshlash) ── */}
+      {nextPlanInfo && (
+        <div
+          className="glass-panel"
+          style={{
+            padding: '13px 15px',
+            marginBottom: 14,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            border: '1.5px solid rgba(14,151,224,0.24)',
+          }}
+        >
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{
+              fontSize: 'var(--fs-2xs)', fontWeight: 800, textTransform: 'uppercase',
+              letterSpacing: 0.4, color: 'var(--accent)', marginBottom: 2,
+            }}>
+              {t('dashboard.todayPlanBadge', { done: nextPlan.doneCount, total: nextPlan.total })}
+            </div>
+            <div style={{
+              fontSize: 'var(--fs-md)', fontWeight: 800, color: 'var(--text)',
+              lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            }}>
+              {nextPlanInfo.title}
+            </div>
+            {nextPlanInfo.desc && (
+              <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text3)', marginTop: 2, lineHeight: 1.35 }}>
+                {nextPlanInfo.desc}
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (isFreeLimitReached) { setShowPremiumModal(true); return; }
+              nextPlan.startStep(nextPlan.step);
+            }}
+            style={{
+              flexShrink: 0, padding: '9px 13px', borderRadius: 11, border: 'none',
+              background: 'var(--cta)', color: '#fff', fontSize: 'var(--fs-sm)',
+              fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
+            }}
+          >
+            {nextPlanInfo.cta || t('dashboard.startStep', 'Boshlash')}
+          </button>
+        </div>
       )}
 
       {/* ── TEZKOR HARAKATLAR ── */}
@@ -602,7 +662,7 @@ const Dashboard = () => {
         </motion.button>
       )}
 
-      {showReferralBanner && (
+      {showReferralBanner && !refCountdown.active && (
         <div className="dashboard-referral-banner">
           <motion.button
             whileTap={{ scale: 0.98 }}
@@ -641,14 +701,14 @@ const Dashboard = () => {
         <ReadinessCard
           diag={diag}
           compact
-          pace={pace}
+          pace={examBannerVisible && exam.hasDate ? null : pace}
           onOpen={() => navigate('/analysis')}
           onTopic={(topicId) => handleNav(topicId, 'exam')}
         />
       </div>
 
-      {/* ── ZANJIR XAVFI — bugun bajarilmasa yo'qoladi ── */}
-      {risk && (
+      {/* ── ZANJIR XAVFI (kunduzgi sokin eslatma; shoshilinch holat tepada ko'rinadi) ── */}
+      {risk && !risk.urgent && (
         <div style={{ marginTop: 14 }}>
           <StreakRiskCard risk={risk} onStart={() => handleNav(-1, 'exam')} compact />
         </div>

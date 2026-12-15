@@ -45,6 +45,7 @@ export default function EditProfileModal({ form, setForm, saving, onSave, onClos
 
   // Yosh alohida so'ralmaydi — tug'ilgan sanadan hisoblanadi (utils/age.js)
   const age = ageFromBirthDate(form.birthDate);
+  const nameEmpty = !`${form.firstName || ''} ${form.lastName || ''}`.trim();
 
   return (
     <SettingsSheet
@@ -57,7 +58,7 @@ export default function EditProfileModal({ form, setForm, saving, onSave, onClos
           <button type="button" className="ss-btn" onClick={onClose} disabled={saving}>
             {t('common.cancel')}
           </button>
-          <button type="button" className="ss-btn is-cta" onClick={onSave} disabled={saving}>
+          <button type="button" className="ss-btn is-cta" onClick={onSave} disabled={saving || nameEmpty}>
             {saving ? t('modals.editSaving') : t('modals.editSave')}
           </button>
         </>
@@ -76,6 +77,11 @@ export default function EditProfileModal({ form, setForm, saving, onSave, onClos
             <input id="sp-last" value={form.lastName} onChange={upd('lastName')} placeholder={t('modals.lastName')} />
           </div>
         </div>
+        {nameEmpty && (
+          <div className="ss-note is-error" role="alert">
+            {t('modals.errNameRequired', 'Ismingizni kiriting')}
+          </div>
+        )}
 
         <div className="pp-field">
           <label htmlFor="sp-gender">{t('modals.gender')}</label>

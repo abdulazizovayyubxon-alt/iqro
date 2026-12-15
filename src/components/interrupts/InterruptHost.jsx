@@ -6,17 +6,15 @@
  * mustaqil chiqsa, foydalanuvchi ilovani ochganda ketma-ket 3 ta oyna uradi va
  * refleks bilan ✕ bosadigan bo'lib qoladi — HAMMASINING kuchi yo'qoladi.
  *
- * QOIDALAR (uchalasi ham shu yerda, tarqoq emas):
- *   1. Test/imtihon/takrorlash sahifasida HECH QANDAY oyna chiqmaydi. Ba'zi
- *      harakatlar sahifani qayta yuklaydi yoki boshqa sahifaga olib o'tadi —
- *      jarayon o'rtasida bu boshlangan testni yo'q qilardi.
- *   2. Bir ochilishda FAQAT BITTA oyna. Qolganlari keyingi safarga suriladi.
- *   3. Ustuvorlik pastdagi ro'yxat tartibida: birinchi mos kelgani g'olib.
- *
- * Yangi holat qo'shish = INTERRUPTS massiviga bitta obyekt qo'shish.
+ * QOIDALAR (barchasi shu yerda, tarqoq emas):
+ *   1. Test/imtihon/takrorlash sahifasida HECH QANDAY oyna chiqmaydi.
+ *   2. Ilova ochilishi bilan 0ms da yuzga urilmaydi — SplashVideo va modallar
+ *      o'tgach (3.5 soniya tinchlikdan keyin) chiqadi.
+ *   3. Bir ochilishda FAQAT BITTA oyna. Qolganlari keyingi safarga suriladi.
+ *   4. Ustuvorlik pastdagi ro'yxat tartibida: birinchi mos kelgani g'olib.
  */
 
-import React, { useState, useEffect, useMemo, useCallback, useContext } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useContext, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Crown, RefreshCw, Flame, Bell, Smartphone, Send } from 'lucide-react';
@@ -28,6 +26,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useAppUpdate } from '../../hooks/useAppUpdate';
 import { isPlayBuild, CHANNEL_URL } from '../../config';
 import { getTodayAnswered, parseFirestoreDate } from '../../utils/dailyGoal';
+import { getReferralDiscountCountdown } from '../../services/referral';
 import { pushPermission, enablePush } from '../../services/push';
 import { canInstall, promptInstall, isStandalone, onInstallAvailability } from '../../services/installPrompt';
 import {
@@ -40,6 +39,11 @@ import {
 // Yangilash sahifani qayta yuklaydi, obuna/zanjir esa boshqa sahifaga o'tkazadi
 const BLOCKED_ROUTES = ['/test', '/exam', '/review'];
 
+// Birinchi kirishda foydalanuvchi ekranni ko'rib olishi uchun tinch kutish vaqti
+const INTERRUPT_DELAY_MS = 3500;
+const INTERRUPT_RETRY_MS = 3000;
+const INTERRUPT_MAX_RETRIES = 3;
+
 // Zanjir oynasi faqat kechqurun — kun davomida "bugun bajarmadingiz" deyish
 // erta va bezovta, kechqurun esa bu haqiqiy oxirgi imkoniyat eslatmasi.
 const STREAK_HOUR = 18;
@@ -50,6 +54,7 @@ const STREAK_MIN = 3;
 // bo'lmaydi. Shuning uchun avval O'ZIMIZ tushuntiramiz va uch martadan ortiq
 // so'ramaymiz — aks holda bezovtalik ruxsatni butunlay yo'qotadi.
 const PUSH_MAX_ASKS = 3;
+const INSTALL_MAX_ASKS = 3;
 // Ilovani endigina ochgan odamga eslatma taklif qilish ma'nosiz — avval
 // foydani ko'rsin. Eng kamida shuncha savol javoblangan bo'lishi kerak.
 const PUSH_MIN_ANSWERED = 10;
@@ -100,25 +105,45 @@ export default function InterruptHost() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, userDoc } = useAuth();
+  const uid = user?.uid || null;
   const { state } = useContext(AppContext);
   const { showToast } = useContext(ToastContext);
   const { updateReady, applyUpdate, applying } = useAppUpdate();
 
   const [busy, setBusy] = useState(false);
   const [installable, setInstallable] = useState(canInstall);
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
   // `current` — ko'rsatilayotgan holat, `open` — oynaning ochiqligi. Ikkalasi
   // ALOHIDA: yopilish animatsiyasi davomida kontent hali kerak bo'ladi.
   const [current, setCurrent] = useState(null);
   const [open, setOpen] = useState(false);
-  // Sessiya chegarasi bir marta qo'llanadi. Shu ref bo'lmasa tanlov qayta
-  // hisoblanganda `shownThisSession()` allaqachon true bo'lib, endigina
-  // ochilgan oyna keyingi renderda o'zi yopilib qolardi.
-  const pickedRef = React.useRef(false);
+  // Sessiya chegarasi bir marta qo'llanadi. Hisob almashganda (logout -> login)
+  // yangi foydalanuvchi uchun qaytadan tekshirilishi uchun uid bilan sinxronlaymiz.
+  const pickedForUidRef = useRef(null);
+
+  useEffect(() => {
+    if (pickedForUidRef.current !== uid) {
+      pickedForUidRef.current = null;
+      setCurrent(null);
+      setOpen(false);
+    }
+  }, [uid]);
 
   // `beforeinstallprompt` React'dan oldin otilishi mumkin — xizmat uni ushlab
   // turadi, biz shunchaki holat o'zgarishini kuzatamiz
   useEffect(() => onInstallAvailability(setInstallable), []);
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
 
   const inBlockedRoute = BLOCKED_ROUTES.some((p) => location.pathname.startsWith(p));
 
@@ -138,49 +163,34 @@ export default function InterruptHost() {
   const goalDoneToday = state?.dailyGoal?.date === new Date().toDateString()
     && !!state?.dailyGoal?.completed;
 
-  // Obuna oynasining IKKI holati. Matn qaysi shart ishlaganiga qarab tanlanadi —
-  // `isTruePremium` ga qarab bo'lmaydi: muddati tugagan, lekin bayrog'i hali
-  // tozalanmagan hisobda "tugayapti · 0 kun qoldi" degan g'alati matn chiqardi.
+  const refCountdown = useMemo(
+    () => (!user?.isTruePremium ? getReferralDiscountCountdown(userDoc) : { active: false }),
+    [user?.isTruePremium, userDoc]
+  );
+
+  // Obuna oynasining shaxsiylashtirilgan 4 holati:
+  //   1) pullik obuna 0–3 kunda tugaydi (`subExpiringSoon`)
+  //   2) do'st taklifidan tushgan -50% chegirma 48 soat ichida kuyadi (`refExpiringSoon`)
+  //   3) 72 soatlik urgency chegirma oynasi (`isUrgency`)
+  //   4) sinov muddati tugagan (`subExpired`, faqat haftada 1 marta)
   const subExpiringSoon = !!user?.isTruePremium && daysToExpiry !== null
     && daysToExpiry >= 0 && daysToExpiry <= 3;
-  const subLapsed = user?.trialStatus === 'urgency' || user?.trialStatus === 'expired';
+  const refExpiringSoon = !user?.isTruePremium && refCountdown.active
+    && !refCountdown.isLegacy && (refCountdown.daysLeft ?? 99) <= 2;
+  const isUrgency = !user?.isTruePremium && user?.trialStatus === 'urgency';
+  const subExpired = !user?.isTruePremium && user?.trialStatus === 'expired';
 
   // Telegram taklifi matnining varianti.
-  //
-  // ⚠️ 2026-09-04: rotatsiyadagi UCHALA matn ham "bepul PRO obuna yutib oling"
-  // deb chorlaydi, holat esa obunani UMUMAN tekshirmasdi. Ya'ni bugun to'lagan
-  // odam ham "Pro oling" ekranini ko'rardi — qolgan hamma sotuv nuqtasi
-  // (banner, limit ekrani, `subscription` holati) obuna bilan yopilgan, faqat
-  // shu bittasi ochiq qolgan edi.
-  //
   // Kanalning O'ZI obunachiga ham kerak (yangiliklar, bazaga qo'shilgan
   // savollar), shuning uchun taklif yashirilmaydi — chorlov sababi almashadi.
   const tgVariant = useCallback(() => ((user?.isTruePremium || isPlayBuild())
     ? 'pro'
-    : `v${Math.max(0, askCount('tg_channel') - 1) % 3}`), [user?.isTruePremium]);
+    : `v${Math.max(0, askCount('tg_channel', uid) - 1) % 3}`), [user?.isTruePremium, uid]);
 
   // ── Holatlar — USTUVORLIK TARTIBIDA ────────────────────────────────────────
 
   const INTERRUPTS = useMemo(() => [
-    // 1. Obuna — daromadga eng yaqin nuqta.
-    // ⚠️ Play build'da CHIQMAYDI: ilova ichidan tashqi to'lovga yo'naltirish
-    // Google Play anti-steering siyosatiga ziddir (config.js izohiga qarang).
-    {
-      id: 'subscription',
-      show: () => !isPlayBuild() && (subLapsed || subExpiringSoon),
-      snoozeMs: () => (user?.trialStatus === 'expired' ? 3 * DAY : DAY),
-      icon: Crown,
-      title: () => (subExpiringSoon
-        ? t('interrupts.sub.titleSoon')
-        : t('interrupts.sub.titleEnded')),
-      body: () => (subExpiringSoon
-        ? t('interrupts.sub.bodySoon', { days: Math.max(0, daysToExpiry ?? 0) })
-        : t('interrupts.sub.bodyEnded')),
-      cta: () => t('interrupts.sub.cta'),
-      run: () => { navigate('/premium'); },
-    },
-
-    // 2. Ilova yangilanishi
+    // 1. Ilova yangilanishi — foydalanuvchi yangi tuzatish va savollardan qolib ketmasin
     {
       id: 'update',
       show: () => updateReady,
@@ -193,7 +203,7 @@ export default function InterruptHost() {
       run: () => { applyUpdate(); return 'keep-open'; },
     },
 
-    // 3. Zanjir bugun uziladi
+    // 2. Zanjir bugun uziladi — soat 18:00 dan keyin 3+ kunlik zanjirni saqlab qolish
     {
       id: 'streak',
       show: () => (state?.dailyStreak || 0) >= STREAK_MIN
@@ -209,15 +219,48 @@ export default function InterruptHost() {
       run: () => { navigate('/test'); },
     },
 
+    // 3. Shaxsiylashtirilgan obuna eslatmasi (urgency / chegirma kuyishi — kunlik, oddiy tugagan — haftalik)
+    {
+      id: 'subscription',
+      show: () => !isPlayBuild() && (subExpiringSoon || refExpiringSoon || isUrgency || subExpired),
+      snoozeMs: () => ((subExpiringSoon || refExpiringSoon || isUrgency) ? DAY : 7 * DAY),
+      icon: Crown,
+      title: () => {
+        if (subExpiringSoon) return t('interrupts.sub.titleSoon');
+        if (refExpiringSoon) return t('interrupts.sub.titleRefExpiring', "Do'stingiz sovg'a qilgan -50% chegirma kuyish arafasida");
+        if (isUrgency) return t('interrupts.sub.titleUrgency', 'Imtiyozli chegirma vaqti tugamoqda');
+        return t('interrupts.sub.titleEnded');
+      },
+      body: () => {
+        if (subExpiringSoon) {
+          return t('interrupts.sub.bodySoon', { days: Math.max(0, daysToExpiry ?? 0) });
+        }
+        if (refExpiringSoon) {
+          return t('interrupts.sub.bodyRefExpiring', {
+            hours: Math.max(1, refCountdown.hoursLeft || 1),
+            defaultValue: "Birinchi to'lovda 30 000 so'mgacha chegirmangiz tugashiga {{hours}} soat qoldi. Hoziroq faollashtirib tejang.",
+          });
+        }
+        if (isUrgency) {
+          return t('interrupts.sub.bodyUrgency', {
+            hours: Math.max(1, Math.ceil((user?.urgencyMs || 0) / HOUR)),
+            defaultValue: "Sinov muddati yakunlandi — siz uchun maxsus taklif yana {{hours}} soat amal qiladi.",
+          });
+        }
+        return t('interrupts.sub.bodyEnded');
+      },
+      cta: () => t('interrupts.sub.cta'),
+      run: () => { navigate('/premium'); },
+    },
+
     // 4. Telegram kanal taklifi — 3 xil matn rotatsiyasi va 7d -> 10d -> 20d oraliqli ko'rsatuv.
-    // Haqiqiy obunachida rotatsiya o'rniga PRO sotmaydigan matn (`tgVariant`).
     {
       id: 'tg_channel',
       variant: 'telegram',
       show: () => totalAnswered >= TG_MIN_ANSWERED
-        && askCount('tg_channel') < TG_MAX_ASKS,
+        && askCount('tg_channel', uid) < TG_MAX_ASKS,
       snoozeMs: () => {
-        const count = askCount('tg_channel');
+        const count = askCount('tg_channel', uid);
         const idx = Math.max(0, Math.min(count - 1, TG_INTERVALS.length - 1));
         return TG_INTERVALS[idx] || (20 * DAY);
       },
@@ -232,37 +275,31 @@ export default function InterruptHost() {
       cta: () => t(`interrupts.tg.${tgVariant()}.cta`),
       neverLabel: () => t('interrupts.never'),
       canNever: true,
-      onShow: () => bumpAsk('tg_channel'),
+      onShow: () => bumpAsk('tg_channel', uid),
       run: () => {
         if (typeof window !== 'undefined') {
           window.open(CHANNEL_URL, '_blank', 'noopener,noreferrer');
         }
-        dismissForever('tg_channel');
+        dismissForever('tg_channel', uid);
       },
     },
 
-    // 5. Push ruxsati — avval tushuntirish, keyin brauzer so'rovi
+    // 5. Push ruxsati — avval tushuntirish, keyin brauzer so'rovi + «Kerak emas» imkoniyati
     {
       id: 'push',
       show: () => pushPermission() === 'default'
         && totalAnswered >= PUSH_MIN_ANSWERED
-        && askCount('push') < PUSH_MAX_ASKS,
-      snoozeMs: () => 3 * DAY,
+        && askCount('push', uid) < PUSH_MAX_ASKS,
+      snoozeMs: () => 5 * DAY,
       icon: Bell,
       title: () => t('interrupts.push.title'),
       body: () => t('interrupts.push.body'),
       cta: () => t('interrupts.push.cta'),
       busyLabel: () => t('interrupts.push.busy'),
-      onShow: () => bumpAsk('push'),
+      neverLabel: () => t('interrupts.never'),
+      canNever: true,
+      onShow: () => bumpAsk('push', uid),
       run: async () => {
-        // Brauzer so'rovi AYNAN shu yerda — foydalanuvchi rozi bo'lgandan keyin.
-        // Rad etsa ham qayta so'ramaymiz: ruxsat 'denied' bo'lib qoladi va
-        // show() sharti o'zi yopiladi.
-        //
-        // ⚠️ 2026-08-19: natija ilgari UMUMAN o'qilmasdi — yoqish yiqilsa
-        // oyna shunchaki yopilardi va foydalanuvchi ham, biz ham buni
-        // bilmasdik. Endi kamida xabar chiqadi (sabab `pushLastError`
-        // maydonida ham qoladi, services/push.js).
         const res = await enablePush(user);
         if (!res?.ok && res?.reason !== 'denied') {
           showToast(t('settings.toasts.pushError') + (res?.detail ? ` (${res.detail})` : ''), 'error');
@@ -270,42 +307,83 @@ export default function InterruptHost() {
       },
     },
 
-    // 6. Ilovani o'rnatish taklifi
+    // 6. Ilovani o'rnatish taklifi — max 3 marta va «Kerak emas» bilan
     {
       id: 'install',
-      show: () => installable && !isStandalone(),
+      show: () => installable
+        && !isStandalone()
+        && askCount('install', uid) < INSTALL_MAX_ASKS,
       snoozeMs: () => 7 * DAY,
       icon: Smartphone,
       title: () => t('interrupts.install.title'),
       body: () => t('interrupts.install.body'),
       cta: () => t('interrupts.install.cta'),
+      neverLabel: () => t('interrupts.never'),
+      canNever: true,
+      onShow: () => bumpAsk('install', uid),
       run: async () => { await promptInstall(); },
     },
-  ], [t, navigate, user, daysToExpiry, subLapsed, subExpiringSoon, tgVariant, updateReady, applyUpdate,
-      state?.dailyStreak, state?.dailyGoal, goalDoneToday, totalAnswered, installable, showToast]);
+  ], [
+    t, navigate, user, uid, daysToExpiry, subExpiringSoon, refExpiringSoon,
+    refCountdown.hoursLeft, isUrgency, subExpired, tgVariant, updateReady, applyUpdate,
+    state?.dailyStreak, state?.dailyGoal, goalDoneToday, totalAnswered, installable, showToast,
+  ]);
 
-  // ── G'olibni tanlash ───────────────────────────────────────────────────────
+  const interruptsRef = useRef(INTERRUPTS);
+  interruptsRef.current = INTERRUPTS;
 
-  // Bir marta tanlaymiz: birinchi mos kelgan holat g'olib bo'ladi va dastur
-  // yopilgunicha shu qoladi. Shart bajarilmasa (masalan test sahifasidamiz)
-  // effekt keyinroq — sahifa almashganda yoki yangilanish kelganda — qayta uradi.
+  // ── G'olibni tanlash (3.5 soniya tinch kechikish + splash/modal to'qnashuvsiz) ──
   useEffect(() => {
-    if (pickedRef.current || !user || inBlockedRoute || shownThisSession()) return;
+    if (pickedForUidRef.current === uid || !uid || inBlockedRoute || shownThisSession(uid)) {
+      return undefined;
+    }
 
-    const next = INTERRUPTS.find((it) => !isDismissedForever(it.id) && !isSnoozed(it.id) && it.show());
-    if (!next) return;
+    let cancelled = false;
+    let timerId = null;
+    let retries = 0;
 
-    pickedRef.current = true;
-    markShownThisSession();
-    next.onShow?.();
-    setCurrent(next);
-    setOpen(true);
-  }, [INTERRUPTS, user, inBlockedRoute]);
+    const tryPick = () => {
+      if (cancelled || pickedForUidRef.current === uid || shownThisSession(uid)) return;
 
-  // Oyna ochiq turganda foydalanuvchi testni boshlab yuborsa — darhol yopamiz
+      const hasBlockingOverlay = typeof document !== 'undefined' && Boolean(
+        document.querySelector('.splash-video-overlay, .modal-overlay, [role="dialog"]')
+      );
+      if (hasBlockingOverlay) {
+        if (retries < INTERRUPT_MAX_RETRIES) {
+          retries += 1;
+          timerId = setTimeout(tryPick, INTERRUPT_RETRY_MS);
+        }
+        return;
+      }
+
+      const next = interruptsRef.current.find(
+        (it) => !isDismissedForever(it.id, uid) && !isSnoozed(it.id, uid) && it.show()
+      );
+      if (!next) return;
+
+      pickedForUidRef.current = uid;
+      markShownThisSession(uid);
+      next.onShow?.();
+      setCurrent(next);
+      setOpen(true);
+    };
+
+    timerId = setTimeout(tryPick, INTERRUPT_DELAY_MS);
+    return () => {
+      cancelled = true;
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [uid, inBlockedRoute, INTERRUPTS]);
+
+  // Oyna ochiq turganda foydalanuvchi testni boshlab yuborsa — snooze yozib yopamiz
   useEffect(() => {
-    if (inBlockedRoute) setOpen(false);
-  }, [inBlockedRoute]);
+    if (inBlockedRoute && open && current) {
+      snooze(current.id, current.snoozeMs(), uid);
+      setOpen(false);
+    } else if (inBlockedRoute) {
+      setOpen(false);
+    }
+  }, [inBlockedRoute, open, current, uid]);
 
   const handlePrimary = useCallback(async () => {
     if (!current) return;
@@ -315,26 +393,26 @@ export default function InterruptHost() {
       // 'keep-open' — sahifa qayta yuklanadi, oyna spinner bilan turaveradi
       if (result === 'keep-open') return;
     } catch { /* harakat bajarilmadi — oyna baribir yopiladi */ }
-    snooze(current.id, current.snoozeMs());
+    snooze(current.id, current.snoozeMs(), uid);
     setBusy(false);
     setOpen(false);
-  }, [current]);
+  }, [current, uid]);
 
   const handleDismiss = useCallback(() => {
     if (!current) return;
-    snooze(current.id, current.snoozeMs());
+    snooze(current.id, current.snoozeMs(), uid);
     setOpen(false);
-  }, [current]);
+  }, [current, uid]);
 
   const handleNever = useCallback(() => {
     if (!current) return;
-    dismissForever(current.id);
+    dismissForever(current.id, uid);
     setOpen(false);
-  }, [current]);
+  }, [current, uid]);
 
   // Yangilanish oynasi chiqmagan bo'lsa (kechiktirilgan yoki sessiya chegarasi)
-  // — jim tabletka qoladi, ya'ni taklif yo'qolmaydi, xohlasa o'zi bosadi.
-  const showPill = updateReady && !inBlockedRoute && !(open && current?.id === 'update');
+  // — jim tabletka qoladi (faqat onlayn holatda: OfflineIndicator bilan to'qnashmasin).
+  const showPill = updateReady && isOnline && !inBlockedRoute && !(open && current?.id === 'update');
 
   return (
     <>

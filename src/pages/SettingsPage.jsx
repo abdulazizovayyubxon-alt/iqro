@@ -1,17 +1,17 @@
 /**
  * SettingsPage.jsx — Sozlamalar sahifasi (/settings)
  * Bo'limlar: Ko'rinish, Hisob, O'rganish, Ilova, Ma'lumot, Hisob amallari.
- * Marketing (premium banner / ishonch nishonlari / FAQ) /premium sahifasiga ko'chirildi.
- *
- * Qatorlar quyidagi uch ko'rinishdan biri: ActionRow (bosiladigan),
- * ChoiceRow (segment tanlov) va SwitchRow (yoq/o'chir). Segment har doim
- * yorliq OSTIDA, to'liq kenglikda — ilgari yonma-yon edi va 360px ekranda
- * kartadan chiqib ketardi.
  */
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Moon, Sun, BookOpen, BookMarked, Type, Edit3, LogOut, ChevronRight, ArrowUpRight, Shield, Download, Brain, KeyRound, Crown, Receipt, FileText, Bell, Languages, MessageCircle, Info, Trash2, Smartphone, Activity, AlertCircle, CalendarDays, CalendarClock } from 'lucide-react';
+import {
+  ArrowLeft, Moon, Sun, BookOpen, BookMarked, Type, Edit3, LogOut,
+  ChevronRight, ArrowUpRight, Shield, Download, Brain, KeyRound, Crown,
+  Receipt, FileText, Bell, Languages, MessageCircle, Info, Trash2,
+  Smartphone, Activity, AlertCircle, CalendarDays, CalendarClock,
+  Calendar, RefreshCw,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { AppContext } from '../context/AppContext';
@@ -25,8 +25,14 @@ import { enablePush, pushPermission } from '../services/push';
 import { isCountdownEnabled, COUNTDOWN_KEY, COUNTDOWN_EVENT } from '../utils/examDate';
 import { buildUserSearchTokens } from '../utils/userSearch';
 import { ageFromBirthDate } from '../utils/age';
+import { getOrCreateDeviceId } from '../utils/phone';
+import { isVibrationEnabled, setVibrationEnabled, vibrate } from '../utils/haptics';
+import { useExamCountdown } from '../hooks/useExamDaysLeft';
+import { useAppUpdate } from '../hooks/useAppUpdate';
 import { writeContract } from '../services/studyContract';
 import { useModalBackButton } from '../components/profile/useModalBackButton';
+import SettingsSheet from '../components/shared/SettingsSheet';
+import ExamDateModal from '../components/ExamDateModal';
 import EditProfileModal from '../components/profile/EditProfileModal';
 import PasswordModal from '../components/profile/PasswordModal';
 import RepetitionModal from '../components/profile/RepetitionModal';
@@ -44,11 +50,6 @@ const FONT_SCALES = [
   { label: 'XL', value: 1.25 },
 ];
 
-/* ── Qayta ishlatiladigan qator bloklari ───────────────────────────
-   Barcha qatorlar bir xil skeletdan quriladi: ikonka + matn + o'ng
-   element. Tanlov qatorlarida segment yorliq OSTIDA, to'liq kenglikda —
-   shu sabab tor ekranda ham hech narsa siqilib qolmaydi. */
-
 function RowIcon({ tone = 'accent', children }) {
   return <div className={`pp-menu-icon${tone === 'accent' ? '' : ` is-${tone}`}`}>{children}</div>;
 }
@@ -65,15 +66,6 @@ function RowText({ label, sublabel, labelTone, sublabelTone }) {
   );
 }
 
-/**
- * Bosiladigan qator — o'ngida belgi yoki ixtiyoriy element.
- *
- * `external` — qator BOSHQA SAHIFAGA olib boradi (sozlamalardan chiqasiz).
- * Ilgari hamma qatorda bir xil `›` turardi: "Aqlli takrorlash" kichik oyna
- * ochardi, "Tahlil" esa butun sahifani almashtirardi — natija boshqa bo'lsa
- * ham belgi bir xil edi, shu sabab biri "chala ochilgandek" tuyulardi.
- * Endi: `›` = shu yerda oyna ochiladi, `↗` = sahifadan chiqasiz.
- */
 function ActionRow({ icon, tone, label, sublabel, labelTone, sublabelTone, right, danger, external, onClick, disabled }) {
   const Arrow = external ? ArrowUpRight : ChevronRight;
   return (
@@ -85,7 +77,6 @@ function ActionRow({ icon, tone, label, sublabel, labelTone, sublabelTone, right
   );
 }
 
-/** Tanlov qatori — segment yorliq ostida, to'liq kenglikda */
 function ChoiceRow({ icon, tone, label, sublabel, options, value, onSelect }) {
   return (
     <div className="pp-menu-item sp-row--choice">
@@ -110,7 +101,6 @@ function ChoiceRow({ icon, tone, label, sublabel, options, value, onSelect }) {
   );
 }
 
-/** Yoqish/o'chirish qatori */
 function SwitchRow({ icon, tone, label, sublabel, checked, onToggle }) {
   return (
     <div className="pp-menu-item">
@@ -130,11 +120,22 @@ function SwitchRow({ icon, tone, label, sublabel, checked, onToggle }) {
 
 export default function SettingsPage({ theme, toggleTheme }) {
   const { t, i18n } = useTranslation();
-  const { user, userDoc, logout, changePassword, updateUserData } = useAuth();
+  const {
+    user,
+    userDoc,
+    logout,
+    changePassword,
+    updateUserData,
+    startTelegramVerification,
+    pollTelegramVerification,
+    completeTelegramPasswordlessAuth,
+  } = useAuth();
   const { state, updateState } = useContext(AppContext);
   const { showToast } = useContext(ToastContext);
   const { isInstallable, installApp } = useContext(PWAContext);
   const navigate = useNavigate();
+  const exam = useExamCountdown();
+  const { updateReady, applyUpdate, applying } = useAppUpdate();
 
   // Modal holatlari
   const [showEdit, setShowEdit] = useState(false);
@@ -144,6 +145,10 @@ export default function SettingsPage({ theme, toggleTheme }) {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showExamDateModal, setShowExamDateModal] = useState(false);
+  const [showDevicesModal, setShowDevicesModal] = useState(false);
+  const [removingDeviceId, setRemovingDeviceId] = useState(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const [editForm, setEditForm] = useState({ firstName: '', lastName: '', age: '', gender: '', birthDate: '', subject: '', teacherCategory: '' });
@@ -155,11 +160,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
 
   const handleEnablePush = async () => {
     if (pushStatus === 'denied') { showToast(t('settings.toasts.pushBlocked'), 'error'); return; }
-    // ⚠️ 2026-08-19: ilgari `granted` holatida shu yerdan DARHOL qaytilardi
-    // ("allaqachon yoqilgan"). Lekin ruxsat berilgani token OLINGANINI
-    // bildirmaydi — `getToken` yiqilsa hisobda token bo'lmasdi va bu yagona
-    // qo'lda qayta urinish yo'li yopiq edi. enablePush idempotent
-    // (arrayUnion), shuning uchun uni har holda chaqiraveramiz.
     setPushBusy(true);
     const res = await enablePush(user);
     setPushBusy(false);
@@ -168,30 +168,15 @@ export default function SettingsPage({ theme, toggleTheme }) {
     else if (res.reason === 'no_vapid') showToast(t('settings.toasts.pushNoVapid'), 'info');
     else if (res.reason === 'denied') showToast(t('settings.toasts.pushDenied'), 'error');
     else if (res.reason === 'unsupported') showToast(t('settings.toasts.pushUnsupported'), 'error');
-    // Xatoning ANIQ kodi matnga qo'shiladi: nosozlikni foydalanuvchidan
-    // so'rab-surishtirmasdan, ekrandagi yozuvdan aniqlash uchun.
     else showToast(t('settings.toasts.pushError') + (res.detail ? ` (${res.detail})` : ''), 'error');
   };
 
-  // Kunlik reja eslatmasi — server (api/cron-reminder.js) kechqurun bitta push
-  // yuboradi. Push ruxsatisiz ma'nosi yo'q, shuning uchun qator faqat ruxsat
-  // berilganda ko'rinadi. Holat Firestore'da (`users/{uid}.dailyReminder`),
-  // localStorage'da EMAS: qarorni serverning o'zi o'qishi kerak.
   const [dailyReminder, setDailyReminder] = useState(true);
-  // Obuna xabarnomalari — api/cron-daily.js yuboradi (xush kelibsiz, sinov
-  // muddati, obuna tugashi). Bitta tugma IKKALA kanalni ham boshqaradi (push
-  // va zaxira SMS): foydalanuvchi "bu xabarlarni istamayman" deydi, "SMS emas,
-  // push bo'lsin" demaydi. Shu sabab qator har doim ko'rinadi va bu effekt
-  // `pushStatus` ga bog'lanmagan — SMS uchun brauzer ruxsati kerak emas.
   const [billingNotify, setBillingNotify] = useState(true);
-  // AuthContext'dagi jonli users/{uid} nusxasidan — 0 o'qish (ilgari getDoc).
-  // `userDoc === null` = hali yuklanmagan: tugmalar standart (yoqilgan)
-  // holatida qoladi, hujjat kelgach haqiqiy qiymatga o'tadi.
+
   useEffect(() => {
     if (!userDoc) return;
     setDailyReminder(userDoc.dailyReminder !== false);
-    // Server `billingNotifyOptOut === true` ni tekshiradi — ya'ni maydon
-    // yo'q bo'lsa YOQILGAN. Bu yerdagi teskari o'qish ham shu qoidada.
     setBillingNotify(userDoc.billingNotifyOptOut !== true);
   }, [userDoc]);
 
@@ -202,7 +187,7 @@ export default function SettingsPage({ theme, toggleTheme }) {
       await setDoc(doc(db, 'users', user.uid), { dailyReminder: next }, { merge: true });
       showToast(next ? t('settings.toasts.reminderOn') : t('settings.toasts.reminderOff'), 'success');
     } catch {
-      setDailyReminder(!next);   // yozilmadi — tugmani orqaga qaytaramiz
+      setDailyReminder(!next);
       showToast(t('settings.toasts.pushError'), 'error');
     }
   };
@@ -211,8 +196,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
     const next = !billingNotify;
     setBillingNotify(next);
     try {
-      // Maydon nomi ATAYLAB inkor (`...OptOut`): yozuv yo'qligi "rozi" degani,
-      // ya'ni eski hisoblar migratsiyasiz ishlaydi.
       await setDoc(doc(db, 'users', user.uid), { billingNotifyOptOut: !next }, { merge: true });
       showToast(next ? t('settings.toasts.billingNotifyOn') : t('settings.toasts.billingNotifyOff'), 'success');
     } catch {
@@ -221,12 +204,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
     }
   };
 
-  // Shrift o'lchami — tipografiya tizimining --fs-scale ko'paytuvchisi (src/index.css).
-  // S=0.9, M=1, L=1.1, XL=1.25. Ildizdagi `font-size: calc(clamp(...) * var(--fs-scale))`
-  // shu qiymatga ko'payadi, tokenlar esa rem'da — shuning uchun BITTA o'zgaruvchi
-  // butun ilovadagi matnni (savol, variant, menyu, izoh, tugma) birdek o'zgartiradi.
-  // DIQQAT: bevosita html.style.fontSize BERILMAYDI — inline uslub calc()ni bosib
-  // ketadi va ekranga moslashuvchi clamp() o'chib qoladi.
   const [fontScale, setFontScale] = useState(() => {
     const saved = parseFloat(localStorage.getItem('zehin-font-scale') || localStorage.getItem('iqro-font-scale'));
     return saved && saved >= 0.8 && saved <= 1.5 ? saved : 1;
@@ -238,35 +215,29 @@ export default function SettingsPage({ theme, toggleTheme }) {
     document.documentElement.style.setProperty('--fs-scale', String(v));
   };
 
-  // Imtihonga sanoq — doim ko'rinib turgan muddat hammaga ham foydali emas,
-  // shuning uchun o'chirib qo'yish mumkin (Dashboard banneri va header chipi).
   const [countdownOn, setCountdownOn] = useState(() => isCountdownEnabled());
   const toggleCountdown = () => {
     const next = !countdownOn;
     setCountdownOn(next);
     localStorage.setItem(COUNTDOWN_KEY, next ? 'on' : 'off');
-    // Ayni tabda `storage` hodisasi otilmaydi — sanoqni o'zimiz xabardor qilamiz
     window.dispatchEvent(new Event(COUNTDOWN_EVENT));
-    // 2026-08-29: ilgari bu yerda VIBRATSIYA kalitlari turardi — sanoq
-    // o'chirilganda boshqa sozlamaning matni chiqardi.
     showToast(next ? t('settings.countdownOn') : t('settings.countdownOff'), 'success');
   };
 
-  // Vibratsiya sozlamasi — splash animatsiyada telefon vibratsiyasi
-  const [vibrationOn, setVibrationOn] = useState(() => {
-    return (localStorage.getItem('zehin-vibration') ?? localStorage.getItem('iqro-vibration')) !== 'off';
-  });
+  // Vibratsiya sozlamasi — yagona manba utils/haptics.js
+  const [vibrationOn, setVibrationOn] = useState(() => isVibrationEnabled());
   const toggleVibration = () => {
     const newVal = !vibrationOn;
     setVibrationOn(newVal);
-    localStorage.setItem('zehin-vibration', newVal ? 'on' : 'off');
-    localStorage.removeItem('iqro-vibration');
+    setVibrationEnabled(newVal);
+    if (newVal) vibrate(25);
     showToast(newVal ? t('settings.vibrationOn') : t('settings.vibrationOff'), 'success');
   };
 
-  // Android "orqaga" tugmasi modallarni yopadi (popstate shartnomasi)
+  // Android "orqaga" tugmasi modallarni yopadi
   const anyModalOpen = showEdit || showPasswordModal || showRepetitionModal
-    || showGuideModal || showPrivacy || showLogoutConfirm || showDeleteConfirm;
+    || showGuideModal || showPrivacy || showLogoutConfirm || showDeleteConfirm
+    || showExamDateModal || showDevicesModal;
   useModalBackButton(anyModalOpen, () => {
     setShowEdit(false);
     setShowPasswordModal(false);
@@ -275,9 +246,11 @@ export default function SettingsPage({ theme, toggleTheme }) {
     setShowPrivacy(false);
     setShowLogoutConfirm(false);
     setShowDeleteConfirm(false);
+    setShowExamDateModal(false);
+    setShowDevicesModal(false);
   });
 
-  // Profil ma'lumotlari (tahrir formasi uchun) — jonli nusxadan, 0 o'qish.
+  // Profil ma'lumotlari (tahrir formasi uchun)
   useEffect(() => {
     if (!user || !userDoc) return;
     const d = userDoc;
@@ -295,10 +268,43 @@ export default function SettingsPage({ theme, toggleTheme }) {
 
   if (!user) return null;
 
+  const isTelegramAuth = userDoc?.authMethod === 'telegram';
+  const userPhone = userDoc?.phone || user?.phoneNumber || ((user?.email && /^\d{9,15}@/.test(user.email)) ? user.email.split('@')[0] : '');
+  const hasPushToken = Array.isArray(userDoc?.fcmTokens) && userDoc.fcmTokens.length > 0;
+  const pushHealthy = pushStatus === 'granted' && hasPushToken;
+  const pushNeedsToken = pushStatus === 'granted' && !hasPushToken;
+  const activeDevices = Array.isArray(userDoc?.activeDevices) ? userDoc.activeDevices : [];
+  const currentDeviceId = getOrCreateDeviceId();
+
+  const checkIsRecentAuth = async () => {
+    try {
+      const current = auth.currentUser;
+      if (!current) return false;
+      const res = await current.getIdTokenResult();
+      const authTime = Number(res?.claims?.auth_time || 0);
+      return authTime > 0 && (Math.floor(Date.now() / 1000) - authTime) < 540;
+    } catch {
+      return false;
+    }
+  };
+
+  const startTelegramReauth = async () => {
+    if (!userPhone) return { ok: false, error: 'no_phone' };
+    return startTelegramVerification(userPhone, 'auth', userDoc?.displayName || user?.displayName || '');
+  };
+
+  const finishTelegramReauth = async (token) => {
+    return completeTelegramPasswordlessAuth({ token, name: userDoc?.displayName || user?.displayName || '' });
+  };
+
   const handleSave = async () => {
+    const displayName = `${editForm.firstName || ''} ${editForm.lastName || ''}`.trim();
+    if (!displayName) {
+      showToast(t('modals.errNameRequired', 'Ismingizni kiriting'), 'error');
+      return;
+    }
     setSaving(true);
     try {
-      const displayName = `${editForm.firstName || ''} ${editForm.lastName || ''}`.trim();
       await setDoc(doc(db, 'users', user.uid), {
         displayName,
         firstName: editForm.firstName || '',
@@ -308,9 +314,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
         birthDate: editForm.birthDate || '',
         subject: editForm.subject || '',
         teacherCategory: editForm.teacherCategory || '',
-        // Admin qidiruvi indeksi (utils/userSearch.js) — ism o'zgargan
-        // joyda U HAM o'zgarishi shart, aks holda admin odamni eski
-        // familiyasi bo'yicha topib, yangisi bo'yicha topa olmaydi.
         searchTokens: buildUserSearchTokens({
           displayName, email: userDoc?.email || user.email, shortId: userDoc?.shortId,
         }),
@@ -343,48 +346,36 @@ export default function SettingsPage({ theme, toggleTheme }) {
     try { await logout(); navigate('/'); } catch { showToast(t('settings.toasts.logoutError'), 'error'); }
   };
 
-  /**
-   * Hisobni o'chirish — modal 3 bosqichdan o'tkazgach chaqiriladi.
-   *
-   * Oqim:
-   *   1. Parol bilan QAYTA autentifikatsiya — shaxsni tasdiqlaydi va Firebase
-   *      tokenidagi `auth_time` ni yangilaydi (server shuni tekshiradi).
-   *   2. Tozalash SERVERDA (`/api/notify-admin?action=delete-me`): u yerda
-   *      Auth hisobi, `users/{uid}`, `userStats/{uid}` va bildirishnomalar
-   *      subkolleksiyasi birga o'chiriladi. Mijozdagi eski `deleteUser()`
-   *      subkolleksiyani qoldirib ketardi.
-   *   3. Lokal sessiya va keshni tozalash.
-   *
-   * @returns {{error?: string}} modal xatoni ko'rsatishi uchun
-   */
-  const handleDeleteAccount = async (password) => {
+  const handleDeleteAccount = async (password, opts = {}) => {
     if (deleting) return { error: 'busy' };
     setDeleting(true);
     try {
       const current = auth.currentUser;
       if (!current) return { error: 'not_signed_in' };
 
-      // ── 1. Qayta autentifikatsiya ──
-      try {
-        const credential = EmailAuthProvider.credential(current.email, password);
-        await reauthenticateWithCredential(current, credential);
-      } catch (e) {
-        if (
-          e.code === 'auth/wrong-password' ||
-          e.code === 'auth/invalid-credential' ||
-          e.code === 'auth/invalid-login-credentials'
-        ) {
-          return { error: 'wrong_password' };
+      // ── 1. Qayta autentifikatsiya (parolli hisoblarda; Telegram auth_time serverda tekshiriladi) ──
+      if (!opts?.viaTelegram) {
+        try {
+          const credential = EmailAuthProvider.credential(current.email, password);
+          await reauthenticateWithCredential(current, credential);
+        } catch (e) {
+          if (
+            e.code === 'auth/wrong-password' ||
+            e.code === 'auth/invalid-credential' ||
+            e.code === 'auth/invalid-login-credentials'
+          ) {
+            return { error: 'wrong_password' };
+          }
+          if (e.code === 'auth/too-many-requests') {
+            showToast(t('settings.toasts.deleteAccountTooMany'), 'error');
+            return { error: 'too_many' };
+          }
+          throw e;
         }
-        if (e.code === 'auth/too-many-requests') {
-          showToast(t('settings.toasts.deleteAccountTooMany'), 'error');
-          return { error: 'too_many' };
-        }
-        throw e;
       }
 
       // ── 2. Serverda to'liq tozalash ──
-      const idToken = await current.getIdToken(true); // yangi auth_time bilan
+      const idToken = await current.getIdToken(true);
       const res = await fetch('/api/notify-admin?action=delete-me', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
@@ -392,14 +383,22 @@ export default function SettingsPage({ theme, toggleTheme }) {
       });
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) {
-        // Lokal `vite dev`da serverless funksiyalar yo'q — bu kutilgan holat
         throw new Error('api_unavailable');
       }
       const data = await res.json();
+      if (res.status === 401 && data?.error === 'requires_recent_login') {
+        return { error: 'requires_recent_login' };
+      }
       if (!res.ok || !data.ok) throw new Error(data.error || `http_${res.status}`);
 
       // ── 3. Lokal izlarni tozalash ──
-      localStorage.removeItem(`iqro_state_${user.uid}`);
+      try {
+        localStorage.removeItem(`iqro_state_${user.uid}`);
+        localStorage.removeItem(`iqro_onboarding_${user.uid}`);
+        localStorage.removeItem(`zehin_exam_guide_seen_v2_${user.uid}`);
+        localStorage.removeItem(`zehin_exam_banner_snooze_${user.uid}`);
+        localStorage.removeItem(`zehin_dismissed_ref_banner_${user.uid}`);
+      } catch { /* ignore */ }
       await logout().catch(() => {});
       showToast(t('settings.toasts.deleteAccountSuccess'), 'success');
       navigate('/');
@@ -410,6 +409,56 @@ export default function SettingsPage({ theme, toggleTheme }) {
       return { error: 'failed' };
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const handleRemoveDevice = async (deviceId) => {
+    if (!deviceId || removingDeviceId) return;
+    setRemovingDeviceId(deviceId);
+    try {
+      const current = auth.currentUser;
+      const idToken = await current?.getIdToken?.();
+      if (!idToken) throw new Error('no_token');
+      const res = await fetch('/api/check-user?action=remove-device', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+        body: JSON.stringify({ deviceId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
+      updateUserData({ activeDevices: activeDevices.filter((d) => d && d.id !== deviceId) });
+      showToast(t('settings.devicesRemoved', 'Qurilma chiqarildi'), 'success');
+    } catch {
+      showToast(t('settings.toasts.generalError'), 'error');
+    } finally {
+      setRemovingDeviceId(null);
+    }
+  };
+
+  const handleCheckUpdate = async () => {
+    if (updateReady) {
+      applyUpdate();
+      return;
+    }
+    if (checkingUpdate) return;
+    setCheckingUpdate(true);
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) {
+          await reg.update();
+          if (reg.waiting) {
+            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            setTimeout(() => window.location.reload(), 600);
+            return;
+          }
+        }
+      }
+      showToast(t('settings.upToDate', "Eng so'nggi versiyadasiz ✓"), 'success');
+    } catch {
+      showToast(t('settings.upToDate', "Eng so'nggi versiyadasiz ✓"), 'info');
+    } finally {
+      setCheckingUpdate(false);
     }
   };
 
@@ -456,7 +505,12 @@ export default function SettingsPage({ theme, toggleTheme }) {
               icon={<Languages size={20} />}
               label={t('lang.label')}
               value={activeLang}
-              onSelect={(id) => i18n.changeLanguage(id)}
+              onSelect={(id) => {
+                i18n.changeLanguage(id);
+                if (user?.uid && hasPushToken) {
+                  setDoc(doc(db, 'users', user.uid), { pushLang: id }, { merge: true }).catch(() => {});
+                }
+              }}
               options={[
                 { id: 'uz', label: "O'zbekcha" },
                 { id: 'ru', label: 'Русский' },
@@ -488,8 +542,15 @@ export default function SettingsPage({ theme, toggleTheme }) {
               checked={countdownOn}
               onToggle={toggleCountdown}
             />
-            {/* Vibratsiya "Ilova" bo'limiga ko'chirildi — u ko'rinish emas,
-                qurilma xatti-harakati (2026-08-29). */}
+
+            <ActionRow
+              icon={<Calendar size={20} />}
+              label={t('settings.examDate', 'Imtihon sanasi')}
+              sublabel={exam.hasDate
+                ? (exam.isToday ? t('exam.today') : t('exam.daysLeft', { count: exam.daysLeft }))
+                : t('settings.examDateNotSet', 'Belgilanmagan')}
+              onClick={() => setShowExamDateModal(true)}
+            />
           </div>
         </section>
 
@@ -504,10 +565,24 @@ export default function SettingsPage({ theme, toggleTheme }) {
             />
             <ActionRow
               icon={<KeyRound size={20} />}
-              label={t('settings.changePassword')}
+              label={isTelegramAuth
+                ? t('settings.setBackupPassword', "Zaxira parol o'rnatish")
+                : t('settings.changePassword')}
+              sublabel={isTelegramAuth
+                ? t('settings.setBackupPasswordHint', 'Telegramsiz ham kirish uchun ixtiyoriy')
+                : undefined}
               onClick={() => setShowPasswordModal(true)}
             />
-            {/* Pro obuna — marketing /premium sahifasida; bu yerda holat + kirish havolasi */}
+            <ActionRow
+              icon={<Smartphone size={20} />}
+              label={t('settings.devices', 'Faol qurilmalar')}
+              sublabel={t('settings.devicesCount', {
+                count: activeDevices.length,
+                max: 2,
+                defaultValue: '{{count}} / {{max}} ta qurilma faol',
+              })}
+              onClick={() => setShowDevicesModal(true)}
+            />
             <ActionRow
               icon={<Crown size={20} />}
               tone="amber"
@@ -528,7 +603,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
         <section className="sp-section">
           <div className="pp-section-label">{t('settings.sections.learning')}</div>
           <div className="pp-group">
-            {/* Tahlil va Xatolar daftari — profil menyusidan shu yerga ko'chirildi */}
             <ActionRow
               icon={<Activity size={20} />}
               label={t('settings.analysis')}
@@ -552,26 +626,26 @@ export default function SettingsPage({ theme, toggleTheme }) {
               onClick={() => setShowRepetitionModal(true)}
             />
 
-            {/* Ikonka ohangi neytral: sariq rang ATAYLAB faqat Pro obunada
-                qoldirildi. Ilgari sariq qo'ng'iroq, sariq toj va yashil
-                yuklash birga turardi — rang shu qadar ko'p ishlatilganki,
-                endi hech narsani ajratib ko'rsatmasdi (2026-08-29). */}
             <ActionRow
               icon={<Bell size={20} />}
               label={t('settings.push')}
-              sublabel={pushStatus === 'granted' ? t('settings.pushOn')
+              sublabel={pushHealthy ? t('settings.pushOn')
+                : pushNeedsToken ? t('settings.pushReconnectHint', 'Ruxsat berilgan, lekin ulanish yakunlanmagan — qayta ulash uchun bosing')
                 : pushStatus === 'denied' ? t('settings.pushBlocked')
                 : t('settings.pushHint')}
               onClick={handleEnablePush}
               disabled={pushBusy}
               right={
-                <span className={`sp-pill${pushStatus === 'granted' ? ' is-on' : pushStatus === 'denied' ? ' is-off' : ''}`}>
-                  {pushBusy ? '…' : pushStatus === 'granted' ? t('settings.pushEnabled') : t('settings.pushEnable')}
+                <span className={`sp-pill${pushHealthy ? ' is-on' : pushStatus === 'denied' ? ' is-off' : ''}`}>
+                  {pushBusy ? '…'
+                    : pushHealthy ? t('settings.pushEnabled')
+                    : pushNeedsToken ? t('settings.pushReconnect', 'Qayta ulash')
+                    : t('settings.pushEnable')}
                 </span>
               }
             />
 
-            {pushStatus === 'granted' && (
+            {pushHealthy && (
               <SwitchRow
                 icon={<CalendarClock size={20} />}
                 label={t('settings.dailyReminder')}
@@ -581,8 +655,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
               />
             )}
 
-            {/* Toj ATAYLAB emas: u "Pro obuna" qatorining belgisi. Bitta belgi
-                ikki ma'noda ishlatilmasin — bu qator hisob-kitob xabarlari. */}
             <SwitchRow
               icon={<Receipt size={20} />}
               label={t('settings.billingNotify')}
@@ -604,8 +676,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
                 onClick={installApp}
               />
             )}
-            {/* "Ko'rinish" bo'limidan ko'chirildi: vibratsiya ko'rinish emas,
-                qurilma xatti-harakati (2026-08-29). */}
             <SwitchRow
               icon={<Smartphone size={20} />}
               label={t('settings.vibration')}
@@ -613,12 +683,22 @@ export default function SettingsPage({ theme, toggleTheme }) {
               checked={vibrationOn}
               onToggle={toggleVibration}
             />
-            {/* BookOpen — sepia mavzu ikonkasi; qo'llanma xatcho'pli kitob
-                oladi, aks holda bitta belgi ikki ma'noda ishlatiladi. */}
             <ActionRow
               icon={<BookMarked size={20} />}
               label={t('settings.guide')}
               onClick={() => setShowGuideModal(true)}
+            />
+            <ActionRow
+              icon={<RefreshCw size={20} />}
+              tone={updateReady ? 'amber' : 'accent'}
+              label={updateReady
+                ? t('settings.updateReady', 'Yangi versiya tayyor')
+                : t('settings.checkUpdate', 'Ilovani yangilash')}
+              sublabel={updateReady
+                ? t('settings.updateReadyHint', 'Ilovani yangilash uchun bosing')
+                : t('settings.checkUpdateHint', 'Yangi savollar va yangilanishlarni tekshirish')}
+              disabled={applying || checkingUpdate}
+              onClick={handleCheckUpdate}
             />
           </div>
         </section>
@@ -652,7 +732,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
         <section className="sp-section">
           <div className="pp-section-label">{t('settings.sections.accountActions')}</div>
           <div className="pp-group">
-            {/* Chiqish qaytariladigan amal — neytral; o'chirish esa qaytarilmaydi */}
             <ActionRow
               icon={<LogOut size={20} />}
               tone="muted"
@@ -660,13 +739,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
               onClick={() => setShowLogoutConfirm(true)}
             />
           </div>
-          {/* O'chirish "Chiqish"ga yopishib turmaydi: alohida guruh + tirqish,
-             ranglari xira. Ilgari qizil ikonka va qizil yozuv edi — ko'zni
-             tortardi va yonidagi "Chiqish"ni bosmoqchi bo'lgan barmoq unga
-             tushib ketardi. Qatorning o'zi joyida qoladi: Play qoidasi bo'yicha
-             o'chirish yo'li sozlamalardan oson topilishi shart. Xavf haqidagi
-             ogohlantirish endi tagidagi izohda, tasdiq oynasi esa avvalgidek
-             parol so'raydi. */}
           <div className="pp-group sp-group--detached">
             <ActionRow
               icon={<Trash2 size={20} />}
@@ -681,7 +753,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
 
         {/* ═══ VERSIYA ═══ */}
         <div className="sp-version">
-          {/* Token o'lchami — yonidagi versiya matni bilan birga A+/A- ga ergashadi */}
           <BrandLogo size="var(--fs-4xl)" /> · {t('settings.version', { version: APP_VERSION })}
         </div>
       </div>
@@ -700,6 +771,12 @@ export default function SettingsPage({ theme, toggleTheme }) {
         <PasswordModal
           changePassword={changePassword}
           showToast={showToast}
+          isTelegramAuth={isTelegramAuth}
+          userPhone={userPhone}
+          startTelegramReauth={userPhone ? startTelegramReauth : null}
+          pollTelegramVerification={pollTelegramVerification}
+          finishTelegramReauth={finishTelegramReauth}
+          onRelogin={handleLogout}
           onClose={() => setShowPasswordModal(false)}
         />
       )}
@@ -710,9 +787,6 @@ export default function SettingsPage({ theme, toggleTheme }) {
           onClose={() => setShowRepetitionModal(false)}
         />
       )}
-      {/* AnimatePresence olib tashlandi: qo'llanma ham endi SettingsSheet
-          ustida quriladi va yopilish animatsiyasini o'zi boshqaradi.
-          Qolgan oltitasi ham shu qatorda — istisno qolmadi. */}
       {showGuideModal && (
         <GuideModal showToast={showToast} onClose={() => setShowGuideModal(false)} />
       )}
@@ -725,15 +799,94 @@ export default function SettingsPage({ theme, toggleTheme }) {
           deleting={deleting}
           isPremium={user?.isTruePremium}
           premiumExpire={user?.premiumExpire}
+          isTelegramAuth={isTelegramAuth}
+          userPhone={userPhone}
+          checkIsRecentAuth={checkIsRecentAuth}
+          startTelegramReauth={userPhone ? startTelegramReauth : null}
+          pollTelegramVerification={pollTelegramVerification}
+          finishTelegramReauth={finishTelegramReauth}
           onConfirm={handleDeleteAccount}
-          // Modal xavfsizroq muqobil taklif qiladi: shunchaki chiqish yoki
-          // yordamga murojaat. Ikkalasi ham o'chirishdan qaytaradi.
           onClose={(intent) => {
             setShowDeleteConfirm(false);
             if (intent === 'logout') setShowLogoutConfirm(true);
             else if (intent === 'support') window.open(SUPPORT_URL, '_blank', 'noopener,noreferrer');
           }}
         />
+      )}
+      {showExamDateModal && (
+        <ExamDateModal
+          open={showExamDateModal}
+          initialDays={exam.hasDate ? exam.daysLeft : ''}
+          onClose={() => setShowExamDateModal(false)}
+          onSaved={() => {
+            exam.refresh();
+            showToast(t('header.examModal.saved'), 'success');
+          }}
+        />
+      )}
+      {showDevicesModal && (
+        <SettingsSheet
+          icon={<Smartphone size={20} />}
+          title={t('settings.devices', 'Faol qurilmalar')}
+          sublabel={t('settings.devicesCount', {
+            count: activeDevices.length,
+            max: 2,
+            defaultValue: '{{count}} / {{max}} ta qurilma faol',
+          })}
+          onClose={() => setShowDevicesModal(false)}
+          footer={
+            <button type="button" className="ss-btn is-cta" onClick={() => setShowDevicesModal(false)}>
+              {t('common.close')}
+            </button>
+          }
+        >
+          {activeDevices.length === 0 ? (
+            <p className="ss-p">{t('settings.devicesEmpty', "Hozircha bog'langan qurilmalar ro'yxati bo'sh.")}</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {activeDevices.map((dev) => {
+                const isCurrent = dev?.id === currentDeviceId;
+                const seenText = dev?.lastSeenAt
+                  ? new Date(dev.lastSeenAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+                  : '';
+                return (
+                  <div
+                    key={dev.id}
+                    className="ss-block"
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'space-between',
+                      padding: '12px 13px', borderRadius: 12,
+                      border: isCurrent ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+                      background: isCurrent ? 'var(--blue-bg)' : 'var(--bg2)',
+                    }}
+                  >
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: 'var(--fs-md)', fontWeight: 700, color: 'var(--text)', overflowWrap: 'break-word' }}>
+                        {dev?.label || t('settings.devicesUnknown', 'Qurilma')}
+                      </div>
+                      <div style={{ fontSize: 'var(--fs-caption)', color: 'var(--text3)', marginTop: 2 }}>
+                        {isCurrent ? t('settings.devicesCurrent', 'Joriy qurilma') : ''}
+                        {isCurrent && seenText ? ' · ' : ''}
+                        {seenText}
+                      </div>
+                    </div>
+                    {!isCurrent && (
+                      <button
+                        type="button"
+                        className="ss-btn is-danger ss-btn--sm"
+                        style={{ flex: 'none' }}
+                        disabled={removingDeviceId === dev.id}
+                        onClick={() => handleRemoveDevice(dev.id)}
+                      >
+                        {removingDeviceId === dev.id ? '…' : t('settings.devicesRemove', 'Chiqarish')}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </SettingsSheet>
       )}
     </motion.div>
   );

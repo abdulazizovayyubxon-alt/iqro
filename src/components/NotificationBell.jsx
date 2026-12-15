@@ -73,26 +73,26 @@ const NotificationBell = ({ iconSize = 18, buttonClassName = 'user-avatar-btn', 
     if (defaultOpen) setShowMenu(true);
   }, [defaultOpen]);
 
-  // Bildirishnoma oynasi ochilganda foydalanuvchi yangi xabarlarni ko'k nuqta
-  // bilan ko'rishi uchun 1.2 soniyadan so'ng (yoki oyna yopilganda) avtomatik
-  // «o'qildi» deb belgilanadi — hisoblagich (9+) abadiy osilib qolmaydi.
-  // ⚠️ `unreadCount` ref orqali o'qiladi: aks holda bitta xabarni bosganda
-  // cleanup `markAllRead()` ni darhol ishlatib, QOLGAN yangi xabarlarni ham
-  // o'qilmasdan o'chirib yuborardi.
+  // Bildirishnoma oynasi yopilganda (kamida 1.5s ochiq turgan bo'lsa) o'qilmagan
+  // xabarlarni avtomatik «o'qildi» deb belgilaymiz. Shunda foydalanuvchi 2–3 ta
+  // muhim xabarni bemalol ko'k nuqtasi bilan o'qib chiqishga ulguradi va ko'rib
+  // bo'lgach hisoblagich tozalanadi. Bitta xabarga bosish ham alohida ishlaydi.
   const unreadRef = useRef(unreadCount);
   unreadRef.current = unreadCount;
   const markAllReadRef = useRef(markAllRead);
   markAllReadRef.current = markAllRead;
+  const openedAtRef = useRef(0);
 
   useEffect(() => {
-    if (!showMenu) return undefined;
-    const timer = setTimeout(() => {
-      if (unreadRef.current > 0) markAllReadRef.current();
-    }, 1200);
-    return () => {
-      clearTimeout(timer);
-      if (unreadRef.current > 0) markAllReadRef.current();
-    };
+    if (showMenu) {
+      openedAtRef.current = Date.now();
+      return () => {
+        if (Date.now() - openedAtRef.current >= 1500 && unreadRef.current > 0) {
+          markAllReadRef.current();
+        }
+      };
+    }
+    return undefined;
   }, [showMenu]);
 
   // Android back button closes notification popover
